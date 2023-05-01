@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "181510434206",
+    "project_id": "app-lock-26531",
+    "storage_bucket": "app-lock-26531.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:181510434206:android:c06b0695f7480bb1c7fa8f",
+        "android_client_info": {
+          "package_name": "com.phonelocksoft.applock"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "181510434206-si91919lg449csae30om1nvpvah2r94o.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-nVyLEQZs3iTM1HKmtEa7rCjs24Jt8mg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "181510434206-si91919lg449csae30om1nvpvah2r94o.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

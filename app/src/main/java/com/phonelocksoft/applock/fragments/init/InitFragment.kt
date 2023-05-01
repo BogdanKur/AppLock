@@ -1,0 +1,78 @@
+package com.phonelocksoft.applock.fragments.init
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.databinding.FragmentInitBinding
+import dagger.hilt.android.AndroidEntryPoint
+
+@AndroidEntryPoint
+class InitFragment : Fragment() {
+    private lateinit var binding: FragmentInitBinding
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        binding = FragmentInitBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        animate()
+
+        binding.startBtn.setOnClickListener {
+            findNavController().navigate(R.id.policy_fragment)
+        }
+    }
+
+    private fun animate() {
+        binding.logo.alpha = 0f
+
+        binding.title.translationY = -100f
+        binding.title.alpha = 0f
+
+        binding.desc1.translationX = -500f
+        binding.desc1.alpha = 0f
+
+        binding.desc2.translationX = 500f
+        binding.desc2.alpha = 0f
+
+        binding.startBtn.translationY = 100f
+        binding.startBtn.alpha = 0f
+
+        binding.logo.animate()
+            .alpha(1f)
+            .setDuration(1000L)
+            .withEndAction {
+                binding.title.animate()
+                    .translationY(0f)
+                    .alpha(1f)
+                    .setDuration(1000L)
+                    .withEndAction {
+                        binding.desc1.animate()
+                            .translationX(0f)
+                            .alpha(1f)
+                            .setDuration(1000L)
+                            .withEndAction {
+                                binding.desc2.animate()
+                                    .translationX(0f)
+                                    .alpha(1f)
+                                    .setDuration(1000L)
+                                    .withEndAction {
+                                        binding.startBtn.animate()
+                                            .translationY(0f)
+                                            .alpha(1f)
+                                            .setDuration(1000L)
+                                            .start()
+                                    }.start()
+                            }.start()
+                    }.start()
+            }.start()
+    }
+}
