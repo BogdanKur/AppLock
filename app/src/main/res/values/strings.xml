@@ -2,9 +2,29 @@
     <string name="app_name">AppLock</string>
     <string name="sans_serif" translatable="false">sans-serif</string>
     <string name="init_desc_1">Защитите приватность ваших данных.</string>
-    <string name="init_desc_2">Установите пароль доступа на любое приложение!</string>
+    <string name="init_desc_2">Установите пароль доступа на любое\nприложение!</string>
     <string name="start">Начать</string>
-    <string name="agree">Я согласен</string>
-    <string name="policy_desc_1">Использование этого приложения и его функций требует доступа к информации об установленных приложениях для их надежной блокировки.\n\nДля продолжения работы вы должны принять <a href="http://www.google.com">Условия использования</a> и <a href="http://www.google.com">Политику конфиденциальности</a> AppLock.</string>
-    <string name="policy_desc_2">Приложение никогда не собирает и не хранит ваши данные!</string>
+    <string name="agree">Я согласен со всем</string>
+    <string name="policy_desc_1">Использование этого приложения и\nего функций требует доступа к\nинформации об установленных\nприложениях для их надежной\nблокировки.</string>
+    <string name="policy_desc_2">Для продолжения работы вы должны\nпринять <a href="http://www.google.com">Условия использования</a> и\n<a href="http://www.google.com">Политику конфиденциальности</a>\nAppLock.</string>
+    <string name="policy_desc_3">Приложение никогда не собирает и не\nхранит ваши данные!</string>
+
+    <string name="set">Задайте</string>
+    <string name="pin_code">PIN код</string>
+    <string name="graphic_key">графический ключ</string>
+    <string name="confirm_graphic_key">Подтвердите свой графический ключ</string>
+    <string name="confirm_pin_code">Подтвердите свой PIN код</string>
+    <string name="confirm_pin_code_message">Подтвердите PIN-код</string>
+    <string name="connect_4_points">Соедините не менее 4 точек</string>
+    <string name="enter_4_8_points">Введите от 4 до 8 чисел</string>
+    <string name="change_to_pin">Сменить на PIN</string>
+    <string name="reset">Сброс</string>
+    <string name="continue_text">Продолжить</string>
+    <string name="figure_not_match">Фигуры не совпадают</string>
+    <string name="pin_not_match">PIN коды не совпадают</string>
+    <string name="connect_at_least_4_points">Соедините не менее 4 точек</string>
+    <string name="confirm_graphic_key_notification">Подтвердите графический ключ</string>
+
+    <string name="change_to_graphic_key">Сменить на графический рисунок</string>
+    <string name="password_saved">Пароль сохранен</string>
 </resources>

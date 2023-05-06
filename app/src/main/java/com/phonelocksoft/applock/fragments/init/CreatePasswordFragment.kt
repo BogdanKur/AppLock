@@ -1,0 +1,307 @@
+package com.phonelocksoft.applock.fragments.init
+
+import android.content.Context
+import android.os.Bundle
+import android.os.Vibrator
+import android.text.SpannableStringBuilder
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.view.animation.AnimationUtils
+import android.widget.ImageView
+import androidx.core.content.ContextCompat
+import androidx.core.text.color
+import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.itsxtt.patternlock.PatternLockView
+import com.phonelocksoft.applock.MainActivity
+import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.databinding.FragmentCreatePasswordBinding
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+
+@AndroidEntryPoint
+class CreatePasswordFragment : Fragment() {
+    private val TAG = "CreatePasswordFragment"
+    private lateinit var binding: FragmentCreatePasswordBinding
+
+    var currentInput: String = ""
+    var prevInput: String = ""
+    var prevKey: List<Int>? = null
+    lateinit var dots: List<ImageView>
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        binding = FragmentCreatePasswordBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        initGraphicKeyLayout()
+    }
+
+    private fun initGraphicKeyLayout() {
+        prevKey = null
+        binding.pinCodeLayout.isVisible = false
+        binding.graphicKeyLayout.isVisible = true
+
+        binding.graphicKeyTitle.text = SpannableStringBuilder()
+            .append(getString(R.string.set)).append("\n")
+            .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
+                append(getString(R.string.graphic_key))
+            }
+
+        val subtitle = getString(R.string.connect_4_points).split("4")
+        binding.graphicKeySubtitle.text = SpannableStringBuilder()
+            .append(subtitle[0].trim())
+            .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
+                append(" 4 ")
+            }.append(subtitle[1].trim())
+
+        binding.continueGraphicKeyBtn.isSelected = false
+
+
+        binding.patternLockView.setOnPatternListener(object : PatternLockView.OnPatternListener {
+            override fun onComplete(ids: ArrayList<Int>): Boolean {
+                Log.d(TAG, "onComplete: ${ids.joinToString(" ")}")
+                if (ids.size <= 3) {
+                    showGraphicError(getString(R.string.connect_at_least_4_points))
+                    return false
+                }
+                if (prevKey == null) {
+                    prevKey = ids
+                    binding.graphicKeySubtitle.text = getString(R.string.confirm_graphic_key)
+                    binding.resetGraphicKeyText.isVisible = true
+                    binding.changeToPinText.isVisible = false
+                    (requireActivity() as MainActivity).showNotification(getString(R.string.confirm_graphic_key_notification))
+                    return true
+                } else {
+                    if (prevKey == ids) {
+                        binding.continueGraphicKeyBtn.isSelected = true
+                        return true
+                    } else {
+                        showGraphicError(getString(R.string.figure_not_match))
+                        return false
+                    }
+                }
+            }
+        })
+
+        binding.graphicErrorCard.isVisible = false
+
+        binding.resetGraphicKeyText.isVisible = false
+        binding.changeToPinText.isVisible = true
+
+        binding.resetGraphicKeyText.setOnClickListener {
+            initGraphicKeyLayout()
+        }
+        binding.changeToPinText.setOnClickListener {
+            initPinLayout()
+        }
+
+        binding.continueGraphicKeyBtn.setOnClickListener {
+            if (it.isSelected) {
+                (requireActivity() as MainActivity).showNotification(getString(R.string.password_saved))
+            }
+        }
+    }
+
+    private fun showGraphicError(message: String) {
+        binding.graphicErrorCard.isVisible = true
+        binding.graphicErrorText.text = message
+
+        val v = requireContext().getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        v.vibrate(500L)
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            delay(1000L)
+            binding.graphicErrorCard.isVisible = false
+        }
+    }
+
+    private fun showPinError(message: String) {
+        binding.pinErrorCard.isVisible = true
+        binding.pinErrorText.text = message
+
+        val v = requireContext().getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        v.vibrate(500L)
+
+        val shake = AnimationUtils.loadAnimation(requireContext(), R.anim.shake)
+        showErrorDots()
+        dots.forEach {
+            it.startAnimation(shake)
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            delay(1000L)
+            binding.pinErrorCard.isVisible = false
+            currentInput = ""
+
+            updateDots()
+            showRegularDots()
+        }
+    }
+
+    private fun showRegularDots() {
+        dots.forEach {
+            it.setColorFilter(ContextCompat.getColor(requireContext(), R.color.primary))
+        }
+    }
+
+    private fun showErrorDots() {
+        dots.forEach {
+            it.setColorFilter(ContextCompat.getColor(requireContext(), R.color.error_graphic_color))
+        }
+    }
+
+    private fun updateDots() {
+        dots.withIndex().forEach {
+            it.value.isVisible = it.index < currentInput.length
+        }
+    }
+
+    private fun initPinLayout() {
+        currentInput = ""
+        prevInput = ""
+
+        binding.pinCodeLayout.isVisible = true
+        binding.graphicKeyLayout.isVisible = false
+
+        binding.pinCodeTitle.text = SpannableStringBuilder()
+            .append(getString(R.string.set)).append(" ")
+            .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
+                append(getString(R.string.pin_code))
+            }
+
+        val subtitle =
+            getString(R.string.enter_4_8_points).split("4").map { it.split("8") }.flatten()
+
+        binding.pinCodeSubtitle.text = SpannableStringBuilder()
+            .append(subtitle[0].trim())
+            .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
+                append(" 4 ")
+            }.append(subtitle[1].trim())
+            .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
+                append(" 8 ")
+            }.append(subtitle[2].trim())
+
+
+        binding.pinErrorCard.isVisible = false
+        binding.continuePinCodeBtn.isSelected = false
+
+        dots = listOf(
+            binding.circle1,
+            binding.circle2,
+            binding.circle3,
+            binding.circle4,
+            binding.circle5,
+            binding.circle6,
+            binding.circle7,
+            binding.circle8,
+        )
+        updateDots()
+
+        binding.btn0.setOnClickListener {
+            handlePinUpdate("0")
+        }
+        binding.btn1.setOnClickListener {
+            handlePinUpdate("1")
+        }
+        binding.btn2.setOnClickListener {
+            handlePinUpdate("2")
+        }
+        binding.btn3.setOnClickListener {
+            handlePinUpdate("3")
+        }
+        binding.btn4.setOnClickListener {
+            handlePinUpdate("4")
+        }
+        binding.btn5.setOnClickListener {
+            handlePinUpdate("5")
+        }
+        binding.btn6.setOnClickListener {
+            handlePinUpdate("6")
+        }
+        binding.btn7.setOnClickListener {
+            handlePinUpdate("7")
+        }
+        binding.btn8.setOnClickListener {
+            handlePinUpdate("8")
+        }
+        binding.btn9.setOnClickListener {
+            handlePinUpdate("9")
+        }
+        binding.backImage.setOnClickListener {
+            handlePinUpdate("")
+        }
+
+        binding.resetPinCodeText.isVisible = false
+        binding.changeToGraphicKeyText.isVisible = true
+
+        binding.resetPinCodeText.setOnClickListener {
+            initPinLayout()
+        }
+        binding.changeToGraphicKeyText.setOnClickListener {
+            initGraphicKeyLayout()
+        }
+        binding.continuePinCodeBtn.setOnClickListener {
+            if (it.isSelected) {
+                if (prevInput == "") {
+                    prevInput = currentInput
+                    currentInput = ""
+                    updateDots()
+                    updateResetBtn()
+                    binding.pinCodeSubtitle.text = getString(R.string.confirm_pin_code)
+                    it.isSelected = false
+                    (requireActivity() as MainActivity).showNotification(getString(R.string.confirm_pin_code_message))
+                } else {
+                    (requireActivity() as MainActivity).showNotification(getString(R.string.password_saved))
+                }
+            }
+        }
+    }
+
+    private fun updateResetBtn() {
+        binding.resetPinCodeText.isVisible = prevInput.isNotEmpty()
+        binding.changeToGraphicKeyText.isVisible = prevInput.isEmpty()
+    }
+
+    private fun handlePinUpdate(char: String) {
+        if (currentInput.isNotEmpty() && prevInput == currentInput) {
+            return
+        }
+
+        if (char.isEmpty()) {
+            if (currentInput.isNotEmpty()) {
+                currentInput = currentInput.substring(0, currentInput.length - 1)
+            }
+        }
+
+        if (currentInput.length == 8) {
+            return
+        }
+        currentInput += char
+
+        updateDots()
+        updateResetBtn()
+
+        if (prevInput == "") {
+            binding.continuePinCodeBtn.isSelected = currentInput.length >= 4
+        } else {
+            if (prevInput.length == currentInput.length) {
+                if (prevInput == currentInput) {
+                    binding.continuePinCodeBtn.isSelected = true
+                } else {
+                    showPinError(getString(R.string.pin_not_match))
+                }
+            }
+        }
+    }
+}

@@ -17,4 +17,10 @@
         android:label=""
         tools:layout="@layout/fragment_policy" />
 
+    <fragment
+        android:id="@+id/create_password_fragment"
+        android:name="com.phonelocksoft.applock.fragments.init.CreatePasswordFragment"
+        android:label=""
+        tools:layout="@layout/fragment_create_password" />
+
 </navigation>

@@ -78,4 +78,5 @@ dependencies {
     implementation 'com.squareup.okhttp3:logging-interceptor'
 
     implementation 'com.google.code.gson:gson:2.10'
+    implementation 'io.github.itsxtt:pattern-lock:0.2.0'
 }

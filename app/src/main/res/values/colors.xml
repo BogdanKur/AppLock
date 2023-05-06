@@ -9,5 +9,12 @@
     <color name="white">#FFFFFFFF</color>
 
     <color name="primary">#25A2E0</color>
-    <color name="text_primary">#555555</color>
+    <color name="text_primary">#363636</color>
+    <color name="error">#FF4444</color>
+    <color name="btn_inactive">#CEEFFF</color>
+    <color name="graphic_dot_color">#C2C2C2</color>
+    <color name="error_graphic_color">#EF6161</color>
+    <color name="graphic_bg_color">#E4E4E4</color>
+    <color name="notification_color">#FBFBFB</color>
+    <color name="pin_code_bg">#F9F9F9</color>
 </resources>

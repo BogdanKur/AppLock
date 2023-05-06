@@ -48,27 +48,27 @@ class InitFragment : Fragment() {
 
         binding.logo.animate()
             .alpha(1f)
-            .setDuration(1000L)
+            .setDuration(666L)
             .withEndAction {
                 binding.title.animate()
                     .translationY(0f)
                     .alpha(1f)
-                    .setDuration(1000L)
+                    .setDuration(666L)
                     .withEndAction {
                         binding.desc1.animate()
                             .translationX(0f)
                             .alpha(1f)
-                            .setDuration(1000L)
+                            .setDuration(666L)
                             .withEndAction {
                                 binding.desc2.animate()
                                     .translationX(0f)
                                     .alpha(1f)
-                                    .setDuration(1000L)
+                                    .setDuration(666L)
                                     .withEndAction {
                                         binding.startBtn.animate()
                                             .translationY(0f)
                                             .alpha(1f)
-                                            .setDuration(1000L)
+                                            .setDuration(666L)
                                             .start()
                                     }.start()
                             }.start()

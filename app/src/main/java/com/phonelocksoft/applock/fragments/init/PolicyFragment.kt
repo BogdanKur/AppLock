@@ -6,6 +6,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentPolicyBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -25,6 +26,46 @@ class PolicyFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.desc1.movementMethod = LinkMovementMethod()
+        binding.desc2.movementMethod = LinkMovementMethod()
 
+        binding.desc1.translationX = -500f
+        binding.desc1.alpha = 0f
+
+        binding.desc2.translationX = 500f
+        binding.desc2.alpha = 0f
+
+        binding.desc3.translationX = -500f
+        binding.desc3.alpha = 0f
+
+        binding.startBtn.translationY = 100f
+        binding.startBtn.alpha = 0f
+
+        binding.desc1.animate()
+            .translationX(0f)
+            .alpha(1f)
+            .setDuration(666L)
+            .withEndAction {
+                binding.desc2.animate()
+                    .translationX(0f)
+                    .alpha(1f)
+                    .setDuration(666L)
+                    .withEndAction {
+                        binding.desc3.animate()
+                            .translationX(0f)
+                            .alpha(1f)
+                            .setDuration(666L)
+                            .withEndAction {
+                                binding.startBtn.animate()
+                                    .translationY(0f)
+                                    .alpha(1f)
+                                    .setDuration(666L)
+                                    .start()
+                            }.start()
+                    }.start()
+            }.start()
+
+        binding.startBtn.setOnClickListener {
+            findNavController().navigate(R.id.create_password_fragment)
+        }
     }
 }

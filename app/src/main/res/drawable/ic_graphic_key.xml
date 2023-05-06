@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="54dp"
+    android:height="54dp"
+    android:viewportWidth="54"
+    android:viewportHeight="54">
+  <path
+      android:pathData="M12.656,10.125m-3.375,0a3.375,3.375 0,1 1,6.75 0a3.375,3.375 0,1 1,-6.75 0"
+      android:fillColor="#CBEEFF"/>
+  <path
+      android:pathData="M12.656,18.563m-3.375,0a3.375,3.375 0,1 1,6.75 0a3.375,3.375 0,1 1,-6.75 0"
+      android:fillColor="#CBEEFF"/>
+  <path
+      android:pathData="M12.656,27m-3.375,0a3.375,3.375 0,1 1,6.75 0a3.375,3.375 0,1 1,-6.75 0"
+      android:fillColor="#CBEEFF"/>
+  <path
+      android:pathData="M21.094,10.125m-3.375,0a3.375,3.375 0,1 1,6.75 0a3.375,3.375 0,1 1,-6.75 0"
+      android:fillColor="#CBEEFF"/>
+  <path
+      android:pathData="M21.094,18.563m-3.375,0a3.375,3.375 0,1 1,6.75 0a3.375,3.375 0,1 1,-6.75 0"
+      android:fillColor="#CBEEFF"/>
+  <path
+      android:pathData="M21.094,27m-3.375,0a3.375,3.375 0,1 1,6.75 0a3.375,3.375 0,1 1,-6.75 0"
+      android:fillColor="#CBEEFF"/>
+  <path
+      android:pathData="M29.531,10.125m-3.375,0a3.375,3.375 0,1 1,6.75 0a3.375,3.375 0,1 1,-6.75 0"
+      android:fillColor="#CBEEFF"/>
+  <path
+      android:pathData="M12.492,10.075H29.82L12.492,27.403H29.82"
+      android:strokeWidth="2"
+      android:fillColor="#00000000"
+      android:strokeColor="#A6E1FF"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M29.531,15.188L29.531,15.188A3.375,3.375 0,0 1,32.906 18.563L32.906,30.375A3.375,3.375 0,0 1,29.531 33.75L29.531,33.75A3.375,3.375 0,0 1,26.156 30.375L26.156,18.563A3.375,3.375 0,0 1,29.531 15.188z"
+      android:fillColor="#25A2E0"/>
+  <path
+      android:pathData="M40.36,30.191L28.305,26.767C27.228,26.461 26.156,27.27 26.156,28.39V34.066L22.297,29.88C21.658,29.187 20.758,28.793 19.816,28.793H19.612C18.356,28.793 17.541,30.116 18.105,31.239L24.988,44.926C25.704,46.351 27.163,47.25 28.757,47.25H38.496C40.557,47.25 42.317,45.761 42.657,43.729L43.97,35.898C44.396,33.354 42.842,30.896 40.36,30.191Z"
+      android:fillColor="#25A2E0"/>
+</vector>
