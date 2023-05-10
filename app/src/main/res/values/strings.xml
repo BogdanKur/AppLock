@@ -61,5 +61,12 @@
     <string name="find_and_give_permission">Найдите в списке AppLock\nи выдайте разрешение</string>
     <string name="ok">Ок</string>
     <string name="scroll_and_enable">Прокрутите до \"AppLock\" и включите.</string>
-
+    <string name="app_lock_not_active">Внимание!\nAppLock не активирован!</string>
+    <string name="activate">Активировать</string>
+    <string name="search_app">Поиск по приложениям</string>
+    <string name="apps_all">Все</string>
+    <string name="apps_locked">Заблокированные</string>
+    <string name="apps_unlocked">Не заблокированные</string>
+    <string name="main_page">Главная</string>
+    <string name="security_page">Безопасность</string>
 </resources>

@@ -15,12 +15,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
+import com.phonelocksoft.applock.model.AppsType
 import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
 import com.phonelocksoft.applock.utils.AutoStartHelper
 import dagger.hilt.android.AndroidEntryPoint
@@ -35,6 +37,7 @@ class AppListFragment : Fragment() {
 
     private var needToast: Boolean = false
     private var lastToast: Toast? = null
+    private var appsType = AppsType.ALL
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -46,6 +49,55 @@ class AppListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupTabs()
+    }
+
+    private fun updateList() {
+
+    }
+
+    private fun setupTabs() {
+        binding.appsAllBtn.setOnClickListener {
+            appsType = AppsType.ALL
+            updateTabs()
+            updateList()
+        }
+        binding.appsLockedBtn.setOnClickListener {
+            appsType = AppsType.LOCKED
+            updateTabs()
+            updateList()
+        }
+        binding.appsUnlockedBtn.setOnClickListener {
+            appsType = AppsType.UNLOCKED
+            updateTabs()
+            updateList()
+        }
+    }
+
+    private fun updateTabs() {
+        binding.appsAllText.setTextColor(
+            ContextCompat.getColor(
+                requireContext(),
+                if (appsType == AppsType.ALL) R.color.primary else R.color.inactive_tab_text
+            )
+        )
+        binding.appsAllLine.isVisible = appsType == AppsType.ALL
+
+        binding.appsLockedText.setTextColor(
+            ContextCompat.getColor(
+                requireContext(),
+                if (appsType == AppsType.LOCKED) R.color.primary else R.color.inactive_tab_text
+            )
+        )
+        binding.appsLockedLine.isVisible = appsType == AppsType.LOCKED
+
+        binding.appsUnlockedText.setTextColor(
+            ContextCompat.getColor(
+                requireContext(),
+                if (appsType == AppsType.UNLOCKED) R.color.primary else R.color.inactive_tab_text
+            )
+        )
+        binding.appsUnlockedLine.isVisible = appsType == AppsType.UNLOCKED
     }
 
     override fun onResume() {
