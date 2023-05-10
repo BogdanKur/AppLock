@@ -45,6 +45,21 @@
     </string-array>
     <string name="input_your_answer">Введите ваш ответ</string>
     <string name="answer_saved">Ответ сохранен</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="need_permission">Требуется разрешение</string>
+    <string name="need_permission_desc">Для корректной и стабильной работы  выдайте следующие разрешения</string>
+
+    <string name="usage_stats_permission">Доступ к данным об использовании</string>
+    <string name="usage_stats_permission_desc">Для обнаружения приложений нам необходимо иметь доступ к последним открытым приложениям</string>
+    <string name="alert_window_permission">Показывать поверх других приложений</string>
+    <string name="alert_window_permission_desc">Чтобы показать наш экран блокировки, нам необходимо разрешение на наложение окон поверх других приложений</string>
+    <string name="optimization_permission">Отключение оптимизации</string>
+    <string name="optimization_permission_desc">Чтобы приложение стабильно работало в фоне, необходимо отключить оптимизацию</string>
+    <string name="admin_rights_permission">Защита от удаления</string>
+    <string name="admin_rights_permission_desc">Для защиты от удаления приложению требуются права аминистартора</string>
+    <string name="autostart_permission">Автозапуск</string>
+    <string name="autostart_permission_desc">Для запуска приложения после перезагрузки системы необходимо разрешение на автозапуск</string>
+    <string name="find_and_give_permission">Найдите в списке AppLock\nи выдайте разрешение</string>
+    <string name="ok">Ок</string>
+    <string name="scroll_and_enable">Прокрутите до \"AppLock\" и включите.</string>
+
 </resources>

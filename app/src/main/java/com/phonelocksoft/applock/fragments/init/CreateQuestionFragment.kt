@@ -11,6 +11,7 @@ import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import com.phonelocksoft.applock.MainActivity
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.ControlQuestionAdapter
@@ -69,7 +70,8 @@ class CreateQuestionFragment : Fragment() {
         binding.continueBtn.setOnClickListener {
             localDatabase.setControlQuestion(current, binding.questionText.text.toString())
             (requireActivity() as MainActivity).showNotification(getString(R.string.answer_saved))
-
+            findNavController().popBackStack()
+            findNavController().navigate(R.id.app_list_fragment)
         }
     }
 

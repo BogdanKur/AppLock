@@ -1,16 +1,40 @@
 package com.phonelocksoft.applock.fragments
 
+import android.app.AppOpsManager
+import android.app.admin.DevicePolicyManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
+import android.content.pm.PackageManager
+import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.core.content.edit
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
+import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
+import com.phonelocksoft.applock.utils.AutoStartHelper
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
 
 @AndroidEntryPoint
 class AppListFragment : Fragment() {
     private lateinit var binding: FragmentAppListBinding
+    private lateinit var permissionPrefs: SharedPreferences
+
+    private var needToast: Boolean = false
+    private var lastToast: Toast? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -22,6 +46,169 @@ class AppListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
     }
+
+    override fun onResume() {
+        super.onResume()
+        needToast = false
+        lastToast?.cancel()
+        checkPermissions()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        lifecycleScope.launch {
+            while (needToast) {
+                lastToast = Toast.makeText(
+                    requireContext(),
+                    getString(R.string.scroll_and_enable),
+                    Toast.LENGTH_LONG
+                )
+                lastToast?.show()
+                delay(3500L)
+            }
+        }
+    }
+
+    private fun checkPermissions() {
+        permissionPrefs =
+            requireContext().getSharedPreferences("permissionPrefs", Context.MODE_PRIVATE)
+        val activeSwitch = R.drawable.ic_switch_active
+        val inactiveSwitch = R.drawable.ic_switch_inactive
+
+        binding.adminSwitch.setImageResource(if (isPermission2Enabled()) activeSwitch else inactiveSwitch)
+        if (!isPermission2Enabled()) {
+            binding.adminPermissionLayout.setOnClickListener {
+                startHint {
+                    val mDeviceAdminSample =
+                        ComponentName(requireContext(), MyDeviceAdminReceiver::class.java)
+                    val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
+                        putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, mDeviceAdminSample)
+                        putExtra(
+                            DevicePolicyManager.EXTRA_ADD_EXPLANATION,
+                            getString(R.string.app_name)
+                        )
+                    }
+                    startActivityForResult(intent, 0)
+                }
+            }
+        } else {
+            binding.adminPermissionLayout.setOnClickListener(null)
+        }
+
+        binding.autostartSwitch.setImageResource(if (isPermission5Enabled()) activeSwitch else inactiveSwitch)
+        if (!isPermission5Enabled()) {
+            binding.autostartPermissionLayout.setOnClickListener {
+                startHint {
+                    permissionPrefs.edit { putBoolean("autoStartSet", true) }
+                    AutoStartHelper.getInstance().getAutoStartPermission(requireContext())
+                    checkPermissions()
+                }
+            }
+        } else {
+            binding.autostartPermissionLayout.setOnClickListener(null)
+        }
+
+        binding.alertWindowSwitch.setImageResource(if (isPermission3Enabled()) activeSwitch else inactiveSwitch)
+        if (!isPermission3Enabled()) {
+            binding.alertWindowPermissionLayout.setOnClickListener {
+                startHint {
+                    val intent =
+                        Intent(
+                            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            Uri.parse("package:${requireContext().packageName}")
+                        )
+                    startActivityForResult(intent, 0)
+                }
+            }
+        } else {
+            binding.alertWindowPermissionLayout.setOnClickListener(null)
+        }
+
+        binding.usageStatsSwitch.setImageResource(if (isPermission1Enabled()) activeSwitch else inactiveSwitch)
+        if (!isPermission1Enabled()) {
+            binding.usageStatsPermissionLayout.setOnClickListener {
+                startHint {
+                    val intent = Intent(
+                        Settings.ACTION_USAGE_ACCESS_SETTINGS,
+                        Uri.parse("package:${requireContext().packageName}")
+                    )
+                    startActivity(intent)
+                }
+            }
+        } else {
+            binding.usageStatsPermissionLayout.setOnClickListener(null)
+        }
+
+        binding.optimizationSwitch.setImageResource(if (isPermission4Enabled()) activeSwitch else inactiveSwitch)
+        if (!isPermission4Enabled()) {
+            binding.optimizationPermissionLayout.setOnClickListener {
+                startHint {
+                    permissionPrefs.edit { putBoolean("optimizationSet", true) }
+                    val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                    intent.data = Uri.parse("package:${requireContext().packageName}")
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    startActivity(intent)
+                    checkPermissions()
+                }
+            }
+        } else {
+            binding.optimizationPermissionLayout.setOnClickListener(null)
+        }
+
+        binding.permissionsLayout.isVisible =
+            !isPermission1Enabled()
+                    || !isPermission2Enabled()
+                    || !isPermission3Enabled()
+                    || !isPermission4Enabled()
+                    || !isPermission5Enabled()
+    }
+
+    private fun startHint(body: () -> Unit) {
+        binding.permissionsHintLayout.isVisible = true
+        val uri: Uri =
+            Uri.parse("android.resource://" + requireContext().packageName.toString() + "/" + R.raw.select_animation)
+        binding.hintView.setVideoURI(uri)
+        binding.hintView.setBackgroundColor(Color.TRANSPARENT)
+        binding.hintView.setZOrderOnTop(true)
+        binding.hintView.setOnPreparedListener { mp -> mp.isLooping = true }
+        binding.hintView.start()
+        binding.hintOkBtn.setOnClickListener {
+            binding.permissionsHintLayout.isVisible = false
+            needToast = true
+            body()
+        }
+    }
+
+    private fun isPermission1Enabled(): Boolean {
+        return try {
+            val packageManager = requireContext().packageManager
+            val applicationInfo = packageManager.getApplicationInfo(requireContext().packageName, 0)
+            val appOpsManager =
+                requireContext().getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
+            val mode = appOpsManager.checkOpNoThrow(
+                AppOpsManager.OPSTR_GET_USAGE_STATS,
+                applicationInfo.uid,
+                applicationInfo.packageName
+            )
+            mode == AppOpsManager.MODE_ALLOWED
+        } catch (e: PackageManager.NameNotFoundException) {
+            false
+        }
+    }
+
+    private fun isPermission2Enabled(): Boolean {
+        val dpm =
+            requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+        val list = dpm.activeAdmins ?: return false
+        return list.any { it.packageName == requireContext().packageName }
+    }
+
+    private fun isPermission3Enabled(): Boolean = Settings.canDrawOverlays(requireContext())
+
+    private fun isPermission4Enabled(): Boolean {
+        return permissionPrefs.getBoolean("optimizationSet", false)
+    }
+
+    private fun isPermission5Enabled() = permissionPrefs.getBoolean("autoStartSet", false)
 }
