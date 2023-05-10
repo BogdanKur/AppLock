@@ -27,4 +27,24 @@
 
     <string name="change_to_graphic_key">Сменить на графический рисунок</string>
     <string name="password_saved">Пароль сохранен</string>
+
+    <string name="control">Контрольный</string>
+    <string name="question">вопрос</string>
+    <string name="control_question_text">Для восстановления доступа к приложению в случае потери пароля, выберите контрольный вопрос, на который вы точно сможете вспомнить ответ.</string>
+    <string name="long_question_error">Введите не более 20 символов</string>
+    <string-array name="control_questions">
+        <item>Ваш любимый фильм/сериал?</item>
+        <item>Имя вашего дедушки/бабушки?</item>
+        <item>Любимый вид спорта?</item>
+        <item>Имя лучшего друга в детстве?</item>
+        <item>Любимое блюдо?</item>
+        <item>Имя первого учителя в школе?</item>
+        <item>Любимая игра?</item>
+        <item>Любимая книга?</item>
+        <item>Любое кодовое слово?</item>
+    </string-array>
+    <string name="input_your_answer">Введите ваш ответ</string>
+    <string name="answer_saved">Ответ сохранен</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

@@ -15,13 +15,16 @@ import androidx.core.text.color
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import com.itsxtt.patternlock.PatternLockView
 import com.phonelocksoft.applock.MainActivity
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentCreatePasswordBinding
+import com.phonelocksoft.applock.db.LocalDatabase
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 
 @AndroidEntryPoint
@@ -33,6 +36,9 @@ class CreatePasswordFragment : Fragment() {
     var prevInput: String = ""
     var prevKey: List<Int>? = null
     lateinit var dots: List<ImageView>
+
+    @Inject
+    lateinit var localDatabase: LocalDatabase
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -110,6 +116,9 @@ class CreatePasswordFragment : Fragment() {
         binding.continueGraphicKeyBtn.setOnClickListener {
             if (it.isSelected) {
                 (requireActivity() as MainActivity).showNotification(getString(R.string.password_saved))
+                localDatabase.setGraphicKey(prevKey!!)
+                findNavController().popBackStack()
+                findNavController().navigate(R.id.create_question_fragment)
             }
         }
     }
@@ -263,6 +272,9 @@ class CreatePasswordFragment : Fragment() {
                     (requireActivity() as MainActivity).showNotification(getString(R.string.confirm_pin_code_message))
                 } else {
                     (requireActivity() as MainActivity).showNotification(getString(R.string.password_saved))
+                    localDatabase.setPinCode(currentInput)
+                    findNavController().popBackStack()
+                    findNavController().navigate(R.id.create_question_fragment)
                 }
             }
         }

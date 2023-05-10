@@ -65,6 +65,7 @@ class PolicyFragment : Fragment() {
             }.start()
 
         binding.startBtn.setOnClickListener {
+            findNavController().popBackStack()
             findNavController().navigate(R.id.create_password_fragment)
         }
     }

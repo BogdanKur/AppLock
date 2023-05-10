@@ -7,10 +7,10 @@
     tools:context=".fragments.init.InitFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        app:layout_constraintTop_toTopOf="parent"
         android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:layout_marginTop="50dp"
-        android:layout_height="wrap_content">
+        app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/logo"
@@ -63,14 +63,12 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/start_btn"
+        style="@style/button_caps"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
         android:layout_marginBottom="20dp"
-        android:fontFamily="@font/medium"
-        android:paddingVertical="16dp"
         android:text="@string/start"
-        app:cornerRadius="10dp"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

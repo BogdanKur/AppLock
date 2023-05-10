@@ -23,4 +23,16 @@
         android:label=""
         tools:layout="@layout/fragment_create_password" />
 
+    <fragment
+        android:id="@+id/create_question_fragment"
+        android:name="com.phonelocksoft.applock.fragments.init.CreateQuestionFragment"
+        android:label=""
+        tools:layout="@layout/fragment_create_question" />
+
+    <fragment
+        android:id="@+id/app_list_fragment"
+        android:name="com.phonelocksoft.applock.fragments.AppListFragment"
+        android:label=""
+        tools:layout="@layout/fragment_app_list" />
+
 </navigation>

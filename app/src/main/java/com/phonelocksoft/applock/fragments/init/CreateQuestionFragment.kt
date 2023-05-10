@@ -1,0 +1,125 @@
+package com.phonelocksoft.applock.fragments.init
+
+import android.content.Context
+import android.os.Bundle
+import android.os.Vibrator
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.core.widget.addTextChangedListener
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.phonelocksoft.applock.MainActivity
+import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.adapters.ControlQuestionAdapter
+import com.phonelocksoft.applock.databinding.FragmentCreateQuestionBinding
+import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.utils.hideKeyboard
+import com.phonelocksoft.applock.utils.onActionDone
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@AndroidEntryPoint
+class CreateQuestionFragment : Fragment() {
+    private lateinit var binding: FragmentCreateQuestionBinding
+
+    lateinit var questions: List<String>
+    lateinit var current: String
+
+    @Inject
+    lateinit var localDatabase: LocalDatabase
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        binding = FragmentCreateQuestionBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        questions = requireContext().resources.getStringArray(R.array.control_questions).toList()
+        current = questions[0]
+
+        binding.questionLayout.setOnClickListener {
+            if (!binding.questionPickCard.isVisible) {
+                openQuestion()
+            } else {
+                closeQuestion()
+            }
+        }
+
+        binding.questionText.addTextChangedListener {
+            updateError()
+            updateContinueBtn()
+            updateCount()
+        }
+        binding.questionText.onActionDone {
+            binding.questionText.hideKeyboard()
+        }
+
+        binding.questionErrorCard.isVisible = false
+
+        binding.continueBtn.setOnClickListener {
+            localDatabase.setControlQuestion(current, binding.questionText.text.toString())
+            (requireActivity() as MainActivity).showNotification(getString(R.string.answer_saved))
+
+        }
+    }
+
+    private fun openQuestion() {
+        binding.questionPickCard.isVisible = true
+        binding.questionsRecycler.adapter = ControlQuestionAdapter(questions, current) {
+            current = it
+            binding.questionTitle.text = it
+            closeQuestion()
+        }
+        updateArrow()
+    }
+
+    private fun closeQuestion() {
+        binding.questionPickCard.isVisible = false
+        updateArrow()
+    }
+
+    private fun updateArrow() {
+        binding.arrow.rotation = if (binding.questionPickCard.isVisible) 180f else 0f
+    }
+
+    private fun updateError() {
+        if (binding.questionText.text!!.toString().length > 20) {
+            binding.questionText.setText(binding.questionText.text!!.toString().substring(0, 20))
+            binding.questionText.setSelection(20)
+
+            val v = requireContext().getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+            v.vibrate(500L)
+
+            binding.questionErrorCard.isVisible = true
+            viewLifecycleOwner.lifecycleScope.launch {
+                delay(1000L)
+                binding.questionErrorCard.isVisible = false
+            }
+        }
+    }
+
+    private fun updateContinueBtn() {
+        binding.continueBtn.isSelected = binding.questionText.text!!.toString().length >= 3
+    }
+
+    private fun updateCount() {
+        val count = binding.questionText.text!!.toString().length
+        binding.charCountText.text = "($count/20)"
+        binding.charCountText.setTextColor(
+            ContextCompat.getColor(
+                requireContext(),
+                if (count == 20) R.color.count_text_error else R.color.question_underline
+            )
+        )
+    }
+}

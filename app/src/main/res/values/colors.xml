@@ -17,4 +17,8 @@
     <color name="graphic_bg_color">#E4E4E4</color>
     <color name="notification_color">#FBFBFB</color>
     <color name="pin_code_bg">#F9F9F9</color>
+    <color name="question_underline">#D2D2D2</color>
+    <color name="count_text_error">#EF6161</color>
+    <color name="question_select_bg">#F1F1F1</color>
+    <color name="question_regular_bg">#FFFFFF</color>
 </resources>

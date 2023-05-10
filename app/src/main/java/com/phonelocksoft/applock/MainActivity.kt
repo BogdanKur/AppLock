@@ -7,13 +7,18 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
 import com.phonelocksoft.applock.databinding.ActivityMainBinding
+import com.phonelocksoft.applock.db.LocalDatabase
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
+
+    @Inject
+    lateinit var localDatabase: LocalDatabase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,6 +32,11 @@ class MainActivity : AppCompatActivity() {
             } else {
                 moveTaskToBack(true)
             }
+        }
+
+        if (localDatabase.getPasswordType() != null && localDatabase.getControlQuestion().first.isNotEmpty()) {
+            navController.popBackStack()
+            navController.navigate(R.id.app_list_fragment)
         }
     }
 

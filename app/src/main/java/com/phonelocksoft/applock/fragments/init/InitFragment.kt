@@ -27,6 +27,7 @@ class InitFragment : Fragment() {
         animate()
 
         binding.startBtn.setOnClickListener {
+            findNavController().popBackStack()
             findNavController().navigate(R.id.policy_fragment)
         }
     }
