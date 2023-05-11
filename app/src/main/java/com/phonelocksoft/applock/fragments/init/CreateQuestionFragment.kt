@@ -3,10 +3,12 @@ package com.phonelocksoft.applock.fragments.init
 import android.content.Context
 import android.os.Bundle
 import android.os.Vibrator
+import android.text.SpannableStringBuilder
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.core.text.color
 import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
@@ -44,6 +46,15 @@ class CreateQuestionFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        binding.title.text = SpannableStringBuilder()
+            .append(getString(R.string.control)).append("\n")
+            .color(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.primary
+                )
+            ) { append(getString(R.string.question)) }
 
         questions = requireContext().resources.getStringArray(R.array.control_questions).toList()
         current = questions[0]

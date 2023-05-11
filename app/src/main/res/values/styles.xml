@@ -3,7 +3,7 @@
     <style name="button" parent="Widget.MaterialComponents.Button">
         <item name="android:stateListAnimator">@null</item>
         <item name="android:textSize">15sp</item>
-        <item name="cornerRadius">10dp</item>
+        <item name="cornerRadius">15dp</item>
         <item name="fontFamily">@font/semi_bold</item>
         <item name="textAllCaps">false</item>
         <item name="android:paddingTop">18dp</item>
@@ -12,7 +12,7 @@
     <style name="button_caps" parent="Widget.MaterialComponents.Button">
         <item name="android:stateListAnimator">@null</item>
         <item name="android:textSize">15sp</item>
-        <item name="cornerRadius">10dp</item>
+        <item name="cornerRadius">15dp</item>
         <item name="fontFamily">@font/semi_bold</item>
         <item name="textAllCaps">true</item>
         <item name="android:paddingTop">18dp</item>

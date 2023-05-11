@@ -35,4 +35,10 @@
         android:label=""
         tools:layout="@layout/fragment_app_list" />
 
+    <fragment
+        android:id="@+id/lock_fragment"
+        android:name="com.phonelocksoft.applock.fragments.LockFragment"
+        android:label=""
+        tools:layout="@layout/fragment_lock" />
+
 </navigation>

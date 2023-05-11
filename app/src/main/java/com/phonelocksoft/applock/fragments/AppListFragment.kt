@@ -14,20 +14,28 @@ import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Adapter
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.isVisible
+import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.adapters.AppListAdapter
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
+import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.AppsType
 import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
+import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.utils.AutoStartHelper
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
 
 @AndroidEntryPoint
@@ -38,6 +46,13 @@ class AppListFragment : Fragment() {
     private var needToast: Boolean = false
     private var lastToast: Toast? = null
     private var appsType = AppsType.ALL
+    private var adapter: AppListAdapter? = null
+
+    @Inject
+    lateinit var localDatabase: LocalDatabase
+
+    @Inject
+    lateinit var serviceManager: ServiceManager
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -50,10 +65,61 @@ class AppListFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupTabs()
+
+        binding.searchEdittext.addTextChangedListener {
+            updateList()
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            val apps = withContext(Dispatchers.Default) {
+                requireContext().packageManager.getInstalledPackages(PackageManager.GET_META_DATA)
+                    .map {
+                        it.applicationInfo.packageName
+                    }.filter {
+                        it != requireContext().packageName
+                    }
+            }
+            val selectedApps = localDatabase.getLockedApps()
+            adapter = AppListAdapter(apps, selectedApps, requireContext().packageManager)
+            adapter!!.appsType = appsType
+            adapter!!.loadPackages()
+
+            adapter!!.setOnPackageChanged {
+                localDatabase.setLockedApps(it)
+            }
+            binding.appsRecycler.adapter = adapter!!
+            binding.noAppsLayout.isVisible = adapter!!.filteredPackages.isEmpty()
+        }
+
+        binding.activateText.setOnClickListener {
+            localDatabase.setAppActivated(true)
+            updateAppStatus()
+        }
+        binding.appSwitch.setOnClickListener {
+            localDatabase.setAppActivated(!localDatabase.isAppActivated())
+            updateAppStatus()
+        }
+        updateAppStatus()
+    }
+
+    private fun updateAppStatus() {
+        if (localDatabase.isAppActivated()) {
+            serviceManager.startService()
+        } else {
+            serviceManager.stopService()
+        }
+        binding.appInactiveCard.isVisible = !localDatabase.isAppActivated()
+        binding.appSwitch.setImageResource(if (localDatabase.isAppActivated()) R.drawable.ic_switch_active else R.drawable.ic_switch_inactive)
     }
 
     private fun updateList() {
-
+        viewLifecycleOwner.lifecycleScope.launch {
+            adapter?.appsType = appsType
+            adapter?.textFilter = binding.searchEdittext.text.toString()
+            adapter?.loadPackages()
+            adapter?.notifyDataSetChanged()
+            binding.noAppsLayout.isVisible = adapter == null || adapter!!.filteredPackages.isEmpty()
+        }
     }
 
     private fun setupTabs() {

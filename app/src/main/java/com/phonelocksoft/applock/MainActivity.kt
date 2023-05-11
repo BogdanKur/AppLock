@@ -1,5 +1,6 @@
 package com.phonelocksoft.applock
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.addCallback
 import androidx.appcompat.app.AppCompatActivity
@@ -8,6 +9,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
 import com.phonelocksoft.applock.databinding.ActivityMainBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.services.ServiceManager
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -20,6 +22,9 @@ class MainActivity : AppCompatActivity() {
     @Inject
     lateinit var localDatabase: LocalDatabase
 
+    @Inject
+    lateinit var serviceManager: ServiceManager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -30,14 +35,19 @@ class MainActivity : AppCompatActivity() {
             if (navController.previousBackStackEntry != null) {
                 navController.popBackStack()
             } else {
-                moveTaskToBack(true)
+                val intent = Intent("android.intent.action.MAIN")
+                intent.addCategory("android.intent.category.HOME")
+                startActivity(intent)
+                finish()
             }
         }
 
         if (localDatabase.getPasswordType() != null && localDatabase.getControlQuestion().first.isNotEmpty()) {
             navController.popBackStack()
-            navController.navigate(R.id.app_list_fragment)
+            navController.navigate(R.id.lock_fragment)
         }
+
+        serviceManager.startServiceIfNeeded()
     }
 
     fun showNotification(message: String) {
@@ -57,5 +67,9 @@ class MainActivity : AppCompatActivity() {
                     binding.notificationCard.isVisible = false
                 }
             }.start()
+    }
+
+    companion object {
+        const val ACTION_LOCK = "ACTION_LOCK"
     }
 }

@@ -13,6 +13,16 @@ class LocalDatabase @Inject constructor(
 ) {
     private val prefs = context.getSharedPreferences("prefs", Context.MODE_PRIVATE)
 
+    fun resetPassword() {
+        prefs.edit {
+            putString("lockType", "")
+            putString("key", "")
+            putString("pin", "")
+            putString("controlAnswer", "")
+            putString("controlQuestion", "")
+        }
+    }
+
     fun setGraphicKey(key: List<Int>) {
         prefs.edit {
             putString("lockType", LockType.KEY.value)
@@ -51,5 +61,31 @@ class LocalDatabase @Inject constructor(
             prefs.getString("controlQuestion", "")!!,
             prefs.getString("controlAnswer", "")!!
         )
+    }
+
+    fun setLockedApps(apps: List<String>) {
+        prefs.edit { putString("lockedApps", Gson().toJson(apps)) }
+    }
+
+    fun getLockedApps(): List<String> {
+        return try {
+            Gson().fromJson(
+                prefs.getString("lockedApps", ""),
+                object : TypeToken<List<String>>() {}.type
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+            emptyList()
+        }
+    }
+
+    fun isAppActivated() = prefs.getBoolean("isAppActivated", false)
+    fun setAppActivated(f: Boolean) {
+        prefs.edit { putBoolean("isAppActivated", f) }
+    }
+
+    fun isUseBiometric() = prefs.getBoolean("isUseBiometric", false)
+    fun setUseBiometric(f: Boolean) {
+        prefs.edit { putBoolean("isUseBiometric", f) }
     }
 }

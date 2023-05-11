@@ -2,6 +2,7 @@
     <!-- Base application theme. -->
     <style name="Theme.AppLock" parent="Theme.MaterialComponents.Light.NoActionBar">
         <!-- Primary brand color. -->
+        <item name="android:windowAnimationStyle">@null</item>
         <item name="android:forceDarkAllowed">false</item>
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryVariant">@color/primary</item>
