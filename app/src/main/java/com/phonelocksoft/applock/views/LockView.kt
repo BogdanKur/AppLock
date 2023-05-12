@@ -146,6 +146,8 @@ class LockView(
                 showError()
             }
         }
+
+        updateCount()
     }
 
     private fun updateError() {
@@ -228,10 +230,6 @@ class LockView(
     }
 
     private fun handlePinUpdate(char: String) {
-        if (currentInput.isNotEmpty()) {
-            return
-        }
-
         if (char.isEmpty()) {
             if (currentInput.isNotEmpty()) {
                 currentInput = currentInput.substring(0, currentInput.length - 1)

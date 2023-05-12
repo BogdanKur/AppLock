@@ -16,11 +16,13 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
 import com.itsxtt.patternlock.PatternLockView
 import com.phonelocksoft.applock.MainActivity
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentCreatePasswordBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.model.LockType
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -40,6 +42,8 @@ class CreatePasswordFragment : Fragment() {
     @Inject
     lateinit var localDatabase: LocalDatabase
 
+    private val args: CreatePasswordFragmentArgs by navArgs()
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -51,7 +55,22 @@ class CreatePasswordFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        initGraphicKeyLayout()
+        when (args.changeTo) {
+            "" -> {
+                initGraphicKeyLayout()
+            }
+            LockType.KEY.value -> {
+                initGraphicKeyLayout()
+            }
+            LockType.PIN.value -> {
+                initPinLayout()
+            }
+        }
+
+        binding.backBtn.isVisible = args.changeTo.isNotEmpty()
+        binding.backBtn.setOnClickListener {
+            findNavController().popBackStack()
+        }
     }
 
     private fun initGraphicKeyLayout() {
@@ -73,7 +92,6 @@ class CreatePasswordFragment : Fragment() {
             }.append(subtitle[1].trim())
 
         binding.continueGraphicKeyBtn.isSelected = false
-
 
         binding.patternLockView.setOnPatternListener(object : PatternLockView.OnPatternListener {
             override fun onComplete(ids: ArrayList<Int>): Boolean {
@@ -104,7 +122,7 @@ class CreatePasswordFragment : Fragment() {
         binding.graphicErrorCard.isVisible = false
 
         binding.resetGraphicKeyText.isVisible = false
-        binding.changeToPinText.isVisible = true
+        binding.changeToPinText.isVisible = args.changeTo.isEmpty()
 
         binding.resetGraphicKeyText.setOnClickListener {
             initGraphicKeyLayout()
@@ -115,10 +133,8 @@ class CreatePasswordFragment : Fragment() {
 
         binding.continueGraphicKeyBtn.setOnClickListener {
             if (it.isSelected) {
-                (requireActivity() as MainActivity).showNotification(getString(R.string.password_saved))
                 localDatabase.setGraphicKey(prevKey!!)
-                findNavController().popBackStack()
-                findNavController().navigate(R.id.create_question_fragment)
+                navigateNext()
             }
         }
     }
@@ -252,7 +268,7 @@ class CreatePasswordFragment : Fragment() {
         }
 
         binding.resetPinCodeText.isVisible = false
-        binding.changeToGraphicKeyText.isVisible = true
+        binding.changeToGraphicKeyText.isVisible = args.changeTo.isEmpty()
 
         binding.resetPinCodeText.setOnClickListener {
             initPinLayout()
@@ -271,18 +287,27 @@ class CreatePasswordFragment : Fragment() {
                     it.isSelected = false
                     (requireActivity() as MainActivity).showNotification(getString(R.string.confirm_pin_code_message))
                 } else {
-                    (requireActivity() as MainActivity).showNotification(getString(R.string.password_saved))
                     localDatabase.setPinCode(currentInput)
-                    findNavController().popBackStack()
-                    findNavController().navigate(R.id.create_question_fragment)
+                    navigateNext()
                 }
             }
         }
     }
 
+    private fun navigateNext() {
+        if (args.changeTo.isEmpty()) {
+            (requireActivity() as MainActivity).showNotification(getString(R.string.password_saved))
+            findNavController().popBackStack()
+            findNavController().navigate(R.id.create_question_fragment)
+        } else {
+            (requireActivity() as MainActivity).showNotification(getString(R.string.password_changed))
+            findNavController().popBackStack()
+        }
+    }
+
     private fun updateResetBtn() {
         binding.resetPinCodeText.isVisible = prevInput.isNotEmpty()
-        binding.changeToGraphicKeyText.isVisible = prevInput.isEmpty()
+        binding.changeToGraphicKeyText.isVisible = prevInput.isEmpty() && args.changeTo.isEmpty()
     }
 
     private fun handlePinUpdate(char: String) {

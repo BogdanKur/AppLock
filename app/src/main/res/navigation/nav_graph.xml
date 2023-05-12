@@ -17,11 +17,20 @@
         android:label=""
         tools:layout="@layout/fragment_policy" />
 
+    <action
+        android:id="@+id/start_create_password_fragment"
+        app:destination="@id/create_password_fragment"/>
+
     <fragment
         android:id="@+id/create_password_fragment"
         android:name="com.phonelocksoft.applock.fragments.init.CreatePasswordFragment"
         android:label=""
-        tools:layout="@layout/fragment_create_password" />
+        tools:layout="@layout/fragment_create_password">
+        <argument
+            android:name="changeTo"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
 
     <fragment
         android:id="@+id/create_question_fragment"

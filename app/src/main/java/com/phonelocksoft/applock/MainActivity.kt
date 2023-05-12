@@ -61,6 +61,7 @@ class MainActivity : AppCompatActivity() {
         binding.notificationCard.translationY = 500f
         binding.notificationCard.alpha = 0f
         binding.notificationCard.isVisible = true
+        binding.notificationCard.clearAnimation()
 
         binding.notificationCard.animate()
             .translationY(0f)
