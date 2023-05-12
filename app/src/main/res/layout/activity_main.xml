@@ -16,17 +16,23 @@
         app:layout_constraintTop_toTopOf="parent"
         app:navGraph="@navigation/nav_graph" />
 
+    <androidx.constraintlayout.widget.Guideline
+        android:layout_width="wrap_content"
+        android:id="@+id/notification_line"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent=".8"
+        android:layout_height="wrap_content"/>
+
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/notification_card"
         android:layout_width="match_parent"
         android:layout_height="51dp"
         android:visibility="gone"
         android:layout_marginHorizontal="20dp"
-        android:layout_marginBottom="130dp"
         app:cardBackgroundColor="@color/notification_color"
         app:cardCornerRadius="50dp"
         app:cardElevation="0dp"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintBottom_toBottomOf="@id/notification_line">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
