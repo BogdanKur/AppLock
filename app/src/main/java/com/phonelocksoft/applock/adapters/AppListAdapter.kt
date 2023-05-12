@@ -15,9 +15,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 class AppListAdapter(
-    private val packages: List<String>,
-    private val selectedPackages: List<String>,
-    private val packageManager: PackageManager
+    private val allPackages: List<Pair<String, String>>,
+    private val selectedPackages: List<String>
 ) : RecyclerView.Adapter<AppListAdapter.ViewHolder>() {
     class ViewHolder(val view: ItemAppBinding) : RecyclerView.ViewHolder(view.root)
 
@@ -25,14 +24,10 @@ class AppListAdapter(
     var textFilter = ""
 
     private val checkedList = selectedPackages.toMutableSet()
-    private lateinit var allPackages: List<Pair<String, String>>
     lateinit var filteredPackages: List<Pair<String, String>>
 
     suspend fun loadPackages() {
         withContext(Dispatchers.IO) {
-            if (!this@AppListAdapter::allPackages.isInitialized) {
-                allPackages = packages.sortedByPackage()
-            }
             filteredPackages =
                 allPackages.filter {
                     (appsType == AppsType.ALL || appsType == AppsType.LOCKED && it.first in checkedList || appsType == AppsType.UNLOCKED && it.first !in checkedList)
@@ -105,12 +100,5 @@ class AppListAdapter(
         drawable.setBounds(0, 0, canvas.width, canvas.height)
         drawable.draw(canvas)
         return bitmap
-    }
-
-    private fun List<String>.sortedByPackage(): List<Pair<String, String>> {
-        return map {
-            val ai = packageManager.getApplicationInfo(it, 0)
-            Pair(it, packageManager.getApplicationLabel(ai).toString())
-        }
     }
 }

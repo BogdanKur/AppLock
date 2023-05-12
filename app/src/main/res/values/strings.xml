@@ -45,6 +45,7 @@
     </string-array>
     <string name="input_your_answer">Введите ваш ответ</string>
     <string name="answer_saved">Ответ сохранен</string>
+    <string name="save">Сохранить</string>
     <string name="need_permission">Требуется разрешение</string>
     <string name="need_permission_desc">Для корректной и стабильной работы  выдайте следующие разрешения</string>
 
@@ -80,6 +81,20 @@
     <string name="answer_question">Ответьте на вопрос</string>
     <string name="wrong_answer">Ответ неверный</string>
     <string name="wrong_password">Неверный пароль</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="biometric_desc">Требуется проверка подлинности. Прикоснитесь к сканеру отпечатка пальцев</string>
+    <string name="input_password">Ввести пароль</string>
+    <string name="standart_version">Standart версия</string>
+    <string name="get_pro_version">Получить PRO версию</string>
+    <string name="rate_us">Оцените нас</string>
+    <string name="share">Поделиться</string>
+    <string name="faq">FAQ</string>
+    <string name="write_us">Написать нам</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="user_agreement">Пользовательское соглашение</string>
+    <string name="release_notes">Примечания к выпуску и\nлицензии</string>
+    <string name="security">Безопасность</string>
+    <string name="correct_answer">Ответ верный</string>
+    <string name="language_name">Русский</string>
+    <string name="app_language">Язык приложения</string>
+    <string name="language_changed">Язык изменен</string>
 </resources>

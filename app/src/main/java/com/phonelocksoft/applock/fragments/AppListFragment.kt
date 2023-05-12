@@ -2,10 +2,8 @@ package com.phonelocksoft.applock.fragments
 
 import android.app.AppOpsManager
 import android.app.admin.DevicePolicyManager
-import android.content.ComponentName
-import android.content.Context
-import android.content.Intent
-import android.content.SharedPreferences
+import android.content.*
+import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
@@ -18,10 +16,13 @@ import android.widget.Adapter
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
+import androidx.core.view.GravityCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
+import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.AppListAdapter
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
@@ -30,6 +31,8 @@ import com.phonelocksoft.applock.model.AppsType
 import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
 import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.utils.AutoStartHelper
+import com.phonelocksoft.applock.utils.openUrl
+import com.phonelocksoft.applock.utils.setupBottomNavigation
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -54,6 +57,8 @@ class AppListFragment : Fragment() {
     @Inject
     lateinit var serviceManager: ServiceManager
 
+    private val model: MainViewModel by activityViewModels()
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -65,30 +70,25 @@ class AppListFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupTabs()
+        setupBottomNavigation(binding.bottomNavigation)
 
         binding.searchEdittext.addTextChangedListener {
             updateList()
         }
 
-        viewLifecycleOwner.lifecycleScope.launch {
-            val apps = withContext(Dispatchers.Default) {
-                requireContext().packageManager.getInstalledPackages(PackageManager.GET_META_DATA)
-                    .map {
-                        it.applicationInfo.packageName
-                    }.filter {
-                        it != requireContext().packageName
-                    }
-            }
-            val selectedApps = localDatabase.getLockedApps()
-            adapter = AppListAdapter(apps, selectedApps, requireContext().packageManager)
-            adapter!!.appsType = appsType
-            adapter!!.loadPackages()
+        model.packagesList.observe(viewLifecycleOwner) { apps ->
+            viewLifecycleOwner.lifecycleScope.launch {
+                val selectedApps = localDatabase.getLockedApps()
+                adapter = AppListAdapter(apps, selectedApps)
+                adapter!!.appsType = appsType
+                adapter!!.loadPackages()
 
-            adapter!!.setOnPackageChanged {
-                localDatabase.setLockedApps(it)
+                adapter!!.setOnPackageChanged {
+                    localDatabase.setLockedApps(it)
+                }
+                binding.appsRecycler.adapter = adapter!!
+                binding.noAppsLayout.isVisible = adapter!!.filteredPackages.isEmpty()
             }
-            binding.appsRecycler.adapter = adapter!!
-            binding.noAppsLayout.isVisible = adapter!!.filteredPackages.isEmpty()
         }
 
         binding.activateText.setOnClickListener {
@@ -100,6 +100,65 @@ class AppListFragment : Fragment() {
             updateAppStatus()
         }
         updateAppStatus()
+
+        binding.icMenu.setOnClickListener {
+            binding.content.openDrawer(GravityCompat.START)
+        }
+
+        setupNavDrawer()
+    }
+
+    private fun setupNavDrawer() {
+        with(binding.navigationView) {
+            val packageName = requireContext().packageName
+            icArrowBack.setOnClickListener {
+                binding.content.closeDrawer(GravityCompat.START)
+            }
+            rateLayout.setOnClickListener {
+                try {
+                    startActivity(
+                        Intent(
+                            Intent.ACTION_VIEW,
+                            Uri.parse("market://details?id=$packageName")
+                        )
+                    )
+                } catch (e: ActivityNotFoundException) {
+                    startActivity(
+                        Intent(
+                            Intent.ACTION_VIEW,
+                            Uri.parse("https://play.google.com/store/apps/details?id=$packageName")
+                        )
+                    )
+                }
+            }
+            shareLayout.setOnClickListener {
+                val sendIntent: Intent = Intent().apply {
+                    action = Intent.ACTION_SEND
+                    putExtra(
+                        Intent.EXTRA_TEXT,
+                        "https://play.google.com/store/apps/details?id=$packageName"
+                    )
+                    type = "text/plain"
+                }
+                val shareIntent = Intent.createChooser(sendIntent, null)
+                startActivity(shareIntent)
+            }
+            policyLayout.setOnClickListener {
+                requireContext().openUrl("https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing")
+            }
+            agreementLayout.setOnClickListener {
+                requireContext().openUrl("https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing")
+            }
+
+            val versionName: String = try {
+                val pInfo: PackageInfo = requireContext().packageManager.getPackageInfo(packageName, 0)
+                pInfo.versionName
+            } catch (e: PackageManager.NameNotFoundException) {
+                e.printStackTrace()
+                ""
+            }
+            versionText.text = "Version ${versionName}"
+        }
     }
 
     private fun updateAppStatus() {

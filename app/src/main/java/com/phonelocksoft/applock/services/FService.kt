@@ -49,7 +49,6 @@ class FService : LifecycleService() {
     private var job: Job? = null
     private var binding: LayoutPlaceholderBinding? = null
     private var contentAllowed: Boolean = true
-    private var prevPackages = listOf("")
 
     companion object {
         const val START_SERVICE = "START_SERVICE"
@@ -92,6 +91,7 @@ class FService : LifecycleService() {
         if (job?.isActive == true) {
             return
         }
+        showView()
 
         val notification = notificationBuilder.setOngoing(true)
             .setContentTitle(getString(R.string.app_name))
@@ -122,34 +122,41 @@ class FService : LifecycleService() {
                     config.pendingApps = pending.toList()
                     contentAllowed = config.allowedApps == checkApps
                 }
-                if (!contentAllowed && binding == null) {
-                    showView()
-                }
-                if (contentAllowed) {
-                    closeView()
+                if (!contentAllowed) {
+                    startActivity()
                 }
                 delay(200L)
             }
         }
     }
 
+    private fun startActivity() {
+        Log.d(TAG, "startActivity: ")
+        startActivity(Intent(this, MainActivity::class.java).apply {
+            flags =
+                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION
+            putExtra(MainActivity.ACTION_LOCK, true)
+        })
+    }
+
     private fun showView() {
+        closeView()
         Log.d(TAG, "showView: ")
         val params: WindowManager.LayoutParams
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             params = WindowManager.LayoutParams(
-                WindowManager.LayoutParams.MATCH_PARENT,
-                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
                 PixelFormat.TRANSLUCENT
             )
         } else {
             params = WindowManager.LayoutParams(
-                WindowManager.LayoutParams.MATCH_PARENT,
-                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.TYPE_SYSTEM_ALERT,
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
                 PixelFormat.TRANSLUCENT
             )
         }
@@ -162,14 +169,12 @@ class FService : LifecycleService() {
                 )
             )
         )
-        binding!!.root.doOnPreDraw {
-            startActivity(Intent(this, MainActivity::class.java).apply {
-                flags =
-                    Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION
-                putExtra(MainActivity.ACTION_LOCK, true)
-            })
-        }
         wm.addView(binding!!.root, params)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        closeView()
     }
 
     private fun closeView() {

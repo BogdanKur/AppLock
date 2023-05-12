@@ -8,6 +8,7 @@ import android.widget.ImageView
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.core.widget.addTextChangedListener
 import com.itsxtt.patternlock.PatternLockView
 import com.phonelocksoft.applock.MainActivity
 import com.phonelocksoft.applock.R
@@ -30,7 +31,6 @@ class LockView(
     private val TAG = "LockView"
 
     private val context = binding.root.context
-    private val lockType = localDatabase.getPasswordType()!!
     private var currentInput = ""
     private var failsCount = 0
 
@@ -85,8 +85,8 @@ class LockView(
                 })
 
             promptInfo = BiometricPrompt.PromptInfo.Builder()
-                .setTitle("Вход в Топливо ПЛЮС с помощью Touch-ID")
-                .setNegativeButtonText("Использовать пароль аккаунта")
+                .setTitle(context.getString(R.string.biometric_desc))
+                .setNegativeButtonText(context.getString(R.string.input_password))
                 .build()
             biometricPrompt.authenticate(promptInfo)
         }
@@ -124,6 +124,73 @@ class LockView(
         binding.forgotBackBtn.setOnClickListener {
             initPasswordLayout()
         }
+
+        val controlQuestion = localDatabase.getControlQuestion()
+        binding.questionTitle.text = controlQuestion.first
+        binding.questionText.setText("")
+
+        binding.questionErrorCard.isVisible = false
+
+        binding.questionText.addTextChangedListener {
+            updateError()
+            updateContinueBtn()
+            updateCount()
+        }
+
+        binding.continueBtn.setOnClickListener {
+            if (binding.questionText.text!!.toString().lowercase()
+                    .trim() == controlQuestion.second.lowercase().trim()
+            ) {
+                onPasswordReset()
+            } else {
+                showError()
+            }
+        }
+    }
+
+    private fun updateError() {
+        if (binding.questionText.text!!.toString().length > 20) {
+            binding.questionText.setText(binding.questionText.text!!.toString().substring(0, 20))
+            binding.questionText.setSelection(20)
+        }
+    }
+
+    private fun showError() {
+        val v = context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        v.vibrate(500L)
+
+        binding.questionErrorCard.isVisible = true
+        binding.questionText.setTextColor(
+            ContextCompat.getColor(
+                context,
+                R.color.count_text_error
+            )
+        )
+        lifecycleScope.launch {
+            delay(1000L)
+            binding.questionErrorCard.isVisible = false
+            binding.questionText.setTextColor(
+                ContextCompat.getColor(
+                    context,
+                    R.color.black
+                )
+            )
+        }
+    }
+
+    private fun updateContinueBtn() {
+        binding.continueBtn.isSelected = binding.questionText.text!!.toString().isNotEmpty()
+    }
+
+    private fun updateCount() {
+        val count = binding.questionText.text!!.toString().length
+        binding.charCountText.text = "($count/20)"
+        binding.charCountText.setTextColor(
+            ContextCompat.getColor(
+                context,
+                if (count == 20) R.color.count_text_error else R.color.question_underline
+            )
+        )
     }
 
     private fun showGraphicError(message: String) {

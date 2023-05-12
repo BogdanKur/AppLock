@@ -66,6 +66,7 @@ class LockFragment : Fragment() {
 
     private fun onPasswordReset() {
         localDatabase.resetPassword()
+        (requireActivity() as MainActivity).showNotification(getString(R.string.correct_answer))
         findNavController().popBackStack()
         findNavController().navigate(R.id.create_password_fragment)
     }

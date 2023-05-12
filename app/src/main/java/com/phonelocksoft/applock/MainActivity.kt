@@ -3,6 +3,7 @@ package com.phonelocksoft.applock
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.addCallback
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
@@ -24,6 +25,8 @@ class MainActivity : AppCompatActivity() {
 
     @Inject
     lateinit var serviceManager: ServiceManager
+
+    private val model: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,6 +51,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         serviceManager.startServiceIfNeeded()
+
+        model.loadApps(this)
     }
 
     fun showNotification(message: String) {

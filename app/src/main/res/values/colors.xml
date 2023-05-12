@@ -33,4 +33,5 @@
     <color name="no_apps_text_color">#535353</color>
     <color name="scan_finger_color">#676767</color>
     <color name="forgot_password_desc_color">#C6C6C6</color>
+    <color name="language_color">#DADADA</color>
 </resources>

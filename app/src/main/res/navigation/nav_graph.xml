@@ -41,4 +41,28 @@
         android:label=""
         tools:layout="@layout/fragment_lock" />
 
+    <action
+        android:id="@+id/start_app_list_fragment_clear"
+        app:destination="@id/app_list_fragment"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
+
+    <action
+        android:id="@+id/start_settings_fragment_clear"
+        app:destination="@id/settings_fragment"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
+
+    <fragment
+        android:id="@+id/settings_fragment"
+        android:name="com.phonelocksoft.applock.fragments.SettingsFragment"
+        android:label=""
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/choose_language_fragment"
+        android:name="com.phonelocksoft.applock.fragments.ChooseLanguageFragment"
+        android:label=""
+        tools:layout="@layout/fragment_choose_language" />
+
 </navigation>
