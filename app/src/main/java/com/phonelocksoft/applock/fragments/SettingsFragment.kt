@@ -45,6 +45,22 @@ class SettingsFragment : Fragment() {
             findNavController().navigate(R.id.choose_language_fragment)
         }
 
+        updateLockLayout()
+
+        val biometricManager = BiometricManager.from(requireContext())
+        val hasBiometric =
+            biometricManager.canAuthenticate(BIOMETRIC_STRONG or DEVICE_CREDENTIAL) ==
+                    BiometricManager.BIOMETRIC_SUCCESS
+
+        binding.fingerprintCard.isVisible = hasBiometric
+        binding.biometricSwitch.setImageResource(if (localDatabase.isUseBiometric()) R.drawable.ic_switch_active else R.drawable.ic_switch_inactive)
+        binding.biometricSwitch.setOnClickListener {
+            localDatabase.setUseBiometric(!localDatabase.isUseBiometric())
+            binding.biometricSwitch.setImageResource(if (localDatabase.isUseBiometric()) R.drawable.ic_switch_active else R.drawable.ic_switch_inactive)
+        }
+    }
+
+    private fun updateLockLayout() {
         val lockType = localDatabase.getPasswordType()!!
         binding.pinCodeCard.strokeColor = ContextCompat.getColor(
             requireContext(),
@@ -53,7 +69,12 @@ class SettingsFragment : Fragment() {
         binding.pinStatusIcon.setImageResource(if (lockType == LockType.PIN) R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
         binding.pinCodeCard.setOnClickListener {
             if (lockType == LockType.KEY) {
-                findNavController().navigate(NavGraphDirections.startCreatePasswordFragment(LockType.PIN.value))
+                if (!localDatabase.isPinExists()) {
+                    findNavController().navigate(NavGraphDirections.startCreatePasswordFragment(LockType.PIN.value))
+                } else {
+                    localDatabase.setPinCode(localDatabase.getPinCode())
+                    updateLockLayout()
+                }
             }
         }
 
@@ -64,7 +85,12 @@ class SettingsFragment : Fragment() {
         binding.keyStatusIcon.setImageResource(if (lockType == LockType.KEY) R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
         binding.graphicKeyCard.setOnClickListener {
             if (lockType == LockType.PIN) {
-                findNavController().navigate(NavGraphDirections.startCreatePasswordFragment(LockType.KEY.value))
+                if (!localDatabase.isGraphicKeyExists()) {
+                    findNavController().navigate(NavGraphDirections.startCreatePasswordFragment(LockType.KEY.value))
+                } else {
+                    localDatabase.setGraphicKey(localDatabase.getGraphicKey())
+                    updateLockLayout()
+                }
             }
         }
 
@@ -79,18 +105,6 @@ class SettingsFragment : Fragment() {
                     lockType.value
                 )
             )
-        }
-
-        val biometricManager = BiometricManager.from(requireContext())
-        val hasBiometric =
-            biometricManager.canAuthenticate(BIOMETRIC_STRONG or DEVICE_CREDENTIAL) ==
-                    BiometricManager.BIOMETRIC_SUCCESS
-
-        binding.fingerprintCard.isVisible = hasBiometric
-        binding.biometricSwitch.setImageResource(if (localDatabase.isUseBiometric()) R.drawable.ic_switch_active else R.drawable.ic_switch_inactive)
-        binding.biometricSwitch.setOnClickListener {
-            localDatabase.setUseBiometric(!localDatabase.isUseBiometric())
-            binding.biometricSwitch.setImageResource(if (localDatabase.isUseBiometric()) R.drawable.ic_switch_active else R.drawable.ic_switch_inactive)
         }
     }
 }

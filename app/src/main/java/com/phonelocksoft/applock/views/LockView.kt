@@ -1,12 +1,16 @@
 package com.phonelocksoft.applock.views
 
 import android.content.Context
+import android.hardware.biometrics.BiometricPrompt.AuthenticationCallback
+import android.os.Build
 import android.os.Vibrator
 import android.util.Log
 import android.view.animation.AnimationUtils
 import android.widget.ImageView
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
+import androidx.core.hardware.fingerprint.FingerprintManagerCompat
+import androidx.core.os.CancellationSignal
 import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import com.itsxtt.patternlock.PatternLockView
@@ -37,6 +41,7 @@ class LockView(
     private lateinit var executor: Executor
     private lateinit var biometricPrompt: BiometricPrompt
     private lateinit var promptInfo: BiometricPrompt.PromptInfo
+    private var cancellationSignal: CancellationSignal? = null
 
     private val dots: List<ImageView> = listOf(
         binding.circle1,
@@ -49,8 +54,29 @@ class LockView(
         binding.circle8,
     )
 
+    private fun stopBackgroundScan() {
+        cancellationSignal?.cancel()
+    }
+
+    private fun startBackgroundScan() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            cancellationSignal = CancellationSignal()
+            FingerprintManagerCompat.from(context).authenticate(
+                null,
+                0,
+                cancellationSignal,
+                object : FingerprintManagerCompat.AuthenticationCallback() {
+                    override fun onAuthenticationSucceeded(result: FingerprintManagerCompat.AuthenticationResult?) {
+                        super.onAuthenticationSucceeded(result)
+                        onUnlock()
+                    }
+                }, null)
+        }
+    }
+
     fun init() {
         initPasswordLayout()
+        startBackgroundScan()
         binding.forgotPasswordText.setOnClickListener {
             initResetLayout()
         }
@@ -59,6 +85,7 @@ class LockView(
         binding.icFingerprint.isVisible = localDatabase.isUseBiometric()
 
         binding.icFingerprint.setOnClickListener {
+            stopBackgroundScan()
             executor = ContextCompat.getMainExecutor(context)
             biometricPrompt = BiometricPrompt(activity, executor,
                 object : BiometricPrompt.AuthenticationCallback() {
@@ -68,6 +95,7 @@ class LockView(
                     ) {
                         super.onAuthenticationError(errorCode, errString)
                         Log.d(TAG, "onAuthenticationError: ")
+                        startBackgroundScan()
                     }
 
                     override fun onAuthenticationSucceeded(
@@ -81,12 +109,14 @@ class LockView(
                     override fun onAuthenticationFailed() {
                         super.onAuthenticationFailed()
                         Log.d(TAG, "onAuthenticationFailed: ")
+                        startBackgroundScan()
                     }
                 })
 
             promptInfo = BiometricPrompt.PromptInfo.Builder()
                 .setTitle(context.getString(R.string.biometric_desc))
                 .setNegativeButtonText(context.getString(R.string.input_password))
+                .setConfirmationRequired(false)
                 .build()
             biometricPrompt.authenticate(promptInfo)
         }

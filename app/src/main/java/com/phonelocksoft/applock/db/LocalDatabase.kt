@@ -45,7 +45,10 @@ class LocalDatabase @Inject constructor(
         }
     }
 
-    fun getPinCode() = prefs.getString("pin", "")
+    fun isPinExists() = prefs.getString("pin", "")!!.isNotEmpty()
+    fun getPinCode() = prefs.getString("pin", "")!!
+
+    fun isGraphicKeyExists() = prefs.getString("key", "")!!.isNotEmpty()
     fun getGraphicKey(): List<Int> =
         Gson().fromJson(prefs.getString("key", ""), object : TypeToken<List<Int>>() {}.type)
 

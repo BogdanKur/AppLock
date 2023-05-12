@@ -25,7 +25,7 @@ class MainViewModel @Inject constructor() : ViewModel() {
                     .map {
                         it.applicationInfo.packageName!!
                     }.filter {
-                        it != context.packageName
+                        it != context.packageName && !it.startsWith("com.")
                     }
 
                 packagesList.postValue(apps.map {
