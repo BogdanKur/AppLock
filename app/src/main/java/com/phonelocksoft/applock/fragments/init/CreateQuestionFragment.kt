@@ -72,6 +72,7 @@ class CreateQuestionFragment : Fragment() {
             updateContinueBtn()
             updateCount()
         }
+        updateCount()
         binding.questionText.onActionDone {
             binding.questionText.hideKeyboard()
         }
