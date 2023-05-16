@@ -15,6 +15,7 @@ import androidx.core.widget.addTextChangedListener
 import com.itsxtt.patternlock.PatternLockView
 import com.phonelocksoft.applock.MainActivity
 import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.adapters.AppListAdapter
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.LockType
@@ -58,7 +59,7 @@ class LockView(
     }
 
     private fun startBackgroundScan() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric()) {
             cancellationSignal = CancellationSignal()
             FingerprintManagerCompat.from(context).authenticate(
                 null,
@@ -69,16 +70,27 @@ class LockView(
                         super.onAuthenticationSucceeded(result)
                         onUnlock()
                     }
-                }, null)
+                }, null
+            )
         }
     }
 
     fun init() {
         initPasswordLayout()
         startBackgroundScan()
+
         binding.forgotPasswordText.setOnClickListener {
             initResetLayout()
         }
+
+        activity.intent!!.getStringExtra(MainActivity.LOCKED_PACKAGE).let {
+            val lockedPackage = it ?: context.packageName
+            val drawable =
+                context.packageManager.getApplicationIcon(lockedPackage)
+            val bitmap = AppListAdapter.drawableToBitmap(drawable)
+            binding.appLogo.setImageBitmap(bitmap)
+        }
+
 
         binding.scanFingerText.isVisible = localDatabase.isUseBiometric()
         binding.icFingerprint.isVisible = localDatabase.isUseBiometric()

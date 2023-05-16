@@ -1,5 +1,6 @@
 package com.phonelocksoft.applock.fragments
 
+import android.animation.ObjectAnimator
 import android.app.AppOpsManager
 import android.app.admin.DevicePolicyManager
 import android.content.*
@@ -22,6 +23,9 @@ import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.transition.AutoTransition
+import androidx.transition.TransitionManager
+import com.phonelocksoft.applock.MainActivity
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.AppListAdapter
@@ -46,8 +50,6 @@ class AppListFragment : Fragment() {
     private lateinit var binding: FragmentAppListBinding
     private lateinit var permissionPrefs: SharedPreferences
 
-    private var needToast: Boolean = false
-    private var lastToast: Toast? = null
     private var appsType = AppsType.ALL
     private var adapter: AppListAdapter? = null
 
@@ -69,7 +71,8 @@ class AppListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        requireActivity().window.statusBarColor = ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+        requireActivity().window.statusBarColor =
+            ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
 
         setupTabs()
         setupBottomNavigation(binding.bottomNavigation)
@@ -96,10 +99,15 @@ class AppListFragment : Fragment() {
         binding.activateText.setOnClickListener {
             localDatabase.setAppActivated(true)
             updateAppStatus()
+            (requireActivity() as MainActivity).showNotification(getString(R.string.app_lock_activated))
         }
         binding.appSwitch.setOnClickListener {
             localDatabase.setAppActivated(!localDatabase.isAppActivated())
             updateAppStatus()
+
+            if (localDatabase.isAppActivated()) {
+                (requireActivity() as MainActivity).showNotification(getString(R.string.app_lock_activated))
+            }
         }
         updateAppStatus()
 
@@ -153,13 +161,14 @@ class AppListFragment : Fragment() {
             }
 
             val versionName: String = try {
-                val pInfo: PackageInfo = requireContext().packageManager.getPackageInfo(packageName, 0)
+                val pInfo: PackageInfo =
+                    requireContext().packageManager.getPackageInfo(packageName, 0)
                 pInfo.versionName
             } catch (e: PackageManager.NameNotFoundException) {
                 e.printStackTrace()
                 ""
             }
-            versionText.text = "Version ${versionName}"
+            versionText.text = "Version $versionName"
         }
     }
 
@@ -171,6 +180,7 @@ class AppListFragment : Fragment() {
         }
         binding.appInactiveCard.isVisible = !localDatabase.isAppActivated()
         binding.appSwitch.setImageResource(if (localDatabase.isAppActivated()) R.drawable.ic_switch_active else R.drawable.ic_switch_inactive)
+        binding.mainContent.isVisible = localDatabase.isAppActivated()
     }
 
     private fun updateList() {
@@ -202,6 +212,7 @@ class AppListFragment : Fragment() {
     }
 
     private fun updateTabs() {
+        TransitionManager.beginDelayedTransition(binding.tabView, AutoTransition())
         binding.appsAllText.setTextColor(
             ContextCompat.getColor(
                 requireContext(),
@@ -225,28 +236,35 @@ class AppListFragment : Fragment() {
             )
         )
         binding.appsUnlockedLine.isVisible = appsType == AppsType.UNLOCKED
+
+        val scrollDuration = 500L
+        when (appsType) {
+            AppsType.ALL -> {
+                ObjectAnimator.ofInt(binding.tabView, "scrollX", 0).setDuration(scrollDuration)
+                    .start()
+            }
+            AppsType.LOCKED -> {
+                ObjectAnimator.ofInt(
+                    binding.tabView,
+                    "scrollX",
+                    binding.appsLockedBtn.x.toInt() - (binding.tabView.width - binding.appsLockedBtn.x.toInt()) / 2
+                ).setDuration(scrollDuration)
+                    .start()
+            }
+            AppsType.UNLOCKED -> {
+                ObjectAnimator.ofInt(
+                    binding.tabView,
+                    "scrollX",
+                    binding.appsUnlockedBtn.x.toInt() - (binding.tabView.width - binding.appsUnlockedBtn.x.toInt()) / 2
+                ).setDuration(scrollDuration)
+                    .start()
+            }
+        }
     }
 
     override fun onResume() {
         super.onResume()
-        needToast = false
-        lastToast?.cancel()
         checkPermissions()
-    }
-
-    override fun onPause() {
-        super.onPause()
-        lifecycleScope.launch {
-            while (needToast) {
-                lastToast = Toast.makeText(
-                    requireContext(),
-                    getString(R.string.scroll_and_enable),
-                    Toast.LENGTH_LONG
-                )
-                lastToast?.show()
-                delay(3500L)
-            }
-        }
     }
 
     private fun checkPermissions() {
@@ -255,43 +273,14 @@ class AppListFragment : Fragment() {
         val activeSwitch = R.drawable.ic_switch_active
         val inactiveSwitch = R.drawable.ic_switch_inactive
 
-        binding.adminSwitch.setImageResource(if (isPermission2Enabled()) activeSwitch else inactiveSwitch)
-        if (!isPermission2Enabled()) {
-            binding.adminPermissionLayout.setOnClickListener {
-                startHint {
-                    val mDeviceAdminSample =
-                        ComponentName(requireContext(), MyDeviceAdminReceiver::class.java)
-                    val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
-                        putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, mDeviceAdminSample)
-                        putExtra(
-                            DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                            getString(R.string.app_name)
-                        )
-                    }
-                    startActivityForResult(intent, 0)
-                }
-            }
-        } else {
-            binding.adminPermissionLayout.setOnClickListener(null)
-        }
-
-        binding.autostartSwitch.setImageResource(if (isPermission5Enabled()) activeSwitch else inactiveSwitch)
-        if (!isPermission5Enabled()) {
-            binding.autostartPermissionLayout.setOnClickListener {
-                startHint {
-                    permissionPrefs.edit { putBoolean("autoStartSet", true) }
-                    AutoStartHelper.getInstance().getAutoStartPermission(requireContext())
-                    checkPermissions()
-                }
-            }
-        } else {
-            binding.autostartPermissionLayout.setOnClickListener(null)
-        }
-
-        binding.alertWindowSwitch.setImageResource(if (isPermission3Enabled()) activeSwitch else inactiveSwitch)
-        if (!isPermission3Enabled()) {
+        binding.alertWindowSwitch.setImageResource(if (isPermission3Enabled(requireContext())) activeSwitch else inactiveSwitch)
+        if (!isPermission3Enabled(requireContext())) {
             binding.alertWindowPermissionLayout.setOnClickListener {
                 startHint {
+                    (requireActivity() as MainActivity).showToastHint(getString(R.string.scroll_and_enable))
+                    (requireActivity() as MainActivity).waitForPermission {
+                        return@waitForPermission isPermission3Enabled(it)
+                    }
                     val intent =
                         Intent(
                             Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
@@ -304,43 +293,41 @@ class AppListFragment : Fragment() {
             binding.alertWindowPermissionLayout.setOnClickListener(null)
         }
 
-        binding.usageStatsSwitch.setImageResource(if (isPermission1Enabled()) activeSwitch else inactiveSwitch)
-        if (!isPermission1Enabled()) {
+        binding.usageStatsSwitch.setImageResource(if (isPermission1Enabled(requireContext())) activeSwitch else inactiveSwitch)
+        if (!isPermission1Enabled(requireContext())) {
             binding.usageStatsPermissionLayout.setOnClickListener {
-                startHint {
-                    val intent = Intent(
-                        Settings.ACTION_USAGE_ACCESS_SETTINGS,
-                        Uri.parse("package:${requireContext().packageName}")
-                    )
-                    startActivity(intent)
+                (requireActivity() as MainActivity).showToastHint(getString(R.string.give_data_access_permission))
+                (requireActivity() as MainActivity).waitForPermission {
+                    return@waitForPermission isPermission1Enabled(it)
                 }
+                val intent = Intent(
+                    Settings.ACTION_USAGE_ACCESS_SETTINGS,
+                    Uri.parse("package:${requireContext().packageName}")
+                )
+                startActivityForResult(intent, 0)
             }
         } else {
             binding.usageStatsPermissionLayout.setOnClickListener(null)
         }
 
-        binding.optimizationSwitch.setImageResource(if (isPermission4Enabled()) activeSwitch else inactiveSwitch)
-        if (!isPermission4Enabled()) {
-            binding.optimizationPermissionLayout.setOnClickListener {
-                startHint {
-                    permissionPrefs.edit { putBoolean("optimizationSet", true) }
-                    val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
-                    intent.data = Uri.parse("package:${requireContext().packageName}")
-                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                    startActivity(intent)
-                    checkPermissions()
+        val nowVisible = !isPermission1Enabled(requireContext())
+                || !isPermission3Enabled(requireContext())
+
+        if (!nowVisible && binding.permissionsLayout.isVisible) {
+            if (!localDatabase.isAppActivated()) {
+                binding.appSwitch.performClick()
+            }
+
+            if (localDatabase.isFirstStart()) {
+                localDatabase.setFirstStart()
+
+                binding.recommendAppsLockedLayout.isVisible = true
+                binding.recommendOkBtn.setOnClickListener {
+                    binding.recommendAppsLockedLayout.isVisible = false
                 }
             }
-        } else {
-            binding.optimizationPermissionLayout.setOnClickListener(null)
         }
-
-        binding.permissionsLayout.isVisible =
-            !isPermission1Enabled()
-                    || !isPermission2Enabled()
-                    || !isPermission3Enabled()
-                    || !isPermission4Enabled()
-                    || !isPermission5Enabled()
+        binding.permissionsLayout.isVisible = nowVisible
     }
 
     private fun startHint(body: () -> Unit) {
@@ -354,17 +341,16 @@ class AppListFragment : Fragment() {
         binding.hintView.start()
         binding.hintOkBtn.setOnClickListener {
             binding.permissionsHintLayout.isVisible = false
-            needToast = true
             body()
         }
     }
 
-    private fun isPermission1Enabled(): Boolean {
+    private fun isPermission1Enabled(context: Context): Boolean {
         return try {
-            val packageManager = requireContext().packageManager
-            val applicationInfo = packageManager.getApplicationInfo(requireContext().packageName, 0)
+            val packageManager = context.packageManager
+            val applicationInfo = packageManager.getApplicationInfo(context.packageName, 0)
             val appOpsManager =
-                requireContext().getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
+                context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
             val mode = appOpsManager.checkOpNoThrow(
                 AppOpsManager.OPSTR_GET_USAGE_STATS,
                 applicationInfo.uid,
@@ -376,18 +362,5 @@ class AppListFragment : Fragment() {
         }
     }
 
-    private fun isPermission2Enabled(): Boolean {
-        val dpm =
-            requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        val list = dpm.activeAdmins ?: return false
-        return list.any { it.packageName == requireContext().packageName }
-    }
-
-    private fun isPermission3Enabled(): Boolean = Settings.canDrawOverlays(requireContext())
-
-    private fun isPermission4Enabled(): Boolean {
-        return permissionPrefs.getBoolean("optimizationSet", false)
-    }
-
-    private fun isPermission5Enabled() = permissionPrefs.getBoolean("autoStartSet", false)
+    private fun isPermission3Enabled(context: Context): Boolean = Settings.canDrawOverlays(context)
 }

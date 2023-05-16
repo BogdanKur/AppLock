@@ -6,7 +6,6 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.phonelocksoft.applock.db.getDefaultLockedApps
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -26,7 +25,7 @@ class MainViewModel @Inject constructor() : ViewModel() {
                     .map {
                         it.applicationInfo.packageName!!
                     }.filter {
-                        it != context.packageName
+                        it != context.packageName && context.packageManager.getLaunchIntentForPackage(it) != null
                     }
 
                 packagesList.postValue(apps.map {

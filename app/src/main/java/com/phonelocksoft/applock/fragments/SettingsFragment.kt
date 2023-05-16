@@ -1,7 +1,14 @@
 package com.phonelocksoft.applock.fragments
 
 import android.annotation.SuppressLint
+import android.app.admin.DevicePolicyManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,17 +16,22 @@ import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
 import androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import com.phonelocksoft.applock.MainActivity
 import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentSettingsBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.LockType
+import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
+import com.phonelocksoft.applock.utils.AutoStartHelper
 import com.phonelocksoft.applock.utils.setupBottomNavigation
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+
 
 @AndroidEntryPoint
 class SettingsFragment : Fragment() {
@@ -27,6 +39,8 @@ class SettingsFragment : Fragment() {
 
     @Inject
     lateinit var localDatabase: LocalDatabase
+
+    private lateinit var permissionPrefs: SharedPreferences
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -39,12 +53,15 @@ class SettingsFragment : Fragment() {
     @SuppressLint("SetTextI18n")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        requireActivity().window.statusBarColor = ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+        requireActivity().window.statusBarColor =
+            ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+        permissionPrefs =
+            requireContext().getSharedPreferences("permissionPrefs", Context.MODE_PRIVATE)
 
         setupBottomNavigation(binding.bottomNavigation)
 
         binding.languageCard.setOnClickListener {
-            findNavController().navigate(R.id.choose_language_fragment)
+            findNavController().navigate(NavGraphDirections.startChooseLanguageFragment())
         }
 
         updateLockLayout()
@@ -72,7 +89,11 @@ class SettingsFragment : Fragment() {
         binding.pinCodeCard.setOnClickListener {
             if (lockType == LockType.KEY) {
                 if (!localDatabase.isPinExists()) {
-                    findNavController().navigate(NavGraphDirections.startCreatePasswordFragment(LockType.PIN.value))
+                    findNavController().navigate(
+                        NavGraphDirections.startCreatePasswordFragment(
+                            LockType.PIN.value
+                        )
+                    )
                 } else {
                     localDatabase.setPinCode(localDatabase.getPinCode())
                     updateLockLayout()
@@ -88,7 +109,11 @@ class SettingsFragment : Fragment() {
         binding.graphicKeyCard.setOnClickListener {
             if (lockType == LockType.PIN) {
                 if (!localDatabase.isGraphicKeyExists()) {
-                    findNavController().navigate(NavGraphDirections.startCreatePasswordFragment(LockType.KEY.value))
+                    findNavController().navigate(
+                        NavGraphDirections.startCreatePasswordFragment(
+                            LockType.KEY.value
+                        )
+                    )
                 } else {
                     localDatabase.setGraphicKey(localDatabase.getGraphicKey())
                     updateLockLayout()
@@ -109,4 +134,76 @@ class SettingsFragment : Fragment() {
             )
         }
     }
+
+    override fun onResume() {
+        super.onResume()
+        checkPermissions()
+    }
+
+    private fun checkPermissions() {
+        val activeSwitch = R.drawable.ic_switch_active
+        val inactiveSwitch = R.drawable.ic_switch_inactive
+
+        binding.adminSwitch.setImageResource(if (isPermission2Enabled()) activeSwitch else inactiveSwitch)
+        binding.adminPermissionLayout.setOnClickListener {
+            val mDeviceAdminSample =
+                ComponentName(requireContext(), MyDeviceAdminReceiver::class.java)
+            if (!isPermission2Enabled()) {
+                (requireActivity() as MainActivity).showToastHint(getString(R.string.give_admin_permission))
+                (requireActivity() as MainActivity).waitForPermission {
+                    return@waitForPermission isPermission2Enabled()
+                }
+                val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
+                    putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, mDeviceAdminSample)
+                    putExtra(
+                        DevicePolicyManager.EXTRA_ADD_EXPLANATION,
+                        getString(R.string.app_name)
+                    )
+                }
+                startActivityForResult(intent, 0)
+            } else {
+                val mDPM = requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+                mDPM.removeActiveAdmin(mDeviceAdminSample)
+                binding.adminSwitch.setImageResource(inactiveSwitch)
+            }
+        }
+
+        binding.autostartSwitch.setImageResource(if (isPermission5Enabled()) activeSwitch else inactiveSwitch)
+        binding.autostartPermissionLayout.setOnClickListener {
+            if (!isPermission5Enabled()) {
+                permissionPrefs.edit { putBoolean("autoStartSet", true) }
+                AutoStartHelper.getInstance().getAutoStartPermission(requireContext())
+            } else {
+                permissionPrefs.edit { putBoolean("autoStartSet", false) }
+            }
+            checkPermissions()
+        }
+
+        binding.optimizationSwitch.setImageResource(if (isPermission4Enabled()) activeSwitch else inactiveSwitch)
+        binding.optimizationPermissionLayout.setOnClickListener {
+            if (!isPermission4Enabled()) {
+                permissionPrefs.edit { putBoolean("optimizationSet", true) }
+                val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                intent.data = Uri.parse("package:${requireContext().packageName}")
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                startActivity(intent)
+            } else {
+                permissionPrefs.edit { putBoolean("optimizationSet", false) }
+            }
+            checkPermissions()
+        }
+    }
+
+    private fun isPermission2Enabled(): Boolean {
+        val dpm =
+            requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+        val list = dpm.activeAdmins ?: return false
+        return list.any { it.packageName == requireContext().packageName }
+    }
+
+    private fun isPermission4Enabled(): Boolean {
+        return permissionPrefs.getBoolean("optimizationSet", false)
+    }
+
+    private fun isPermission5Enabled() = permissionPrefs.getBoolean("autoStartSet", false)
 }

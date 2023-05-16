@@ -73,6 +73,7 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/pro_layout"
+        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_marginStart="11dp"
@@ -179,6 +180,7 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/faq_layout"
+            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="55dp">
 
@@ -207,6 +209,7 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/write_us_layout"
+            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="55dp">
 
@@ -291,6 +294,7 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/release_notes_layout"
+            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="55dp">
 

@@ -6,7 +6,9 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.net.Uri
+import android.provider.MediaStore
 import android.provider.Settings
+import android.provider.Telephony
 
 
 private fun Context.querySettingPkgName(): String {
@@ -38,10 +40,28 @@ private fun Context.queryAdminPkgName(): String {
     } else resolveInfos[0].activityInfo.packageName
 }
 
+private fun Context.getPackageForGallery(): List<String> {
+    val mainIntent = Intent(Intent.ACTION_PICK)
+    mainIntent.setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*")
+    val pkgAppsList: List<ResolveInfo> =
+        packageManager
+            .queryIntentActivities(mainIntent, PackageManager.GET_RESOLVED_FILTER)
+    return pkgAppsList.map { it.activityInfo.packageName }
+}
+
 fun Context.getDefaultLockedApps() = listOf(
     querySettingPkgName(),
     queryDetailsPkgName(),
     queryAdminPkgName(),
+    Telephony.Sms.getDefaultSmsPackage(this),
     "com.google.android.packageinstaller",
-    "com.miui.securitycenter"
-)
+    "com.miui.securitycenter",
+    "com.android.chrome",
+    "com.instagram.android",
+    "com.facebook.katana",
+    "com.google.android.gm",
+    "com.android.vending",
+    "com.viber.voip",
+    "org.telegram.messenger",
+    "com.whatsapp"
+) + getPackageForGallery()

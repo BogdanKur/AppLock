@@ -1,7 +1,10 @@
 package com.phonelocksoft.applock
 
+import android.annotation.SuppressLint
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -30,6 +33,13 @@ class MainActivity : AppCompatActivity() {
     lateinit var serviceManager: ServiceManager
 
     private val model: MainViewModel by viewModels()
+
+    private var needToast = false
+    private var toastMessage: String = ""
+    private var lastToast: Toast? = null
+
+    private var needWaitPermission = false
+    private var checkPermissionBody: (Context) -> Boolean = { false }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -86,7 +96,51 @@ class MainActivity : AppCompatActivity() {
             }.start()
     }
 
+    override fun onStart() {
+        super.onStart()
+        needToast = false
+        needWaitPermission = false
+        lastToast?.cancel()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        lifecycleScope.launch {
+            while (needToast) {
+                lastToast = Toast.makeText(
+                    this@MainActivity,
+                    toastMessage,
+                    Toast.LENGTH_LONG
+                )
+                lastToast?.show()
+                delay(3000L)
+            }
+        }
+
+        lifecycleScope.launch {
+            while (needWaitPermission) {
+                if (checkPermissionBody(this@MainActivity)) {
+                    startActivity(Intent(this@MainActivity, MainActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    })
+                }
+                delay(500L)
+            }
+        }
+    }
+
+    fun showToastHint(message: String) {
+        needToast = true
+        toastMessage = message
+    }
+
+    fun waitForPermission(body: (Context) -> Boolean) {
+        needWaitPermission = true
+        checkPermissionBody = body
+    }
+
     companion object {
         const val ACTION_LOCK = "ACTION_LOCK"
+        const val LOCKED_PACKAGE = "LOCKED_PACKAGE"
     }
 }

@@ -115,200 +115,213 @@
             </com.google.android.material.card.MaterialCardView>
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/search_layout"
+                android:id="@+id/main_content"
                 android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/search_bg"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
                 app:layout_constraintTop_toBottomOf="@id/app_inactive_card">
 
-                <ImageView
-                    android:id="@+id/ic_search"
-                    android:layout_width="19dp"
-                    android:layout_height="20dp"
-                    android:layout_marginStart="10dp"
-                    android:src="@drawable/ic_search"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/search_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/search_bg"
+                    app:layout_constraintTop_toTopOf="parent">
 
-                <EditText
-                    android:id="@+id/search_edittext"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginEnd="12dp"
-                    android:background="@null"
-                    android:hint="@string/search_app"
-                    android:imeOptions="actionDone"
-                    android:inputType="text"
-                    android:maxLines="1"
-                    android:textColor="@color/search_text_color"
-                    android:textColorHint="@color/search_text_color"
-                    android:textSize="12sp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/ic_search"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    <ImageView
+                        android:id="@+id/ic_search"
+                        android:layout_width="19dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="10dp"
+                        android:src="@drawable/ic_search"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                    <EditText
+                        android:id="@+id/search_edittext"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginEnd="12dp"
+                        android:background="@null"
+                        android:hint="@string/search_app"
+                        android:imeOptions="actionDone"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:textColor="@color/search_text_color"
+                        android:textColorHint="@color/search_text_color"
+                        android:textSize="12sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/ic_search"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-            <HorizontalScrollView
-                android:id="@+id/tab_view"
-                android:layout_width="match_parent"
-                android:layout_height="37dp"
-                android:scrollbars="none"
-                app:layout_constraintTop_toBottomOf="@id/search_layout">
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="40dp">
+                <HorizontalScrollView
+                    android:id="@+id/tab_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="37dp"
+                    android:scrollbars="none"
+                    app:layout_constraintTop_toBottomOf="@id/search_layout">
 
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:id="@+id/apps_all_btn"
+                    <LinearLayout
+                        android:id="@+id/tab_layout"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
-                        android:paddingHorizontal="5dp">
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="40dp">
 
-                        <TextView
-                            android:paddingTop="6dp"
-                            android:id="@+id/apps_all_text"
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/apps_all_btn"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/medium"
-                            android:paddingHorizontal="20dp"
-                            android:text="@string/apps_all"
-                            android:textColor="@color/primary"
-                            android:textSize="12sp"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
+                            android:layout_height="match_parent"
+                            android:paddingHorizontal="5dp">
 
-                        <com.google.android.material.card.MaterialCardView
-                            android:id="@+id/apps_all_line"
-                            android:layout_width="0dp"
-                            android:layout_height="2dp"
-                            app:cardBackgroundColor="@color/primary"
-                            app:cardCornerRadius="10dp"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent" />
+                            <TextView
+                                android:id="@+id/apps_all_text"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/medium"
+                                android:paddingHorizontal="20dp"
+                                android:paddingTop="6dp"
+                                android:text="@string/apps_all"
+                                android:textColor="@color/primary"
+                                android:textSize="12sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
 
-                    </androidx.constraintlayout.widget.ConstraintLayout>
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/apps_all_line"
+                                android:layout_width="0dp"
+                                android:layout_height="2dp"
+                                app:cardBackgroundColor="@color/primary"
+                                app:cardCornerRadius="10dp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
 
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:id="@+id/apps_locked_btn"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:paddingHorizontal="5dp">
+                        </androidx.constraintlayout.widget.ConstraintLayout>
 
-                        <TextView
-                            android:paddingTop="6dp"
-                            android:id="@+id/apps_locked_text"
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/apps_locked_btn"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/medium"
-                            android:paddingHorizontal="20dp"
-                            android:text="@string/apps_locked"
-                            android:textColor="@color/inactive_tab_text"
-                            android:textSize="12sp"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
+                            android:layout_height="match_parent"
+                            android:paddingHorizontal="5dp">
 
-                        <com.google.android.material.card.MaterialCardView
-                            android:id="@+id/apps_locked_line"
-                            android:layout_width="0dp"
-                            android:layout_height="2dp"
-                            android:visibility="gone"
-                            app:cardBackgroundColor="@color/primary"
-                            app:cardCornerRadius="10dp"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent" />
+                            <TextView
+                                android:id="@+id/apps_locked_text"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/medium"
+                                android:paddingHorizontal="20dp"
+                                android:paddingTop="6dp"
+                                android:text="@string/apps_locked"
+                                android:textColor="@color/inactive_tab_text"
+                                android:textSize="12sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
 
-                    </androidx.constraintlayout.widget.ConstraintLayout>
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/apps_locked_line"
+                                android:layout_width="0dp"
+                                android:layout_height="2dp"
+                                android:visibility="gone"
+                                app:cardBackgroundColor="@color/primary"
+                                app:cardCornerRadius="10dp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
 
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:id="@+id/apps_unlocked_btn"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:paddingHorizontal="5dp">
+                        </androidx.constraintlayout.widget.ConstraintLayout>
 
-                        <TextView
-                            android:paddingTop="6dp"
-                            android:id="@+id/apps_unlocked_text"
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/apps_unlocked_btn"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/medium"
-                            android:paddingHorizontal="20dp"
-                            android:text="@string/apps_unlocked"
-                            android:textColor="@color/inactive_tab_text"
-                            android:textSize="12sp"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
+                            android:layout_height="match_parent"
+                            android:paddingHorizontal="5dp">
 
-                        <com.google.android.material.card.MaterialCardView
-                            android:id="@+id/apps_unlocked_line"
-                            android:layout_width="0dp"
-                            android:layout_height="2dp"
-                            android:visibility="gone"
-                            app:cardBackgroundColor="@color/primary"
-                            app:cardCornerRadius="10dp"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent" />
+                            <TextView
+                                android:id="@+id/apps_unlocked_text"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/medium"
+                                android:paddingHorizontal="20dp"
+                                android:paddingTop="6dp"
+                                android:text="@string/apps_unlocked"
+                                android:textColor="@color/inactive_tab_text"
+                                android:textSize="12sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
 
-                    </androidx.constraintlayout.widget.ConstraintLayout>
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/apps_unlocked_line"
+                                android:layout_width="0dp"
+                                android:layout_height="2dp"
+                                android:visibility="gone"
+                                app:cardBackgroundColor="@color/primary"
+                                app:cardCornerRadius="10dp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
 
-                </LinearLayout>
+                        </androidx.constraintlayout.widget.ConstraintLayout>
 
-            </HorizontalScrollView>
+                    </LinearLayout>
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/apps_recycler"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_marginTop="20dp"
-                android:orientation="vertical"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
-                app:layout_constraintTop_toBottomOf="@id/tab_view"
-                tools:listitem="@layout/item_app" />
+                </HorizontalScrollView>
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/no_apps_layout"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:visibility="gone"
-                app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
-                app:layout_constraintTop_toBottomOf="@id/tab_view">
-
-                <ImageView
-                    android:id="@+id/no_app_image"
-                    android:layout_width="45dp"
-                    android:layout_height="45dp"
-                    android:layout_marginBottom="12dp"
-                    android:adjustViewBounds="true"
-                    android:src="@drawable/no_apps_image"
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/apps_recycler"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="20dp"
+                    android:clipToPadding="false"
+                    android:orientation="vertical"
+                    android:paddingBottom="20dp"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toBottomOf="@id/tab_view"
+                    tools:listitem="@layout/item_app" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/no_apps_found"
-                    android:textColor="@color/no_apps_text_color"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/no_app_image" />
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/no_apps_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tab_view">
+
+                    <ImageView
+                        android:id="@+id/no_app_image"
+                        android:layout_width="45dp"
+                        android:layout_height="45dp"
+                        android:layout_marginBottom="12dp"
+                        android:adjustViewBounds="true"
+                        android:src="@drawable/no_apps_image"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/no_apps_found"
+                        android:textColor="@color/no_apps_text_color"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/no_app_image" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -429,7 +442,7 @@
                 android:id="@+id/alert_window_permission_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintBottom_toTopOf="@id/optimization_permission_layout">
+                app:layout_constraintBottom_toBottomOf="parent">
 
                 <TextView
                     android:layout_width="0dp"
@@ -465,144 +478,6 @@
                     android:layout_marginHorizontal="20dp"
                     android:layout_marginBottom="20dp"
                     android:text="@string/alert_window_permission_desc"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="14sp"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/optimization_permission_layout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:layout_constraintBottom_toTopOf="@id/autostart_permission_layout">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:fontFamily="@font/semi_bold"
-                    android:text="@string/optimization_permission"
-                    android:textColor="@color/text_primary"
-                    android:textSize="15sp"
-                    app:layout_constraintBottom_toTopOf="@id/optimization_desc"
-                    app:layout_constraintEnd_toStartOf="@id/optimization_switch"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0" />
-
-                <ImageView
-                    android:id="@+id/optimization_switch"
-                    android:layout_width="51dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="30dp"
-                    android:layout_marginBottom="9dp"
-                    android:adjustViewBounds="true"
-                    android:src="@drawable/ic_switch_active"
-                    app:layout_constraintBottom_toTopOf="@id/optimization_desc"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/optimization_desc"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="20dp"
-                    android:layout_marginBottom="20dp"
-                    android:text="@string/optimization_permission_desc"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="14sp"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/autostart_permission_layout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:layout_constraintBottom_toTopOf="@id/admin_permission_layout">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:fontFamily="@font/semi_bold"
-                    android:text="@string/autostart_permission"
-                    android:textColor="@color/text_primary"
-                    android:textSize="15sp"
-                    app:layout_constraintBottom_toTopOf="@id/autostart_desc"
-                    app:layout_constraintEnd_toStartOf="@id/autostart_switch"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0" />
-
-                <ImageView
-                    android:id="@+id/autostart_switch"
-                    android:layout_width="51dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="30dp"
-                    android:layout_marginBottom="9dp"
-                    android:adjustViewBounds="true"
-                    android:src="@drawable/ic_switch_active"
-                    app:layout_constraintBottom_toTopOf="@id/autostart_desc"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/autostart_desc"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="20dp"
-                    android:layout_marginBottom="20dp"
-                    android:text="@string/autostart_permission_desc"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="14sp"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/admin_permission_layout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:layout_constraintBottom_toBottomOf="parent">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:fontFamily="@font/semi_bold"
-                    android:text="@string/admin_rights_permission"
-                    android:textColor="@color/text_primary"
-                    android:textSize="15sp"
-                    app:layout_constraintBottom_toTopOf="@id/admin_desc"
-                    app:layout_constraintEnd_toStartOf="@id/admin_switch"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0" />
-
-                <ImageView
-                    android:id="@+id/admin_switch"
-                    android:layout_width="51dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="30dp"
-                    android:layout_marginBottom="9dp"
-                    android:adjustViewBounds="true"
-                    android:src="@drawable/ic_switch_active"
-                    app:layout_constraintBottom_toTopOf="@id/admin_desc"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/admin_desc"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="20dp"
-                    android:layout_marginBottom="20dp"
-                    android:text="@string/admin_rights_permission_desc"
                     android:textColor="@color/text_secondary"
                     android:textSize="14sp"
                     app:layout_constraintBottom_toBottomOf="parent" />
@@ -687,6 +562,79 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
         </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/recommend_apps_locked_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#8C282828"
+        android:clickable="true"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:visibility="gone">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/recommend_apps_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/permission_rounded_bg"
+            android:paddingTop="30dp"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginBottom="17dp"
+                android:adjustViewBounds="true"
+                android:src="@drawable/ic_recommend_app_lock"
+                app:layout_constraintBottom_toTopOf="@id/recommend_title"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/recommend_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="50dp"
+                android:fontFamily="@font/semi_bold"
+                android:text="@string/recommend_apps_locked_title"
+                android:textAlignment="center"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                app:layout_constraintBottom_toTopOf="@id/recommend_desc" />
+
+            <TextView
+                android:id="@+id/recommend_desc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="50dp"
+                android:text="@string/recommend_apps_locked_desc"
+                android:textAlignment="center"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                app:layout_constraintBottom_toTopOf="@id/recommend_ok_btn" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/recommend_ok_btn"
+                android:layout_width="145dp"
+                android:layout_height="50dp"
+                android:layout_marginBottom="55dp"
+                android:fontFamily="@font/semi_bold"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:stateListAnimator="@null"
+                android:text="@android:string/ok"
+                android:textAppearance="?attr/textAppearanceBody1"
+                android:textSize="17.7sp"
+                app:cornerRadius="9dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

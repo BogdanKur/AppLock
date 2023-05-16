@@ -14,12 +14,10 @@ import android.view.LayoutInflater
 import android.view.WindowManager
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.app.NotificationCompat
-import androidx.core.view.doOnPreDraw
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import com.phonelocksoft.applock.MainActivity
 import com.phonelocksoft.applock.R
-import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.databinding.LayoutPlaceholderBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.utils.Config
@@ -116,6 +114,8 @@ class FService : LifecycleService() {
 
                     config.allowedApps =
                         config.allowedApps.filter { it in checkApps }
+                    config.pendingApps =
+                        config.pendingApps.filter { it in checkApps }
 
                     val pending = config.pendingApps.toMutableSet()
                     pending.addAll(checkApps)
@@ -134,8 +134,9 @@ class FService : LifecycleService() {
         Log.d(TAG, "startActivity: ")
         startActivity(Intent(this, MainActivity::class.java).apply {
             flags =
-                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION
+                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION or Intent.FLAG_ACTIVITY_CLEAR_TASK
             putExtra(MainActivity.ACTION_LOCK, true)
+            putExtra(MainActivity.LOCKED_PACKAGE, config.pendingApps.first())
         })
     }
 

@@ -57,12 +57,14 @@
     <string name="alert_window_permission">Показывать поверх других приложений</string>
     <string name="alert_window_permission_desc">Чтобы показать наш экран блокировки, нам необходимо разрешение на наложение окон поверх других приложений</string>
     <string name="optimization_permission">Отключение оптимизации</string>
-    <string name="optimization_permission_desc">Чтобы приложение стабильно работало в фоне, необходимо отключить оптимизацию</string>
+    <string name="optimization_permission_desc">Чтобы приложение стабильно работало в фоне, необходимо отключить оптимизацию. Это позволит приложению постоянно находиться активным</string>
     <string name="admin_rights_permission">Защита от удаления</string>
-    <string name="admin_rights_permission_desc">Для защиты от удаления приложению требуются права аминистартора</string>
+    <string name="admin_rights_permission_desc">Для защиты от удаления приложению требуются права аминистартора. С правами приложение нельзя будет удалить через контекстное меню</string>
     <string name="autostart_permission">Автозапуск</string>
     <string name="autostart_permission_desc">Для запуска приложения после перезагрузки системы необходимо разрешение на автозапуск</string>
     <string name="find_and_give_permission">Найдите в списке AppLock\nи выдайте разрешение</string>
+    <string name="give_admin_permission">Активируйте AppLock как приложение администратора</string>
+    <string name="give_data_access_permission">Разрешите AppLock доступ к данным</string>
     <string name="ok">Ок</string>
     <string name="scroll_and_enable">Прокрутите до \"AppLock\" и включите.</string>
     <string name="app_lock_not_active">Внимание!\nAppLock не активирован!</string>
@@ -107,4 +109,7 @@
     <string name="biometric_unlock">Разблокировка биометрией</string>
     <string name="biometric_unlock_desc">Использование биометрии\nвместо пароля.</string>
     <string name="password_changed">Пароль изменен</string>
+    <string name="recommend_apps_locked_desc">В целях улучшения безопасности AppLock\nавтоматически защитил рекомендуемые\nприложения</string>
+    <string name="recommend_apps_locked_title">Умный детектор\nзащитил\nрекомендуемые приложения</string>
+    <string name="app_lock_activated">AppLock активирован</string>
 </resources>

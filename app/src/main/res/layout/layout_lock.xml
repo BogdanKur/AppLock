@@ -16,6 +16,17 @@
         android:focusableInTouchMode="true">
 
         <ImageView
+            android:id="@+id/app_logo"
+            android:layout_width="57dp"
+            android:layout_height="57dp"
+            android:src="@drawable/app_logo_template"
+            app:layout_constraintBottom_toTopOf="@id/bottom_layout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias=".3" />
+
+        <ImageView
             android:id="@+id/ic_fingerprint"
             android:layout_width="47dp"
             android:layout_height="47dp"
@@ -42,8 +53,8 @@
             android:id="@+id/dots_layout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
             android:layout_marginBottom="25dp"
+            android:orientation="horizontal"
             app:layout_constraintBottom_toTopOf="@id/bottom_layout"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent">
@@ -727,8 +738,8 @@
         android:background="#F3F3F3"
         android:clickable="true"
         android:focusable="true"
-        android:visibility="gone"
         android:focusableInTouchMode="true"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout

@@ -11,7 +11,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.ItemAppBinding
 import com.phonelocksoft.applock.model.AppsType
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class AppListAdapter(
@@ -55,10 +57,16 @@ class AppListAdapter(
             val app = filteredPackages[position]
 
             val context = holder.view.root.context
-            val drawable = context.packageManager.getApplicationIcon(app.first)
             val name = app.second
 
-            view.logo.setImageBitmap(drawableToBitmap(drawable))
+            CoroutineScope(Dispatchers.IO).launch {
+                val drawable = context.packageManager.getApplicationIcon(app.first)
+                val bitmap = drawableToBitmap(drawable)
+                withContext(Dispatchers.Main) {
+                    view.logo.setImageBitmap(bitmap)
+                }
+            }
+
             view.text.text = name
             view.lockImage.setImageResource(if (checkedList.contains(app.first)) R.drawable.ic_app_locked else R.drawable.ic_app_not_locked)
             view.card.setOnClickListener {
@@ -77,28 +85,30 @@ class AppListAdapter(
 
     override fun getItemCount() = filteredPackages.size
 
-    private fun drawableToBitmap(drawable: Drawable): Bitmap? {
-        if (drawable is BitmapDrawable) {
-            if (drawable.bitmap != null) {
-                return drawable.bitmap
+    companion object {
+        fun drawableToBitmap(drawable: Drawable): Bitmap? {
+            if (drawable is BitmapDrawable) {
+                if (drawable.bitmap != null) {
+                    return drawable.bitmap
+                }
             }
+            val bitmap = if (drawable.intrinsicWidth <= 0 || drawable.intrinsicHeight <= 0) {
+                Bitmap.createBitmap(
+                    1,
+                    1,
+                    Bitmap.Config.ARGB_8888
+                )
+            } else {
+                Bitmap.createBitmap(
+                    drawable.intrinsicWidth,
+                    drawable.intrinsicHeight,
+                    Bitmap.Config.ARGB_8888
+                )
+            }
+            val canvas = Canvas(bitmap)
+            drawable.setBounds(0, 0, canvas.width, canvas.height)
+            drawable.draw(canvas)
+            return bitmap
         }
-        val bitmap = if (drawable.intrinsicWidth <= 0 || drawable.intrinsicHeight <= 0) {
-            Bitmap.createBitmap(
-                1,
-                1,
-                Bitmap.Config.ARGB_8888
-            )
-        } else {
-            Bitmap.createBitmap(
-                drawable.intrinsicWidth,
-                drawable.intrinsicHeight,
-                Bitmap.Config.ARGB_8888
-            )
-        }
-        val canvas = Canvas(bitmap)
-        drawable.setBounds(0, 0, canvas.width, canvas.height)
-        drawable.draw(canvas)
-        return bitmap
     }
 }

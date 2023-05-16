@@ -19,7 +19,7 @@
 
     <action
         android:id="@+id/start_create_password_fragment"
-        app:destination="@id/create_password_fragment"/>
+        app:destination="@id/create_password_fragment" />
 
     <fragment
         android:id="@+id/create_password_fragment"
@@ -44,6 +44,12 @@
         android:label=""
         tools:layout="@layout/fragment_app_list" />
 
+    <action
+        android:id="@+id/start_lock_fragment_clear"
+        app:destination="@id/lock_fragment"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
+
     <fragment
         android:id="@+id/lock_fragment"
         android:name="com.phonelocksoft.applock.fragments.LockFragment"
@@ -54,13 +60,21 @@
         android:id="@+id/start_app_list_fragment_clear"
         app:destination="@id/app_list_fragment"
         app:popUpTo="@id/nav_graph"
-        app:popUpToInclusive="true" />
+        app:popUpToInclusive="true"
+        app:enterAnim="@anim/fade_in_custom"
+        app:exitAnim="@anim/fade_out_custom"
+        app:popEnterAnim="@anim/fade_in_custom"
+        app:popExitAnim="@anim/fade_out_custom"/>
 
     <action
         android:id="@+id/start_settings_fragment_clear"
         app:destination="@id/settings_fragment"
         app:popUpTo="@id/nav_graph"
-        app:popUpToInclusive="true" />
+        app:popUpToInclusive="true"
+        app:enterAnim="@anim/fade_in_custom"
+        app:exitAnim="@anim/fade_out_custom"
+        app:popEnterAnim="@anim/fade_in_custom"
+        app:popExitAnim="@anim/fade_out_custom"/>
 
     <fragment
         android:id="@+id/settings_fragment"
@@ -73,5 +87,13 @@
         android:name="com.phonelocksoft.applock.fragments.ChooseLanguageFragment"
         android:label=""
         tools:layout="@layout/fragment_choose_language" />
+
+    <action
+        android:id="@+id/start_choose_language_fragment"
+        app:destination="@id/choose_language_fragment"
+        app:enterAnim="@anim/fade_in_custom"
+        app:exitAnim="@anim/fade_out_custom"
+        app:popEnterAnim="@anim/fade_in_custom"
+        app:popExitAnim="@anim/fade_out_custom"/>
 
 </navigation>

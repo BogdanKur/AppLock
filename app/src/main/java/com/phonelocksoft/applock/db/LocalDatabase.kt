@@ -92,4 +92,9 @@ class LocalDatabase @Inject constructor(
     fun setUseBiometric(f: Boolean) {
         prefs.edit { putBoolean("isUseBiometric", f) }
     }
+
+    fun isFirstStart() = prefs.getBoolean("firstStart", true)
+    fun setFirstStart() {
+        prefs.edit { putBoolean("firstStart", false) }
+    }
 }
