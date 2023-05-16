@@ -38,8 +38,6 @@ class LockFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        requireActivity().window.statusBarColor = ContextCompat.getColor(requireContext(), R.color.white)
-
         val lockView = LockView(
             binding.lockLayout,
             localDatabase,

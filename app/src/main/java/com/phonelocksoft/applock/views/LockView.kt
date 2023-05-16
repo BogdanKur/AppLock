@@ -5,6 +5,7 @@ import android.os.Build
 import android.os.Vibrator
 import android.util.Log
 import android.view.animation.AnimationUtils
+import android.view.animation.DecelerateInterpolator
 import android.widget.ImageView
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
@@ -12,6 +13,8 @@ import androidx.core.hardware.fingerprint.FingerprintManagerCompat
 import androidx.core.os.CancellationSignal
 import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
+import androidx.transition.AutoTransition
+import androidx.transition.TransitionManager
 import com.itsxtt.patternlock.PatternLockView
 import com.phonelocksoft.applock.MainActivity
 import com.phonelocksoft.applock.R
@@ -148,6 +151,7 @@ class LockView(
     }
 
     private fun initPasswordLayout() {
+        activity.window.statusBarColor = ContextCompat.getColor(context, R.color.white)
         binding.forgotPasswordLayout.isVisible = false
         binding.passwordLayout.isVisible = true
 
@@ -159,6 +163,7 @@ class LockView(
     }
 
     private fun initResetLayout() {
+        activity.window.statusBarColor = ContextCompat.getColor(context, R.color.app_screen_bg)
         binding.passwordLayout.isVisible = false
         binding.forgotPasswordLayout.isVisible = true
 
@@ -265,12 +270,21 @@ class LockView(
                 onUnlock()
                 return true
             }
+            override fun onProgress(ids: java.util.ArrayList<Int>) {
+                super.onProgress(ids)
+
+                val v = context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+                v.vibrate(70L)
+            }
         })
 
         binding.passwordErrorCard.isVisible = false
     }
 
     private fun handlePinUpdate(char: String) {
+        val v = context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        v.vibrate(70L)
+
         if (char.isEmpty()) {
             if (currentInput.isNotEmpty()) {
                 currentInput = currentInput.substring(0, currentInput.length - 1)
@@ -304,6 +318,10 @@ class LockView(
     }
 
     private fun updateDots() {
+        TransitionManager.beginDelayedTransition(binding.dotsLayout, AutoTransition().apply {
+            duration = 150L
+            interpolator = DecelerateInterpolator()
+        })
         dots.withIndex().forEach {
             it.value.isVisible = it.index < currentInput.length
         }

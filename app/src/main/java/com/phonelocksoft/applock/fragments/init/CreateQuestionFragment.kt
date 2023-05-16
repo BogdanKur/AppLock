@@ -59,6 +59,7 @@ class CreateQuestionFragment : Fragment() {
 
         questions = requireContext().resources.getStringArray(R.array.control_questions).toList()
         current = questions[0]
+        binding.questionTitle.text = current
 
         binding.questionLayout.setOnClickListener {
             if (!binding.questionPickCard.isVisible) {
