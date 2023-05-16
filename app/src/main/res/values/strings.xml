@@ -25,6 +25,9 @@
     <string name="connect_at_least_4_points">Соедините не менее 4 точек</string>
     <string name="confirm_graphic_key_notification">Подтвердите графический ключ</string>
 
+    <string name="pin_code_confirmed">PIN-код подтвержден</string>
+    <string name="password_confirmed">Пароль подтвержден</string>
+
     <string name="change_to_graphic_key">Сменить на графический рисунок</string>
     <string name="password_saved">Пароль сохранен</string>
 

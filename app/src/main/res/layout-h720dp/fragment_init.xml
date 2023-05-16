@@ -71,10 +71,10 @@
         app:layout_constraintBottom_toBottomOf="@id/btn_bottom_line" />
 
     <androidx.constraintlayout.widget.Guideline
-        android:layout_width="wrap_content"
         android:id="@+id/btn_bottom_line"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent=".92"
-        android:layout_height="wrap_content"/>
+        app:layout_constraintGuide_percent=".92" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

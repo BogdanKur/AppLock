@@ -210,6 +210,7 @@
         android:layout_marginHorizontal="20dp"
         android:layout_marginBottom="70dp"
         android:text="@string/continue_text"
+        android:textColor="@color/btn_text_selector"
         app:backgroundTint="@color/btn_bg_selector"
         app:layout_constraintBottom_toBottomOf="parent" />
 

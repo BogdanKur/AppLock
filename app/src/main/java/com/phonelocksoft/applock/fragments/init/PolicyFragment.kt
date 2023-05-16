@@ -6,6 +6,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.findNavController
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentPolicyBinding
@@ -25,6 +26,8 @@ class PolicyFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        requireActivity().window.statusBarColor = ContextCompat.getColor(requireContext(), R.color.white)
+
         binding.desc1.movementMethod = LinkMovementMethod()
         binding.desc2.movementMethod = LinkMovementMethod()
 

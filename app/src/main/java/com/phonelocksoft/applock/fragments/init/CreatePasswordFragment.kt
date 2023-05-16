@@ -9,6 +9,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AnimationUtils
+import android.view.animation.DecelerateInterpolator
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import androidx.core.text.color
@@ -17,6 +18,8 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import androidx.transition.AutoTransition
+import androidx.transition.TransitionManager
 import com.itsxtt.patternlock.PatternLockView
 import com.phonelocksoft.applock.MainActivity
 import com.phonelocksoft.applock.R
@@ -54,6 +57,8 @@ class CreatePasswordFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        requireActivity().window.statusBarColor =
+            ContextCompat.getColor(requireContext(), R.color.white)
 
         when (args.changeTo) {
             "" -> {
@@ -71,6 +76,10 @@ class CreatePasswordFragment : Fragment() {
         binding.backBtn.setOnClickListener {
             findNavController().popBackStack()
         }
+    }
+
+    private fun freezeGraphicKey() {
+
     }
 
     private fun initGraphicKeyLayout() {
@@ -91,9 +100,11 @@ class CreatePasswordFragment : Fragment() {
                 append(" 4 ")
             }.append(subtitle[1].trim())
 
-        binding.continueGraphicKeyBtn.isSelected = false
+        binding.continueGraphicKeyBtn.isEnabled = false
 
-        binding.patternLockView.setOnPatternListener(object : PatternLockView.OnPatternListener {
+        binding.patternLockView.unFreeze()
+        binding.patternLockView.setOnPatternListener(object :
+            PatternLockView.OnPatternListener {
             override fun onComplete(ids: ArrayList<Int>): Boolean {
                 Log.d(TAG, "onComplete: ${ids.joinToString(" ")}")
                 if (ids.size <= 3) {
@@ -109,13 +120,22 @@ class CreatePasswordFragment : Fragment() {
                     return true
                 } else {
                     if (prevKey == ids) {
-                        binding.continueGraphicKeyBtn.isSelected = true
+                        binding.continueGraphicKeyBtn.isEnabled = true
+                        binding.patternLockView.freeze()
+                        (requireActivity() as MainActivity).showNotification(getString(R.string.password_confirmed))
                         return true
                     } else {
                         showGraphicError(getString(R.string.figure_not_match))
                         return false
                     }
                 }
+            }
+
+            override fun onProgress(ids: java.util.ArrayList<Int>) {
+                super.onProgress(ids)
+
+                val v = requireContext().getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+                v.vibrate(70L)
             }
         })
 
@@ -132,10 +152,8 @@ class CreatePasswordFragment : Fragment() {
         }
 
         binding.continueGraphicKeyBtn.setOnClickListener {
-            if (it.isSelected) {
-                localDatabase.setGraphicKey(prevKey!!)
-                navigateNext()
-            }
+            localDatabase.setGraphicKey(prevKey!!)
+            navigateNext()
         }
     }
 
@@ -187,6 +205,10 @@ class CreatePasswordFragment : Fragment() {
     }
 
     private fun updateDots() {
+        TransitionManager.beginDelayedTransition(binding.dotsLayout, AutoTransition().apply {
+            duration = 150L
+            interpolator = DecelerateInterpolator()
+        })
         dots.withIndex().forEach {
             it.value.isVisible = it.index < currentInput.length
         }
@@ -219,7 +241,8 @@ class CreatePasswordFragment : Fragment() {
 
 
         binding.pinErrorCard.isVisible = false
-        binding.continuePinCodeBtn.isSelected = false
+
+        binding.continuePinCodeBtn.isEnabled = false
 
         dots = listOf(
             binding.circle1,
@@ -277,19 +300,17 @@ class CreatePasswordFragment : Fragment() {
             initGraphicKeyLayout()
         }
         binding.continuePinCodeBtn.setOnClickListener {
-            if (it.isSelected) {
-                if (prevInput == "") {
-                    prevInput = currentInput
-                    currentInput = ""
-                    updateDots()
-                    updateResetBtn()
-                    binding.pinCodeSubtitle.text = getString(R.string.confirm_pin_code)
-                    it.isSelected = false
-                    (requireActivity() as MainActivity).showNotification(getString(R.string.confirm_pin_code_message))
-                } else {
-                    localDatabase.setPinCode(currentInput)
-                    navigateNext()
-                }
+            if (prevInput == "") {
+                prevInput = currentInput
+                currentInput = ""
+                updateDots()
+                updateResetBtn()
+                binding.pinCodeSubtitle.text = getString(R.string.confirm_pin_code)
+                it.isEnabled = false
+                (requireActivity() as MainActivity).showNotification(getString(R.string.confirm_pin_code_message))
+            } else {
+                localDatabase.setPinCode(currentInput)
+                navigateNext()
             }
         }
     }
@@ -311,6 +332,9 @@ class CreatePasswordFragment : Fragment() {
     }
 
     private fun handlePinUpdate(char: String) {
+        val v = requireContext().getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        v.vibrate(70L)
+
         if (currentInput.isNotEmpty() && prevInput == currentInput) {
             return
         }
@@ -330,11 +354,12 @@ class CreatePasswordFragment : Fragment() {
         updateResetBtn()
 
         if (prevInput == "") {
-            binding.continuePinCodeBtn.isSelected = currentInput.length >= 4
+            binding.continuePinCodeBtn.isEnabled = currentInput.length >= 4
         } else {
             if (prevInput.length == currentInput.length) {
                 if (prevInput == currentInput) {
-                    binding.continuePinCodeBtn.isSelected = true
+                    binding.continuePinCodeBtn.isEnabled = true
+                    (requireActivity() as MainActivity).showNotification(getString(R.string.pin_code_confirmed))
                 } else {
                     showPinError(getString(R.string.pin_not_match))
                 }

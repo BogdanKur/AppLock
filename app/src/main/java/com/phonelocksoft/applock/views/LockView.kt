@@ -1,7 +1,6 @@
 package com.phonelocksoft.applock.views
 
 import android.content.Context
-import android.hardware.biometrics.BiometricPrompt.AuthenticationCallback
 import android.os.Build
 import android.os.Vibrator
 import android.util.Log
@@ -211,7 +210,7 @@ class LockView(
     }
 
     private fun updateContinueBtn() {
-        binding.continueBtn.isSelected = binding.questionText.text!!.toString().isNotEmpty()
+        binding.continueBtn.isEnabled = binding.questionText.text!!.toString().isNotEmpty()
     }
 
     private fun updateCount() {

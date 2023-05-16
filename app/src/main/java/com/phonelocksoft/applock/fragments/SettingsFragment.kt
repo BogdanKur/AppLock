@@ -39,6 +39,8 @@ class SettingsFragment : Fragment() {
     @SuppressLint("SetTextI18n")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        requireActivity().window.statusBarColor = ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+
         setupBottomNavigation(binding.bottomNavigation)
 
         binding.languageCard.setOnClickListener {

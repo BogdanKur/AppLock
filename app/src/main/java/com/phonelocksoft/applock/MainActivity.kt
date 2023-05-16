@@ -8,10 +8,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
+import androidx.transition.AutoTransition
+import androidx.transition.TransitionManager
 import com.phonelocksoft.applock.databinding.ActivityMainBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.services.ServiceManager
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -55,21 +58,29 @@ class MainActivity : AppCompatActivity() {
         model.loadApps(this)
     }
 
+    private var notificationJob: Job? = null
     fun showNotification(message: String) {
         binding.notificationText.text = message
 
-        binding.notificationCard.translationY = 500f
+        binding.notificationCard.translationY = 200f
         binding.notificationCard.alpha = 0f
         binding.notificationCard.isVisible = true
+
         binding.notificationCard.clearAnimation()
+        notificationJob?.cancel()
 
         binding.notificationCard.animate()
             .translationY(0f)
             .alpha(1f)
-            .setDuration(200L)
+            .setDuration(300L)
             .withEndAction {
-                lifecycleScope.launch {
-                    delay(2000L)
+                notificationJob?.cancel()
+                notificationJob = lifecycleScope.launch {
+                    delay(1500L)
+                    TransitionManager.beginDelayedTransition(
+                        binding.notificationCard,
+                        AutoTransition()
+                    )
                     binding.notificationCard.isVisible = false
                 }
             }.start()

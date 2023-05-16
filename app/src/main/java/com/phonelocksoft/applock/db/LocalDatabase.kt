@@ -12,6 +12,7 @@ class LocalDatabase @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
     private val prefs = context.getSharedPreferences("prefs", Context.MODE_PRIVATE)
+    private val defaultLockedApps = context.getDefaultLockedApps()
 
     fun resetPassword() {
         prefs.edit {
@@ -73,7 +74,7 @@ class LocalDatabase @Inject constructor(
     fun getLockedApps(): List<String> {
         return try {
             Gson().fromJson(
-                prefs.getString("lockedApps", ""),
+                prefs.getString("lockedApps", Gson().toJson(defaultLockedApps)),
                 object : TypeToken<List<String>>() {}.type
             )
         } catch (e: Exception) {

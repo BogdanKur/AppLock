@@ -46,6 +46,7 @@ class CreateQuestionFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        requireActivity().window.statusBarColor = ContextCompat.getColor(requireContext(), R.color.white)
 
         binding.title.text = SpannableStringBuilder()
             .append(getString(R.string.control)).append("\n")
@@ -85,6 +86,7 @@ class CreateQuestionFragment : Fragment() {
             findNavController().popBackStack()
             findNavController().navigate(R.id.app_list_fragment)
         }
+        updateContinueBtn()
     }
 
     private fun openQuestion() {
@@ -123,7 +125,7 @@ class CreateQuestionFragment : Fragment() {
     }
 
     private fun updateContinueBtn() {
-        binding.continueBtn.isSelected = binding.questionText.text!!.toString().length >= 3
+        binding.continueBtn.isEnabled = binding.questionText.text!!.toString().length >= 3
     }
 
     private fun updateCount() {

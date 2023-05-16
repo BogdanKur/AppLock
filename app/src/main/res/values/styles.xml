@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="button" parent="Widget.MaterialComponents.Button">
+        <item name="android:textAppearance">?attr/textAppearanceBody1</item>
         <item name="android:stateListAnimator">@null</item>
         <item name="android:textSize">15sp</item>
         <item name="cornerRadius">15dp</item>
@@ -10,6 +11,7 @@
         <item name="android:paddingBottom">20dp</item>
     </style>
     <style name="button_caps" parent="Widget.MaterialComponents.Button">
+        <item name="android:textAppearance">?attr/textAppearanceBody1</item>
         <item name="android:stateListAnimator">@null</item>
         <item name="android:textSize">15sp</item>
         <item name="cornerRadius">15dp</item>

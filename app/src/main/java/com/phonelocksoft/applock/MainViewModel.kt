@@ -6,6 +6,7 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.phonelocksoft.applock.db.getDefaultLockedApps
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -25,12 +26,14 @@ class MainViewModel @Inject constructor() : ViewModel() {
                     .map {
                         it.applicationInfo.packageName!!
                     }.filter {
-                        it != context.packageName && !it.startsWith("com.")
+                        it != context.packageName
                     }
 
                 packagesList.postValue(apps.map {
                     val ai = context.packageManager.getApplicationInfo(it, 0)
                     Pair(it, context.packageManager.getApplicationLabel(ai).toString())
+                }.filter {
+                    !it.second.startsWith("com.") && !it.second.startsWith("android.")
                 })
             }
             Log.d(TAG, "loadApps: STOP")
