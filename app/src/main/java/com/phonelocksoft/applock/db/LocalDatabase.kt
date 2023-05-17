@@ -19,8 +19,6 @@ class LocalDatabase @Inject constructor(
             putString("lockType", "")
             putString("key", "")
             putString("pin", "")
-            putString("controlAnswer", "")
-            putString("controlQuestion", "")
         }
     }
 

@@ -11,6 +11,8 @@ import android.view.ViewGroup
 import android.view.animation.AnimationUtils
 import android.view.animation.DecelerateInterpolator
 import android.widget.ImageView
+import android.widget.TextView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.text.color
 import androidx.core.view.isVisible
@@ -22,6 +24,7 @@ import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.itsxtt.patternlock.PatternLockView
 import com.phonelocksoft.applock.MainActivity
+import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentCreatePasswordBinding
 import com.phonelocksoft.applock.db.LocalDatabase
@@ -40,7 +43,10 @@ class CreatePasswordFragment : Fragment() {
     var currentInput: String = ""
     var prevInput: String = ""
     var prevKey: List<Int>? = null
-    lateinit var dots: List<ImageView>
+
+    lateinit var dots: List<ConstraintLayout>
+    lateinit var dotsCircle: List<ImageView>
+    lateinit var dotsText: List<TextView>
 
     @Inject
     lateinit var localDatabase: LocalDatabase
@@ -76,10 +82,6 @@ class CreatePasswordFragment : Fragment() {
         binding.backBtn.setOnClickListener {
             findNavController().popBackStack()
         }
-    }
-
-    private fun freezeGraphicKey() {
-
     }
 
     private fun initGraphicKeyLayout() {
@@ -122,6 +124,7 @@ class CreatePasswordFragment : Fragment() {
                     if (prevKey == ids) {
                         binding.continueGraphicKeyBtn.isEnabled = true
                         binding.patternLockView.freeze()
+                        binding.graphicKeySubtitle.text = getString(R.string.password_confirmed)
                         (requireActivity() as MainActivity).showNotification(getString(R.string.password_confirmed))
                         return true
                     } else {
@@ -193,14 +196,20 @@ class CreatePasswordFragment : Fragment() {
     }
 
     private fun showRegularDots() {
-        dots.forEach {
+        dotsCircle.forEach {
             it.setColorFilter(ContextCompat.getColor(requireContext(), R.color.primary))
+        }
+        dotsText.forEach {
+            it.setTextColor(ContextCompat.getColor(requireContext(), R.color.primary))
         }
     }
 
     private fun showErrorDots() {
-        dots.forEach {
+        dotsCircle.forEach {
             it.setColorFilter(ContextCompat.getColor(requireContext(), R.color.error_graphic_color))
+        }
+        dotsText.forEach {
+            it.setTextColor(ContextCompat.getColor(requireContext(), R.color.error_graphic_color))
         }
     }
 
@@ -211,6 +220,33 @@ class CreatePasswordFragment : Fragment() {
         })
         dots.withIndex().forEach {
             it.value.isVisible = it.index < currentInput.length
+        }
+    }
+
+    private fun showLastChar() {
+        val char = currentInput.last()
+        val index = currentInput.lastIndex
+        dotsCircle[index].isVisible = false
+
+        dotsText[index].isVisible = true
+        dotsText[index].alpha = 1f
+        dotsText[index].text = char.toString()
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            delay(500L)
+            dotsCircle[index].isVisible = true
+            dotsCircle[index].alpha = 0f
+            dotsCircle[index].animate()
+                .alpha(1f)
+                .setDuration(300L)
+                .start()
+
+            dotsText[index].animate()
+                .alpha(0f)
+                .setDuration(300L)
+                .withEndAction {
+                    dotsText[index].isVisible = false
+                }.start()
         }
     }
 
@@ -253,6 +289,26 @@ class CreatePasswordFragment : Fragment() {
             binding.circle6,
             binding.circle7,
             binding.circle8,
+        )
+        dotsCircle = listOf(
+            binding.circleImage1,
+            binding.circleImage2,
+            binding.circleImage3,
+            binding.circleImage4,
+            binding.circleImage5,
+            binding.circleImage6,
+            binding.circleImage7,
+            binding.circleImage8,
+        )
+        dotsText = listOf(
+            binding.circleText1,
+            binding.circleText2,
+            binding.circleText3,
+            binding.circleText4,
+            binding.circleText5,
+            binding.circleText6,
+            binding.circleText7,
+            binding.circleText8,
         )
         updateDots()
 
@@ -318,8 +374,12 @@ class CreatePasswordFragment : Fragment() {
     private fun navigateNext() {
         if (args.changeTo.isEmpty()) {
             (requireActivity() as MainActivity).showNotification(getString(R.string.password_saved))
-            findNavController().popBackStack()
-            findNavController().navigate(R.id.create_question_fragment)
+            if (localDatabase.getControlQuestion().first.isNotEmpty()) {
+                findNavController().navigate(NavGraphDirections.startAppListFragmentClear())
+            } else {
+                findNavController().popBackStack()
+                findNavController().navigate(NavGraphDirections.startCreateQuestionFragment())
+            }
         } else {
             (requireActivity() as MainActivity).showNotification(getString(R.string.password_changed))
             findNavController().popBackStack()
@@ -350,6 +410,9 @@ class CreatePasswordFragment : Fragment() {
         }
         currentInput += char
 
+        if (char.isNotEmpty()) {
+            showLastChar()
+        }
         updateDots()
         updateResetBtn()
 
@@ -359,7 +422,8 @@ class CreatePasswordFragment : Fragment() {
             if (prevInput.length == currentInput.length) {
                 if (prevInput == currentInput) {
                     binding.continuePinCodeBtn.isEnabled = true
-                    (requireActivity() as MainActivity).showNotification(getString(R.string.pin_code_confirmed))
+                    binding.pinCodeSubtitle.text = getString(R.string.pin_code_confirmed)
+                    (requireActivity() as MainActivity).showNotification(getString(R.string.password_confirmed))
                 } else {
                     showPinError(getString(R.string.pin_not_match))
                 }

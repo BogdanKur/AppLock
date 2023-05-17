@@ -1,6 +1,5 @@
 package com.phonelocksoft.applock.adapters
 
-import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.BitmapDrawable
@@ -8,17 +7,17 @@ import android.graphics.drawable.Drawable
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.ItemAppBinding
 import com.phonelocksoft.applock.model.AppsType
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class AppListAdapter(
     private val allPackages: List<Pair<String, String>>,
-    private val selectedPackages: List<String>
+    private val selectedPackages: List<String>,
+    private val icons: HashMap<String, Bitmap>
 ) : RecyclerView.Adapter<AppListAdapter.ViewHolder>() {
     class ViewHolder(val view: ItemAppBinding) : RecyclerView.ViewHolder(view.root)
 
@@ -56,19 +55,17 @@ class AppListAdapter(
             val view = holder.view
             val app = filteredPackages[position]
 
-            val context = holder.view.root.context
             val name = app.second
 
-            CoroutineScope(Dispatchers.IO).launch {
-                val drawable = context.packageManager.getApplicationIcon(app.first)
-                val bitmap = drawableToBitmap(drawable)
-                withContext(Dispatchers.Main) {
-                    view.logo.setImageBitmap(bitmap)
-                }
-            }
-
+            Glide.with(view.logo)
+                .load(icons[app.first])
+                .into(view.logo)
             view.text.text = name
-            view.lockImage.setImageResource(if (checkedList.contains(app.first)) R.drawable.ic_app_locked else R.drawable.ic_app_not_locked)
+
+            Glide.with(view.lockImage)
+                .load(if (checkedList.contains(app.first)) R.drawable.ic_app_locked else R.drawable.ic_app_not_locked)
+                .into(view.lockImage)
+
             view.card.setOnClickListener {
                 if (!checkedList.contains(app.first)) {
                     checkedList.add(app.first)
@@ -76,7 +73,10 @@ class AppListAdapter(
                     checkedList.remove(app.first)
                 }
                 listener(checkedList.toList())
-                view.lockImage.setImageResource(if (checkedList.contains(app.first)) R.drawable.ic_app_locked else R.drawable.ic_app_not_locked)
+
+                Glide.with(view.lockImage)
+                    .load(if (checkedList.contains(app.first)) R.drawable.ic_app_locked else R.drawable.ic_app_not_locked)
+                    .into(view.lockImage)
             }
         } catch (e: Exception) {
             e.printStackTrace()
@@ -86,7 +86,7 @@ class AppListAdapter(
     override fun getItemCount() = filteredPackages.size
 
     companion object {
-        fun drawableToBitmap(drawable: Drawable): Bitmap? {
+        fun drawableToBitmap(drawable: Drawable): Bitmap {
             if (drawable is BitmapDrawable) {
                 if (drawable.bitmap != null) {
                     return drawable.bitmap

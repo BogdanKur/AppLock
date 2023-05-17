@@ -84,13 +84,14 @@ class AppListFragment : Fragment() {
         model.packagesList.observe(viewLifecycleOwner) { apps ->
             viewLifecycleOwner.lifecycleScope.launch {
                 val selectedApps = localDatabase.getLockedApps()
-                adapter = AppListAdapter(apps, selectedApps)
+                adapter = AppListAdapter(apps, selectedApps, model.packagesIcons)
                 adapter!!.appsType = appsType
                 adapter!!.loadPackages()
 
                 adapter!!.setOnPackageChanged {
                     localDatabase.setLockedApps(it)
                 }
+                binding.appsRecycler.setHasFixedSize(true)
                 binding.appsRecycler.adapter = adapter!!
                 binding.noAppsLayout.isVisible = adapter!!.filteredPackages.isEmpty()
             }

@@ -20,7 +20,7 @@ import com.phonelocksoft.applock.MainActivity
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.LayoutPlaceholderBinding
 import com.phonelocksoft.applock.db.LocalDatabase
-import com.phonelocksoft.applock.utils.Config
+import com.phonelocksoft.applock.utils.ServiceConfig
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -40,7 +40,7 @@ class FService : LifecycleService() {
     lateinit var localDatabase: LocalDatabase
 
     @Inject
-    lateinit var config: Config
+    lateinit var config: ServiceConfig
 
     private val notificationBuilder = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
 
@@ -109,18 +109,20 @@ class FService : LifecycleService() {
                 if (packageName in topPackages) {
                     contentAllowed = true
                 } else {
-                    val lockedApps = localDatabase.getLockedApps()
-                    val checkApps = topPackages.filter { it in lockedApps }
+                    synchronized(config.allowedApps) {
+                        val lockedApps = localDatabase.getLockedApps()
+                        val checkApps = topPackages.filter { it in lockedApps }
 
-                    config.allowedApps =
-                        config.allowedApps.filter { it in checkApps }
-                    config.pendingApps =
-                        config.pendingApps.filter { it in checkApps }
+                        config.allowedApps =
+                            config.allowedApps.filter { it in checkApps }
+                        config.pendingApps =
+                            config.pendingApps.filter { it in checkApps }
 
-                    val pending = config.pendingApps.toMutableSet()
-                    pending.addAll(checkApps)
-                    config.pendingApps = pending.toList()
-                    contentAllowed = config.allowedApps == checkApps
+                        val pending = config.pendingApps.toMutableSet()
+                        pending.addAll(checkApps)
+                        config.pendingApps = pending.toList()
+                        contentAllowed = config.allowedApps == checkApps || config.allowedAll
+                    }
                 }
                 if (!contentAllowed) {
                     startActivity()

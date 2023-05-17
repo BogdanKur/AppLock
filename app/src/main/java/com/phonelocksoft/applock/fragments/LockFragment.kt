@@ -4,15 +4,15 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.phonelocksoft.applock.MainActivity
+import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
-import com.phonelocksoft.applock.utils.Config
+import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.views.LockView
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -26,7 +26,7 @@ class LockFragment : Fragment() {
     lateinit var localDatabase: LocalDatabase
 
     @Inject
-    lateinit var config: Config
+    lateinit var config: ServiceConfig
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -54,7 +54,9 @@ class LockFragment : Fragment() {
     }
 
     private fun onUnlock() {
-        config.allowedApps = config.pendingApps
+        synchronized(config.allowedApps) {
+            config.allowedApps = config.pendingApps
+        }
         config.pendingApps = emptyList()
         if (requireActivity().intent.getBooleanExtra(MainActivity.ACTION_LOCK, false)) {
             requireActivity().finishAndRemoveTask()
@@ -69,6 +71,6 @@ class LockFragment : Fragment() {
         localDatabase.resetPassword()
         (requireActivity() as MainActivity).showNotification(getString(R.string.correct_answer))
         findNavController().popBackStack()
-        findNavController().navigate(R.id.create_password_fragment)
+        findNavController().navigate(NavGraphDirections.startCreatePasswordFragment())
     }
 }

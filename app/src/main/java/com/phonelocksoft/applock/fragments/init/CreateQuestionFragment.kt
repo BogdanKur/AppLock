@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.phonelocksoft.applock.MainActivity
+import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.ControlQuestionAdapter
 import com.phonelocksoft.applock.databinding.FragmentCreateQuestionBinding
@@ -85,7 +86,7 @@ class CreateQuestionFragment : Fragment() {
             localDatabase.setControlQuestion(current, binding.questionText.text.toString())
             (requireActivity() as MainActivity).showNotification(getString(R.string.answer_saved))
             findNavController().popBackStack()
-            findNavController().navigate(R.id.app_list_fragment)
+            findNavController().navigate(NavGraphDirections.startAppListFragmentClear())
         }
         updateContinueBtn()
     }

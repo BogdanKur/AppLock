@@ -6,6 +6,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
@@ -28,6 +29,7 @@ import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
 import com.phonelocksoft.applock.utils.AutoStartHelper
+import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.utils.setupBottomNavigation
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -39,6 +41,9 @@ class SettingsFragment : Fragment() {
 
     @Inject
     lateinit var localDatabase: LocalDatabase
+
+    @Inject
+    lateinit var serviceConfig: ServiceConfig
 
     private lateinit var permissionPrefs: SharedPreferences
 
@@ -133,6 +138,10 @@ class SettingsFragment : Fragment() {
                 )
             )
         }
+
+        binding.controlQuestionCard.setOnClickListener {
+            findNavController().navigate(NavGraphDirections.startChangeControlQuestionFragment())
+        }
     }
 
     override fun onResume() {
@@ -160,9 +169,11 @@ class SettingsFragment : Fragment() {
                         getString(R.string.app_name)
                     )
                 }
+                allowIntent(intent)
                 startActivityForResult(intent, 0)
             } else {
-                val mDPM = requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+                val mDPM =
+                    requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
                 mDPM.removeActiveAdmin(mDeviceAdminSample)
                 binding.adminSwitch.setImageResource(inactiveSwitch)
             }
@@ -172,7 +183,12 @@ class SettingsFragment : Fragment() {
         binding.autostartPermissionLayout.setOnClickListener {
             if (!isPermission5Enabled()) {
                 permissionPrefs.edit { putBoolean("autoStartSet", true) }
-                AutoStartHelper.getInstance().getAutoStartPermission(requireContext())
+                val helper = AutoStartHelper.getInstance()
+                helper.getAutoStartPermission(requireContext(), false)
+                helper.readyIntent?.let {
+                    allowIntent(it)
+                }
+                helper.getAutoStartPermission(requireContext(), true)
             } else {
                 permissionPrefs.edit { putBoolean("autoStartSet", false) }
             }
@@ -186,11 +202,25 @@ class SettingsFragment : Fragment() {
                 val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
                 intent.data = Uri.parse("package:${requireContext().packageName}")
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                allowIntent(intent)
                 startActivity(intent)
             } else {
                 permissionPrefs.edit { putBoolean("optimizationSet", false) }
             }
             checkPermissions()
+        }
+    }
+
+    private fun allowIntent(intent: Intent) {
+        val pName = requireContext().packageManager.queryIntentActivities(
+            intent,
+            PackageManager.MATCH_ALL
+        ).map { it.activityInfo.packageName }
+        if (pName.isNotEmpty()) {
+            synchronized(serviceConfig.allowedApps) {
+                serviceConfig.allowedApps = pName
+                serviceConfig.allowedAll = true
+            }
         }
     }
 

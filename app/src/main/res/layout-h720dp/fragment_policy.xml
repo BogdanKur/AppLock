@@ -45,7 +45,7 @@
             android:textAlignment="center"
             android:textColor="@color/text_primary"
             android:textColorLink="@color/primary"
-            android:textSize="17.1sp"
+            android:textSize="17sp"
             app:layout_constraintTop_toBottomOf="@id/title" />
 
         <TextView
@@ -58,7 +58,7 @@
             android:textAlignment="center"
             android:textColor="@color/text_primary"
             android:textColorLink="@color/primary"
-            android:textSize="17.1sp"
+            android:textSize="17sp"
             app:layout_constraintTop_toBottomOf="@id/desc_1" />
 
         <TextView

@@ -54,7 +54,6 @@ fun Context.getDefaultLockedApps() = listOf(
     queryDetailsPkgName(),
     queryAdminPkgName(),
     Telephony.Sms.getDefaultSmsPackage(this),
-    "com.google.android.packageinstaller",
     "com.miui.securitycenter",
     "com.android.chrome",
     "com.instagram.android",
@@ -63,5 +62,11 @@ fun Context.getDefaultLockedApps() = listOf(
     "com.android.vending",
     "com.viber.voip",
     "org.telegram.messenger",
-    "com.whatsapp"
+    "com.whatsapp",
+    "com.letv.android.letvsafe",
+    "com.asus.mobilemanager",
+    "com.huawei.systemmanager",
+    "com.coloros.safecenter",
+    "com.iqoo.secure",
+    "com.evenwell.powersaving.g3"
 ) + getPackageForGallery()

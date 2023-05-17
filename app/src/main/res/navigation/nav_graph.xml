@@ -11,6 +11,14 @@
         android:label=""
         tools:layout="@layout/fragment_init" />
 
+    <action
+        android:id="@+id/start_policy_fragment"
+        app:destination="@id/policy_fragment"
+        app:enterAnim="@anim/fade_in_custom"
+        app:exitAnim="@anim/fade_out_custom"
+        app:popEnterAnim="@anim/fade_in_custom"
+        app:popExitAnim="@anim/fade_out_custom"/>
+
     <fragment
         android:id="@+id/policy_fragment"
         android:name="com.phonelocksoft.applock.fragments.init.PolicyFragment"
@@ -19,7 +27,11 @@
 
     <action
         android:id="@+id/start_create_password_fragment"
-        app:destination="@id/create_password_fragment" />
+        app:destination="@id/create_password_fragment"
+        app:enterAnim="@anim/fade_in_custom"
+        app:exitAnim="@anim/fade_out_custom"
+        app:popEnterAnim="@anim/fade_in_custom"
+        app:popExitAnim="@anim/fade_out_custom"/>
 
     <fragment
         android:id="@+id/create_password_fragment"
@@ -37,6 +49,14 @@
         android:name="com.phonelocksoft.applock.fragments.init.CreateQuestionFragment"
         android:label=""
         tools:layout="@layout/fragment_create_question" />
+
+    <action
+        android:id="@+id/start_create_question_fragment"
+        app:destination="@id/create_question_fragment"
+        app:enterAnim="@anim/fade_in_custom"
+        app:exitAnim="@anim/fade_out_custom"
+        app:popEnterAnim="@anim/fade_in_custom"
+        app:popExitAnim="@anim/fade_out_custom"/>
 
     <fragment
         android:id="@+id/app_list_fragment"
@@ -91,6 +111,20 @@
     <action
         android:id="@+id/start_choose_language_fragment"
         app:destination="@id/choose_language_fragment"
+        app:enterAnim="@anim/fade_in_custom"
+        app:exitAnim="@anim/fade_out_custom"
+        app:popEnterAnim="@anim/fade_in_custom"
+        app:popExitAnim="@anim/fade_out_custom"/>
+
+    <fragment
+        android:id="@+id/change_control_question_fragment"
+        android:name="com.phonelocksoft.applock.fragments.ChangeControlQuestionFragment"
+        android:label=""
+        tools:layout="@layout/fragment_change_control_question" />
+
+    <action
+        android:id="@+id/start_change_control_question_fragment"
+        app:destination="@id/change_control_question_fragment"
         app:enterAnim="@anim/fade_in_custom"
         app:exitAnim="@anim/fade_out_custom"
         app:popEnterAnim="@anim/fade_in_custom"

@@ -75,8 +75,15 @@ public class AutoStartHelper {
         return new AutoStartHelper();
     }
 
-    public void getAutoStartPermission(Context context) {
+    public Intent getReadyIntent() {
+        return readyIntent;
+    }
+
+    Intent readyIntent;
+    boolean needStart = false;
+    public void getAutoStartPermission(Context context, boolean needStart) {
         String build_info = Build.BRAND.toLowerCase();
+        this.needStart = needStart;
         switch (build_info) {
             case BRAND_ASUS:
                 autoStartAsus(context);
@@ -199,7 +206,11 @@ public class AutoStartHelper {
         try {
             Intent intent = new Intent();
             intent.setComponent(new ComponentName(packageName, componentName));
-            context.startActivity(intent);
+            if (needStart) {
+                context.startActivity(intent);
+            } else {
+                this.readyIntent = intent;
+            }
         } catch (Exception var5) {
             var5.printStackTrace();
             throw var5;

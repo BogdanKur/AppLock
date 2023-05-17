@@ -16,6 +16,7 @@ import androidx.transition.TransitionManager
 import com.phonelocksoft.applock.databinding.ActivityMainBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.services.ServiceManager
+import com.phonelocksoft.applock.utils.ServiceConfig
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -31,6 +32,9 @@ class MainActivity : AppCompatActivity() {
 
     @Inject
     lateinit var serviceManager: ServiceManager
+
+    @Inject
+    lateinit var serviceConfig: ServiceConfig
 
     private val model: MainViewModel by viewModels()
 
@@ -87,11 +91,14 @@ class MainActivity : AppCompatActivity() {
                 notificationJob?.cancel()
                 notificationJob = lifecycleScope.launch {
                     delay(1500L)
-                    TransitionManager.beginDelayedTransition(
-                        binding.notificationCard,
-                        AutoTransition()
-                    )
-                    binding.notificationCard.isVisible = false
+                    binding.notificationCard.animate()
+                        .translationY(200f)
+                        .alpha(0f)
+                        .setDuration(300L)
+                        .withEndAction {
+                            binding.notificationCard.isVisible = false
+                        }
+                        .start()
                 }
             }.start()
     }
@@ -101,6 +108,11 @@ class MainActivity : AppCompatActivity() {
         needToast = false
         needWaitPermission = false
         lastToast?.cancel()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        serviceConfig.allowedAll = false
     }
 
     override fun onStop() {

@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.findNavController
+import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentPolicyBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -69,7 +70,7 @@ class PolicyFragment : Fragment() {
 
         binding.startBtn.setOnClickListener {
             findNavController().popBackStack()
-            findNavController().navigate(R.id.create_password_fragment)
+            findNavController().navigate(NavGraphDirections.startCreatePasswordFragment())
         }
     }
 }

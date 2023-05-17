@@ -33,6 +33,7 @@
 
     <string name="control">Контрольный</string>
     <string name="question">вопрос</string>
+    <string name="control_question">Контрольный вопрос</string>
     <string name="control_question_text">Для восстановления доступа к приложению в случае потери пароля, выберите контрольный вопрос, на который вы точно сможете вспомнить ответ.</string>
     <string name="long_question_error">Введите не более 20 символов</string>
     <string-array name="control_questions">
@@ -59,7 +60,7 @@
     <string name="optimization_permission">Отключение оптимизации</string>
     <string name="optimization_permission_desc">Чтобы приложение стабильно работало в фоне, необходимо отключить оптимизацию. Это позволит приложению постоянно находиться активным</string>
     <string name="admin_rights_permission">Защита от удаления</string>
-    <string name="admin_rights_permission_desc">Для защиты от удаления приложению требуются права аминистартора. С правами приложение нельзя будет удалить через контекстное меню</string>
+    <string name="admin_rights_permission_desc">Для защиты от удаления приложению требуются права аминистартора. С правами приложение нельзя будет удалить перетаскиванием иконки</string>
     <string name="autostart_permission">Автозапуск</string>
     <string name="autostart_permission_desc">Для запуска приложения после перезагрузки системы необходимо разрешение на автозапуск</string>
     <string name="find_and_give_permission">Найдите в списке AppLock\nи выдайте разрешение</string>
@@ -84,6 +85,7 @@
     <string name="back">Назад</string>
     <string name="reset_password_desc">Вы сможете сбросить пароль, введя\nправильный ответ на вопрос.</string>
     <string name="answer_question">Ответьте на вопрос</string>
+    <string name="choose_question">Выберите вопрос</string>
     <string name="wrong_answer">Ответ неверный</string>
     <string name="wrong_password">Неверный пароль</string>
     <string name="biometric_desc">Требуется проверка подлинности. Прикоснитесь к сканеру отпечатка пальцев</string>
@@ -112,4 +114,8 @@
     <string name="recommend_apps_locked_desc">В целях улучшения безопасности AppLock\nавтоматически защитил рекомендуемые\nприложения</string>
     <string name="recommend_apps_locked_title">Умный детектор\nзащитил\nрекомендуемые приложения</string>
     <string name="app_lock_activated">AppLock активирован</string>
+    <string name="control_question_settings_desc">Для восстановления доступа к приложению, в случае потери пароля выберите контрольный вопрос, на который вы точно сможете вспомнить ответ.</string>
+    <string name="control_question_edit_desc">Для восстановления вопроса выберите контрольный вопрос, на который вы точно сможете вспомнить ответ.</string>
+<!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

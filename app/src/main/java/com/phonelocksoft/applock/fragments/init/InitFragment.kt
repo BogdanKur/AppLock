@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentInitBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -31,7 +32,7 @@ class InitFragment : Fragment() {
 
         binding.startBtn.setOnClickListener {
             findNavController().popBackStack()
-            findNavController().navigate(R.id.policy_fragment)
+            findNavController().navigate(NavGraphDirections.startPolicyFragment())
         }
     }
 

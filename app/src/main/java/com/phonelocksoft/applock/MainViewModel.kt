@@ -2,10 +2,12 @@ package com.phonelocksoft.applock
 
 import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.phonelocksoft.applock.adapters.AppListAdapter
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -15,7 +17,9 @@ import javax.inject.Inject
 @HiltViewModel
 class MainViewModel @Inject constructor() : ViewModel() {
     private val TAG = "MainViewModel"
+
     val packagesList = MutableLiveData<List<Pair<String, String>>>()
+    val packagesIcons = hashMapOf<String, Bitmap>()
 
     fun loadApps(context: Context) {
         viewModelScope.launch {
@@ -27,6 +31,12 @@ class MainViewModel @Inject constructor() : ViewModel() {
                     }.filter {
                         it != context.packageName && context.packageManager.getLaunchIntentForPackage(it) != null
                     }
+
+                apps.forEach {
+                    val drawable = context.packageManager.getApplicationIcon(it)
+                    val bitmap = AppListAdapter.drawableToBitmap(drawable)
+                    packagesIcons[it] = bitmap
+                }
 
                 packagesList.postValue(apps.map {
                     val ai = context.packageManager.getApplicationInfo(it, 0)
