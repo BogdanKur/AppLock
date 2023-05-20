@@ -76,7 +76,6 @@ class MainActivity : AppCompatActivity() {
     fun showNotification(message: String) {
         binding.notificationText.text = message
 
-        binding.notificationCard.translationY = 200f
         binding.notificationCard.alpha = 0f
         binding.notificationCard.isVisible = true
 
@@ -84,7 +83,6 @@ class MainActivity : AppCompatActivity() {
         notificationJob?.cancel()
 
         binding.notificationCard.animate()
-            .translationY(0f)
             .alpha(1f)
             .setDuration(300L)
             .withEndAction {
@@ -92,7 +90,6 @@ class MainActivity : AppCompatActivity() {
                 notificationJob = lifecycleScope.launch {
                     delay(1500L)
                     binding.notificationCard.animate()
-                        .translationY(200f)
                         .alpha(0f)
                         .setDuration(300L)
                         .withEndAction {

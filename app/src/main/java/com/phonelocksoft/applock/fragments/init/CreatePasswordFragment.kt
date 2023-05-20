@@ -3,6 +3,7 @@ package com.phonelocksoft.applock.fragments.init
 import android.content.Context
 import android.os.Bundle
 import android.os.Vibrator
+import android.os.VibratorManager
 import android.text.SpannableStringBuilder
 import android.util.Log
 import android.view.LayoutInflater
@@ -233,7 +234,7 @@ class CreatePasswordFragment : Fragment() {
         dotsText[index].text = char.toString()
 
         viewLifecycleOwner.lifecycleScope.launch {
-            delay(500L)
+            delay(250L)
             dotsCircle[index].isVisible = true
             dotsCircle[index].alpha = 0f
             dotsCircle[index].animate()

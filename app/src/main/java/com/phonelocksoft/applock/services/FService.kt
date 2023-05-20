@@ -14,6 +14,8 @@ import android.view.LayoutInflater
 import android.view.WindowManager
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.app.NotificationCompat
+import androidx.core.view.doOnPreDraw
+import androidx.core.view.isVisible
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import com.phonelocksoft.applock.MainActivity
@@ -125,21 +127,31 @@ class FService : LifecycleService() {
                     }
                 }
                 if (!contentAllowed) {
-                    startActivity()
+                    if (!started) {
+                        startActivity()
+                    }
+                } else {
+                    started = false
+                    binding!!.root.isVisible = false
                 }
-                delay(200L)
+                delay(100L)
             }
         }
     }
 
+    private var started = false
     private fun startActivity() {
         Log.d(TAG, "startActivity: ")
-        startActivity(Intent(this, MainActivity::class.java).apply {
-            flags =
-                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            putExtra(MainActivity.ACTION_LOCK, true)
-            putExtra(MainActivity.LOCKED_PACKAGE, config.pendingApps.first())
-        })
+        binding!!.root.isVisible = true
+        binding!!.root.doOnPreDraw {
+            startActivity(Intent(this, MainActivity::class.java).apply {
+                flags =
+                    Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                putExtra(MainActivity.ACTION_LOCK, true)
+                putExtra(MainActivity.LOCKED_PACKAGE, config.pendingApps.first())
+            })
+            started = true
+        }
     }
 
     private fun showView() {
@@ -148,18 +160,18 @@ class FService : LifecycleService() {
         val params: WindowManager.LayoutParams
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             params = WindowManager.LayoutParams(
-                WindowManager.LayoutParams.WRAP_CONTENT,
-                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.MATCH_PARENT,
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
                 PixelFormat.TRANSLUCENT
             )
         } else {
             params = WindowManager.LayoutParams(
-                WindowManager.LayoutParams.WRAP_CONTENT,
-                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.MATCH_PARENT,
                 WindowManager.LayoutParams.TYPE_SYSTEM_ALERT,
-                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
                 PixelFormat.TRANSLUCENT
             )
         }
@@ -173,6 +185,7 @@ class FService : LifecycleService() {
             )
         )
         wm.addView(binding!!.root, params)
+        binding!!.root.isVisible = false
     }
 
     override fun onDestroy() {

@@ -2,8 +2,10 @@ package com.phonelocksoft.applock.fragments
 
 import android.animation.ObjectAnimator
 import android.app.AppOpsManager
-import android.app.admin.DevicePolicyManager
-import android.content.*
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -13,16 +15,14 @@ import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Adapter
-import android.widget.Toast
 import androidx.core.content.ContextCompat
-import androidx.core.content.edit
 import androidx.core.view.GravityCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.RecyclerView
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.phonelocksoft.applock.MainActivity
@@ -32,16 +32,11 @@ import com.phonelocksoft.applock.adapters.AppListAdapter
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.AppsType
-import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
 import com.phonelocksoft.applock.services.ServiceManager
-import com.phonelocksoft.applock.utils.AutoStartHelper
 import com.phonelocksoft.applock.utils.openUrl
 import com.phonelocksoft.applock.utils.setupBottomNavigation
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 
@@ -91,7 +86,10 @@ class AppListFragment : Fragment() {
                 adapter!!.setOnPackageChanged {
                     localDatabase.setLockedApps(it)
                 }
+                binding.appsRecycler.setItemViewCacheSize(apps.size)
                 binding.appsRecycler.setHasFixedSize(true)
+                binding.appsRecycler.isDrawingCacheEnabled = true
+                binding.appsRecycler.drawingCacheQuality = RecyclerView.DRAWING_CACHE_QUALITY_HIGH
                 binding.appsRecycler.adapter = adapter!!
                 binding.noAppsLayout.isVisible = adapter!!.filteredPackages.isEmpty()
             }

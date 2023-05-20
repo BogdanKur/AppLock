@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -19,6 +20,7 @@ class AppListAdapter(
     private val selectedPackages: List<String>,
     private val icons: HashMap<String, Bitmap>
 ) : RecyclerView.Adapter<AppListAdapter.ViewHolder>() {
+    private val TAG = "AppListAdapter"
     class ViewHolder(val view: ItemAppBinding) : RecyclerView.ViewHolder(view.root)
 
     var appsType = AppsType.ALL
@@ -51,6 +53,7 @@ class AppListAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        Log.d(TAG, "onBindViewHolder: $position")
         try {
             val view = holder.view
             val app = filteredPackages[position]
