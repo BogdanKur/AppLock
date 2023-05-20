@@ -25,7 +25,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
-import com.phonelocksoft.applock.MainActivity
+import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.AppListAdapter

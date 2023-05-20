@@ -13,11 +13,12 @@ import androidx.core.hardware.fingerprint.FingerprintManagerCompat
 import androidx.core.os.CancellationSignal
 import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
+import androidx.fragment.app.FragmentActivity
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.itsxtt.patternlock.PatternLockView
-import com.phonelocksoft.applock.MainActivity
 import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.adapters.AppListAdapter
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
@@ -31,7 +32,8 @@ class LockView(
     private val binding: LayoutLockBinding,
     private val localDatabase: LocalDatabase,
     private val lifecycleScope: CoroutineScope,
-    private val activity: MainActivity,
+    private val activity: FragmentActivity,
+    private val packageName: String,
     private val onUnlock: () -> Unit,
     private val onPasswordReset: () -> Unit
 ) {
@@ -86,13 +88,11 @@ class LockView(
             initResetLayout()
         }
 
-        activity.intent!!.getStringExtra(MainActivity.LOCKED_PACKAGE).let {
-            val lockedPackage = it ?: context.packageName
-            val drawable =
-                context.packageManager.getApplicationIcon(lockedPackage)
-            val bitmap = AppListAdapter.drawableToBitmap(drawable)
-            binding.appLogo.setImageBitmap(bitmap)
-        }
+        val lockedPackage = packageName
+        val drawable =
+            context.packageManager.getApplicationIcon(lockedPackage)
+        val bitmap = AppListAdapter.drawableToBitmap(drawable)
+        binding.appLogo.setImageBitmap(bitmap)
 
 
         binding.scanFingerText.isVisible = localDatabase.isUseBiometric()
@@ -270,6 +270,7 @@ class LockView(
                 onUnlock()
                 return true
             }
+
             override fun onProgress(ids: java.util.ArrayList<Int>) {
                 super.onProgress(ids)
 

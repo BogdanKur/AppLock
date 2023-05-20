@@ -14,7 +14,7 @@ import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.phonelocksoft.applock.MainActivity
+import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.ControlQuestionAdapter

@@ -24,7 +24,7 @@ import androidx.navigation.fragment.navArgs
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.itsxtt.patternlock.PatternLockView
-import com.phonelocksoft.applock.MainActivity
+import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentCreatePasswordBinding

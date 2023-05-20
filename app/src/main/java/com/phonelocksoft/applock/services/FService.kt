@@ -14,19 +14,16 @@ import android.view.LayoutInflater
 import android.view.WindowManager
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.app.NotificationCompat
-import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.lifecycle.LifecycleService
-import androidx.lifecycle.lifecycleScope
-import com.phonelocksoft.applock.MainActivity
 import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.activities.LockActivity
+import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.LayoutPlaceholderBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.utils.ServiceConfig
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.*
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -49,6 +46,7 @@ class FService : LifecycleService() {
     private var job: Job? = null
     private var binding: LayoutPlaceholderBinding? = null
     private var contentAllowed: Boolean = true
+    private var started = false
 
     companion object {
         const val START_SERVICE = "START_SERVICE"
@@ -105,53 +103,40 @@ class FService : LifecycleService() {
         acquireCPUWakeLock()
 
         job?.cancel()
-        job = lifecycleScope.launch {
+        job = CoroutineScope(Dispatchers.IO).launch {
             while (true) {
                 val topPackages = topPackageNameObservable()
                 if (packageName in topPackages) {
                     contentAllowed = true
                 } else {
-                    synchronized(config.allowedApps) {
-                        val lockedApps = localDatabase.getLockedApps()
-                        val checkApps = topPackages.filter { it in lockedApps }
+                    val lockedApps = localDatabase.getLockedApps()
+                    val checkApps = topPackages.filter { it in lockedApps }
 
-                        config.allowedApps =
-                            config.allowedApps.filter { it in checkApps }
-                        config.pendingApps =
-                            config.pendingApps.filter { it in checkApps }
+                    config.allowedApps =
+                        config.allowedApps.filter { it in checkApps }
+                    config.pendingApps =
+                        config.pendingApps.filter { it in checkApps }
 
-                        val pending = config.pendingApps.toMutableSet()
-                        pending.addAll(checkApps)
-                        config.pendingApps = pending.toList()
-                        contentAllowed = config.allowedApps == checkApps || config.allowedAll
-                    }
+                    val pending = config.pendingApps.toMutableSet()
+                    pending.addAll(checkApps)
+                    config.pendingApps = pending.toList()
+                    contentAllowed = config.allowedApps == checkApps || config.allowedAll
                 }
                 if (!contentAllowed) {
-                    if (!started) {
-                        startActivity()
-                    }
-                } else {
-                    started = false
-                    binding!!.root.isVisible = false
+                    startActivity()
                 }
                 delay(100L)
             }
         }
     }
 
-    private var started = false
     private fun startActivity() {
         Log.d(TAG, "startActivity: ")
-        binding!!.root.isVisible = true
-        binding!!.root.doOnPreDraw {
-            startActivity(Intent(this, MainActivity::class.java).apply {
-                flags =
-                    Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
-                putExtra(MainActivity.ACTION_LOCK, true)
-                putExtra(MainActivity.LOCKED_PACKAGE, config.pendingApps.first())
-            })
-            started = true
-        }
+        startActivity(Intent(this, LockActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION
+            putExtra(MainActivity.LOCKED_PACKAGE, config.pendingApps.first())
+            putExtra(MainActivity.ACTION_LOCK, true)
+        })
     }
 
     private fun showView() {
@@ -233,7 +218,7 @@ class FService : LifecycleService() {
         } catch (e: java.lang.Exception) {
             e.printStackTrace()
         }
-        Log.d(TAG, "topPackageNameObservable: $${topPackageNames.joinToString(", ")}")
+        //Log.d(TAG, "topPackageNameObservable: $${topPackageNames.joinToString(", ")}")
         return topPackageNames
     }
 

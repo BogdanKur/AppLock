@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.phonelocksoft.applock.MainActivity
+import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentChooseLanguageBinding
 import dagger.hilt.android.AndroidEntryPoint

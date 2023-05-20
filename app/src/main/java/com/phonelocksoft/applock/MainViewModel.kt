@@ -20,6 +20,7 @@ class MainViewModel @Inject constructor() : ViewModel() {
 
     val packagesList = MutableLiveData<List<Pair<String, String>>>()
     val packagesIcons = hashMapOf<String, Bitmap>()
+    var lockedPackage = ""
 
     fun loadApps(context: Context) {
         viewModelScope.launch {

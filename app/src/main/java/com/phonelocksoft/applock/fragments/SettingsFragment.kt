@@ -21,7 +21,7 @@ import androidx.core.content.edit
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.phonelocksoft.applock.MainActivity
+import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentSettingsBinding
@@ -217,10 +217,8 @@ class SettingsFragment : Fragment() {
             PackageManager.MATCH_ALL
         ).map { it.activityInfo.packageName }
         if (pName.isNotEmpty()) {
-            synchronized(serviceConfig.allowedApps) {
-                serviceConfig.allowedApps = pName
-                serviceConfig.allowedAll = true
-            }
+            serviceConfig.allowedApps = pName
+            serviceConfig.allowedAll = true
         }
     }
 

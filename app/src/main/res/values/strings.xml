@@ -116,6 +116,6 @@
     <string name="app_lock_activated">AppLock активирован</string>
     <string name="control_question_settings_desc">Для восстановления доступа к приложению, в случае потери пароля выберите контрольный вопрос, на который вы точно сможете вспомнить ответ.</string>
     <string name="control_question_edit_desc">Для восстановления вопроса выберите контрольный вопрос, на который вы точно сможете вспомнить ответ.</string>
-<!-- TODO: Remove or change this placeholder text -->
+    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

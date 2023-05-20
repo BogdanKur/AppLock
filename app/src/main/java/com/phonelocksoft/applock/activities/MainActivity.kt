@@ -1,6 +1,5 @@
-package com.phonelocksoft.applock
+package com.phonelocksoft.applock.activities
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -11,8 +10,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
-import androidx.transition.AutoTransition
-import androidx.transition.TransitionManager
+import androidx.navigation.fragment.findNavController
+import com.phonelocksoft.applock.MainViewModel
+import com.phonelocksoft.applock.NavGraphDirections
+import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.ActivityMainBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.services.ServiceManager
@@ -47,6 +48,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        model.lockedPackage = packageName
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -61,8 +63,11 @@ class MainActivity : AppCompatActivity() {
                 finish()
             }
         }
-
-        if (localDatabase.getPasswordType() != null && localDatabase.getControlQuestion().first.isNotEmpty()) {
+        if (intent?.getBooleanExtra(ACTION_RESET, false) == true) {
+            showNotification(getString(R.string.correct_answer))
+            navController.popBackStack()
+            navController.navigate(NavGraphDirections.startCreatePasswordFragment())
+        } else if (localDatabase.getPasswordType() != null && localDatabase.getControlQuestion().first.isNotEmpty()) {
             navController.popBackStack()
             navController.navigate(R.id.lock_fragment)
         }
@@ -151,5 +156,6 @@ class MainActivity : AppCompatActivity() {
     companion object {
         const val ACTION_LOCK = "ACTION_LOCK"
         const val LOCKED_PACKAGE = "LOCKED_PACKAGE"
+        const val ACTION_RESET = "ACTION_RESET"
     }
 }

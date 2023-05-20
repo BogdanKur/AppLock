@@ -1,13 +1,16 @@
 package com.phonelocksoft.applock.fragments
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.phonelocksoft.applock.MainActivity
+import com.phonelocksoft.applock.MainViewModel
+import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentLockBinding
@@ -28,6 +31,10 @@ class LockFragment : Fragment() {
     @Inject
     lateinit var config: ServiceConfig
 
+    private val model: MainViewModel by activityViewModels()
+
+    private lateinit var lockView: LockView
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -36,13 +43,14 @@ class LockFragment : Fragment() {
         return binding.root
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        val lockView = LockView(
+    override fun onResume() {
+        super.onResume()
+        lockView = LockView(
             binding.lockLayout,
             localDatabase,
             viewLifecycleOwner.lifecycleScope,
-            requireActivity() as MainActivity,
+            requireActivity(),
+            model.lockedPackage,
             {
                 onUnlock()
             },
@@ -54,12 +62,10 @@ class LockFragment : Fragment() {
     }
 
     private fun onUnlock() {
-        synchronized(config.allowedApps) {
-            config.allowedApps = config.pendingApps
-        }
+        config.allowedApps = config.pendingApps
         config.pendingApps = emptyList()
         if (requireActivity().intent.getBooleanExtra(MainActivity.ACTION_LOCK, false)) {
-            requireActivity().finishAndRemoveTask()
+            requireActivity().moveTaskToBack(true)
             requireActivity().overridePendingTransition(0, 0)
         } else {
             findNavController().popBackStack()
@@ -69,8 +75,17 @@ class LockFragment : Fragment() {
 
     private fun onPasswordReset() {
         localDatabase.resetPassword()
-        (requireActivity() as MainActivity).showNotification(getString(R.string.correct_answer))
-        findNavController().popBackStack()
-        findNavController().navigate(NavGraphDirections.startCreatePasswordFragment())
+        if (requireActivity() is MainActivity) {
+            (requireActivity() as MainActivity).showNotification(getString(R.string.correct_answer))
+            findNavController().popBackStack()
+            findNavController().navigate(NavGraphDirections.startCreatePasswordFragment())
+        } else {
+            startActivity(Intent(requireContext(), MainActivity::class.java).apply {
+                putExtra(MainActivity.ACTION_RESET, true)
+                flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
+            })
+            requireActivity().overridePendingTransition(0, 0)
+            requireActivity().finish()
+        }
     }
 }
