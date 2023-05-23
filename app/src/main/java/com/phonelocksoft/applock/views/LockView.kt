@@ -1,8 +1,6 @@
 package com.phonelocksoft.applock.views
 
-import android.content.Context
 import android.os.Build
-import android.os.Vibrator
 import android.util.Log
 import android.view.animation.AnimationUtils
 import android.view.animation.DecelerateInterpolator
@@ -25,7 +23,6 @@ import com.phonelocksoft.applock.utils.vibrate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.util.concurrent.Executor
 
 class LockView(
     private val binding: LayoutLockBinding,
@@ -43,7 +40,6 @@ class LockView(
     private var failsCount = 0
 
     private var cancellationSignal: CancellationSignal? = null
-    private var isFingerprintActive = false
 
     private val dots: List<ImageView> = listOf(
         binding.circle1,
@@ -62,7 +58,7 @@ class LockView(
 
     private fun startBackgroundScan() {
         Log.d(TAG, "startBackgroundScan: ")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric() && isFingerprintActive) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric()) {
             cancellationSignal = CancellationSignal()
             FingerprintManagerCompat.from(context).authenticate(
                 null,
@@ -94,7 +90,6 @@ class LockView(
     }
 
     fun init() {
-        isFingerprintActive = true
         initPasswordLayout()
         startBackgroundScan()
 

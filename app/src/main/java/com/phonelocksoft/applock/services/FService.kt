@@ -135,6 +135,7 @@ class FService : LifecycleService() {
                     } else {
                         if (config.pendingApps.isEmpty()) {
                             binding!!.root.isVisible = false
+                            config.needLockActivity = false
                         }
                     }
                     started = binding!!.root.isVisible
@@ -145,11 +146,13 @@ class FService : LifecycleService() {
 
         config.onMainActivityStarted.observe(this) {
             binding!!.root.isVisible = false
+            config.needLockActivity = false
         }
     }
 
     private fun initLockView() {
         binding!!.root.isVisible = true
+        config.needLockActivity = true
         LockView(
             binding!!,
             localDatabase,
@@ -161,6 +164,7 @@ class FService : LifecycleService() {
                 config.pendingApps = emptyList()
                 sendBroadcast(Intent(LockActivity.ACTION_CLOSE))
                 binding!!.root.isVisible = false
+                config.needLockActivity = false
             },
             {
                 startActivity(Intent(this, MainActivity::class.java).apply {
@@ -168,6 +172,7 @@ class FService : LifecycleService() {
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION
                 })
                 sendBroadcast(Intent(LockActivity.ACTION_CLOSE))
+                config.needLockActivity = false
             }
         ).init()
     }

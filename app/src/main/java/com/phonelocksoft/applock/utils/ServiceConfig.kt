@@ -9,5 +9,6 @@ class ServiceConfig @Inject constructor() {
     var allowedApps: List<String> = emptyList()
     var pendingApps: List<String> = emptyList()
     var allowedAll = false
+    var needLockActivity = false
     val onMainActivityStarted = MutableLiveData<Unit>()
 }
