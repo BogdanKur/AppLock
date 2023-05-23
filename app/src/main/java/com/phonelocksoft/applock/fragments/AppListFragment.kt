@@ -118,7 +118,7 @@ class AppListFragment : Fragment() {
             updateList()
         }
 
-        adapter = AppTypeAdapter(emptyList(), model.packagesIcons, localDatabase)
+        adapter = AppTypeAdapter(emptyList(), model.packagesIcons, localDatabase, true)
         binding.appsPager.adapter = adapter
         TabLayoutMediator(binding.tabView, binding.appsPager) { tab, position ->
             tab.text = when (position) {
@@ -322,8 +322,6 @@ class AppListFragment : Fragment() {
     private fun checkPermissions() {
         permissionPrefs =
             requireContext().getSharedPreferences("permissionPrefs", Context.MODE_PRIVATE)
-        val activeSwitch = R.drawable.ic_switch_active
-        val inactiveSwitch = R.drawable.ic_switch_inactive
 
         binding.alertWindowSwitch.isChecked = isPermission3Enabled(requireContext())
         if (!isPermission3Enabled(requireContext())) {

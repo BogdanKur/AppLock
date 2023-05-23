@@ -15,7 +15,8 @@ import kotlinx.coroutines.launch
 class AppTypeAdapter(
     private val allPackages: List<Pair<String, String>>,
     private val icons: HashMap<String, Bitmap>,
-    private val localDatabase: LocalDatabase
+    private val localDatabase: LocalDatabase,
+    private val fake: Boolean = false
 ) : RecyclerView.Adapter<AppTypeAdapter.ViewHolder>() {
     class ViewHolder(val binding: ItemAppsPagerBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -29,6 +30,10 @@ class AppTypeAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        if (fake) {
+            holder.binding.root.isVisible = false
+            return
+        }
         val binding = holder.binding
         when (position) {
             0 -> {
