@@ -337,6 +337,7 @@ class LockView(
 
         binding.pinCodeLayout.isVisible = true
         binding.graphicKeyLayout.isVisible = false
+        binding.dotsLayout.isVisible = true
 
         binding.passwordErrorCard.isVisible = false
         updateDots()
