@@ -133,6 +133,7 @@
             app:layout_constraintBottom_toBottomOf="parent" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:visibility="gone"
             android:id="@+id/pin_code_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -423,7 +424,6 @@
             android:id="@+id/graphic_key_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="gone"
             app:layout_constraintBottom_toTopOf="@id/forgot_password_text">
 
             <androidx.constraintlayout.widget.ConstraintLayout

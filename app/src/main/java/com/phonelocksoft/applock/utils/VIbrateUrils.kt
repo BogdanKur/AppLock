@@ -8,22 +8,21 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import android.util.Log
 
-fun Context.vibrate(long: Long){
+fun Context.vibrate(long: Long) {
     Log.d("VibrateUtils", "vibrate: $long")
 
-//    val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-//        val vibratorManager =
-//            getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
-//        vibratorManager.defaultVibrator
-//    } else {
-//        @Suppress("DEPRECATION")
-//        getSystemService(VIBRATOR_SERVICE) as Vibrator
-//    }
-    val vibrator = getSystemService(VIBRATOR_SERVICE) as Vibrator
-
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        vibrator.vibrate(VibrationEffect.createOneShot(long, VibrationEffect.DEFAULT_AMPLITUDE))
-    } else {
-        vibrator.vibrate(long)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val vibratorManager =
+            getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
+        vibratorManager.defaultVibrator.vibrateOnce(long)
     }
+    val vibrator = getSystemService(VIBRATOR_SERVICE) as Vibrator
+    vibrator.vibrateOnce(long)
+}
+
+fun Vibrator.vibrateOnce(long: Long) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        vibrate(VibrationEffect.createOneShot(long, VibrationEffect.DEFAULT_AMPLITUDE))
+    }
+    vibrate(long)
 }

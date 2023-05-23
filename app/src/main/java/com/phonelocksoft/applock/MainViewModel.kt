@@ -32,12 +32,14 @@ class MainViewModel @Inject constructor() : ViewModel() {
                     }.filter {
                         it != context.packageName && context.packageManager.getLaunchIntentForPackage(it) != null
                     }
+                Log.d(TAG, "loadApps: packages")
 
                 apps.forEach {
                     val drawable = context.packageManager.getApplicationIcon(it)
                     val bitmap = AppListAdapter.drawableToBitmap(drawable)
                     packagesIcons[it] = bitmap
                 }
+                Log.d(TAG, "loadApps: icons")
 
                 packagesList.postValue(apps.map {
                     val ai = context.packageManager.getApplicationInfo(it, 0)
@@ -45,6 +47,7 @@ class MainViewModel @Inject constructor() : ViewModel() {
                 }.filter {
                     !it.second.startsWith("com.") && !it.second.startsWith("android.")
                 })
+                Log.d(TAG, "loadApps: names")
             }
             Log.d(TAG, "loadApps: STOP")
         }

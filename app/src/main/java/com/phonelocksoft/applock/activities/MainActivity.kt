@@ -8,10 +8,12 @@ import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
-import androidx.navigation.fragment.findNavController
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
@@ -19,6 +21,7 @@ import com.phonelocksoft.applock.databinding.ActivityMainBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.utils.ServiceConfig
+import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -50,6 +53,12 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         model.lockedPackage = packageName
+
+        WindowCompat.setDecorFitsSystemWindows(
+            window,
+            false
+        )
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -74,6 +83,13 @@ class MainActivity : AppCompatActivity() {
 
         model.loadApps(this)
         handleIntent(intent)
+
+        binding.notificationCardContainer.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            )
+            insets
+        }
     }
 
     @SuppressLint("MissingSuperCall")
@@ -153,7 +169,7 @@ class MainActivity : AppCompatActivity() {
                     Toast.LENGTH_LONG
                 )
                 lastToast?.show()
-                delay(3000L)
+                delay(3500L)
             }
         }
 

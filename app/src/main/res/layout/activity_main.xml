@@ -23,49 +23,58 @@
         app:layout_constraintGuide_percent=".8"
         android:layout_height="wrap_content"/>
 
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/notification_card"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/notification_card_container"
         android:layout_width="match_parent"
-        android:layout_height="51dp"
-        android:visibility="gone"
-        android:layout_marginHorizontal="20dp"
-        app:cardBackgroundColor="@color/notification_color"
-        app:cardCornerRadius="50dp"
-        app:cardElevation="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="@id/notification_line">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/notification_card"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="51dp"
+            android:visibility="gone"
+            android:layout_marginHorizontal="20dp"
+            app:cardBackgroundColor="@color/notification_color"
+            app:cardCornerRadius="50dp"
+            app:cardElevation="0dp"
+            app:layout_constraintBottom_toBottomOf="parent">
 
-            <ImageView
-                android:id="@+id/ic_success"
-                android:layout_width="15dp"
-                android:layout_height="15dp"
-                android:layout_marginStart="40dp"
-                android:src="@drawable/ic_success"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
-            <TextView
-                android:id="@+id/notification_text"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_marginEnd="20dp"
-                android:text="@string/confirm_graphic_key_notification"
-                android:textAlignment="center"
-                android:textColor="?android:attr/textColorPrimary"
-                android:textSize="13sp"
-                android:fontFamily="@font/medium"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/ic_success"
-                app:layout_constraintTop_toTopOf="parent" />
+                <ImageView
+                    android:id="@+id/ic_success"
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_marginStart="40dp"
+                    android:src="@drawable/ic_success"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:id="@+id/notification_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="20dp"
+                    android:text="@string/confirm_graphic_key_notification"
+                    android:textAlignment="center"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/medium"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/ic_success"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-    </com.google.android.material.card.MaterialCardView>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

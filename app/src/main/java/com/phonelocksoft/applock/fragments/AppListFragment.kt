@@ -18,27 +18,27 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.GravityCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.RecyclerView
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
+import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
+import com.google.android.material.tabs.TabLayoutMediator
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.activities.PermissionHintActivity
-import com.phonelocksoft.applock.adapters.AppListAdapter
+import com.phonelocksoft.applock.adapters.AppTypeAdapter
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.AppsType
 import com.phonelocksoft.applock.services.ServiceManager
-import com.phonelocksoft.applock.utils.AutoStartHelper
-import com.phonelocksoft.applock.utils.ServiceConfig
-import com.phonelocksoft.applock.utils.openUrl
-import com.phonelocksoft.applock.utils.setupBottomNavigation
+import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -50,7 +50,7 @@ class AppListFragment : Fragment() {
     private lateinit var permissionPrefs: SharedPreferences
 
     private var appsType = AppsType.ALL
-    private var adapter: AppListAdapter? = null
+    private var adapter: AppTypeAdapter? = null
 
     @Inject
     lateinit var localDatabase: LocalDatabase
@@ -73,8 +73,43 @@ class AppListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        requireActivity().window.statusBarColor =
-            ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+        requireActivity().window.statusBarColor = Color.TRANSPARENT
+
+        binding.drawerContent.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
+            )
+            insets
+        }
+
+        binding.navigationView.arrowContainer.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
+            )
+            insets
+        }
+
+        binding.bottomNavigation.contentLayout.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            )
+            insets
+        }
+
+        binding.recommendAppsLockedLayout.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
+                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            )
+            insets
+        }
+        binding.permissionsLayout.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
+                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            )
+            insets
+        }
 
         setupTabs()
         setupBottomNavigation(binding.bottomNavigation)
@@ -83,22 +118,40 @@ class AppListFragment : Fragment() {
             updateList()
         }
 
+        adapter = AppTypeAdapter(emptyList(), model.packagesIcons, localDatabase)
+        binding.appsPager.adapter = adapter
+        TabLayoutMediator(binding.tabView, binding.appsPager) { tab, position ->
+            tab.text = when (position) {
+                0 -> getString(R.string.apps_all)
+                1 -> getString(R.string.apps_locked)
+                else -> getString(R.string.apps_unlocked)
+            }
+        }.attach()
+
         model.packagesList.observe(viewLifecycleOwner) { apps ->
             viewLifecycleOwner.lifecycleScope.launch {
-                val selectedApps = localDatabase.getLockedApps()
-                adapter = AppListAdapter(apps, selectedApps, model.packagesIcons)
-                adapter!!.appsType = appsType
-                adapter!!.loadPackages()
-
-                adapter!!.setOnPackageChanged {
-                    localDatabase.setLockedApps(it)
-                }
-                binding.appsRecycler.setItemViewCacheSize(apps.size)
-                binding.appsRecycler.setHasFixedSize(true)
-                binding.appsRecycler.isDrawingCacheEnabled = true
-                binding.appsRecycler.drawingCacheQuality = RecyclerView.DRAWING_CACHE_QUALITY_HIGH
-                binding.appsRecycler.adapter = adapter!!
-                binding.noAppsLayout.isVisible = adapter!!.filteredPackages.isEmpty()
+                adapter = AppTypeAdapter(apps, model.packagesIcons, localDatabase)
+                binding.appsPager.adapter = adapter
+                binding.appsPager.registerOnPageChangeCallback(object : OnPageChangeCallback() {
+                    override fun onPageSelected(position: Int) {
+                        super.onPageSelected(position)
+                        if (adapter!!.appsChanged) {
+                            if (position == 0) {
+                                adapter!!.notifyItemChanged(1)
+                                adapter!!.notifyItemChanged(2)
+                            }
+                            if (position == 1) {
+                                adapter!!.notifyItemChanged(0)
+                                adapter!!.notifyItemChanged(2)
+                            }
+                            if (position == 2) {
+                                adapter!!.notifyItemChanged(0)
+                                adapter!!.notifyItemChanged(1)
+                            }
+                            adapter!!.appsChanged = false
+                        }
+                    }
+                })
             }
         }
 
@@ -181,17 +234,14 @@ class AppListFragment : Fragment() {
             serviceManager.stopService()
         }
         binding.appInactiveCard.isVisible = !localDatabase.isAppActivated()
-        binding.appSwitch.setImageResource(if (localDatabase.isAppActivated()) R.drawable.ic_switch_active else R.drawable.ic_switch_inactive)
+        binding.appSwitch.isChecked = localDatabase.isAppActivated()
         binding.mainContent.isVisible = localDatabase.isAppActivated()
     }
 
     private fun updateList() {
         viewLifecycleOwner.lifecycleScope.launch {
-            adapter?.appsType = appsType
             adapter?.textFilter = binding.searchEdittext.text.toString()
-            adapter?.loadPackages()
             adapter?.notifyDataSetChanged()
-            binding.noAppsLayout.isVisible = adapter == null || adapter!!.filteredPackages.isEmpty()
         }
     }
 
@@ -275,7 +325,7 @@ class AppListFragment : Fragment() {
         val activeSwitch = R.drawable.ic_switch_active
         val inactiveSwitch = R.drawable.ic_switch_inactive
 
-        binding.alertWindowSwitch.setImageResource(if (isPermission3Enabled(requireContext())) activeSwitch else inactiveSwitch)
+        binding.alertWindowSwitch.isChecked = isPermission3Enabled(requireContext())
         if (!isPermission3Enabled(requireContext())) {
             binding.alertWindowPermissionLayout.setOnClickListener {
                 (requireActivity() as MainActivity).showToastHint(getString(R.string.scroll_and_enable))
@@ -293,7 +343,7 @@ class AppListFragment : Fragment() {
             binding.alertWindowPermissionLayout.setOnClickListener(null)
         }
 
-        binding.usageStatsSwitch.setImageResource(if (isPermission1Enabled(requireContext())) activeSwitch else inactiveSwitch)
+        binding.usageStatsSwitch.isChecked = isPermission1Enabled(requireContext())
         if (!isPermission1Enabled(requireContext())) {
             binding.usageStatsPermissionLayout.setOnClickListener {
                 (requireActivity() as MainActivity).showToastHint(getString(R.string.give_data_access_permission))
@@ -311,7 +361,7 @@ class AppListFragment : Fragment() {
             binding.usageStatsPermissionLayout.setOnClickListener(null)
         }
 
-        binding.autostartSwitch.setImageResource(if (isPermission5Enabled()) activeSwitch else inactiveSwitch)
+        binding.autostartSwitch.isChecked = isPermission5Enabled()
         if (!isPermission5Enabled()) {
             binding.autostartPermissionLayout.setOnClickListener {
                 permissionPrefs.edit { putBoolean("autoStartSet", true) }
@@ -329,7 +379,7 @@ class AppListFragment : Fragment() {
             binding.autostartPermissionLayout.setOnClickListener(null)
         }
 
-        binding.optimizationSwitch.setImageResource(if (isPermission4Enabled()) activeSwitch else inactiveSwitch)
+        binding.optimizationSwitch.isChecked = isPermission4Enabled()
         if (!isPermission4Enabled()) {
             binding.optimizationPermissionLayout.setOnClickListener {
                 permissionPrefs.edit { putBoolean("optimizationSet", true) }

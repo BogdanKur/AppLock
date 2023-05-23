@@ -18,18 +18,21 @@ import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
 import androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.FragmentSettingsBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
 import com.phonelocksoft.applock.utils.AutoStartHelper
 import com.phonelocksoft.applock.utils.ServiceConfig
+import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.setupBottomNavigation
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -60,6 +63,14 @@ class SettingsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         requireActivity().window.statusBarColor =
             ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+        binding.root.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
+                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            )
+            insets
+        }
+
         permissionPrefs =
             requireContext().getSharedPreferences("permissionPrefs", Context.MODE_PRIVATE)
 
@@ -77,10 +88,10 @@ class SettingsFragment : Fragment() {
                     BiometricManager.BIOMETRIC_SUCCESS
 
         binding.fingerprintCard.isVisible = hasBiometric
-        binding.biometricSwitch.setImageResource(if (localDatabase.isUseBiometric()) R.drawable.ic_switch_active else R.drawable.ic_switch_inactive)
+        binding.biometricSwitch.isChecked = localDatabase.isUseBiometric()
         binding.biometricSwitch.setOnClickListener {
             localDatabase.setUseBiometric(!localDatabase.isUseBiometric())
-            binding.biometricSwitch.setImageResource(if (localDatabase.isUseBiometric()) R.drawable.ic_switch_active else R.drawable.ic_switch_inactive)
+            binding.biometricSwitch.isChecked = localDatabase.isUseBiometric()
         }
     }
 
@@ -150,10 +161,7 @@ class SettingsFragment : Fragment() {
     }
 
     private fun checkPermissions() {
-        val activeSwitch = R.drawable.ic_switch_active
-        val inactiveSwitch = R.drawable.ic_switch_inactive
-
-        binding.adminSwitch.setImageResource(if (isPermission2Enabled()) activeSwitch else inactiveSwitch)
+        binding.adminSwitch.isChecked = isPermission2Enabled()
         binding.adminPermissionLayout.setOnClickListener {
             val mDeviceAdminSample =
                 ComponentName(requireContext(), MyDeviceAdminReceiver::class.java)
@@ -175,11 +183,11 @@ class SettingsFragment : Fragment() {
                 val mDPM =
                     requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
                 mDPM.removeActiveAdmin(mDeviceAdminSample)
-                binding.adminSwitch.setImageResource(inactiveSwitch)
+                binding.adminSwitch.isChecked = false
             }
         }
 
-        binding.autostartSwitch.setImageResource(if (isPermission5Enabled()) activeSwitch else inactiveSwitch)
+        binding.autostartSwitch.isChecked = isPermission5Enabled()
         binding.autostartPermissionLayout.setOnClickListener {
             if (!isPermission5Enabled()) {
                 permissionPrefs.edit { putBoolean("autoStartSet", true) }
@@ -195,7 +203,7 @@ class SettingsFragment : Fragment() {
             checkPermissions()
         }
 
-        binding.optimizationSwitch.setImageResource(if (isPermission4Enabled()) activeSwitch else inactiveSwitch)
+        binding.optimizationSwitch.isChecked = isPermission4Enabled()
         binding.optimizationPermissionLayout.setOnClickListener {
             if (!isPermission4Enabled()) {
                 permissionPrefs.edit { putBoolean("optimizationSet", true) }

@@ -45,16 +45,16 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <ImageView
+                <androidx.appcompat.widget.SwitchCompat
                     android:id="@+id/app_switch"
-                    android:layout_width="52dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="20dp"
-                    android:adjustViewBounds="true"
-                    android:src="@drawable/ic_switch_active"
+                    android:thumb="@drawable/thumb_selector"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:track="@drawable/track_selector" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -161,11 +161,32 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <HorizontalScrollView
+                <com.google.android.material.tabs.TabLayout
                     android:id="@+id/tab_view"
                     android:layout_width="match_parent"
                     android:layout_height="37dp"
+                    android:background="@color/app_screen_bg"
+                    android:clipToPadding="false"
+                    android:paddingEnd="40dp"
                     android:scrollbars="none"
+                    app:layout_constraintTop_toBottomOf="@id/search_layout"
+                    app:tabContentStart="60dp"
+                    app:tabGravity="fill"
+                    app:tabMode="scrollable"
+                    app:tabPaddingEnd="20dp"
+                    app:tabPaddingStart="20dp"
+                    app:tabRippleColor="@null"
+                    app:tabSelectedTextAppearance="@style/MineCustomTabText"
+                    app:tabSelectedTextColor="@color/primary"
+                    app:tabTextAppearance="@style/MineCustomTabText"
+                    app:tabTextColor="@color/inactive_tab_text" />
+
+                <HorizontalScrollView
+                    android:id="@+id/tab_view2"
+                    android:layout_width="match_parent"
+                    android:layout_height="37dp"
+                    android:scrollbars="none"
+                    android:visibility="gone"
                     app:layout_constraintTop_toBottomOf="@id/search_layout">
 
                     <LinearLayout
@@ -277,51 +298,13 @@
 
                 </HorizontalScrollView>
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/apps_recycler"
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/apps_pager"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_marginTop="20dp"
-                    android:clipToPadding="false"
-                    android:orientation="vertical"
-                    android:paddingBottom="20dp"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tab_view"
-                    tools:listitem="@layout/item_app" />
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/no_apps_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:visibility="gone"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tab_view">
-
-                    <ImageView
-                        android:id="@+id/no_app_image"
-                        android:layout_width="45dp"
-                        android:layout_height="45dp"
-                        android:layout_marginBottom="12dp"
-                        android:adjustViewBounds="true"
-                        android:src="@drawable/no_apps_image"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="@string/no_apps_found"
-                        android:textColor="@color/no_apps_text_color"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/no_app_image" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
+                    app:layout_constraintTop_toBottomOf="@id/tab_view" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -343,7 +326,9 @@
                 android:id="@+id/navigation_view"
                 layout="@layout/layout_navigation_drawer"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent"
+                tools:layout_editor_absoluteX="-45dp"
+                tools:layout_editor_absoluteY="174dp" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -354,6 +339,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#8C282828"
+        android:visibility="gone"
         android:clickable="true"
         android:focusable="true"
         android:focusableInTouchMode="true">
@@ -412,17 +398,18 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintVertical_bias="0" />
 
-                <ImageView
+                <androidx.appcompat.widget.SwitchCompat
                     android:id="@+id/usage_stats_switch"
-                    android:layout_width="51dp"
-                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
                     android:layout_marginEnd="30dp"
                     android:layout_marginBottom="9dp"
-                    android:adjustViewBounds="true"
-                    android:src="@drawable/ic_switch_active"
+                    android:clickable="false"
+                    android:thumb="@drawable/thumb_selector"
                     app:layout_constraintBottom_toTopOf="@id/usage_stats_desc"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:track="@drawable/track_selector" />
 
                 <TextView
                     android:id="@+id/usage_stats_desc"
@@ -458,17 +445,18 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintVertical_bias="0" />
 
-                <ImageView
+                <androidx.appcompat.widget.SwitchCompat
                     android:id="@+id/alert_window_switch"
-                    android:layout_width="51dp"
-                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
                     android:layout_marginEnd="30dp"
                     android:layout_marginBottom="9dp"
-                    android:adjustViewBounds="true"
-                    android:src="@drawable/ic_switch_active"
+                    android:clickable="false"
+                    android:thumb="@drawable/thumb_selector"
                     app:layout_constraintBottom_toTopOf="@id/alert_window_desc"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:track="@drawable/track_selector" />
 
                 <TextView
                     android:id="@+id/alert_window_desc"
@@ -504,17 +492,18 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintVertical_bias="0" />
 
-                <ImageView
+                <androidx.appcompat.widget.SwitchCompat
                     android:id="@+id/optimization_switch"
-                    android:layout_width="51dp"
-                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
                     android:layout_marginEnd="30dp"
                     android:layout_marginBottom="9dp"
-                    android:adjustViewBounds="true"
-                    android:src="@drawable/ic_switch_active"
+                    android:clickable="false"
+                    android:thumb="@drawable/thumb_selector"
                     app:layout_constraintBottom_toTopOf="@id/optimization_desc"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:track="@drawable/track_selector" />
 
                 <TextView
                     android:id="@+id/optimization_desc"
@@ -550,17 +539,18 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintVertical_bias="0" />
 
-                <ImageView
+                <androidx.appcompat.widget.SwitchCompat
                     android:id="@+id/autostart_switch"
-                    android:layout_width="51dp"
-                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
                     android:layout_marginEnd="30dp"
                     android:layout_marginBottom="9dp"
-                    android:adjustViewBounds="true"
-                    android:src="@drawable/ic_switch_active"
+                    android:clickable="false"
+                    android:thumb="@drawable/thumb_selector"
                     app:layout_constraintBottom_toTopOf="@id/autostart_desc"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:track="@drawable/track_selector" />
 
                 <TextView
                     android:id="@+id/autostart_desc"
