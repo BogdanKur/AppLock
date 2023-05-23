@@ -356,8 +356,7 @@
         android:background="#8C282828"
         android:clickable="true"
         android:focusable="true"
-        android:focusableInTouchMode="true"
-        android:visibility="gone">
+        android:focusableInTouchMode="true">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/permission_card"
@@ -442,7 +441,7 @@
                 android:id="@+id/alert_window_permission_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintBottom_toBottomOf="parent">
+                app:layout_constraintBottom_toTopOf="@id/optimization_permission_layout">
 
                 <TextView
                     android:layout_width="0dp"
@@ -478,6 +477,98 @@
                     android:layout_marginHorizontal="20dp"
                     android:layout_marginBottom="20dp"
                     android:text="@string/alert_window_permission_desc"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/optimization_permission_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toTopOf="@id/autostart_permission_layout">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:fontFamily="@font/semi_bold"
+                    android:text="@string/optimization_permission"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    app:layout_constraintBottom_toTopOf="@id/optimization_desc"
+                    app:layout_constraintEnd_toStartOf="@id/optimization_switch"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0" />
+
+                <ImageView
+                    android:id="@+id/optimization_switch"
+                    android:layout_width="51dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="30dp"
+                    android:layout_marginBottom="9dp"
+                    android:adjustViewBounds="true"
+                    android:src="@drawable/ic_switch_active"
+                    app:layout_constraintBottom_toTopOf="@id/optimization_desc"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/optimization_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginBottom="20dp"
+                    android:text="@string/optimization_permission_desc"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/autostart_permission_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:fontFamily="@font/semi_bold"
+                    android:text="@string/autostart_permission"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    app:layout_constraintBottom_toTopOf="@id/autostart_desc"
+                    app:layout_constraintEnd_toStartOf="@id/autostart_switch"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0" />
+
+                <ImageView
+                    android:id="@+id/autostart_switch"
+                    android:layout_width="51dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="30dp"
+                    android:layout_marginBottom="9dp"
+                    android:adjustViewBounds="true"
+                    android:src="@drawable/ic_switch_active"
+                    app:layout_constraintBottom_toTopOf="@id/autostart_desc"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/autostart_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginBottom="20dp"
+                    android:text="@string/autostart_permission_desc"
                     android:textColor="@color/text_secondary"
                     android:textSize="14sp"
                     app:layout_constraintBottom_toBottomOf="parent" />

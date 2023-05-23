@@ -17,7 +17,7 @@
         app:enterAnim="@anim/fade_in_custom"
         app:exitAnim="@anim/fade_out_custom"
         app:popEnterAnim="@anim/fade_in_custom"
-        app:popExitAnim="@anim/fade_out_custom"/>
+        app:popExitAnim="@anim/fade_out_custom" />
 
     <fragment
         android:id="@+id/policy_fragment"
@@ -31,7 +31,17 @@
         app:enterAnim="@anim/fade_in_custom"
         app:exitAnim="@anim/fade_out_custom"
         app:popEnterAnim="@anim/fade_in_custom"
-        app:popExitAnim="@anim/fade_out_custom"/>
+        app:popExitAnim="@anim/fade_out_custom" />
+
+    <action
+        android:id="@+id/start_create_password_fragment_clear"
+        app:destination="@id/create_password_fragment"
+        app:enterAnim="@anim/fade_in_custom"
+        app:exitAnim="@anim/fade_out_custom"
+        app:popEnterAnim="@anim/fade_in_custom"
+        app:popExitAnim="@anim/fade_out_custom"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
 
     <fragment
         android:id="@+id/create_password_fragment"
@@ -56,7 +66,7 @@
         app:enterAnim="@anim/fade_in_custom"
         app:exitAnim="@anim/fade_out_custom"
         app:popEnterAnim="@anim/fade_in_custom"
-        app:popExitAnim="@anim/fade_out_custom"/>
+        app:popExitAnim="@anim/fade_out_custom" />
 
     <fragment
         android:id="@+id/app_list_fragment"
@@ -67,6 +77,10 @@
     <action
         android:id="@+id/start_lock_fragment_clear"
         app:destination="@id/lock_fragment"
+        app:enterAnim="@anim/fade_in_custom"
+        app:exitAnim="@anim/fade_out_custom"
+        app:popEnterAnim="@anim/fade_in_custom"
+        app:popExitAnim="@anim/fade_out_custom"
         app:popUpTo="@id/nav_graph"
         app:popUpToInclusive="true" />
 
@@ -79,22 +93,22 @@
     <action
         android:id="@+id/start_app_list_fragment_clear"
         app:destination="@id/app_list_fragment"
-        app:popUpTo="@id/nav_graph"
-        app:popUpToInclusive="true"
         app:enterAnim="@anim/fade_in_custom"
         app:exitAnim="@anim/fade_out_custom"
         app:popEnterAnim="@anim/fade_in_custom"
-        app:popExitAnim="@anim/fade_out_custom"/>
+        app:popExitAnim="@anim/fade_out_custom"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
 
     <action
         android:id="@+id/start_settings_fragment_clear"
         app:destination="@id/settings_fragment"
-        app:popUpTo="@id/nav_graph"
-        app:popUpToInclusive="true"
         app:enterAnim="@anim/fade_in_custom"
         app:exitAnim="@anim/fade_out_custom"
         app:popEnterAnim="@anim/fade_in_custom"
-        app:popExitAnim="@anim/fade_out_custom"/>
+        app:popExitAnim="@anim/fade_out_custom"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
 
     <fragment
         android:id="@+id/settings_fragment"
@@ -114,7 +128,7 @@
         app:enterAnim="@anim/fade_in_custom"
         app:exitAnim="@anim/fade_out_custom"
         app:popEnterAnim="@anim/fade_in_custom"
-        app:popExitAnim="@anim/fade_out_custom"/>
+        app:popExitAnim="@anim/fade_out_custom" />
 
     <fragment
         android:id="@+id/change_control_question_fragment"
@@ -128,6 +142,6 @@
         app:enterAnim="@anim/fade_in_custom"
         app:exitAnim="@anim/fade_out_custom"
         app:popEnterAnim="@anim/fade_in_custom"
-        app:popExitAnim="@anim/fade_out_custom"/>
+        app:popExitAnim="@anim/fade_out_custom" />
 
 </navigation>

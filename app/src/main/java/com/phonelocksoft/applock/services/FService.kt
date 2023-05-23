@@ -16,12 +16,14 @@ import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.app.NotificationCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.LifecycleService
+import androidx.lifecycle.lifecycleScope
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.LockActivity
 import com.phonelocksoft.applock.activities.MainActivity
-import com.phonelocksoft.applock.databinding.LayoutPlaceholderBinding
+import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.utils.ServiceConfig
+import com.phonelocksoft.applock.views.LockView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.*
 import java.util.concurrent.TimeUnit
@@ -44,7 +46,7 @@ class FService : LifecycleService() {
     private val notificationBuilder = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
 
     private var job: Job? = null
-    private var binding: LayoutPlaceholderBinding? = null
+    private var binding: LayoutLockBinding? = null
     private var contentAllowed: Boolean = true
     private var started = false
 
@@ -125,9 +127,49 @@ class FService : LifecycleService() {
                 if (!contentAllowed) {
                     startActivity()
                 }
+                withContext(Dispatchers.Main) {
+                    if (!contentAllowed) {
+                        if (!started) {
+                            initLockView()
+                        }
+                    } else {
+                        if (config.pendingApps.isEmpty()) {
+                            binding!!.root.isVisible = false
+                        }
+                    }
+                    started = binding!!.root.isVisible
+                }
                 delay(100L)
             }
         }
+
+        config.onMainActivityStarted.observe(this) {
+            binding!!.root.isVisible = false
+        }
+    }
+
+    private fun initLockView() {
+        binding!!.root.isVisible = true
+        LockView(
+            binding!!,
+            localDatabase,
+            lifecycleScope,
+            config.pendingApps.first(),
+            null,
+            {
+                config.allowedApps = config.pendingApps
+                config.pendingApps = emptyList()
+                sendBroadcast(Intent(LockActivity.ACTION_CLOSE))
+                binding!!.root.isVisible = false
+            },
+            {
+                startActivity(Intent(this, MainActivity::class.java).apply {
+                    putExtra(MainActivity.ACTION_RESET, true)
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION
+                })
+                sendBroadcast(Intent(LockActivity.ACTION_CLOSE))
+            }
+        ).init()
     }
 
     private fun startActivity() {
@@ -142,13 +184,19 @@ class FService : LifecycleService() {
     private fun showView() {
         closeView()
         Log.d(TAG, "showView: ")
+        val flags = WindowManager.LayoutParams.FLAG_FULLSCREEN or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+                WindowManager.LayoutParams.FLAG_LAYOUT_INSET_DECOR or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+
         val params: WindowManager.LayoutParams
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             params = WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT,
                 WindowManager.LayoutParams.MATCH_PARENT,
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                flags,
                 PixelFormat.TRANSLUCENT
             )
         } else {
@@ -156,12 +204,12 @@ class FService : LifecycleService() {
                 WindowManager.LayoutParams.MATCH_PARENT,
                 WindowManager.LayoutParams.MATCH_PARENT,
                 WindowManager.LayoutParams.TYPE_SYSTEM_ALERT,
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                flags,
                 PixelFormat.TRANSLUCENT
             )
         }
 
-        binding = LayoutPlaceholderBinding.inflate(
+        binding = LayoutLockBinding.inflate(
             LayoutInflater.from(
                 ContextThemeWrapper(
                     this,

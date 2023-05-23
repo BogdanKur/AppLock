@@ -1,5 +1,6 @@
 package com.phonelocksoft.applock.activities
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -63,11 +64,8 @@ class MainActivity : AppCompatActivity() {
                 finish()
             }
         }
-        if (intent?.getBooleanExtra(ACTION_RESET, false) == true) {
-            showNotification(getString(R.string.correct_answer))
-            navController.popBackStack()
-            navController.navigate(NavGraphDirections.startCreatePasswordFragment())
-        } else if (localDatabase.getPasswordType() != null && localDatabase.getControlQuestion().first.isNotEmpty()) {
+
+        if (localDatabase.getPasswordType() != null && localDatabase.getControlQuestion().first.isNotEmpty()) {
             navController.popBackStack()
             navController.navigate(R.id.lock_fragment)
         }
@@ -75,6 +73,25 @@ class MainActivity : AppCompatActivity() {
         serviceManager.startServiceIfNeeded()
 
         model.loadApps(this)
+        handleIntent(intent)
+    }
+
+    @SuppressLint("MissingSuperCall")
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        intent?.let {
+            handleIntent(it)
+        }
+    }
+
+    private fun handleIntent(intent: Intent) {
+        this.intent = intent
+        val navController = findNavController(R.id.nav_host_fragment)
+        if (intent.getBooleanExtra(ACTION_RESET, false)) {
+            showNotification(getString(R.string.correct_answer))
+            navController.popBackStack()
+            navController.navigate(NavGraphDirections.startCreatePasswordFragment())
+        }
     }
 
     private var notificationJob: Job? = null
@@ -89,14 +106,14 @@ class MainActivity : AppCompatActivity() {
 
         binding.notificationCard.animate()
             .alpha(1f)
-            .setDuration(300L)
+            .setDuration(600L)
             .withEndAction {
                 notificationJob?.cancel()
                 notificationJob = lifecycleScope.launch {
                     delay(1500L)
                     binding.notificationCard.animate()
                         .alpha(0f)
-                        .setDuration(300L)
+                        .setDuration(600L)
                         .withEndAction {
                             binding.notificationCard.isVisible = false
                         }
@@ -110,11 +127,20 @@ class MainActivity : AppCompatActivity() {
         needToast = false
         needWaitPermission = false
         lastToast?.cancel()
-    }
 
-    override fun onResume() {
-        super.onResume()
+        if (localDatabase.getPasswordType() != null
+            && localDatabase.getControlQuestion().first.isNotEmpty()
+            && !intent.getBooleanExtra(
+                ACTION_RESET,
+                false
+            ) && !serviceConfig.allowedAll
+        ) {
+            val navController = findNavController(R.id.nav_host_fragment)
+            navController.navigate(NavGraphDirections.startLockFragmentClear())
+        }
+
         serviceConfig.allowedAll = false
+        serviceConfig.onMainActivityStarted.postValue(Unit)
     }
 
     override fun onStop() {

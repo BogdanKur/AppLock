@@ -16,6 +16,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import androidx.core.view.GravityCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
@@ -25,14 +26,17 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
-import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.activities.MainActivity
+import com.phonelocksoft.applock.activities.PermissionHintActivity
 import com.phonelocksoft.applock.adapters.AppListAdapter
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.AppsType
 import com.phonelocksoft.applock.services.ServiceManager
+import com.phonelocksoft.applock.utils.AutoStartHelper
+import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.utils.openUrl
 import com.phonelocksoft.applock.utils.setupBottomNavigation
 import dagger.hilt.android.AndroidEntryPoint
@@ -53,6 +57,9 @@ class AppListFragment : Fragment() {
 
     @Inject
     lateinit var serviceManager: ServiceManager
+
+    @Inject
+    lateinit var serviceConfig: ServiceConfig
 
     private val model: MainViewModel by activityViewModels()
 
@@ -103,10 +110,6 @@ class AppListFragment : Fragment() {
         binding.appSwitch.setOnClickListener {
             localDatabase.setAppActivated(!localDatabase.isAppActivated())
             updateAppStatus()
-
-            if (localDatabase.isAppActivated()) {
-                (requireActivity() as MainActivity).showNotification(getString(R.string.app_lock_activated))
-            }
         }
         updateAppStatus()
 
@@ -275,18 +278,16 @@ class AppListFragment : Fragment() {
         binding.alertWindowSwitch.setImageResource(if (isPermission3Enabled(requireContext())) activeSwitch else inactiveSwitch)
         if (!isPermission3Enabled(requireContext())) {
             binding.alertWindowPermissionLayout.setOnClickListener {
-                startHint {
-                    (requireActivity() as MainActivity).showToastHint(getString(R.string.scroll_and_enable))
-                    (requireActivity() as MainActivity).waitForPermission {
-                        return@waitForPermission isPermission3Enabled(it)
-                    }
-                    val intent =
-                        Intent(
-                            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                            Uri.parse("package:${requireContext().packageName}")
-                        )
-                    startActivityForResult(intent, 0)
+                (requireActivity() as MainActivity).showToastHint(getString(R.string.scroll_and_enable))
+                (requireActivity() as MainActivity).waitForPermission {
+                    return@waitForPermission isPermission3Enabled(it)
                 }
+                val intent = Intent(
+                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION
+                )
+                serviceConfig.allowedAll = true
+                startActivityForResult(intent, 0)
+                startActivity(Intent(requireContext(), PermissionHintActivity::class.java))
             }
         } else {
             binding.alertWindowPermissionLayout.setOnClickListener(null)
@@ -303,14 +304,49 @@ class AppListFragment : Fragment() {
                     Settings.ACTION_USAGE_ACCESS_SETTINGS,
                     Uri.parse("package:${requireContext().packageName}")
                 )
+                serviceConfig.allowedAll = true
                 startActivityForResult(intent, 0)
             }
         } else {
             binding.usageStatsPermissionLayout.setOnClickListener(null)
         }
 
+        binding.autostartSwitch.setImageResource(if (isPermission5Enabled()) activeSwitch else inactiveSwitch)
+        if (!isPermission5Enabled()) {
+            binding.autostartPermissionLayout.setOnClickListener {
+                permissionPrefs.edit { putBoolean("autoStartSet", true) }
+                val helper = AutoStartHelper.getInstance()
+                helper.getAutoStartPermission(requireContext(), false)
+
+                if (helper.readyIntent != null) {
+                    serviceConfig.allowedAll = true
+                    helper.getAutoStartPermission(requireContext(), true)
+                } else {
+                    checkPermissions()
+                }
+            }
+        } else {
+            binding.autostartPermissionLayout.setOnClickListener(null)
+        }
+
+        binding.optimizationSwitch.setImageResource(if (isPermission4Enabled()) activeSwitch else inactiveSwitch)
+        if (!isPermission4Enabled()) {
+            binding.optimizationPermissionLayout.setOnClickListener {
+                permissionPrefs.edit { putBoolean("optimizationSet", true) }
+                val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                intent.data = Uri.parse("package:${requireContext().packageName}")
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                serviceConfig.allowedAll = true
+                startActivity(intent)
+            }
+        } else {
+            binding.optimizationPermissionLayout.setOnClickListener(null)
+        }
+
         val nowVisible = !isPermission1Enabled(requireContext())
                 || !isPermission3Enabled(requireContext())
+                || !isPermission4Enabled()
+                || !isPermission5Enabled()
 
         if (!nowVisible && binding.permissionsLayout.isVisible) {
             if (!localDatabase.isAppActivated()) {
@@ -327,21 +363,6 @@ class AppListFragment : Fragment() {
             }
         }
         binding.permissionsLayout.isVisible = nowVisible
-    }
-
-    private fun startHint(body: () -> Unit) {
-        binding.permissionsHintLayout.isVisible = true
-        val uri: Uri =
-            Uri.parse("android.resource://" + requireContext().packageName.toString() + "/" + R.raw.select_animation)
-        binding.hintView.setVideoURI(uri)
-        binding.hintView.setBackgroundColor(Color.TRANSPARENT)
-        binding.hintView.setZOrderOnTop(true)
-        binding.hintView.setOnPreparedListener { mp -> mp.isLooping = true }
-        binding.hintView.start()
-        binding.hintOkBtn.setOnClickListener {
-            binding.permissionsHintLayout.isVisible = false
-            body()
-        }
     }
 
     private fun isPermission1Enabled(context: Context): Boolean {
@@ -362,4 +383,10 @@ class AppListFragment : Fragment() {
     }
 
     private fun isPermission3Enabled(context: Context): Boolean = Settings.canDrawOverlays(context)
+
+    private fun isPermission4Enabled(): Boolean {
+        return permissionPrefs.getBoolean("optimizationSet", false)
+    }
+
+    private fun isPermission5Enabled() = permissionPrefs.getBoolean("autoStartSet", false)
 }

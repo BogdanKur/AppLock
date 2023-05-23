@@ -22,6 +22,7 @@ import com.phonelocksoft.applock.databinding.FragmentCreateQuestionBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.utils.hideKeyboard
 import com.phonelocksoft.applock.utils.onActionDone
+import com.phonelocksoft.applock.utils.vibrate
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -115,8 +116,7 @@ class CreateQuestionFragment : Fragment() {
             binding.questionText.setText(binding.questionText.text!!.toString().substring(0, 20))
             binding.questionText.setSelection(20)
 
-            val v = requireContext().getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-            v.vibrate(500L)
+            requireContext().vibrate(500L)
 
             binding.questionErrorCard.isVisible = true
             viewLifecycleOwner.lifecycleScope.launch {

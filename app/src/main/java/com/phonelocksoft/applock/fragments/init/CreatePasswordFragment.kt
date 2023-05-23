@@ -30,6 +30,7 @@ import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentCreatePasswordBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.LockType
+import com.phonelocksoft.applock.utils.vibrate
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -137,9 +138,7 @@ class CreatePasswordFragment : Fragment() {
 
             override fun onProgress(ids: java.util.ArrayList<Int>) {
                 super.onProgress(ids)
-
-                val v = requireContext().getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-                v.vibrate(70L)
+                requireContext().vibrate(70L)
             }
         })
 
@@ -164,9 +163,7 @@ class CreatePasswordFragment : Fragment() {
     private fun showGraphicError(message: String) {
         binding.graphicErrorCard.isVisible = true
         binding.graphicErrorText.text = message
-
-        val v = requireContext().getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-        v.vibrate(500L)
+        requireContext().vibrate(500L)
 
         viewLifecycleOwner.lifecycleScope.launch {
             delay(1000L)
@@ -178,8 +175,7 @@ class CreatePasswordFragment : Fragment() {
         binding.pinErrorCard.isVisible = true
         binding.pinErrorText.text = message
 
-        val v = requireContext().getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-        v.vibrate(500L)
+        requireContext().vibrate(500L)
 
         val shake = AnimationUtils.loadAnimation(requireContext(), R.anim.shake)
         showErrorDots()
@@ -393,8 +389,7 @@ class CreatePasswordFragment : Fragment() {
     }
 
     private fun handlePinUpdate(char: String) {
-        val v = requireContext().getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-        v.vibrate(70L)
+        requireContext().vibrate(70L)
 
         if (currentInput.isNotEmpty() && prevInput == currentInput) {
             return

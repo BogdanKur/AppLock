@@ -7,7 +7,6 @@ import android.util.Log
 import android.view.animation.AnimationUtils
 import android.view.animation.DecelerateInterpolator
 import android.widget.ImageView
-import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.core.hardware.fingerprint.FingerprintManagerCompat
 import androidx.core.os.CancellationSignal
@@ -18,11 +17,11 @@ import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.itsxtt.patternlock.PatternLockView
 import com.phonelocksoft.applock.R
-import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.adapters.AppListAdapter
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.LockType
+import com.phonelocksoft.applock.utils.vibrate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -32,8 +31,8 @@ class LockView(
     private val binding: LayoutLockBinding,
     private val localDatabase: LocalDatabase,
     private val lifecycleScope: CoroutineScope,
-    private val activity: FragmentActivity,
     private val packageName: String,
+    private val activity: FragmentActivity?,
     private val onUnlock: () -> Unit,
     private val onPasswordReset: () -> Unit
 ) {
@@ -43,10 +42,8 @@ class LockView(
     private var currentInput = ""
     private var failsCount = 0
 
-    private lateinit var executor: Executor
-    private lateinit var biometricPrompt: BiometricPrompt
-    private lateinit var promptInfo: BiometricPrompt.PromptInfo
     private var cancellationSignal: CancellationSignal? = null
+    private var isFingerprintActive = false
 
     private val dots: List<ImageView> = listOf(
         binding.circle1,
@@ -64,7 +61,8 @@ class LockView(
     }
 
     private fun startBackgroundScan() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric()) {
+        Log.d(TAG, "startBackgroundScan: ")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric() && isFingerprintActive) {
             cancellationSignal = CancellationSignal()
             FingerprintManagerCompat.from(context).authenticate(
                 null,
@@ -72,8 +70,23 @@ class LockView(
                 cancellationSignal,
                 object : FingerprintManagerCompat.AuthenticationCallback() {
                     override fun onAuthenticationSucceeded(result: FingerprintManagerCompat.AuthenticationResult?) {
+                        Log.d(TAG, "onAuthenticationSucceeded: ")
                         super.onAuthenticationSucceeded(result)
                         onUnlock()
+                    }
+
+                    override fun onAuthenticationFailed() {
+                        super.onAuthenticationFailed()
+                        Log.d(TAG, "onAuthenticationFailed: ")
+                        startBackgroundScan()
+                    }
+
+                    override fun onAuthenticationError(errMsgId: Int, errString: CharSequence?) {
+                        Log.d(TAG, "onAuthenticationError: $errMsgId $errString")
+                        super.onAuthenticationError(errMsgId, errString)
+                        if (errMsgId != 7) {
+                            startBackgroundScan()
+                        }
                     }
                 }, null
             )
@@ -81,6 +94,7 @@ class LockView(
     }
 
     fun init() {
+        isFingerprintActive = true
         initPasswordLayout()
         startBackgroundScan()
 
@@ -94,45 +108,18 @@ class LockView(
         val bitmap = AppListAdapter.drawableToBitmap(drawable)
         binding.appLogo.setImageBitmap(bitmap)
 
-
         binding.scanFingerText.isVisible = localDatabase.isUseBiometric()
         binding.icFingerprint.isVisible = localDatabase.isUseBiometric()
+        binding.promptLayout.isVisible = false
 
         binding.icFingerprint.setOnClickListener {
-            stopBackgroundScan()
-            executor = ContextCompat.getMainExecutor(context)
-            biometricPrompt = BiometricPrompt(activity, executor,
-                object : BiometricPrompt.AuthenticationCallback() {
-                    override fun onAuthenticationError(
-                        errorCode: Int,
-                        errString: CharSequence
-                    ) {
-                        super.onAuthenticationError(errorCode, errString)
-                        Log.d(TAG, "onAuthenticationError: ")
-                        startBackgroundScan()
-                    }
+            TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
+            binding.promptLayout.isVisible = true
+        }
 
-                    override fun onAuthenticationSucceeded(
-                        result: BiometricPrompt.AuthenticationResult
-                    ) {
-                        super.onAuthenticationSucceeded(result)
-                        Log.d(TAG, "onAuthenticationSucceeded: ")
-                        onUnlock()
-                    }
-
-                    override fun onAuthenticationFailed() {
-                        super.onAuthenticationFailed()
-                        Log.d(TAG, "onAuthenticationFailed: ")
-                        startBackgroundScan()
-                    }
-                })
-
-            promptInfo = BiometricPrompt.PromptInfo.Builder()
-                .setTitle(context.getString(R.string.biometric_desc))
-                .setNegativeButtonText(context.getString(R.string.input_password))
-                .setConfirmationRequired(false)
-                .build()
-            biometricPrompt.authenticate(promptInfo)
+        binding.closePromptText.setOnClickListener {
+            TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
+            binding.promptLayout.isVisible = false
         }
     }
 
@@ -151,7 +138,7 @@ class LockView(
     }
 
     private fun initPasswordLayout() {
-        activity.window.statusBarColor = ContextCompat.getColor(context, R.color.white)
+        activity?.window?.statusBarColor = ContextCompat.getColor(context, R.color.white)
         binding.forgotPasswordLayout.isVisible = false
         binding.passwordLayout.isVisible = true
 
@@ -163,7 +150,7 @@ class LockView(
     }
 
     private fun initResetLayout() {
-        activity.window.statusBarColor = ContextCompat.getColor(context, R.color.app_screen_bg)
+        activity?.window?.statusBarColor = ContextCompat.getColor(context, R.color.app_screen_bg)
         binding.passwordLayout.isVisible = false
         binding.forgotPasswordLayout.isVisible = true
 
@@ -204,8 +191,7 @@ class LockView(
     }
 
     private fun showError() {
-        val v = context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-        v.vibrate(500L)
+        context.vibrate(500L)
 
         binding.questionErrorCard.isVisible = true
         binding.questionText.setTextColor(
@@ -245,8 +231,7 @@ class LockView(
         binding.passwordErrorCard.isVisible = true
         binding.passwordErrorText.text = message
 
-        val v = context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-        v.vibrate(500L)
+        context.vibrate(500L)
 
         lifecycleScope.launch {
             delay(1000L)
@@ -273,9 +258,7 @@ class LockView(
 
             override fun onProgress(ids: java.util.ArrayList<Int>) {
                 super.onProgress(ids)
-
-                val v = context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-                v.vibrate(70L)
+                context.vibrate(70L)
             }
         })
 
@@ -283,8 +266,7 @@ class LockView(
     }
 
     private fun handlePinUpdate(char: String) {
-        val v = context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-        v.vibrate(70L)
+        context.vibrate(70L)
 
         if (char.isEmpty()) {
             if (currentInput.isNotEmpty()) {
@@ -333,8 +315,7 @@ class LockView(
         binding.passwordErrorText.text = message
         binding.dotsLayout.isVisible = true
 
-        val v = context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-        v.vibrate(500L)
+        context.vibrate(500L)
 
         val shake = AnimationUtils.loadAnimation(context, R.anim.shake)
         showErrorDots()
