@@ -64,14 +64,18 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        binding.notificationCardContainer.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            )
+            insets
+        }
+
         val navController = findNavController(R.id.nav_host_fragment)
         onBackPressedDispatcher.addCallback(this) {
             if (navController.previousBackStackEntry != null) {
                 navController.popBackStack()
             } else {
-                val intent = Intent("android.intent.action.MAIN")
-                intent.addCategory("android.intent.category.HOME")
-                startActivity(intent)
                 finish()
             }
         }
@@ -85,13 +89,6 @@ class MainActivity : AppCompatActivity() {
 
         model.loadApps(this)
         handleIntent(intent)
-
-        binding.notificationCardContainer.doOnApplyWindowInsets { view, insets, rect ->
-            view.updatePadding(
-                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
-            )
-            insets
-        }
     }
 
     @SuppressLint("MissingSuperCall")
@@ -184,6 +181,10 @@ class MainActivity : AppCompatActivity() {
                 }
                 delay(500L)
             }
+        }
+
+        if (!serviceConfig.allowedAll) {
+            finish()
         }
     }
 

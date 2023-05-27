@@ -1,6 +1,7 @@
 package com.phonelocksoft.applock.fragments
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -26,6 +27,7 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class LockFragment : Fragment() {
+    private val TAG = "LockFragment"
     private lateinit var binding: FragmentLockBinding
 
     @Inject
@@ -50,6 +52,7 @@ class LockFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         requireActivity().window.statusBarColor =
             ContextCompat.getColor(requireContext(), R.color.white)
+
         binding.root.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
                 top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
@@ -71,7 +74,17 @@ class LockFragment : Fragment() {
                 onPasswordReset()
             }
         )
+        Log.d(TAG, "onViewCreated: call init")
+    }
+
+    override fun onResume() {
+        super.onResume()
         lockView.init()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        lockView.close()
     }
 
     private fun onUnlock() {

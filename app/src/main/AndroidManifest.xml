@@ -158,12 +158,13 @@
             android:screenOrientation="portrait"
             android:taskAffinity=".activities.LockActivity"
             android:theme="@style/Theme.AppCompat.Translucent" />
+
         <activity
+            android:autoRemoveFromRecents="true"
+            android:excludeFromRecents="true"
             android:name=".activities.MainActivity"
-            android:allowTaskReparenting="true"
             android:exported="true"
-            android:hardwareAccelerated="true"
-            android:launchMode="singleTask"
+            android:launchMode="singleTop"
             android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

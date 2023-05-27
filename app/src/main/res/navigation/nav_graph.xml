@@ -77,10 +77,6 @@
     <action
         android:id="@+id/start_lock_fragment_clear"
         app:destination="@id/lock_fragment"
-        app:enterAnim="@anim/fade_in_custom"
-        app:exitAnim="@anim/fade_out_custom"
-        app:popEnterAnim="@anim/fade_in_custom"
-        app:popExitAnim="@anim/fade_out_custom"
         app:popUpTo="@id/nav_graph"
         app:popUpToInclusive="true" />
 

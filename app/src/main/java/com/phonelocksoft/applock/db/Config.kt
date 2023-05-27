@@ -10,6 +10,15 @@ import android.provider.MediaStore
 import android.provider.Settings
 import android.provider.Telephony
 
+fun Context.queryHomePkgName(): String {
+    val intent = Intent("android.intent.action.MAIN")
+    intent.addCategory("android.intent.category.HOME")
+    val resolveInfos: List<ResolveInfo> =
+        packageManager.queryIntentActivities(intent, PackageManager.MATCH_ALL)
+    return if (resolveInfos.isEmpty()) {
+        ""
+    } else resolveInfos[0].activityInfo.packageName
+}
 
 private fun Context.querySettingPkgName(): String {
     val intent = Intent(Settings.ACTION_SETTINGS)

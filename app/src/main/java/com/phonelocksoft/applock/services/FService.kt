@@ -5,16 +5,22 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.usage.UsageStats
 import android.app.usage.UsageStatsManager
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.os.Build
 import android.os.PowerManager
 import android.util.Log
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.WindowManager
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.app.NotificationCompat
-import androidx.core.view.isVisible
+import androidx.core.view.doOnPreDraw
+import androidx.core.view.updatePadding
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import com.phonelocksoft.applock.R
@@ -22,10 +28,12 @@ import com.phonelocksoft.applock.activities.LockActivity
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.db.queryHomePkgName
 import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.views.LockView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.*
+import java.util.*
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -36,6 +44,7 @@ class FService : LifecycleService() {
 
     private var wakeLock: PowerManager.WakeLock? = null
     private lateinit var wm: WindowManager
+    private var homeName = ""
 
     @Inject
     lateinit var localDatabase: LocalDatabase
@@ -46,15 +55,20 @@ class FService : LifecycleService() {
     private val notificationBuilder = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
 
     private var job: Job? = null
-    private var binding: LayoutLockBinding? = null
+    private var lockView: LockView? = null
     private var contentAllowed: Boolean = true
-    private var started = false
 
     companion object {
         const val START_SERVICE = "START_SERVICE"
         const val STOP_SERVICE = "STOP_SERVICE"
         const val NOTIFICATION_CHANNEL_ID = "CHANNEL ID"
         const val NOTIFICATION_ID = 1
+    }
+
+    private val closeViewReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            closeView()
+        }
     }
 
     override fun onCreate() {
@@ -74,6 +88,8 @@ class FService : LifecycleService() {
         }
         wm = applicationContext
             .getSystemService(WINDOW_SERVICE) as WindowManager
+        registerReceiver(closeViewReceiver, IntentFilter(LockActivity.ACTION_CLOSE_VIEW))
+        homeName = queryHomePkgName()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -91,7 +107,6 @@ class FService : LifecycleService() {
         if (job?.isActive == true) {
             return
         }
-        showView()
 
         val notification = notificationBuilder.setOngoing(true)
             .setContentTitle(getString(R.string.app_name))
@@ -122,59 +137,36 @@ class FService : LifecycleService() {
                     val pending = config.pendingApps.toMutableSet()
                     pending.addAll(checkApps)
                     config.pendingApps = pending.toList()
-                    contentAllowed = config.allowedApps == checkApps || config.allowedAll
+                    contentAllowed =
+                        config.allowedApps.sorted() == checkApps.sorted() || config.allowedAll
                 }
                 if (!contentAllowed) {
                     startActivity()
                 }
-                withContext(Dispatchers.Main) {
-                    if (!contentAllowed) {
-                        if (!started) {
-                            initLockView()
-                        }
-                    } else {
-                        if (config.pendingApps.isEmpty()) {
-                            binding!!.root.isVisible = false
-                            config.needLockActivity = false
+                if (!contentAllowed) {
+                    if (lockView == null) {
+                        withContext(Dispatchers.Main) {
+                            showView()
                         }
                     }
-                    started = binding!!.root.isVisible
                 }
+                if (contentAllowed && (packageName !in topPackages) || (topPackages.sorted() == listOf(
+                        packageName,
+                        homeName
+                    ).sorted())
+                ) {
+                    withContext(Dispatchers.Main) {
+                        closeView()
+                    }
+                }
+
                 delay(100L)
             }
         }
 
         config.onMainActivityStarted.observe(this) {
-            binding!!.root.isVisible = false
-            config.needLockActivity = false
+            closeView()
         }
-    }
-
-    private fun initLockView() {
-        binding!!.root.isVisible = true
-        config.needLockActivity = true
-        LockView(
-            binding!!,
-            localDatabase,
-            lifecycleScope,
-            config.pendingApps.first(),
-            null,
-            {
-                config.allowedApps = config.pendingApps
-                config.pendingApps = emptyList()
-                sendBroadcast(Intent(LockActivity.ACTION_CLOSE))
-                binding!!.root.isVisible = false
-                config.needLockActivity = false
-            },
-            {
-                startActivity(Intent(this, MainActivity::class.java).apply {
-                    putExtra(MainActivity.ACTION_RESET, true)
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION
-                })
-                sendBroadcast(Intent(LockActivity.ACTION_CLOSE))
-                config.needLockActivity = false
-            }
-        ).init()
     }
 
     private fun startActivity() {
@@ -186,9 +178,27 @@ class FService : LifecycleService() {
         })
     }
 
+    private fun getStatusBarHeight(): Int {
+        var result = 0
+        val resourceId = resources.getIdentifier("status_bar_height", "dimen", "android")
+        if (resourceId > 0) {
+            result = resources.getDimensionPixelSize(resourceId)
+        }
+        return result
+    }
+
+    private fun getNavigationBarHeight(): Int {
+        var result = 0
+        val resourceId = resources.getIdentifier("navigation_bar_height", "dimen", "android")
+        if (resourceId > 0) {
+            result = resources.getDimensionPixelSize(resourceId)
+        }
+        return result
+    }
+
     private fun showView() {
         closeView()
-        Log.d(TAG, "showView: ")
+        Log.d(TAG, "showView")
         val flags = WindowManager.LayoutParams.FLAG_FULLSCREEN or
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
@@ -214,7 +224,14 @@ class FService : LifecycleService() {
             )
         }
 
-        binding = LayoutLockBinding.inflate(
+        val configuration: Configuration = resources.configuration
+        configuration.locale = Locale(localDatabase.getLanguage())
+        resources.updateConfiguration(
+            configuration,
+            resources.displayMetrics
+        )
+
+        val binding = LayoutLockBinding.inflate(
             LayoutInflater.from(
                 ContextThemeWrapper(
                     this,
@@ -222,22 +239,65 @@ class FService : LifecycleService() {
                 )
             )
         )
-        wm.addView(binding!!.root, params)
-        binding!!.root.isVisible = false
+
+        binding.root.setOnKeyListener { v, keyCode, event ->
+            Log.d(TAG, "showView: $event")
+            if (event.action == KeyEvent.ACTION_UP && event.keyCode == KeyEvent.KEYCODE_BACK) {
+                sendBroadcast(Intent(LockActivity.ACTION_CLOSE))
+            }
+            true
+        }
+        binding.root.requestFocus()
+
+        wm.addView(binding.root, params)
+        binding.root.doOnPreDraw {
+            val loc = IntArray(2)
+            it.getLocationOnScreen(loc)
+            if (loc[1] == 0) {
+                binding.passwordLayout.updatePadding(top = getStatusBarHeight())
+                binding.alertLayout.updatePadding(top = getStatusBarHeight())
+                binding.forgotPasswordLayout.updatePadding(top = getStatusBarHeight())
+            }
+        }
+        config.isLockViewShown.value = true
+
+        lockView = LockView(
+            binding,
+            localDatabase,
+            lifecycleScope,
+            config.pendingApps.firstOrNull() ?: packageName,
+            null,
+            {
+                config.allowedApps = config.pendingApps
+                config.pendingApps = emptyList()
+                config.isLockViewShown.value = false
+                closeView()
+            },
+            {
+                startActivity(Intent(this, MainActivity::class.java).apply {
+                    putExtra(MainActivity.ACTION_RESET, true)
+                    this.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION
+                })
+                config.isLockViewShown.value = false
+            }
+        )
+        Log.d(TAG, "showView: call init")
+        lockView?.init()
     }
 
     override fun onDestroy() {
         super.onDestroy()
         closeView()
+        unregisterReceiver(closeViewReceiver)
     }
 
     private fun closeView() {
         Log.d(TAG, "closeView: ")
-        binding?.let {
-            val wm = applicationContext
-                .getSystemService(WINDOW_SERVICE) as WindowManager
-            wm.removeView(it.root)
-            binding = null
+        lockView?.let {
+            it.close()
+            wm.removeView(it.binding.root)
+            lockView = null
+            config.isLockViewShown.value = false
         }
     }
 
@@ -271,7 +331,7 @@ class FService : LifecycleService() {
         } catch (e: java.lang.Exception) {
             e.printStackTrace()
         }
-        //Log.d(TAG, "topPackageNameObservable: $${topPackageNames.joinToString(", ")}")
+        Log.d(TAG, "topPackageNameObservable: ${topPackageNames.joinToString(", ")}")
         return topPackageNames
     }
 

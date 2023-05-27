@@ -25,7 +25,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class LockView(
-    private val binding: LayoutLockBinding,
+    val binding: LayoutLockBinding,
     private val localDatabase: LocalDatabase,
     private val lifecycleScope: CoroutineScope,
     private val packageName: String,
@@ -38,6 +38,7 @@ class LockView(
     private val context = binding.root.context
     private var currentInput = ""
     private var failsCount = 0
+    private var isShown = false
 
     private var cancellationSignal: CancellationSignal? = null
 
@@ -52,13 +53,15 @@ class LockView(
         binding.circle8,
     )
 
-    private fun stopBackgroundScan() {
+    fun stopBackgroundScan() {
+        Log.d(TAG, "stopBackgroundScan: ")
         cancellationSignal?.cancel()
     }
 
     private fun startBackgroundScan() {
         Log.d(TAG, "startBackgroundScan: ")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric()) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric() && isShown) {
+            Log.d(TAG, "startBackgroundScan: SUCCESS")
             cancellationSignal = CancellationSignal()
             FingerprintManagerCompat.from(context).authenticate(
                 null,
@@ -74,6 +77,7 @@ class LockView(
                     override fun onAuthenticationFailed() {
                         super.onAuthenticationFailed()
                         Log.d(TAG, "onAuthenticationFailed: ")
+                        stopBackgroundScan()
                         startBackgroundScan()
                     }
 
@@ -81,6 +85,7 @@ class LockView(
                         Log.d(TAG, "onAuthenticationError: $errMsgId $errString")
                         super.onAuthenticationError(errMsgId, errString)
                         if (errMsgId != 7) {
+                            stopBackgroundScan()
                             startBackgroundScan()
                         }
                     }
@@ -89,7 +94,14 @@ class LockView(
         }
     }
 
+    fun close() {
+        isShown = false
+        stopBackgroundScan()
+    }
+
     fun init() {
+        Log.d(TAG, "init")
+        isShown = true
         initPasswordLayout()
         startBackgroundScan()
 
