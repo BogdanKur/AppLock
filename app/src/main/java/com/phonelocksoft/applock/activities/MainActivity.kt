@@ -87,10 +87,13 @@ class MainActivity : AppCompatActivity() {
             navController.navigate(R.id.lock_fragment)
         }
 
-        serviceManager.startServiceIfNeeded()
-
         model.loadApps(this)
         handleIntent(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        serviceManager.startServiceIfNeeded()
     }
 
     @SuppressLint("MissingSuperCall")

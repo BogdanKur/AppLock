@@ -24,6 +24,7 @@ import androidx.core.view.updatePadding
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.activities.AppLockActivity
 import com.phonelocksoft.applock.activities.LockActivity
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
@@ -57,6 +58,7 @@ class FService : LifecycleService() {
     private var job: Job? = null
     private var lockView: LockView? = null
     private var contentAllowed: Boolean = true
+    private var needShowLockView = true
 
     companion object {
         const val START_SERVICE = "START_SERVICE"
@@ -90,6 +92,9 @@ class FService : LifecycleService() {
             .getSystemService(WINDOW_SERVICE) as WindowManager
         registerReceiver(closeViewReceiver, IntentFilter(LockActivity.ACTION_CLOSE_VIEW))
         homeName = queryHomePkgName()
+
+        val brand = Build.BRAND.lowercase()
+        needShowLockView = brand != "google"
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -143,23 +148,24 @@ class FService : LifecycleService() {
                 if (!contentAllowed) {
                     startActivity()
                 }
-                if (!contentAllowed) {
-                    if (lockView == null) {
+                if (needShowLockView) {
+                    if (!contentAllowed) {
+                        if (lockView == null) {
+                            withContext(Dispatchers.Main) {
+                                showView()
+                            }
+                        }
+                    }
+                    if (contentAllowed && (packageName !in topPackages) || (topPackages.sorted() == listOf(
+                            packageName,
+                            homeName
+                        ).sorted())
+                    ) {
                         withContext(Dispatchers.Main) {
-                            showView()
+                            closeView()
                         }
                     }
                 }
-                if (contentAllowed && (packageName !in topPackages) || (topPackages.sorted() == listOf(
-                        packageName,
-                        homeName
-                    ).sorted())
-                ) {
-                    withContext(Dispatchers.Main) {
-                        closeView()
-                    }
-                }
-
                 delay(100L)
             }
         }
@@ -171,11 +177,19 @@ class FService : LifecycleService() {
 
     private fun startActivity() {
         Log.d(TAG, "startActivity: ")
-        startActivity(Intent(this, LockActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION
-            putExtra(MainActivity.LOCKED_PACKAGE, config.pendingApps.first())
-            putExtra(MainActivity.ACTION_LOCK, true)
-        })
+        if (needShowLockView) {
+            startActivity(Intent(this, LockActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION
+                putExtra(MainActivity.LOCKED_PACKAGE, config.pendingApps.first())
+                putExtra(MainActivity.ACTION_LOCK, true)
+            })
+        } else {
+            startActivity(Intent(this, AppLockActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION
+                putExtra(MainActivity.LOCKED_PACKAGE, config.pendingApps.first())
+                putExtra(MainActivity.ACTION_LOCK, true)
+            })
+        }
     }
 
     private fun getStatusBarHeight(): Int {
@@ -239,12 +253,16 @@ class FService : LifecycleService() {
                 )
             )
         )
-
-        binding.root.setOnKeyListener { v, keyCode, event ->
-            Log.d(TAG, "showView: $event")
-            if (event.action == KeyEvent.ACTION_UP && event.keyCode == KeyEvent.KEYCODE_BACK) {
-                sendBroadcast(Intent(LockActivity.ACTION_CLOSE))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            binding.root.addOnUnhandledKeyEventListener { v, event ->
+                Log.d(TAG, "showView: Unhandled key")
+                handleKeyEvent(event)
+                true
             }
+        }
+        binding.root.setOnKeyListener { v, keyCode, event ->
+            Log.d(TAG, "showView: key $event")
+            handleKeyEvent(event)
             true
         }
         binding.root.requestFocus()
@@ -283,6 +301,12 @@ class FService : LifecycleService() {
         )
         Log.d(TAG, "showView: call init")
         lockView?.init()
+    }
+
+    private fun handleKeyEvent(event: KeyEvent) {
+        if (event.action == KeyEvent.ACTION_UP && event.keyCode == KeyEvent.KEYCODE_BACK) {
+            sendBroadcast(Intent(LockActivity.ACTION_CLOSE))
+        }
     }
 
     override fun onDestroy() {

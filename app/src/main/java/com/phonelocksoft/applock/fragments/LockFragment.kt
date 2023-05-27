@@ -1,5 +1,6 @@
 package com.phonelocksoft.applock.fragments
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -60,7 +61,11 @@ class LockFragment : Fragment() {
             )
             insets
         }
+        Log.d(TAG, "onViewCreated: call init")
+    }
 
+    override fun onResume() {
+        super.onResume()
         lockView = LockView(
             binding.lockLayout,
             localDatabase,
@@ -74,11 +79,6 @@ class LockFragment : Fragment() {
                 onPasswordReset()
             }
         )
-        Log.d(TAG, "onViewCreated: call init")
-    }
-
-    override fun onResume() {
-        super.onResume()
         lockView.init()
     }
 
@@ -88,14 +88,30 @@ class LockFragment : Fragment() {
     }
 
     private fun onUnlock() {
-        findNavController().popBackStack()
-        findNavController().navigate(R.id.app_list_fragment)
+        config.allowedApps = config.pendingApps
+        config.pendingApps = emptyList()
+        if (requireActivity().intent.getBooleanExtra(MainActivity.ACTION_LOCK, false)) {
+            requireActivity().moveTaskToBack(true)
+            requireActivity().overridePendingTransition(0, 0)
+        } else {
+            findNavController().popBackStack()
+            findNavController().navigate(R.id.app_list_fragment)
+        }
     }
 
     private fun onPasswordReset() {
         localDatabase.resetPassword()
-        (requireActivity() as MainActivity).showNotification(getString(R.string.correct_answer))
-        findNavController().popBackStack()
-        findNavController().navigate(NavGraphDirections.startCreatePasswordFragment())
+        if (requireActivity() is MainActivity) {
+            (requireActivity() as MainActivity).showNotification(getString(R.string.correct_answer))
+            findNavController().popBackStack()
+            findNavController().navigate(NavGraphDirections.startCreatePasswordFragment())
+        } else {
+            startActivity(Intent(requireContext(), MainActivity::class.java).apply {
+                putExtra(MainActivity.ACTION_RESET, true)
+                flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
+            })
+            requireActivity().overridePendingTransition(0, 0)
+            requireActivity().finish()
+        }
     }
 }

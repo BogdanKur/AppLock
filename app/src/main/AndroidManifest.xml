@@ -135,6 +135,20 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppLock"
         tools:targetApi="31">
+
+        <activity
+            android:name=".activities.AppLockActivity"
+            android:allowTaskReparenting="true"
+            android:autoRemoveFromRecents="true"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:finishOnTaskLaunch="true"
+            android:hardwareAccelerated="true"
+            android:launchMode="singleTask"
+            android:resizeableActivity="false"
+            android:screenOrientation="portrait"
+            android:taskAffinity="com.phonelocksoft.applock.activities.LockActivity"
+            android:theme="@style/LockTheme" />
         <activity
             android:name=".activities.PermissionHintActivity"
             android:exported="false"
@@ -158,11 +172,10 @@
             android:screenOrientation="portrait"
             android:taskAffinity=".activities.LockActivity"
             android:theme="@style/Theme.AppCompat.Translucent" />
-
         <activity
+            android:name=".activities.MainActivity"
             android:autoRemoveFromRecents="true"
             android:excludeFromRecents="true"
-            android:name=".activities.MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:screenOrientation="portrait">
