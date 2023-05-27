@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.viewModels
@@ -31,6 +32,7 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+    private val TAG = "MainActivity"
     private lateinit var binding: ActivityMainBinding
 
     @Inject
@@ -158,8 +160,17 @@ class MainActivity : AppCompatActivity() {
         serviceConfig.onMainActivityStarted.postValue(Unit)
     }
 
+    override fun onPause() {
+        super.onPause()
+        Log.d(TAG, "onPause: ")
+        if (!serviceConfig.allowedAll) {
+            finish()
+        }
+    }
+
     override fun onStop() {
         super.onStop()
+        Log.d(TAG, "onStop: ")
         lifecycleScope.launch {
             while (needToast) {
                 lastToast = Toast.makeText(
@@ -181,10 +192,6 @@ class MainActivity : AppCompatActivity() {
                 }
                 delay(500L)
             }
-        }
-
-        if (!serviceConfig.allowedAll) {
-            finish()
         }
     }
 

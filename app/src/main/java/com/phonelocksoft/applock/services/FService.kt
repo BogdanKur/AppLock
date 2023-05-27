@@ -331,7 +331,7 @@ class FService : LifecycleService() {
         } catch (e: java.lang.Exception) {
             e.printStackTrace()
         }
-        Log.d(TAG, "topPackageNameObservable: ${topPackageNames.joinToString(", ")}")
+        //Log.d(TAG, "topPackageNameObservable: ${topPackageNames.joinToString(", ")}")
         return topPackageNames
     }
 
