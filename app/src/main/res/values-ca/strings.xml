@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">AppLock</string>
+	<string name="sans_serif" translatable="false">sans-serif</string>
+	<string name="init_desc_1">Protegeix la teva privacitat de dades.</string>
+	<string name="init_desc_2">Estableix una contrasenya d\'accés per a qualsevol\naplicació!</string>
+	<string name="start">Comença</string>
+	<string name="agree">Accepto</string>
+	<string name="policy_desc_1">L\'ús d\'aquesta aplicació i\nles seves funcions requereix accés a\ninformació sobre les aplicacions instal·lades\nper al seu bloqueig fiable.</string>
+	<string name="policy_desc_2">Per continuar, has d\'acceptar els <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Termes d\'ús</a> i la <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Política de privacitat</a>\nde AppLock.</string>
+	<string name="policy_desc_3">L\'aplicació mai recull ni\nemmagatzema les teves dades!</string>
+
+    <string name="set">Estableix</string>
+	<string name="pin_code">Bloqueig PIN</string>
+	<string name="graphic_key">Bloqueig de Patró</string>
+	<string name="confirm_graphic_key">Confirma el teu Bloqueig de Patró</string>
+	<string name="confirm_pin_code">Confirma el teu Bloqueig PIN</string>
+	<string name="confirm_pin_code_message">Confirma el Bloqueig PIN</string>
+	<string name="connect_4_points">Connecta almenys 4 punts</string>
+	<string name="enter_4_8_points">Introdueix entre 4 i 8 dígits</string>
+	<string name="change_to_pin">Canvia a PIN</string>
+	<string name="reset">Reinicia</string>
+	<string name="continue_text">Continua</string>
+	<string name="figure_not_match">Les formes no coincideixen</string>
+	<string name="pin_not_match">El Bloqueig PIN no coincideix</string>
+	<string name="connect_at_least_4_points">Connecta almenys 4 punts</string>
+	<string name="confirm_graphic_key_notification">Confirma el Bloqueig de Patró</string>
+
+	<string name="pin_code_confirmed">Bloqueig PIN confirmat</string>
+	<string name="password_confirmed">Bloqueig de Patró confirmat</string>
+
+	<string name="change_to_graphic_key">Canvia a Bloqueig de Patró</string>
+	<string name="password_saved">Contrasenya desada</string>
+
+    <string name="control">Pregunta</string>
+	<string name="question">de seguretat</string>
+	<string name="control_question">Pregunta de seguretat</string>
+	<string name="control_question_text">Per recuperar l\'accés a l\'aplicació en cas de pèrdua de la contrasenya, tria una pregunta de seguretat a la qual puguis recordar definitivament la resposta.</string>
+	<string name="long_question_error">Introdueix no més de 20 caràcters</string>
+	<string-array name="control_questions">
+		<item>La teva pel·lícula/sèrie preferida?</item>
+		<item>El nom del teu avi/àvia?</item>
+		<item>El teu esport preferit?</item>
+		<item>Nom del teu millor amic en la infància?</item>
+		<item>El teu plat preferit?</item>
+		<item>Nom del teu primer mestre d\'escola?</item>
+		<item>El teu joc preferit?</item>
+		<item>El teu llibre preferit?</item>
+		<item>Qualsevol paraula de codi?</item>
+	</string-array>
+	<string name="input_your_answer">Introdueix la teva resposta</string>
+	<string name="answer_saved">Resposta desada</string>
+	<string name="save">Desa</string>
+	<string name="need_permission">Permís requerit</string>
+	<string name="need_permission_desc">Per a un funcionament correcte i estable, concedeix els següents permisos</string>
+
+    <string name="usage_stats_permission">Accés a les dades d\'ús</string>
+	<string name="usage_stats_permission_desc">Per detectar aplicacions, necessitem accés a les aplicacions més recentment obertes</string>
+	<string name="alert_window_permission">Mostra sobre altres aplicacions</string>
+	<string name="alert_window_permission_desc">Per mostrar la nostra pantalla de bloqueig, necessitem permís per superposar finestres a d\'altres aplicacions</string>
+	<string name="optimization_permission">Desactiva l\'optimització</string>
+	<string name="optimization_permission_desc">Perquè l\'aplicació funcioni de manera estable en segon pla, cal desactivar l\'optimització. Això permetrà que l\'aplicació romanent activa en tot moment</string>
+	<string name="admin_rights_permission">Protecció contra l\'eliminació</string>
+	<string name="admin_rights_permission_desc">Per protegir-se de l\'eliminació, l\'aplicació requereix drets d\'administrador. Amb aquests drets, l\'aplicació no es pot eliminar arrossegant la icona</string>
+	<string name="autostart_permission">Inici automàtic</string>
+	<string name="autostart_permission_desc">Es requereix permís per a l\'inici automàtic per iniciar l\'aplicació després de reiniciar el sistema</string>
+	<string name="find_and_give_permission">Troba AppLock a la llista\ni concedeix permís</string>
+	<string name="give_admin_permission">Activa AppLock com a aplicació administradora</string>
+	<string name="give_data_access_permission">Permet a AppLock l\'accés a les dades</string>
+	<string name="ok">D\'acord</string>
+	<string name="scroll_and_enable">Desplaça\'t fins a "AppLock" i activa.</string>
+	<string name="app_lock_not_active">Atenció!\nAppLock no està activat!</string>
+	<string name="activate">Activa</string>
+	<string name="search_app">Cerca aplicacions</string>
+	<string name="apps_all">Totes</string>
+	<string name="apps_locked">Bloquejades</string>
+	<string name="apps_unlocked">Desbloquejades</string>
+	<string name="main_page">Inici</string>
+	<string name="security_page">Seguretat</string>
+	<string name="no_apps_found">No s\'ha trobat res.</string>
+	<string name="forgot_password">Has oblidat la contrasenya?</string>
+	<string name="scan_finger">Escaneja l\'empremta digital</string>
+	<string name="forgot_password_desc">Has oblidat la teva contrasenya?\nPrem "Sí" per recuperar l\'accés.</string>
+	<string name="yes">Sí</string>
+	<string name="cancel">Cancel·la</string>
+	<string name="back">Enrere</string>
+    <string name="reset_password_desc">Pots restablir la teva contrasenya introduint\nla resposta correcta a la pregunta.</string>
+	<string name="answer_question">Respon la pregunta</string>
+	<string name="choose_question">Tria una pregunta</string>
+	<string name="wrong_answer">Resposta incorrecta</string>
+	<string name="wrong_password">Contrasenya incorrecta</string>
+	<string name="biometric_desc">Autenticació requerida. Toca l\'escàner d\'empremtes digitals</string>
+	<string name="input_password">Introdueix la contrasenya</string>
+	<string name="standart_version">Versió estàndard</string>
+	<string name="get_pro_version">Obtén la versió PRO</string>
+	<string name="rate_us">Valora\'ns</string>
+	<string name="share">Comparteix</string>
+	<string name="faq">Preguntes freqüents</string>
+	<string name="write_us">Escriu-nos</string>
+	<string name="privacy_policy">Política de privacitat</string>
+	<string name="user_agreement">Acord d\'usuari</string>
+	<string name="release_notes">Notes de la versió i\nllicències</string>
+	<string name="security">Seguretat</string>
+	<string name="correct_answer">Resposta correcta</string>
+	<string name="language_name">Català</string>
+	<string name="app_language">Idioma de l\'aplicació</string>
+	<string name="language_changed">Idioma canviat</string>
+	<string name="lock_type">Tipus de bloqueig</string>
+	<string name="lock_type_pin">Bloqueig PIN</string>
+	<string name="lock_type_key">Bloqueig de patró</string>
+	<string name="change">Canvia</string>
+	<string name="biometric_unlock">Desbloqueig amb empremta digital</string>
+	<string name="biometric_unlock_desc">Escaneja la teva\nempremta digital per desbloquejar.</string>
+	<string name="password_changed">Contrasenya canviada</string>
+	<string name="recommend_apps_locked_desc">Per a una seguretat millorada, AppLock\nha protegit automàticament les aplicacions recomanades</string>
+	<string name="recommend_apps_locked_title">El detector intel·ligent\nha protegit\nles aplicacions recomanades</string>
+	<string name="app_lock_activated">AppLock activat</string>
+	<string name="control_question_settings_desc">Per recuperar l\'accés a l\'aplicació en cas de pèrdua de la contrasenya, tria una pregunta de seguretat a la qual puguis recordar definitivament la resposta.</string>
+	<string name="control_question_edit_desc">Per recuperar la pregunta, tria una pregunta de seguretat a la qual puguis recordar definitivament la resposta.</string>
+<!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

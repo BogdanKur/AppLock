@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">AppLock</string>
+	<string name="sans_serif" translatable="false">sans-serif</string>
+	<string name="init_desc_1">데이터 개인 정보를 보호하세요.</string>
+	<string name="init_desc_2">어떤 앱이든 액세스 비밀번호를 설정하세요!</string>
+	<string name="start">시작</string>
+	<string name="agree">동의합니다</string>
+	<string name="policy_desc_1">이 앱과 그 기능을 사용하려면\n설치된 앱에 대한 정보에 액세스해야 합니다\n그들을 신뢰할 수 있게 차단합니다.</string>
+	<string name="policy_desc_2">계속하려면, <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">이용 약관</a>과\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">개인정보 보호정책</a>\nAppLock을 수락해야 합니다.</string>
+	<string name="policy_desc_3">이 앱은 절대로 데이터를 수집하거나\n저장하지 않습니다!</string>
+
+    <string name="set">설정</string>
+	<string name="pin_code">PIN 잠금</string>
+	<string name="graphic_key">패턴 잠금</string>
+	<string name="confirm_graphic_key">패턴 잠금 확인</string>
+	<string name="confirm_pin_code">PIN 잠금 확인</string>
+	<string name="confirm_pin_code_message">PIN 잠금 확인</string>
+	<string name="connect_4_points">적어도 4개의 점을 연결하세요</string>
+	<string name="enter_4_8_points">4에서 8자리 사이를 입력하세요</string>
+	<string name="change_to_pin">PIN으로 전환</string>
+	<string name="reset">재설정</string>
+	<string name="continue_text">계속</string>
+	<string name="figure_not_match">도형이 일치하지 않습니다</string>
+	<string name="pin_not_match">PIN 잠금이 일치하지 않습니다</string>
+	<string name="connect_at_least_4_points">적어도 4개의 점을 연결하세요</string>
+	<string name="confirm_graphic_key_notification">패턴 잠금 확인</string>
+
+	<string name="pin_code_confirmed">PIN 잠금 확인됨</string>
+	<string name="password_confirmed">패턴 잠금 확인됨</string>
+
+	<string name="change_to_graphic_key">패턴 잠금으로 전환</string>
+	<string name="password_saved">비밀번호 저장됨</string>
+
+    <string name="control">보안</string>
+	<string name="question">질문</string>
+	<string name="control_question">보안 질문</string>
+	<string name="control_question_text">비밀번호를 잊어버린 경우 애플리케이션에 대한 액세스를 복구하려면 반드시 답을 기억할 수 있는 보안 질문을 선택하세요.</string>
+	<string name="long_question_error">20자 이내로 입력하세요</string>
+	<string-array name="control_questions">
+		<item>가장 좋아하는 영화/시리즈는?</item>
+		<item>할아버지/할머니의 이름은?</item>
+		<item>가장 좋아하는 스포츠는?</item>
+		<item>어릴 때 가장 친한 친구의 이름은?</item>
+		<item>가장 좋아하는 음식은?</item>
+		<item>첫 번째 학교 선생님의 이름은?</item>
+		<item>가장 좋아하는 게임은?</item>
+		<item>가장 좋아하는 책은?</item>
+		<item>어떤 암호 단어?</item>
+	</string-array>
+	<string name="input_your_answer">답변을 입력하세요</string>
+	<string name="answer_saved">답변이 저장되었습니다</string>
+	<string name="save">저장</string>
+	<string name="need_permission">권한이 필요합니다</string>
+	<string name="need_permission_desc">올바르고 안정적인 작동을 위해 다음 권한을 부여하세요</string>
+
+    <string name="usage_stats_permission">사용 데이터에 대한 액세스</string>
+	<string name="usage_stats_permission_desc">앱을 감지하려면 가장 최근에 열린 앱에 대한 액세스가 필요합니다</string>
+	<string name="alert_window_permission">다른 앱 위에 표시</string>
+	<string name="alert_window_permission_desc">잠금 화면을 표시하려면 다른 앱 위에 창을 오버레이하는 권한이 필요합니다</string>
+	<string name="optimization_permission">최적화 비활성화</string>
+	<string name="optimization_permission_desc">앱이 백그라운드에서 안정적으로 작동하려면 최적화를 비활성화해야 합니다. 이렇게 하면 앱이 항상 활성 상태를 유지할 수 있습니다</string>
+	<string name="admin_rights_permission">삭제로부터 보호</string>
+	<string name="admin_rights_permission_desc">삭제를 방지하기 위해 앱은 관리자 권한이 필요합니다. 이 권한이 있으면 아이콘을 드래그하여 앱을 삭제할 수 없습니다</string>
+	<string name="autostart_permission">자동 시작</string>
+	<string name="autostart_permission_desc">시스템 재부팅 후 앱을 시작하려면 자동 시작 권한이 필요합니다</string>
+	<string name="find_and_give_permission">목록에서 AppLock을 찾아\n권한을 부여하세요</string>
+	<string name="give_admin_permission">관리자 앱으로 AppLock을 활성화하세요</string>
+	<string name="give_data_access_permission">AppLock에 데이터 액세스를 허용하세요</string>
+	<string name="ok">확인</string>
+	<string name="scroll_and_enable">"AppLock"으로 스크롤하고 활성화하세요.</string>
+	<string name="app_lock_not_active">주의!\nAppLock이 활성화되지 않았습니다!</string>
+	<string name="activate">활성화</string>
+	<string name="search_app">앱 검색</string>
+	<string name="apps_all">모두</string>
+	<string name="apps_locked">잠김</string>
+	<string name="apps_unlocked">잠금 해제</string>
+	<string name="main_page">홈</string>
+	<string name="security_page">보안</string>
+	<string name="no_apps_found">아무것도 찾을 수 없습니다.</string>
+	<string name="forgot_password">비밀번호를 잊으셨나요?</string>
+	<string name="scan_finger">지문 스캔</string>
+	<string name="forgot_password_desc">비밀번호를 잊어버리셨나요?\n"예"를 눌러 액세스를 복구하세요.</string>
+	<string name="yes">예</string>
+	<string name="cancel">취소</string>
+	<string name="back">뒤로</string>
+    <string name="reset_password_desc">질문에 올바른 답을 입력하여\n비밀번호를 재설정할 수 있습니다.</string>
+	<string name="answer_question">질문에 답하십시오</string>
+		<string name="choose_question">질문을 선택하십시오</string>
+	<string name="wrong_answer">잘못된 답변</string>
+	<string name="wrong_password">잘못된 비밀번호</string>
+	<string name="biometric_desc">인증이 필요합니다. 지문 스캐너에 손가락을 대십시오</string>
+	<string name="input_password">비밀번호 입력</string>
+	<string name="standart_version">표준 버전</string>
+	<string name="get_pro_version">PRO 버전 받기</string>
+	<string name="rate_us">평가하기</string>
+	<string name="share">공유하기</string>
+	<string name="faq">FAQ</string>
+	<string name="write_us">문의하기</string>
+	<string name="privacy_policy">개인정보 처리방침</string>
+	<string name="user_agreement">사용자 계약</string>
+	<string name="release_notes">릴리스 노트 및\n라이선스</string>
+	<string name="security">보안</string>
+	<string name="correct_answer">올바른 답변</string>
+	<string name="language_name">한국어</string>
+	<string name="app_language">앱 언어</string>
+	<string name="language_changed">언어 변경됨</string>
+	<string name="lock_type">잠금 유형</string>
+	<string name="lock_type_pin">PIN 잠금</string>
+	<string name="lock_type_key">패턴 잠금</string>
+	<string name="change">변경</string>
+	<string name="biometric_unlock">지문 인식 잠금 해제</string>
+	<string name="biometric_unlock_desc">지문을 스캔하여 잠금을 해제하십시오.</string>
+	<string name="password_changed">비밀번호 변경됨</string>
+	<string name="recommend_apps_locked_desc">강화된 보안을 위해, AppLock은\n자동으로 추천 앱을 보호했습니다</string>
+	<string name="recommend_apps_locked_title">스마트 감지기가\n추천 앱을\n보호했습니다</string>
+	<string name="app_lock_activated">AppLock이 활성화되었습니다</string>
+	<string name="control_question_settings_desc">비밀번호를 잊어버린 경우 애플리케이션에 대한 액세스를 복구하려면 반드시 답을 기억할 수 있는 보안 질문을 선택하세요.</string>
+	<string name="control_question_edit_desc">질문을 복구하려면 반드시 답을 기억할 수 있는 보안 질문을 선택하세요.</string>
+<!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

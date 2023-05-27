@@ -261,7 +261,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/fingerprint_card"
                 android:layout_width="match_parent"
-                android:layout_height="160dp"
+                android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="12dp"
                 app:cardBackgroundColor="@color/white"
@@ -273,25 +273,18 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent">
 
-                    <androidx.constraintlayout.widget.Guideline
-                        android:id="@+id/biometric_half_line"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        app:layout_constraintGuide_percent=".45" />
-
                     <ImageView
+                        android:id="@+id/blue_biometric_card"
                         android:layout_width="match_parent"
-                        android:layout_height="0dp"
+                        android:layout_height="72dp"
                         android:src="@color/primary"
-                        app:layout_constraintBottom_toBottomOf="@id/biometric_half_line"
                         app:layout_constraintTop_toTopOf="parent" />
 
                     <ImageView
                         android:layout_width="46dp"
                         android:layout_height="46dp"
                         android:src="@drawable/ic_fingerprint"
-                        app:layout_constraintBottom_toBottomOf="@id/biometric_half_line"
+                        app:layout_constraintBottom_toBottomOf="@id/blue_biometric_card"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
@@ -299,7 +292,9 @@
 
                     <TextView
                         android:id="@+id/biometric_title"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
+                        android:layout_marginEnd="20dp"
+                        app:layout_constraintEnd_toStartOf="@id/biometric_switch"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="20dp"
                         android:layout_marginTop="10dp"
@@ -308,13 +303,15 @@
                         android:fontFamily="@font/semi_bold"
                         android:textSize="15sp"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="@id/biometric_half_line" />
+                        app:layout_constraintTop_toBottomOf="@id/blue_biometric_card" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        app:layout_constraintEnd_toEndOf="@id/biometric_title"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="20dp"
-                        android:layout_marginTop="7dp"
+                        android:layout_marginTop="9dp"
+                        android:paddingBottom="10dp"
                         android:text="@string/biometric_unlock_desc"
                         android:textColor="@color/text_secondary"
                         android:textSize="14sp"
@@ -329,7 +326,7 @@
                         android:layout_marginEnd="30dp"
                         android:thumb="@drawable/thumb_selector"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="@id/biometric_half_line"
+                        app:layout_constraintTop_toBottomOf="@id/blue_biometric_card"
                         app:track="@drawable/track_selector" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>

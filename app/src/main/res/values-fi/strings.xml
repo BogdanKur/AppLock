@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">AppLock</string>
+	<string name="sans_serif" translatable="false">sans-serif</string>
+	<string name="init_desc_1">Suojaa tietosuojasi.</string>
+	<string name="init_desc_2">Aseta käyttöoikeussalasana mille tahansa\nsovellukselle!</string>
+	<string name="start">Aloita</string>
+	<string name="agree">Hyväksyn</string>
+	<string name="policy_desc_1">Tämän sovelluksen ja\nsen ominaisuuksien käyttäminen vaatii pääsyn\ntietoihin asennetuista\nsovelluksista niiden luotettavaa\nestämistä varten.</string>
+	<string name="policy_desc_2">Jatkaaksesi, sinun on\nhyväksyttävä <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Käyttöehdot</a> ja\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Tietosuojakäytäntö</a>\nAppLock:sta.</string>
+	<string name="policy_desc_3">Sovellus ei koskaan kerää tai\ntallenna tietojasi!</string>
+
+    <string name="set">Aseta</string>
+	<string name="pin_code">PIN-lukko</string>
+	<string name="graphic_key">Kuvio-lukko</string>
+	<string name="confirm_graphic_key">Vahvista Kuvio-lukkosi</string>
+	<string name="confirm_pin_code">Vahvista PIN-lukkosi</string>
+	<string name="confirm_pin_code_message">Vahvista PIN-lukko</string>
+	<string name="connect_4_points">Yhdistä vähintään 4 pistettä</string>
+	<string name="enter_4_8_points">Syötä 4-8 numeron väliltä</string>
+	<string name="change_to_pin">Vaihda PIN-lukkoon</string>
+	<string name="reset">Nollaa</string>
+	<string name="continue_text">Jatka</string>
+	<string name="figure_not_match">Kuviot eivät täsmää</string>
+	<string name="pin_not_match">PIN-lukot eivät täsmää</string>
+	<string name="connect_at_least_4_points">Yhdistä vähintään 4 pistettä</string>
+	<string name="confirm_graphic_key_notification">Vahvista Kuvio-lukko</string>
+
+	<string name="pin_code_confirmed">PIN-lukko vahvistettu</string>
+	<string name="password_confirmed">Kuvio-lukko vahvistettu</string>
+
+	<string name="change_to_graphic_key">Vaihda Kuvio-lukkoon</string>
+	<string name="password_saved">Salasana tallennettu</string>
+
+    <string name="control">Turvakysymys</string>
+	<string name="question"></string>
+	<string name="control_question">Turvakysymys</string>
+	<string name="control_question_text">Jos unohdat salasanasi, valitse turvakysymys, jonka vastauksen muistat varmasti.</string>
+	<string name="long_question_error">Kirjoita enintään 20 merkkiä</string>
+	<string-array name="control_questions">
+		<item>Lempielokuvasi/-sarjasi?</item>
+		<item>Isoisäsi/isoäitisi nimi?</item>
+		<item>Lempiurheilulajisi?</item>
+		<item>Lapsuuden parhaan ystäväsi nimi?</item>
+		<item>Lempiruokasi?</item>
+		<item>Ensimmäisen koulusi opettajan nimi?</item>
+		<item>Lempipelisi?</item>
+		<item>Lempikirjasi?</item>
+		<item>Mikä tahansa koodisana?</item>
+	</string-array>
+	<string name="input_your_answer">Kirjoita vastauksesi</string>
+	<string name="answer_saved">Vastaus tallennettu</string>
+	<string name="save">Tallenna</string>
+	<string name="need_permission">Tarvitaan lupa</string>
+	<string name="need_permission_desc">Oikean ja vakaan toiminnan takaamiseksi myönnä seuraavat luvat</string>
+
+    <string name="usage_stats_permission">Pääsy käyttötietoihin</string>
+	<string name="usage_stats_permission_desc">Sovellusten tunnistamiseksi tarvitsemme pääsyn äskettäin avattuihin sovelluksiin</string>
+	<string name="alert_window_permission">Näytä muiden sovellusten päällä</string>
+	<string name="alert_window_permission_desc">Lukitusnäytön näyttämiseksi tarvitsemme luvan näyttää ikkunoita muiden sovellusten päällä</string>
+	<string name="optimization_permission">Poista optimointi käytöstä</string>
+	<string name="optimization_permission_desc">Sovelluksen toimimiseksi vakaasti taustalla, optimointi on poistettava käytöstä. Tämä mahdollistaa sovelluksen pysymisen aktiivisena kaikissa tilanteissa</string>
+	<string name="admin_rights_permission">Suojaa poistolta</string>
+	<string name="admin_rights_permission_desc">Suojatakseen poistolta, sovellus tarvitsee järjestelmänvalvojan oikeudet. Näillä oikeuksilla sovellusta ei voida poistaa vetämällä ikonia</string>
+	<string name="autostart_permission">Automaattinen käynnistys</string>
+	<string name="autostart_permission_desc">Automaattisen käynnistyksen lupa on tarpeen sovelluksen käynnistämiseksi järjestelmän uudelleenkäynnistyksen jälkeen</string>
+	<string name="find_and_give_permission">Etsi AppLock luettelosta\nja anna lupa</string>
+	<string name="give_admin_permission">Aktivoi AppLock järjestelmänvalvojasovelluksena</string>
+	<string name="give_data_access_permission">Salli AppLock:lle pääsy tietoihin</string>
+	<string name="ok">Ok</string>
+	<string name="scroll_and_enable">Vieritä "AppLock" kohtaan ja ota käyttöön.</string>
+	<string name="app_lock_not_active">Huomio!\nAppLock ei ole aktivoitu!</string>
+	<string name="activate">Aktivoi</string>
+	<string name="search_app">Etsi sovelluksia</string>
+	<string name="apps_all">Kaikki</string>
+	<string name="apps_locked">Lukitut</string>
+	<string name="apps_unlocked">Avatut</string>
+	<string name="main_page">Koti</string>
+	<string name="security_page">Turvallisuus</string>
+	<string name="no_apps_found">Ei löytynyt mitään.</string>
+	<string name="forgot_password">Unohditko salasanan?</string>
+	<string name="scan_finger">Skannaa sormenjälki</string>
+	<string name="forgot_password_desc">Unohditko salasanasi?\nPaina "Kyllä" palauttaaksesi pääsyn.</string>
+	<string name="yes">Kyllä</string>
+	<string name="cancel">Peruuta</string>
+	<string name="back">Takaisin</string>
+    <string name="reset_password_desc">Voit nollata salasanasi antamalla\noikean vastauksen kysymykseen.</string>
+	<string name="answer_question">Vastaa kysymykseen</string>
+	<string name="choose_question">Valitse kysymys</string>
+	<string name="wrong_answer">Väärä vastaus</string>
+	<string name="wrong_password">Väärä salasana</string>
+	<string name="biometric_desc">Todennus vaaditaan. Kosketa sormenjälkiskanneria</string>
+	<string name="input_password">Anna salasana</string>
+	<string name="standart_version">Standardiversio</string>
+	<string name="get_pro_version">Hanki PRO-versio</string>
+	<string name="rate_us">Arvioi meitä</string>
+	<string name="share">Jaa</string>
+	<string name="faq">UKK</string>
+	<string name="write_us">Kirjoita meille</string>
+	<string name="privacy_policy">Yksityisyyden suoja</string>
+	<string name="user_agreement">Käyttäjäsopimus</string>
+	<string name="release_notes">Julkaisutiedot ja\nlisenssit</string>
+	<string name="security">Turvallisuus</string>
+	<string name="correct_answer">Oikea vastaus</string>
+	<string name="language_name">Suomi</string>
+	<string name="app_language">Sovelluksen kieli</string>
+	<string name="language_changed">Kieli vaihdettu</string>
+	<string name="lock_type">Lukituksen tyyppi</string>
+	<string name="lock_type_pin">PIN-lukitus</string>
+	<string name="lock_type_key">Kuvio-lukitus</string>
+	<string name="change">Muuta</string>
+	<string name="biometric_unlock">Sormenjäljen tunnistus</string>
+	<string name="biometric_unlock_desc">Skannaa sormenjälkesi\navaa lukitus.</string>
+	<string name="password_changed">Salasana vaihdettu</string>
+	<string name="recommend_apps_locked_desc">Parantuneen turvallisuuden vuoksi, AppLock\non automaattisesti suojannut suositeltuja\nsovelluksia</string>
+	<string name="recommend_apps_locked_title">Älykäs havaitsemisominaisuus\nsuojasi\nsuositellut sovellukset</string>
+	<string name="app_lock_activated">AppLock on aktivoitu</string>
+	<string name="control_question_settings_desc">Pääsyn palauttamiseksi sovellukseen salasanan kadotessa, valitse turvakysymys, jonka vastauksen muistat varmasti.</string>
+	<string name="control_question_edit_desc">Kysymyksen palauttamiseksi, valitse turvakysymys, jonka vastauksen muistat varmasti.</string>
+<!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

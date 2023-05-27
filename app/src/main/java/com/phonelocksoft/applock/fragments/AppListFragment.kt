@@ -89,6 +89,13 @@ class AppListFragment : Fragment() {
             insets
         }
 
+        binding.navigationView.versionText.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            )
+            insets
+        }
+
         binding.bottomNavigation.contentLayout.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
                 bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom

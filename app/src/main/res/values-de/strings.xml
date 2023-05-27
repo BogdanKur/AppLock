@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">AppLock</string>
+	<string name="sans_serif" translatable="false">sans-serif</string>
+	<string name="init_desc_1">Schützen Sie Ihre Datenprivatsphäre.</string>
+	<string name="init_desc_2">Legen Sie ein Zugangspasswort für jede\nApp fest!</string>
+	<string name="start">Start</string>
+	<string name="agree">Ich akzeptiere</string>
+	<string name="policy_desc_1">Die Nutzung dieser App und\nihrer Funktionen erfordert den Zugriff auf\nInformationen über installierte\nApps für ihre zuverlässige\nBlockierung.</string>
+	<string name="policy_desc_2">Um fortzufahren, müssen Sie die <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Nutzungsbedingungen</a> und\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Datenschutzrichtlinie</a>\nvon AppLock akzeptieren.</string>
+	<string name="policy_desc_3">Die App sammelt oder\nspeichert niemals Ihre Daten!</string>
+
+    <string name="set">Festlegen</string>
+	<string name="pin_code">PIN-Sperre</string>
+	<string name="graphic_key">Mustersperre</string>
+	<string name="confirm_graphic_key">Bestätigen Sie Ihre Mustersperre</string>
+	<string name="confirm_pin_code">Bestätigen Sie Ihre PIN-Sperre</string>
+	<string name="confirm_pin_code_message">Bestätigen Sie die PIN-Sperre</string>
+	<string name="connect_4_points">Verbinden Sie mindestens 4 Punkte</string>
+	<string name="enter_4_8_points">Geben Sie zwischen 4 und 8 Ziffern ein</string>
+	<string name="change_to_pin">Wechseln Sie zur PIN</string>
+	<string name="reset">Zurücksetzen</string>
+	<string name="continue_text">Fortsetzen</string>
+	<string name="figure_not_match">Formen stimmen nicht überein</string>
+	<string name="pin_not_match">PIN-Sperre stimmt nicht überein</string>
+	<string name="connect_at_least_4_points">Verbinden Sie mindestens 4 Punkte</string>
+	<string name="confirm_graphic_key_notification">Bestätigen Sie die Mustersperre</string>
+
+	<string name="pin_code_confirmed">PIN-Sperre bestätigt</string>
+	<string name="password_confirmed">Mustersperre bestätigt</string>
+
+	<string name="change_to_graphic_key">Wechseln Sie zur Mustersperre</string>
+	<string name="password_saved">Passwort gespeichert</string>
+
+	<string name="control">Sicherheit</string>
+	<string name="question">Frage</string>
+	<string name="control_question">Sicherheitsfrage</string>
+	<string name="control_question_text">Um den Zugang zur Anwendung im Falle eines Passwortverlusts wiederherzustellen, wählen Sie eine Sicherheitsfrage aus, an deren Antwort Sie sich definitiv erinnern können.</string>
+	<string name="long_question_error">Geben Sie nicht mehr als 20 Zeichen ein</string>
+	<string-array name="control_questions">
+		<item>Ihr Lieblingsfilm/-serie?</item>
+		<item>Der Name Ihres Großvaters/Ihrer Großmutter?</item>
+		<item>Ihr Lieblingssport?</item>
+		<item>Name Ihres besten Freundes in der Kindheit?</item>
+		<item>Ihr Lieblingsgericht?</item>
+		<item>Name Ihrer ersten Schul-Lehrerin?</item>
+		<item>Ihr Lieblingsspiel?</item>
+		<item>Ihr Lieblingsbuch?</item>
+		<item>Irgendein Codewort?</item>
+	</string-array>
+	<string name="input_your_answer">Geben Sie Ihre Antwort ein</string>
+	<string name="answer_saved">Antwort gespeichert</string>
+	<string name="save">Speichern</string>
+	<string name="need_permission">Berechtigung erforderlich</string>
+	<string name="need_permission_desc">Für eine korrekte und stabile Funktion, gewähren Sie die folgenden Berechtigungen</string>
+
+    <string name="usage_stats_permission">Zugriff auf Nutzungsdaten</string>
+	<string name="usage_stats_permission_desc">Um Apps zu erkennen, benötigen wir Zugriff auf die zuletzt geöffneten Apps</string>
+	<string name="alert_window_permission">Anzeige über anderen Apps</string>
+	<string name="alert_window_permission_desc">Um unseren Sperrbildschirm anzuzeigen, benötigen wir die Berechtigung, Fenster über anderen Apps zu überlagern</string>
+	<string name="optimization_permission">Optimierung deaktivieren</string>
+	<string name="optimization_permission_desc">Damit die App stabil im Hintergrund arbeitet, muss die Optimierung deaktiviert werden. Dies ermöglicht es der App, jederzeit aktiv zu bleiben</string>
+	<string name="admin_rights_permission">Schutz vor Löschung</string>
+	<string name="admin_rights_permission_desc">Zum Schutz vor Löschung benötigt die App Administratorrechte. Mit diesen Rechten kann die App nicht durch Ziehen des Symbols gelöscht werden</string>
+	<string name="autostart_permission">Auto-Start</string>
+	<string name="autostart_permission_desc">Die Berechtigung für den Auto-Start ist erforderlich, um die App nach dem Systemneustart zu starten</string>
+	<string name="find_and_give_permission">Finden Sie AppLock in der Liste\nund gewähren Sie die Berechtigung</string>
+	<string name="give_admin_permission">Aktivieren Sie AppLock als Administrator-App</string>
+	<string name="give_data_access_permission">Erlauben Sie AppLock den Zugriff auf Daten</string>
+	<string name="ok">Ok</string>
+	<string name="scroll_and_enable">Scrollen Sie zu "AppLock" und aktivieren Sie es.</string>
+	<string name="app_lock_not_active">Achtung!\nAppLock ist nicht aktiviert!</string>
+	<string name="activate">Aktivieren</string>
+	<string name="search_app">Apps suchen</string>
+	<string name="apps_all">Alle</string>
+	<string name="apps_locked">Gesperrt</string>
+	<string name="apps_unlocked">Entsperrt</string>
+	<string name="main_page">Startseite</string>
+	<string name="security_page">Sicherheit</string>
+	<string name="no_apps_found">Nichts gefunden.</string>
+	<string name="forgot_password">Passwort vergessen?</string>
+	<string name="scan_finger">Fingerabdruck scannen</string>
+	<string name="forgot_password_desc">Haben Sie Ihr Passwort vergessen?\nDrücken Sie "Ja", um den Zugang wiederherzustellen.</string>
+	<string name="yes">Ja</string>
+	<string name="cancel">Abbrechen</string>
+	<string name="back">Zurück</string>
+    <string name="reset_password_desc">Sie können Ihr Passwort zurücksetzen, indem Sie\ndie korrekte Antwort auf die Frage eingeben.</string>
+	<string name="answer_question">Beantworten Sie die Frage</string>
+	<string name="choose_question">Wählen Sie eine Frage</string>
+	<string name="wrong_answer">Falsche Antwort</string>
+	<string name="wrong_password">Falsches Passwort</string>
+	<string name="biometric_desc">Authentifizierung erforderlich. Berühren Sie den Fingerabdruckscanner</string>
+	<string name="input_password">Passwort eingeben</string>
+	<string name="standart_version">Standardversion</string>
+	<string name="get_pro_version">PRO-Version erhalten</string>
+	<string name="rate_us">Bewerten Sie uns</string>
+	<string name="share">Teilen</string>
+	<string name="faq">FAQ</string>
+	<string name="write_us">Schreiben Sie uns</string>
+	<string name="privacy_policy">Datenschutzrichtlinie</string>
+	<string name="user_agreement">Nutzungsvereinbarung</string>
+	<string name="release_notes">Versionshinweise und\nLizenzen</string>
+	<string name="security">Sicherheit</string>
+	<string name="correct_answer">Richtige Antwort</string>
+	<string name="language_name">Deutsch</string>
+	<string name="app_language">App-Sprache</string>
+	<string name="language_changed">Sprache geändert</string>
+	<string name="lock_type">Sperrtyp</string>
+	<string name="lock_type_pin">PIN-Sperre</string>
+	<string name="lock_type_key">Mustersperre</string>
+	<string name="change">Ändern</string>
+	<string name="biometric_unlock">Fingerabdruck-Entsperrung</string>
+	<string name="biometric_unlock_desc">Scannen Sie Ihren\nFingerabdruck zum Entsperren.</string>
+	<string name="password_changed">Passwort geändert</string>
+	<string name="recommend_apps_locked_desc">Für erhöhte Sicherheit hat AppLock\nautomatisch empfohlene\nApps geschützt</string>
+	<string name="recommend_apps_locked_title">Smart-Detektor\nhat\nempfohlene Apps geschützt</string>
+	<string name="app_lock_activated">AppLock aktiviert</string>
+	<string name="control_question_settings_desc">Um den Zugang zur Anwendung im Falle eines Passwortverlusts wiederherzustellen, wählen Sie eine Sicherheitsfrage aus, an deren Antwort Sie sich definitiv erinnern können.</string>
+	<string name="control_question_edit_desc">Um die Frage wiederherzustellen, wählen Sie eine Sicherheitsfrage aus, an deren Antwort Sie sich definitiv erinnern können.</string>
+<!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

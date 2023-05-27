@@ -19,6 +19,7 @@ import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.ActivityMainBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.ChooseLanguageFragment
 import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
@@ -53,6 +54,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         model.lockedPackage = packageName
+        ChooseLanguageFragment.setLocale(this, localDatabase.getLanguage())
 
         WindowCompat.setDecorFitsSystemWindows(
             window,

@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">AppLock</string>
+	<string name="sans_serif" translatable="false">sans-serif</string>
+	<string name="init_desc_1">Zaštitite privatnost svojih podataka.</string>
+	<string name="init_desc_2">Postavite pristupnu lozinku za bilo koju\naplikaciju!</string>
+	<string name="start">Početak</string>
+	<string name="agree">Prihvaćam</string>
+	<string name="policy_desc_1">Korištenje ove aplikacije i\nnjenih funkcija zahtijeva pristup\ninformacijama o instaliranim\naplikacijama za njihovo pouzdano\nblokiranje.</string>
+	<string name="policy_desc_2">Da biste nastavili, morate\nprihvatiti <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Uvjete korištenja</a> i\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Politiku privatnosti</a>\nAppLocka.</string>
+	<string name="policy_desc_3">Aplikacija nikada ne prikuplja niti\npohranjuje vaše podatke!</string>
+
+    <string name="set">Postavi</string>
+	<string name="pin_code">PIN zaključavanje</string>
+	<string name="graphic_key">Zaključavanje uzorkom</string>
+	<string name="confirm_graphic_key">Potvrdite svoje zaključavanje uzorkom</string>
+	<string name="confirm_pin_code">Potvrdite svoje PIN zaključavanje</string>
+	<string name="confirm_pin_code_message">Potvrdite PIN zaključavanje</string>
+	<string name="connect_4_points">Povežite najmanje 4 točke</string>
+	<string name="enter_4_8_points">Unesite između 4 i 8 znamenki</string>
+	<string name="change_to_pin">Prebaci na PIN</string>
+	<string name="reset">Resetiraj</string>
+	<string name="continue_text">Nastavi</string>
+	<string name="figure_not_match">Oblici se ne podudaraju</string>
+	<string name="pin_not_match">PIN zaključavanje se ne podudara</string>
+	<string name="connect_at_least_4_points">Povežite najmanje 4 točke</string>
+	<string name="confirm_graphic_key_notification">Potvrdite zaključavanje uzorkom</string>
+
+	<string name="pin_code_confirmed">PIN zaključavanje potvrđeno</string>
+	<string name="password_confirmed">Zaključavanje uzorkom potvrđeno</string>
+
+	<string name="change_to_graphic_key">Prebaci na zaključavanje uzorkom</string>
+	<string name="password_saved">Lozinka spremljena</string>
+
+    <string name="control">Sigurnost</string>
+	<string name="question">pitanje</string>
+	<string name="control_question">Sigurnosno pitanje</string>
+	<string name="control_question_text">Da biste obnovili pristup aplikaciji u slučaju gubitka lozinke, odaberite sigurnosno pitanje na koje se definitivno možete sjetiti odgovora.</string>
+	<string name="long_question_error">Unesite najviše 20 znakova</string>
+	<string-array name="control_questions">
+		<item>Vaš omiljeni film/serija?</item>
+		<item>Ime vašeg djeda/bake?</item>
+		<item>Vaš omiljeni sport?</item>
+		<item>Ime vašeg najboljeg prijatelja u djetinjstvu?</item>
+		<item>Vaše omiljeno jelo?</item>
+		<item>Ime vašeg prvog učitelja u školi?</item>
+		<item>Vaša omiljena igra?</item>
+		<item>Vaša omiljena knjiga?</item>
+		<item>Bilo koja šifra?</item>
+	</string-array>
+	<string name="input_your_answer">Unesite svoj odgovor</string>
+	<string name="answer_saved">Odgovor spremljen</string>
+	<string name="save">Spremi</string>
+	<string name="need_permission">Potrebna dozvola</string>
+	<string name="need_permission_desc">Za ispravan i stabilan rad, odobrite sljedeće dozvole</string>
+
+    <string name="usage_stats_permission">Pristup podacima o korištenju</string>
+	<string name="usage_stats_permission_desc">Da bi se detektirale aplikacije, trebamo pristup nedavno otvorenim aplikacijama</string>
+	<string name="alert_window_permission">Prikaz iznad ostalih aplikacija</string>
+	<string name="alert_window_permission_desc">Da bismo prikazali naš zaslon za zaključavanje, potrebna nam je dozvola za preklapanje prozora preko ostalih aplikacija</string>
+	<string name="optimization_permission">Onemogući optimizaciju</string>
+	<string name="optimization_permission_desc">Da bi aplikacija stabilno radila u pozadini, optimizacija mora biti onemogućena. To će omogućiti da aplikacija ostane aktivna u svakom trenutku</string>
+	<string name="admin_rights_permission">Zaštita od brisanja</string>
+	<string name="admin_rights_permission_desc">Za zaštitu od brisanja, aplikacija zahtijeva administratorska prava. S ovim pravima, aplikacija se ne može izbrisati povlačenjem ikone</string>
+	<string name="autostart_permission">Automatsko pokretanje</string>
+	<string name="autostart_permission_desc">Dozvola za automatsko pokretanje potrebna je za pokretanje aplikacije nakon ponovnog pokretanja sustava</string>
+	<string name="find_and_give_permission">Pronađite AppLock na listi\ni dajte dozvolu</string>
+	<string name="give_admin_permission">Aktivirajte AppLock kao administrativnu aplikaciju</string>
+	<string name="give_data_access_permission">Dopustite AppLock pristup podacima</string>
+	<string name="ok">U redu</string>
+	<string name="scroll_and_enable">Pomaknite se do "AppLock" i omogućite.</string>
+	<string name="app_lock_not_active">Pozor!\nAppLock nije aktiviran!</string>
+	<string name="activate">Aktiviraj</string>
+	<string name="search_app">Pretraži aplikacije</string>
+	<string name="apps_all">Sve</string>
+	<string name="apps_locked">Zaključano</string>
+	<string name="apps_unlocked">Otključano</string>
+	<string name="main_page">Početna</string>
+	<string name="security_page">Sigurnost</string>
+	<string name="no_apps_found">Ništa nije pronađeno.</string>
+	<string name="forgot_password">Zaboravili ste lozinku?</string>
+	<string name="scan_finger">Skeniraj otisak prsta</string>
+	<string name="forgot_password_desc">Zaboravili ste lozinku?\nPritisnite "Da" da biste povratili pristup.</string>
+	<string name="yes">Da</string>
+	<string name="cancel">Odustani</string>
+	<string name="back">Nazad</string>
+	<string name="reset_password_desc">Lozinku možete resetirati unosom\ntočnog odgovora na pitanje.</string>
+	<string name="answer_question">Odgovorite na pitanje</string>
+	<string name="choose_question">Odaberite pitanje</string>
+	<string name="wrong_answer">Pogrešan odgovor</string>
+	<string name="wrong_password">Pogrešna lozinka</string>
+	<string name="biometric_desc">Potrebna je autentifikacija. Dodirnite skener otiska prsta</string>
+	<string name="input_password">Unesite lozinku</string>
+	<string name="standart_version">Standardna verzija</string>
+	<string name="get_pro_version">Nabavite PRO verziju</string>
+	<string name="rate_us">Ocijenite nas</string>
+	<string name="share">Podijeli</string>
+	<string name="faq">Često postavljena pitanja</string>
+	<string name="write_us">Pišite nam</string>
+	<string name="privacy_policy">Politika privatnosti</string>
+	<string name="user_agreement">Korisnički sporazum</string>
+	<string name="release_notes">Napomene o izdanju i\nlicencije</string>
+	<string name="security">Sigurnost</string>
+	<string name="correct_answer">Točan odgovor</string>
+	<string name="language_name">Hrvatski</string>
+	<string name="app_language">Jezik aplikacije</string>
+	<string name="language_changed">Jezik je promijenjen</string>
+	<string name="lock_type">Vrsta zaključavanja</string>
+	<string name="lock_type_pin">PIN zaključavanje</string>
+	<string name="lock_type_key">Zaključavanje uzorkom</string>
+	<string name="change">Promijeni</string>
+	<string name="biometric_unlock">Otključavanje otiskom prsta</string>
+	<string name="biometric_unlock_desc">Skenirajte svoj\notisak prsta za otključavanje.</string>
+	<string name="password_changed">Lozinka je promijenjena</string>
+	<string name="recommend_apps_locked_desc">Za poboljšanu sigurnost, AppLock\nautomatski je zaštitio preporučene\naplikacije</string>
+	<string name="recommend_apps_locked_title">Pametni detektor\nzaštitio\npreporučene aplikacije</string>
+	<string name="app_lock_activated">AppLock je aktiviran</string>
+	<string name="control_question_settings_desc">Da biste povratili pristup aplikaciji u slučaju gubitka lozinke, odaberite sigurnosno pitanje na koje se sigurno možete sjetiti odgovora.</string>
+	<string name="control_question_edit_desc">Da biste povratili pitanje, odaberite sigurnosno pitanje na koje se sigurno možete sjetiti odgovora.</string>
+<!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

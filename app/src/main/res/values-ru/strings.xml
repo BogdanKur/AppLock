@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">AppLock</string>
+    <string name="sans_serif" translatable="false">sans-serif</string>
+    <string name="init_desc_1">Защитите приватность ваших данных.</string>
+    <string name="init_desc_2">Установите пароль доступа на любое\nприложение!</string>
+    <string name="start">Начать</string>
+    <string name="agree">Я согласен со всем</string>
+    <string name="policy_desc_1">Использование этого приложения и\nего функций требует доступа к\nинформации об установленных\nприложениях для их надежной\nблокировки.</string>
+    <string name="policy_desc_2">Для продолжения работы вы должны\nпринять <a href="http://www.google.com">Условия использования</a> и\n<a href="http://www.google.com">Политику конфиденциальности</a>\nAppLock.</string>
+    <string name="policy_desc_3">Приложение никогда не собирает и не\nхранит ваши данные!</string>
+
+    <string name="set">Задайте</string>
+    <string name="pin_code">PIN код</string>
+    <string name="graphic_key">графический ключ</string>
+    <string name="confirm_graphic_key">Подтвердите свой графический ключ</string>
+    <string name="confirm_pin_code">Подтвердите свой PIN код</string>
+    <string name="confirm_pin_code_message">Подтвердите PIN-код</string>
+    <string name="connect_4_points">Соедините не менее 4 точек</string>
+    <string name="enter_4_8_points">Введите от 4 до 8 чисел</string>
+    <string name="change_to_pin">Сменить на PIN</string>
+    <string name="reset">Сброс</string>
+    <string name="continue_text">Продолжить</string>
+    <string name="figure_not_match">Фигуры не совпадают</string>
+    <string name="pin_not_match">PIN коды не совпадают</string>
+    <string name="connect_at_least_4_points">Соедините не менее 4 точек</string>
+    <string name="confirm_graphic_key_notification">Подтвердите графический ключ</string>
+
+    <string name="pin_code_confirmed">PIN-код подтвержден</string>
+    <string name="password_confirmed">Пароль подтвержден</string>
+
+    <string name="change_to_graphic_key">Сменить на графический рисунок</string>
+    <string name="password_saved">Пароль сохранен</string>
+
+    <string name="control">Контрольный</string>
+    <string name="question">вопрос</string>
+    <string name="control_question">Контрольный вопрос</string>
+    <string name="control_question_text">Для восстановления доступа к приложению в случае потери пароля, выберите контрольный вопрос, на который вы точно сможете вспомнить ответ.</string>
+    <string name="long_question_error">Введите не более 20 символов</string>
+    <string-array name="control_questions">
+        <item>Ваш любимый фильм/сериал?</item>
+        <item>Имя вашего дедушки/бабушки?</item>
+        <item>Любимый вид спорта?</item>
+        <item>Имя лучшего друга в детстве?</item>
+        <item>Любимое блюдо?</item>
+        <item>Имя первого учителя в школе?</item>
+        <item>Любимая игра?</item>
+        <item>Любимая книга?</item>
+        <item>Любое кодовое слово?</item>
+    </string-array>
+    <string name="input_your_answer">Введите ваш ответ</string>
+    <string name="answer_saved">Ответ сохранен</string>
+    <string name="save">Сохранить</string>
+    <string name="need_permission">Требуется разрешение</string>
+    <string name="need_permission_desc">Для корректной и стабильной работы  выдайте следующие разрешения</string>
+
+    <string name="usage_stats_permission">Доступ к данным об использовании</string>
+    <string name="usage_stats_permission_desc">Для обнаружения приложений нам необходимо иметь доступ к последним открытым приложениям</string>
+    <string name="alert_window_permission">Показывать поверх других приложений</string>
+    <string name="alert_window_permission_desc">Чтобы показать наш экран блокировки, нам необходимо разрешение на наложение окон поверх других приложений</string>
+    <string name="optimization_permission">Отключение оптимизации</string>
+    <string name="optimization_permission_desc">Чтобы приложение стабильно работало в фоне, необходимо отключить оптимизацию. Это позволит приложению постоянно находиться активным</string>
+    <string name="admin_rights_permission">Защита от удаления</string>
+    <string name="admin_rights_permission_desc">Для защиты от удаления приложению требуются права аминистартора. С правами приложение нельзя будет удалить перетаскиванием иконки</string>
+    <string name="autostart_permission">Автозапуск</string>
+    <string name="autostart_permission_desc">Для запуска приложения после перезагрузки системы необходимо разрешение на автозапуск</string>
+    <string name="find_and_give_permission">Найдите в списке AppLock\nи выдайте разрешение</string>
+    <string name="give_admin_permission">Активируйте AppLock как приложение администратора</string>
+    <string name="give_data_access_permission">Разрешите AppLock доступ к данным</string>
+    <string name="ok">Ок</string>
+    <string name="scroll_and_enable">Прокрутите до \"AppLock\" и включите.</string>
+    <string name="app_lock_not_active">Внимание!\nAppLock не активирован!</string>
+    <string name="activate">Активировать</string>
+    <string name="search_app">Поиск по приложениям</string>
+    <string name="apps_all">Все</string>
+    <string name="apps_locked">Заблокированные</string>
+    <string name="apps_unlocked">Не заблокированные</string>
+    <string name="main_page">Главная</string>
+    <string name="security_page">Безопасность</string>
+    <string name="no_apps_found">Ничего не найдено.</string>
+    <string name="forgot_password">Забыли пароль?</string>
+    <string name="scan_finger">Отсканируйте палец</string>
+    <string name="forgot_password_desc">Вы забыли свой пароль?\nНажмите \"Да\" чтобы восстановить доступ.</string>
+    <string name="yes">Да</string>
+    <string name="cancel">Отмена</string>
+    <string name="back">Назад</string>
+    <string name="reset_password_desc">Вы сможете сбросить пароль, введя\nправильный ответ на вопрос.</string>
+    <string name="answer_question">Ответьте на вопрос</string>
+    <string name="choose_question">Выберите вопрос</string>
+    <string name="wrong_answer">Ответ неверный</string>
+    <string name="wrong_password">Неверный пароль</string>
+    <string name="biometric_desc">Требуется проверка подлинности. Прикоснитесь к сканеру отпечатка пальцев</string>
+    <string name="input_password">Ввести пароль</string>
+    <string name="standart_version">Standart версия</string>
+    <string name="get_pro_version">Получить PRO версию</string>
+    <string name="rate_us">Оцените нас</string>
+    <string name="share">Поделиться</string>
+    <string name="faq">FAQ</string>
+    <string name="write_us">Написать нам</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="user_agreement">Пользовательское соглашение</string>
+    <string name="release_notes">Примечания к выпуску и\nлицензии</string>
+    <string name="security">Безопасность</string>
+    <string name="correct_answer">Ответ верный</string>
+    <string name="language_name">Русский</string>
+    <string name="app_language">Язык приложения</string>
+    <string name="language_changed">Язык изменен</string>
+    <string name="lock_type">Тип блокировки</string>
+    <string name="lock_type_pin">PIN-код</string>
+    <string name="lock_type_key">Графический ключ</string>
+    <string name="change">Сменить</string>
+    <string name="biometric_unlock">Разблокировка биометрией</string>
+    <string name="biometric_unlock_desc">Использование биометрии\nвместо пароля.</string>
+    <string name="password_changed">Пароль изменен</string>
+    <string name="recommend_apps_locked_desc">В целях улучшения безопасности AppLock\nавтоматически защитил рекомендуемые\nприложения</string>
+    <string name="recommend_apps_locked_title">Умный детектор\nзащитил\nрекомендуемые приложения</string>
+    <string name="app_lock_activated">AppLock активирован</string>
+    <string name="control_question_settings_desc">Для восстановления доступа к приложению, в случае потери пароля выберите контрольный вопрос, на который вы точно сможете вспомнить ответ.</string>
+    <string name="control_question_edit_desc">Для восстановления вопроса выберите контрольный вопрос, на который вы точно сможете вспомнить ответ.</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

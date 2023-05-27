@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">AppLock</string>
+	<string name="sans_serif" translatable="false">sans-serif</string>
+	<string name="init_desc_1">あなたのデータプライバシーを保護します。</string>
+	<string name="init_desc_2">任意の\nアプリにアクセスパスワードを設定します！</string>
+	<string name="start">開始</string>
+	<string name="agree">同意する</string>
+	<string name="policy_desc_1">このアプリと\nその機能を使用するには、信頼性のある\nブロックのためにインストールされた\nアプリに関する情報へのアクセスが必要です。</string>
+	<string name="policy_desc_2">続行するには、<a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">利用規約</a>と\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">プライバシーポリシー</a>\nのAppLockを受け入れる必要があります。</string>
+	<string name="policy_desc_3">アプリは決してあなたのデータを収集または\n保存しません！</string>
+
+    <string name="set">設定</string>
+	<string name="pin_code">PINロック</string>
+	<string name="graphic_key">パターンロック</string>
+	<string name="confirm_graphic_key">パターンロックを確認します</string>
+	<string name="confirm_pin_code">PINロックを確認します</string>
+	<string name="confirm_pin_code_message">PINロックを確認します</string>
+	<string name="connect_4_points">少なくとも4つのポイントを接続します</string>
+	<string name="enter_4_8_points">4から8桁の数字を入力します</string>
+	<string name="change_to_pin">PINに切り替え</string>
+	<string name="reset">リセット</string>
+	<string name="continue_text">続ける</string>
+	<string name="figure_not_match">形状が一致しません</string>
+	<string name="pin_not_match">PINロックが一致しません</string>
+	<string name="connect_at_least_4_points">少なくとも4つのポイントを接続します</string>
+	<string name="confirm_graphic_key_notification">パターンロックを確認します</string>
+
+	<string name="pin_code_confirmed">PINロックが確認されました</string>
+	<string name="password_confirmed">パターンロックが確認されました</string>
+
+	<string name="change_to_graphic_key">パターンロックに切り替え</string>
+	<string name="password_saved">パスワードが保存されました</string>
+
+    <string name="control">セキュリティ</string>
+	<string name="question">質問</string>
+	<string name="control_question">セキュリティ質問</string>
+	<string name="control_question_text">パスワードを忘れた場合のアプリケーションへのアクセスを回復するために、必ず答えを思い出せるセキュリティ質問を選んでください。</string>
+	<string name="long_question_error">20文字以内で入力してください</string>
+	<string-array name="control_questions">
+		<item>お気に入りの映画/シリーズは？</item>
+		<item>おじいさん/おばあさんの名前は？</item>
+		<item>お気に入りのスポーツは？</item>
+		<item>幼少期の親友の名前は？</item>
+		<item>お気に入りの料理は？</item>
+		<item>初めての学校の先生の名前は？</item>
+		<item>お気に入りのゲームは？</item>
+		<item>お気に入りの本は？</item>
+		<item>何か暗号語？</item>
+</string-array>
+	<string name="input_your_answer">あなたの答えを入力してください</string>
+	<string name="answer_saved">答えが保存されました</string>
+	<string name="save">保存</string>
+	<string name="need_permission">許可が必要です</string>
+	<string name="need_permission_desc">正確で安定した操作のために、以下の許可を与えてください</string>
+
+    <string name="usage_stats_permission">使用データへのアクセス</string>
+	<string name="usage_stats_permission_desc">アプリを検出するためには、最近開いたアプリへのアクセスが必要です</string>
+	<string name="alert_window_permission">他のアプリの上に表示</string>
+	<string name="alert_window_permission_desc">ロック画面を表示するためには、他のアプリの上にウィンドウを重ねる許可が必要です</string>
+	<string name="optimization_permission">最適化を無効にする</string>
+	<string name="optimization_permission_desc">アプリがバックグラウンドで安定して動作するためには、最適化を無効にする必要があります。これにより、アプリは常にアクティブな状態を保つことができます</string>
+	<string name="admin_rights_permission">削除からの保護</string>
+	<string name="admin_rights_permission_desc">削除から保護するためには、アプリは管理者権限を必要とします。これらの権限があると、アイコンをドラッグしてアプリを削除することはできません</string>
+	<string name="autostart_permission">自動起動</string>
+	<string name="autostart_permission_desc">システム再起動後にアプリを起動するためには、自動起動の許可が必要です</string>
+	<string name="find_and_give_permission">リストからAppLockを見つけて\n許可を与えてください</string>
+	<string name="give_admin_permission">AppLockを管理者アプリとして有効にする</string>
+	<string name="give_data_access_permission">AppLockにデータへのアクセスを許可する</string>
+	<string name="ok">Ok</string>
+	<string name="scroll_and_enable">"AppLock"までスクロールして有効にします。</string>
+	<string name="app_lock_not_active">注意！\nAppLockは有効化されていません！</string>
+	<string name="activate">有効化</string>
+	<string name="search_app">アプリを検索</string>
+	<string name="apps_all">すべて</string>
+	<string name="apps_locked">ロック済み</string>
+	<string name="apps_unlocked">ロック解除済み</string>
+	<string name="main_page">ホーム</string>
+	<string name="security_page">セキュリティ</string>
+	<string name="no_apps_found">何も見つかりませんでした。</string>
+	<string name="forgot_password">パスワードを忘れましたか？</string>
+	<string name="scan_finger">指紋をスキャン</string>
+	<string name="forgot_password_desc">パスワードを忘れましたか？\n"はい"を押してアクセスを回復します。</string>
+	<string name="yes">はい</string>
+	<string name="cancel">キャンセル</string>
+	<string name="back">戻る</string>
+    <string name="reset_password_desc">質問に正しく答えることで、パスワードをリセットできます。</string>
+	<string name="answer_question">質問に答える</string>
+	<string name="choose_question">質問を選ぶ</string>
+	<string name="wrong_answer">間違った答え</string>
+	<string name="wrong_password">間違ったパスワード</string>
+	<string name="biometric_desc">認証が必要です。指紋スキャナーに触れてください</string>
+	<string name="input_password">パスワードを入力</string>
+	<string name="standart_version">標準版</string>
+	<string name="get_pro_version">PRO版を入手</string>
+	<string name="rate_us">私たちを評価する</string>
+	<string name="share">共有</string>
+	<string name="faq">FAQ</string>
+	<string name="write_us">私たちに書く</string>
+	<string name="privacy_policy">プライバシーポリシー</string>
+	<string name="user_agreement">ユーザー契約</string>
+	<string name="release_notes">リリースノートと\nライセンス</string>
+	<string name="security">セキュリティ</string>
+	<string name="correct_answer">正しい答え</string>
+	<string name="language_name">日本語 (にほんご)</string>
+	<string name="app_language">アプリの言語</string>
+	<string name="language_changed">言語が変更されました</string>
+	<string name="lock_type">ロックタイプ</string>
+	<string name="lock_type_pin">PINロック</string>
+	<string name="lock_type_key">パターンロック</string>
+	<string name="change">変更</string>
+	<string name="biometric_unlock">指紋認証でロック解除</string>
+	<string name="biometric_unlock_desc">指紋をスキャンしてロックを解除します。</string>
+	<string name="password_changed">パスワードが変更されました</string>
+	<string name="recommend_apps_locked_desc">セキュリティを強化するため、AppLockは\n自動的に推奨される\nアプリを保護しました</string>
+	<string name="recommend_apps_locked_title">スマートディテクターが\n推奨アプリを\n保護しました</string>
+	<string name="app_lock_activated">AppLockが有効化されました</string>
+	<string name="control_question_settings_desc">パスワードを忘れた場合のアプリケーションへのアクセスを回復するために、必ず答えを思い出せるセキュリティ質問を選んでください。</string>
+	<string name="control_question_edit_desc">質問を回復するために、必ず答えを思い出せるセキュリティ質問を選んでください。</string>
+<!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

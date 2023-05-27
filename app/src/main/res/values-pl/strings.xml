@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">AppLock</string>
+	<string name="sans_serif" translatable="false">sans-serif</string>
+	<string name="init_desc_1">Chroń swoją prywatność danych.</string>
+	<string name="init_desc_2">Ustaw hasło dostępu dla dowolnej\naplikacji!</string>
+	<string name="start">Start</string>
+	<string name="agree">Akceptuję</string>
+	<string name="policy_desc_1">Korzystanie z tej aplikacji i\njej funkcji wymaga dostępu do\ninformacji o zainstalowanych\naplikacjach dla ich niezawodnego\nblokowania.</string>
+	<string name="policy_desc_2">Aby kontynuować, musisz\nzaakceptować <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Warunki użytkowania</a> i\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Politykę prywatności</a>\nAppLock.</string>
+	<string name="policy_desc_3">Aplikacja nigdy nie zbiera ani\nnie przechowuje twoich danych!</string>
+
+    <string name="set">Ustaw</string>
+	<string name="pin_code">Blokada PIN</string>
+	<string name="graphic_key">Blokada wzorem</string>
+	<string name="confirm_graphic_key">Potwierdź swój wzór blokady</string>
+	<string name="confirm_pin_code">Potwierdź swój PIN</string>
+	<string name="confirm_pin_code_message">Potwierdź blokadę PIN</string>
+	<string name="connect_4_points">Połącz co najmniej 4 punkty</string>
+	<string name="enter_4_8_points">Wprowadź od 4 do 8 cyfr</string>
+	<string name="change_to_pin">Przełącz na PIN</string>
+	<string name="reset">Zresetuj</string>
+	<string name="continue_text">Kontynuuj</string>
+	<string name="figure_not_match">Kształty nie pasują</string>
+	<string name="pin_not_match">Blokada PIN nie pasuje</string>
+	<string name="connect_at_least_4_points">Połącz co najmniej 4 punkty</string>
+	<string name="confirm_graphic_key_notification">Potwierdź blokadę wzorem</string>
+
+	<string name="pin_code_confirmed">Blokada PIN potwierdzona</string>
+	<string name="password_confirmed">Blokada wzorem potwierdzona</string>
+
+	<string name="change_to_graphic_key">Przełącz na blokadę wzorem</string>
+	<string name="password_saved">Hasło zapisane</string>
+
+    <string name="control">Pytanie</string>
+	<string name="question">bezpieczeństwa</string>
+	<string name="control_question">Pytanie bezpieczeństwa</string>
+	<string name="control_question_text">Aby odzyskać dostęp do aplikacji w przypadku utraty hasła, wybierz pytanie bezpieczeństwa, na które na pewno pamiętasz odpowiedź.</string>
+	<string name="long_question_error">Wprowadź nie więcej niż 20 znaków</string>
+	<string-array name="control_questions">
+		<item>Twój ulubiony film/serial?</item>
+		<item>Imię twojego dziadka/babci?</item>
+		<item>Twój ulubiony sport?</item>
+		<item>Imię twojego najlepszego przyjaciela z dzieciństwa?</item>
+		<item>Twoje ulubione danie?</item>
+		<item>Imię twojego pierwszego nauczyciela w szkole?</item>
+		<item>Twoja ulubiona gra?</item>
+		<item>Twoja ulubiona książka?</item>
+		<item>Jakiekolwiek hasło?</item>
+	</string-array>
+	<string name="input_your_answer">Wprowadź swoją odpowiedź</string>
+	<string name="answer_saved">Odpowiedź zapisana</string>
+	<string name="save">Zapisz</string>
+	<string name="need_permission">Wymagane pozwolenie</string>
+	<string name="need_permission_desc">Dla poprawnej i stabilnej pracy, udziel następujących uprawnień</string>
+
+    <string name="usage_stats_permission">Dostęp do danych użytkowania</string>
+	<string name="usage_stats_permission_desc">Aby wykryć aplikacje, potrzebujemy dostępu do najnowszych otwartych aplikacji</string>
+	<string name="alert_window_permission">Wyświetlanie nad innymi aplikacjami</string>
+	<string name="alert_window_permission_desc">Aby wyświetlić nasz ekran blokady, potrzebujemy uprawnień do nakładania okien na inne aplikacje</string>
+	<string name="optimization_permission">Wyłącz optymalizację</string>
+	<string name="optimization_permission_desc">Aby aplikacja działała stabilnie w tle, należy wyłączyć optymalizację. To pozwoli aplikacji pozostać aktywną cały czas</string>
+	<string name="admin_rights_permission">Ochrona przed usunięciem</string>
+	<string name="admin_rights_permission_desc">Aby chronić przed usunięciem, aplikacja wymaga praw administratora. Z tymi prawami, aplikacji nie można usunąć przeciągając ikonę</string>
+	<string name="autostart_permission">Auto-start</string>
+	<string name="autostart_permission_desc">Uprawnienie do auto-startu jest wymagane do uruchomienia aplikacji po ponownym uruchomieniu systemu</string>
+	<string name="find_and_give_permission">Znajdź AppLock na liście\ni udziel uprawnień</string>
+	<string name="give_admin_permission">Aktywuj AppLock jako aplikację administratora</string>
+	<string name="give_data_access_permission">Zezwól AppLock na dostęp do danych</string>
+	<string name="ok">Ok</string>
+	<string name="scroll_and_enable">Przewiń do "AppLock" i włącz.</string>
+	<string name="app_lock_not_active">Uwaga!\nAppLock nie jest aktywny!</string>
+	<string name="activate">Aktywuj</string>
+	<string name="search_app">Szukaj aplikacji</string>
+	<string name="apps_all">Wszystkie</string>
+	<string name="apps_locked">Zablokowane</string>
+	<string name="apps_unlocked">Odblokowane</string>
+	<string name="main_page">Strona główna</string>
+	<string name="security_page">Bezpieczeństwo</string>
+	<string name="no_apps_found">Nic nie znaleziono.</string>
+	<string name="forgot_password">Zapomniałeś hasła?</string>
+	<string name="scan_finger">Skanuj odcisk palca</string>
+	<string name="forgot_password_desc">Zapomniałeś hasła?\nNaciśnij "Tak" aby odzyskać dostęp.</string>
+	<string name="yes">Tak</string>
+	<string name="cancel">Anuluj</string>
+	<string name="back">Wstecz</string>
+    <string name="reset_password_desc">Możesz zresetować swoje hasło, wprowadzając\npoprawną odpowiedź na pytanie.</string>
+	<string name="answer_question">Odpowiedz na pytanie</string>
+	<string name="choose_question">Wybierz pytanie</string>
+	<string name="wrong_answer">Zła odpowiedź</string>
+	<string name="wrong_password">Złe hasło</string>
+	<string name="biometric_desc">Wymagane jest uwierzytelnienie. Dotknij skanera odcisków palców</string>
+	<string name="input_password">Wprowadź hasło</string>
+	<string name="standart_version">Wersja standardowa</string>
+	<string name="get_pro_version">Pobierz wersję PRO</string>
+	<string name="rate_us">Oceń nas</string>
+	<string name="share">Udostępnij</string>
+	<string name="faq">FAQ</string>
+	<string name="write_us">Napisz do nas</string>
+	<string name="privacy_policy">Polityka prywatności</string>
+	<string name="user_agreement">Umowa użytkownika</string>
+	<string name="release_notes">Informacje o wydaniu i\nlicencje</string>
+	<string name="security">Bezpieczeństwo</string>
+	<string name="correct_answer">Poprawna odpowiedź</string>
+	<string name="language_name">Polski</string>
+	<string name="app_language">Język aplikacji</string>
+	<string name="language_changed">Język zmieniony</string>
+	<string name="lock_type">Rodzaj blokady</string>
+	<string name="lock_type_pin">Blokada PIN</string>
+	<string name="lock_type_key">Blokada wzorem</string>
+	<string name="change">Zmień</string>
+	<string name="biometric_unlock">Odblokuj odciskiem palca</string>
+	<string name="biometric_unlock_desc">Zeskanuj swój\nodcisk palca, aby odblokować.</string>
+	<string name="password_changed">Hasło zmienione</string>
+	<string name="recommend_apps_locked_desc">Dla zwiększenia bezpieczeństwa, AppLock\nautomatycznie chronił zalecane\naplikacje</string>
+	<string name="recommend_apps_locked_title">Inteligentny detektor\nochronił\nzalecane aplikacje</string>
+	<string name="app_lock_activated">AppLock aktywowany</string>
+	<string name="control_question_settings_desc">Aby odzyskać dostęp do aplikacji w przypadku utraty hasła, wybierz pytanie bezpieczeństwa, na które na pewno pamiętasz odpowiedź.</string>
+	<string name="control_question_edit_desc">Aby odzyskać pytanie, wybierz pytanie bezpieczeństwa, na które na pewno pamiętasz odpowiedź.</string>
+<!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

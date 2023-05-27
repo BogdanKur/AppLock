@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">AppLock</string>
+	<string name="sans_serif" translatable="false">sans-serif</string>
+	<string name="init_desc_1">Verilerinizin gizliliğini koruyun.</string>
+	<string name="init_desc_2">Herhangi bir uygulama için erişim şifresi belirleyin!</string>
+	<string name="start">Başla</string>
+	<string name="agree">Kabul ediyorum</string>
+	<string name="policy_desc_1">Bu uygulamanın ve özelliklerinin kullanılması, yüklenen uygulamalar hakkında bilgiye erişim gerektirir güvenilir bir şekilde engellemek için.</string>
+	<string name="policy_desc_2">Devam etmek için, AppLock\'ın <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Kullanım Şartları</a> ve <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Gizlilik Politikası</a>nı kabul etmelisiniz.</string>
+	<string name="policy_desc_3">Uygulama asla verilerinizi toplamaz veya saklamaz!</string>
+
+    <string name="set">Ayarla</string>
+	<string name="pin_code">PIN Kilidi</string>
+	<string name="graphic_key">Desen Kilidi</string>
+	<string name="confirm_graphic_key">Desen Kilidinizi onaylayın</string>
+	<string name="confirm_pin_code">PIN Kilidinizi onaylayın</string>
+	<string name="confirm_pin_code_message">PIN Kilidini onayla</string>
+	<string name="connect_4_points">En az 4 noktayı bağlayın</string>
+	<string name="enter_4_8_points">4 ile 8 hane arasında girin</string>
+	<string name="change_to_pin">PIN\'e geçiş yap</string>
+	<string name="reset">Sıfırla</string>
+	<string name="continue_text">Devam et</string>
+	<string name="figure_not_match">Şekiller uyuşmuyor</string>
+	<string name="pin_not_match">PIN Kilidi uyuşmuyor</string>
+	<string name="connect_at_least_4_points">En az 4 noktayı bağlayın</string>
+	<string name="confirm_graphic_key_notification">Desen Kilidini onayla</string>
+
+	<string name="pin_code_confirmed">PIN Kilidi onaylandı</string>
+	<string name="password_confirmed">Desen Kilidi onaylandı</string>
+
+	<string name="change_to_graphic_key">Desen Kilidine geçiş yap</string>
+	<string name="password_saved">Şifre kaydedildi</string>
+
+    <string name="control">Güvenlik</string>
+	<string name="question">sorusu</string>
+	<string name="control_question">Güvenlik sorusu</string>
+	<string name="control_question_text">Şifrenizi kaybettiğinizde uygulamaya erişimi geri kazanmak için, kesinlikle cevabını hatırlayabileceğiniz bir güvenlik sorusu seçin.</string>
+	<string name="long_question_error">En fazla 20 karakter girin</string>
+	<string-array name="control_questions">
+		<item>En sevdiğiniz film/dizi?</item>
+		<item>Büyükbabanızın/büyükannenizin adı?</item>
+		<item>En sevdiğiniz spor?</item>
+		<item>Çocuklukta en iyi arkadaşınızın adı?</item>
+		<item>En sevdiğiniz yemek?</item>
+		<item>İlk okul öğretmeninizin adı?</item>
+		<item>En sevdiğiniz oyun?</item>
+		<item>En sevdiğiniz kitap?</item>
+		<item>Herhangi bir kod kelime?</item>
+	</string-array>
+	<string name="input_your_answer">Cevabınızı girin</string>
+	<string name="answer_saved">Cevap kaydedildi</string>
+	<string name="save">Kaydet</string>
+	<string name="need_permission">İzin gerekiyor</string>
+	<string name="need_permission_desc">Doğru ve stabil bir işlem için aşağıdaki izinleri verin</string>
+
+    <string name="usage_stats_permission">Kullanım verilerine erişim</string>
+	<string name="usage_stats_permission_desc">Uygulamaları tespit etmek için en son açılan uygulamalara erişim gerekiyoruz</string>
+	<string name="alert_window_permission">Diğer uygulamaların üzerinde görüntüleme</string>
+	<string name="alert_window_permission_desc">Kilit ekranımızı görüntülemek için, diğer uygulamaların üzerine pencereler yerleştirme iznine ihtiyacımız var</string>
+	<string name="optimization_permission">Optimizasyonu devre dışı bırak</string>
+	<string name="optimization_permission_desc">Uygulamanın arka planda stabil bir şekilde çalışması için optimizasyonun devre dışı bırakılması gerekiyor. Bu, uygulamanın her zaman aktif kalmasını sağlar</string>
+	<string name="admin_rights_permission">Silinmeye karşı koruma</string>
+	<string name="admin_rights_permission_desc">Silinmeyi önlemek için uygulama yönetici hakları gerektirir. Bu haklarla, uygulama simgesini sürükleyerek silinemez</string>
+	<string name="autostart_permission">Otomatik başlatma</string>
+	<string name="autostart_permission_desc">Sistem yeniden başlatıldıktan sonra uygulamanın başlatılması için otomatik başlatma izni gereklidir</string>
+	<string name="find_and_give_permission">Listede AppLock\'u bulun\nve izin verin</string>
+	<string name="give_admin_permission">AppLock\'u bir yönetici uygulaması olarak etkinleştirin</string>
+	<string name="give_data_access_permission">AppLock\'un verilere erişmesine izin verin</string>
+	<string name="ok">Tamam</string>
+	<string name="scroll_and_enable">"AppLock" a gidin ve etkinleştirin.</string>
+	<string name="app_lock_not_active">Dikkat!\nAppLock aktif değil!</string>
+	<string name="activate">Etkinleştir</string>
+	<string name="search_app">Uygulamaları ara</string>
+	<string name="apps_all">Tümü</string>
+	<string name="apps_locked">Kilitli</string>
+	<string name="apps_unlocked">Kilitli Değil</string>
+	<string name="main_page">Ana Sayfa</string>
+	<string name="security_page">Güvenlik</string>
+	<string name="no_apps_found">Hiçbir şey bulunamadı.</string>
+	<string name="forgot_password">Şifremi unuttum?</string>
+	<string name="scan_finger">Parmak izini tarayın</string>
+	<string name="forgot_password_desc">Şifrenizi mi unuttunuz?\nErişimi geri kazanmak için "Evet" e basın.</string>
+	<string name="yes">Evet</string>
+	<string name="cancel">İptal</string>
+	<string name="back">Geri</string>
+    <string name="reset_password_desc">Soruya doğru cevabı girerek şifrenizi sıfırlayabilirsiniz.</string>
+	<string name="answer_question">Soruyu yanıtla</string>
+	<string name="choose_question">Bir soru seçin</string>
+	<string name="wrong_answer">Yanlış cevap</string>
+	<string name="wrong_password">Yanlış şifre</string>
+	<string name="biometric_desc">Kimlik doğrulama gereklidir. Parmak izi tarayıcısına dokunun</string>
+	<string name="input_password">Şifre girin</string>
+	<string name="standart_version">Standart versiyon</string>
+	<string name="get_pro_version">PRO versiyonunu alın</string>
+	<string name="rate_us">Bizi değerlendirin</string>
+	<string name="share">Paylaş</string>
+	<string name="faq">SSS</string>
+	<string name="write_us">Bize yazın</string>
+	<string name="privacy_policy">Gizlilik politikası</string>
+	<string name="user_agreement">Kullanıcı sözleşmesi</string>
+	<string name="release_notes">Sürüm notları ve\nlisanslar</string>
+	<string name="security">Güvenlik</string>
+	<string name="correct_answer">Doğru cevap</string>
+	<string name="language_name">Türkçe</string>
+	<string name="app_language">Uygulama dili</string>
+	<string name="language_changed">Dil değiştirildi</string>
+	<string name="lock_type">Kilit türü</string>
+	<string name="lock_type_pin">PIN Kilidi</string>
+	<string name="lock_type_key">Desen Kilidi</string>
+	<string name="change">Değiştir</string>
+	<string name="biometric_unlock">Parmak izi ile kilidi aç</string>
+	<string name="biometric_unlock_desc">Kilidi açmak için parmak izinizi tarayın.</string>
+	<string name="password_changed">Şifre değiştirildi</string>
+	<string name="recommend_apps_locked_desc">Artırılmış güvenlik için, AppLock\notomatik olarak önerilen uygulamaları korudu</string>
+	<string name="recommend_apps_locked_title">Akıllı dedektör\nönerilen uygulamaları korudu</string>
+	<string name="app_lock_activated">AppLock etkinleştirildi</string>
+	<string name="control_question_settings_desc">Şifrenizi kaybettiğinizde uygulamaya erişimi geri kazanmak için, kesinlikle cevabını hatırlayabileceğiniz bir güvenlik sorusu seçin.</string>
+	<string name="control_question_edit_desc">Soruyu geri kazanmak için, kesinlikle cevabını hatırlayabileceğiniz bir güvenlik sorusu seçin.</string>
+<!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

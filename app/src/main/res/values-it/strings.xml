@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">AppLock</string>
+    <string name="sans_serif" translatable="false">sans-serif</string>
+    <string name="init_desc_1">Proteggi la tua privacy dei dati.</string>
+    <string name="init_desc_2">Imposta una password di accesso per qualsiasi\napp!</string>
+    <string name="start">Inizia</string>
+    <string name="agree">Accetto</string>
+    <string name="policy_desc_1">L\'uso di questa app e delle sue\nfunzionalità richiede l\'accesso alle\ninformazioni sulle app installate per il loro affidabile\nblocco.</string>
+    <string name="policy_desc_2">Per continuare, devi\naccettare i <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Termini di Uso</a> e la\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Politica sulla Privacy</a>\ndi AppLock.</string>
+    <string name="policy_desc_3">L\'app non raccoglie né\nconserva i tuoi dati!</string>
+
+    <string name="set">Imposta</string>
+    <string name="pin_code">Blocco PIN</string>
+    <string name="graphic_key">Blocco a Modello</string>
+    <string name="confirm_graphic_key">Conferma il tuo Blocco a Modello</string>
+    <string name="confirm_pin_code">Conferma il tuo Blocco PIN</string>
+    <string name="confirm_pin_code_message">Conferma Blocco PIN</string>
+    <string name="connect_4_points">Collega almeno 4 punti</string>
+    <string name="enter_4_8_points">Inserisci tra 4 e 8 cifre</string>
+    <string name="change_to_pin">Passa a PIN</string>
+    <string name="reset">Resetta</string>
+    <string name="continue_text">Continua</string>
+    <string name="figure_not_match">Le forme non corrispondono</string>
+    <string name="pin_not_match">Il Blocco PIN non corrisponde</string>
+    <string name="connect_at_least_4_points">Collega almeno 4 punti</string>
+    <string name="confirm_graphic_key_notification">Conferma Blocco a Modello</string>
+
+    <string name="pin_code_confirmed">Blocco PIN confermato</string>
+    <string name="password_confirmed">Blocco a Modello confermato</string>
+
+    <string name="change_to_graphic_key">Passa a Blocco a Modello</string>
+    <string name="password_saved">Password salvata</string>
+
+    <string name="control">Domanda</string>
+    <string name="question">di sicurezza</string>
+    <string name="control_question">Domanda di sicurezza</string>
+    <string name="control_question_text">Per recuperare l\'accesso all\'applicazione in caso di perdita della password, scegli una domanda di sicurezza alla quale puoi sicuramente ricordare la risposta.</string>
+    <string name="long_question_error">Inserisci non più di 20 caratteri</string>
+    <string-array name="control_questions">
+        <item>Il tuo film/serie preferito?</item>
+        <item>Il nome del tuo nonno/nonna?</item>
+        <item>Il tuo sport preferito?</item>
+        <item>Il nome del tuo migliore amico nell\'infanzia?</item>
+        <item>Il tuo piatto preferito?</item>
+        <item>Il nome del tuo primo insegnante di scuola?</item>
+        <item>Il tuo gioco preferito?</item>
+        <item>Il tuo libro preferito?</item>
+        <item>Qualsiasi parola chiave?</item>
+    </string-array>
+    <string name="input_your_answer">Inserisci la tua risposta</string>
+    <string name="answer_saved">Risposta salvata</string>
+    <string name="save">Salva</string>
+    <string name="need_permission">Permesso richiesto</string>
+    <string name="need_permission_desc">Per un funzionamento corretto e stabile, concedi i seguenti permessi</string>
+
+    <string name="usage_stats_permission">Accesso ai dati di utilizzo</string>
+    <string name="usage_stats_permission_desc">Per rilevare le app, abbiamo bisogno di accedere alle app aperte più recentemente</string>
+    <string name="alert_window_permission">Visualizza su altre app</string>
+    <string name="alert_window_permission_desc">Per visualizzare la nostra schermata di blocco, abbiamo bisogno del permesso di sovrapporre le finestre su altre app</string>
+    <string name="optimization_permission">Disabilita ottimizzazione</string>
+    <string name="optimization_permission_desc">Perché l\'app funzioni stabilmente in background, è necessario disabilitare l\'ottimizzazione. Questo permetterà all\'app di rimanere attiva in ogni momento</string>
+    <string name="admin_rights_permission">Protezione dalla cancellazione</string>
+    <string name="admin_rights_permission_desc">Per proteggere dalla cancellazione, l\'app richiede diritti di amministratore. Con questi diritti, l\'app non può essere cancellata trascinando l\'icona</string>
+    <string name="autostart_permission">Auto-avvio</string>
+    <string name="autostart_permission_desc">Il permesso per l\'auto-avvio è necessario per avviare l\'app dopo il riavvio del sistema</string>
+    <string name="find_and_give_permission">Trova AppLock nella lista\ne dai il permesso</string>
+    <string name="give_admin_permission">Attiva AppLock come app amministratore</string>
+    <string name="give_data_access_permission">Permetti a AppLock l\'accesso ai dati</string>
+    <string name="ok">Ok</string>
+    <string name="scroll_and_enable">Scorri fino a "AppLock" e abilita.</string>
+    <string name="app_lock_not_active">Attenzione!\nAppLock non è attivato!</string>
+    <string name="activate">Attiva</string>
+    <string name="search_app">Cerca app</string>
+    <string name="apps_all">Tutte</string>
+    <string name="apps_locked">Bloccate</string>
+    <string name="apps_unlocked">Sbloccate</string>
+    <string name="main_page">Home</string>
+    <string name="security_page">Sicurezza</string>
+    <string name="no_apps_found">Niente trovato.</string>
+    <string name="forgot_password">Hai dimenticato la password?</string>
+    <string name="scan_finger">Scansiona l\'impronta digitale</string>
+    <string name="forgot_password_desc">Hai dimenticato la tua password?\nPremi "Sì" per recuperare l\'accesso.</string>
+    <string name="yes">Sì</string>
+    <string name="cancel">Annulla</string>
+    <string name="back">Indietro</string>
+    <string name="reset_password_desc">Puoi reimpostare la tua password inserendo\nla risposta corretta alla domanda.</string>
+    <string name="answer_question">Rispondi alla domanda</string>
+    <string name="choose_question">Scegli una domanda</string>
+    <string name="wrong_answer">Risposta sbagliata</string>
+    <string name="wrong_password">Password sbagliata</string>
+    <string name="biometric_desc">Autenticazione richiesta. Tocca il lettore di impronte digitali</string>
+    <string name="input_password">Inserisci la password</string>
+    <string name="standart_version">Versione standard</string>
+    <string name="get_pro_version">Ottieni la versione PRO</string>
+    <string name="rate_us">Valutaci</string>
+    <string name="share">Condividi</string>
+    <string name="faq">FAQ</string>
+    <string name="write_us">Scrivici</string>
+    <string name="privacy_policy">Politica sulla privacy</string>
+    <string name="user_agreement">Accordo dell\'utente</string>
+    <string name="release_notes">Note di rilascio e\nlicenze</string>
+    <string name="security">Sicurezza</string>
+    <string name="correct_answer">Risposta corretta</string>
+    <string name="language_name">Italiano</string>
+    <string name="app_language">Lingua dell\'app</string>
+    <string name="language_changed">Lingua modificata</string>
+    <string name="lock_type">Tipo di blocco</string>
+    <string name="lock_type_pin">Blocco PIN</string>
+    <string name="lock_type_key">Blocco a Modello</string>
+    <string name="change">Cambia</string>
+    <string name="biometric_unlock">Sblocco con impronta digitale</string>
+    <string name="biometric_unlock_desc">Scansiona la tua\nimpronta digitale per sbloccare.</string>
+    <string name="password_changed">Password modificata</string>
+    <string name="recommend_apps_locked_desc">Per una maggiore sicurezza, AppLock\nha protetto automaticamente le app\nconsigliate</string>
+    <string name="recommend_apps_locked_title">Il rilevatore intelligente\nha protetto\nle app consigliate</string>
+    <string name="app_lock_activated">AppLock attivato</string>
+    <string name="control_question_settings_desc">Per recuperare l\'accesso all\'applicazione in caso di perdita della password, scegli una domanda di sicurezza alla quale puoi sicuramente ricordare la risposta.</string>
+    <string name="control_question_edit_desc">Per recuperare la domanda, scegli una domanda di sicurezza alla quale puoi sicuramente ricordare la risposta.</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

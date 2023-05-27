@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">AppLock</string>
+	<string name="sans_serif" translatable="false">sans-serif</string>
+	<string name="init_desc_1">Lindungi privasi data anda.</string>
+	<string name="init_desc_2">Tetapkan kata laluan akses untuk apa\npun aplikasi!</string>
+	<string name="start">Mula</string>
+	<string name="agree">Saya terima</string>
+	<string name="policy_desc_1">Menggunakan aplikasi ini dan\nfiturnya memerlukan akses ke\ninformasi tentang aplikasi yang dipasang\nuntuk pemblokiran yang dapat dipercaya.</string>
+	<string name="policy_desc_2">Untuk meneruskan, anda mesti\nterima <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Syarat Penggunaan</a> dan\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Dasar Privasi</a>\ndari AppLock.</string>
+	<string name="policy_desc_3">Aplikasi ini tidak pernah mengumpulkan atau\nmenyimpan data anda!</string>
+
+    <string name="set">Tetapkan</string>
+	<string name="pin_code">Kunci PIN</string>
+	<string name="graphic_key">Kunci Pola</string>
+	<string name="confirm_graphic_key">Sahkan Kunci Pola anda</string>
+	<string name="confirm_pin_code">Sahkan Kunci PIN anda</string>
+	<string name="confirm_pin_code_message">Sahkan Kunci PIN</string>
+	<string name="connect_4_points">Sambungkan sekurang-kurangnya 4 titik</string>
+	<string name="enter_4_8_points">Masukkan antara 4 hingga 8 digit</string>
+	<string name="change_to_pin">Tukar ke PIN</string>
+	<string name="reset">Set semula</string>
+	<string name="continue_text">Teruskan</string>
+	<string name="figure_not_match">Bentuk tidak sepadan</string>
+	<string name="pin_not_match">Kunci PIN tidak sepadan</string>
+	<string name="connect_at_least_4_points">Sambungkan sekurang-kurangnya 4 titik</string>
+	<string name="confirm_graphic_key_notification">Sahkan Kunci Pola</string>
+
+	<string name="pin_code_confirmed">Kunci PIN disahkan</string>
+	<string name="password_confirmed">Kunci Pola disahkan</string>
+
+	<string name="change_to_graphic_key">Tukar ke Kunci Pola</string>
+	<string name="password_saved">Kata laluan disimpan</string>
+
+    <string name="control">Soalan</string>
+	<string name="question">keselamatan</string>
+	<string name="control_question">Soalan keselamatan</string>
+	<string name="control_question_text">Untuk mendapatkan semula akses ke aplikasi jika terlupa kata laluan, pilih soalan keselamatan yang mana anda pasti dapat mengingat jawapannya.</string>
+	<string name="long_question_error">Masukkan tidak lebih daripada 20 aksara</string>
+	<string-array name="control_questions">
+		<item>Filem/siri kegemaran anda?</item>
+		<item>Nama datuk/nenek anda?</item>
+		<item>Sukan kegemaran anda?</item>
+		<item>Nama kawan baik anda semasa kanak-kanak?</item>
+		<item>Hidangan kegemaran anda?</item>
+		<item>Nama guru sekolah pertama anda?</item>
+		<item>Permainan kegemaran anda?</item>
+		<item>Buku kegemaran anda?</item>
+		<item>Sebarang kata kod?</item>
+	</string-array>
+	<string name="input_your_answer">Masukkan jawapan anda</string>
+	<string name="answer_saved">Jawapan disimpan</string>
+	<string name="save">Simpan</string>
+	<string name="need_permission">Keizinan diperlukan</string>
+	<string name="need_permission_desc">Untuk operasi yang betul dan stabil, berikan keizinan berikut</string>
+
+    <string name="usage_stats_permission">Akses kepada data penggunaan</string>
+	<string name="usage_stats_permission_desc">Untuk mengesan aplikasi, kita perlu akses ke aplikasi yang paling baru dibuka</string>
+	<string name="alert_window_permission">Paparan di atas aplikasi lain</string>
+	<string name="alert_window_permission_desc">Untuk memaparkan skrin kunci kami, kami perlu keizinan untuk tindih tingkap di atas aplikasi lain</string>
+	<string name="optimization_permission">Lumpuhkan pengoptimuman</string>
+	<string name="optimization_permission_desc">Untuk aplikasi berfungsi dengan stabil di latar belakang, pengoptimuman perlu dilumpuhkan. Ini akan membolehkan aplikasi kekal aktif pada setiap masa</string>
+	<string name="admin_rights_permission">Perlindungan daripada penghapusan</string>
+	<string name="admin_rights_permission_desc">Untuk melindungi daripada penghapusan, aplikasi memerlukan hak pentadbir. Dengan hak ini, aplikasi tidak boleh dihapuskan dengan menyeret ikon</string>
+	<string name="autostart_permission">Auto-mula</string>
+	<string name="autostart_permission_desc">Keizinan untuk auto-mula diperlukan untuk melancarkan aplikasi selepas pembuatan semula sistem</string>
+	<string name="find_and_give_permission">Cari AppLock dalam senarai\ndan berikan keizinan</string>
+	<string name="give_admin_permission">Aktifkan AppLock sebagai aplikasi pentadbir</string>
+	<string name="give_data_access_permission">Benarkan AppLock akses kepada data</string>
+	<string name="ok">Ok</string>
+	<string name="scroll_and_enable">Tatal ke "AppLock" dan aktifkan.</string>
+	<string name="app_lock_not_active">Perhatian!\nAppLock tidak diaktifkan!</string>
+	<string name="activate">Aktifkan</string>
+	<string name="search_app">Cari aplikasi</string>
+	<string name="apps_all">Semua</string>
+	<string name="apps_locked">Dikunci</string>
+	<string name="apps_unlocked">Tidak dikunci</string>
+	<string name="main_page">Laman Utama</string>
+	<string name="security_page">Keselamatan</string>
+	<string name="no_apps_found">Tiada apa-apa dijumpai.</string>
+	<string name="forgot_password">Lupa kata laluan?</string>
+	<string name="scan_finger">Imbas cap jari</string>
+	<string name="forgot_password_desc">Adakah anda lupa kata laluan anda?\nTekan "Ya" untuk mendapatkan semula akses.</string>
+	<string name="yes">Ya</string>
+	<string name="cancel">Batal</string>
+	<string name="back">Kembali</string>
+    <string name="reset_password_desc">Anda boleh menetap semula kata laluan anda dengan memasukkan\njawapan yang betul kepada soalan.</string>
+	<string name="answer_question">Jawab soalan</string>
+	<string name="choose_question">Pilih soalan</string>
+	<string name="wrong_answer">Jawapan salah</string>
+	<string name="wrong_password">Kata laluan salah</string>
+	<string name="biometric_desc">Pengesahan diperlukan. Sentuh pemindai cap jari</string>
+	<string name="input_password">Masukkan kata laluan</string>
+	<string name="standart_version">Versi standard</string>
+	<string name="get_pro_version">Dapatkan versi PRO</string>
+	<string name="rate_us">Nilai kami</string>
+	<string name="share">Kongsi</string>
+	<string name="faq">FAQ</string>
+	<string name="write_us">Tulis kepada kami</string>
+	<string name="privacy_policy">Polisi privasi</string>
+	<string name="user_agreement">Perjanjian pengguna</string>
+	<string name="release_notes">Nota keluaran dan\nlesen</string>
+	<string name="security">Keselamatan</string>
+	<string name="correct_answer">Jawapan betul</string>
+	<string name="language_name">Melayu</string>
+	<string name="app_language">Bahasa aplikasi</string>
+	<string name="language_changed">Bahasa telah ditukar</string>
+	<string name="lock_type">Jenis kunci</string>
+	<string name="lock_type_pin">Kunci PIN</string>
+	<string name="lock_type_key">Kunci Corak</string>
+	<string name="change">Tukar</string>
+	<string name="biometric_unlock">Buka kunci cap jari</string>
+	<string name="biometric_unlock_desc">Imbas cap jari anda untuk membuka kunci.</string>
+	<string name="password_changed">Kata laluan telah ditukar</string>
+	<string name="recommend_apps_locked_desc">Untuk peningkatan keselamatan, AppLock\nsecara automatik melindungi aplikasi yang disyorkan</string>
+	<string name="recommend_apps_locked_title">Pengesan pintar\nmelindungi\naplikasi yang disyorkan</string>
+	<string name="app_lock_activated">AppLock diaktifkan</string>
+	<string name="control_question_settings_desc">Untuk mendapatkan semula akses kepada aplikasi sekiranya kata laluan hilang, pilih soalan keselamatan yang anda pasti dapat mengingat jawapannya.</string>
+	<string name="control_question_edit_desc">Untuk mendapatkan semula soalan, pilih soalan keselamatan yang anda pasti dapat mengingat jawapannya.</string>
+<!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

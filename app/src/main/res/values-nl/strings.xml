@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">AppLock</string>
+	<string name="sans_serif" translatable="false">sans-serif</string>
+	<string name="init_desc_1">Bescherm uw gegevensprivacy.</string>
+	<string name="init_desc_2">Stel een toegangswachtwoord in voor elke\napp!</string>
+	<string name="start">Start</string>
+	<string name="agree">Ik accepteer</string>
+	<string name="policy_desc_1">Het gebruik van deze app en\nzijn functies vereist toegang tot\ninformatie over geïnstalleerde\napps voor hun betrouwbare\nblokkering.</string>
+	<string name="policy_desc_2">Om door te gaan, moet u de <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Gebruiksvoorwaarden</a> en\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Privacybeleid</a>\nvan AppLock accepteren.</string>
+	<string name="policy_desc_3">De app verzamelt of\nbewaart nooit uw gegevens!</string>
+
+    <string name="set">Instellen</string>
+	<string name="pin_code">PIN-vergrendeling</string>
+	<string name="graphic_key">Patroonvergrendeling</string>
+	<string name="confirm_graphic_key">Bevestig uw patroonvergrendeling</string>
+	<string name="confirm_pin_code">Bevestig uw PIN-vergrendeling</string>
+	<string name="confirm_pin_code_message">Bevestig PIN-vergrendeling</string>
+	<string name="connect_4_points">Verbind minimaal 4 punten</string>
+	<string name="enter_4_8_points">Voer tussen 4 en 8 cijfers in</string>
+	<string name="change_to_pin">Schakel over naar PIN</string>
+	<string name="reset">Resetten</string>
+	<string name="continue_text">Doorgaan</string>
+	<string name="figure_not_match">Vormen komen niet overeen</string>
+	<string name="pin_not_match">PIN-vergrendeling komt niet overeen</string>
+	<string name="connect_at_least_4_points">Verbind minimaal 4 punten</string>
+	<string name="confirm_graphic_key_notification">Bevestig patroonvergrendeling</string>
+
+	<string name="pin_code_confirmed">PIN-vergrendeling bevestigd</string>
+	<string name="password_confirmed">Patroonvergrendeling bevestigd</string>
+
+	<string name="change_to_graphic_key">Schakel over naar patroonvergrendeling</string>
+	<string name="password_saved">Wachtwoord opgeslagen</string>
+
+    <string name="control">Beveiligingsvraag</string>
+	<string name="question"></string>
+	<string name="control_question">Beveiligingsvraag</string>
+	<string name="control_question_text">Om toegang tot de applicatie te herstellen in geval van verlies van het wachtwoord, kies een beveiligingsvraag waarop u zeker het antwoord kunt herinneren.</string>
+	<string name="long_question_error">Voer niet meer dan 20 tekens in</string>
+	<string-array name="control_questions">
+		<item>Je favoriete film/serie?</item>
+		<item>De naam van je grootvader/grootmoeder?</item>
+		<item>Je favoriete sport?</item>
+		<item>Naam van je beste vriend in je kindertijd?</item>
+		<item>Je favoriete gerecht?</item>
+		<item>Naam van je eerste schoolleraar?</item>
+		<item>Je favoriete spel?</item>
+		<item>Je favoriete boek?</item>
+		<item>Een codewoord?</item>
+	</string-array>
+	<string name="input_your_answer">Voer uw antwoord in</string>
+	<string name="answer_saved">Antwoord opgeslagen</string>
+	<string name="save">Opslaan</string>
+	<string name="need_permission">Toestemming vereist</string>
+	<string name="need_permission_desc">Voor een correcte en stabiele werking, verleen de volgende toestemmingen</string>
+
+    <string name="usage_stats_permission">Toegang tot gebruiksgegevens</string>
+	<string name="usage_stats_permission_desc">Om apps te detecteren, hebben we toegang nodig tot de meest recent geopende apps</string>
+	<string name="alert_window_permission">Weergeven over andere apps</string>
+	<string name="alert_window_permission_desc">Om ons vergrendelscherm weer te geven, hebben we toestemming nodig om vensters bovenop andere apps te plaatsen</string>
+	<string name="optimization_permission">Optimalisatie uitschakelen</string>
+	<string name="optimization_permission_desc">Voor de app om stabiel op de achtergrond te werken, moet de optimalisatie worden uitgeschakeld. Dit zal de app te allen tijde actief houden</string>
+	<string name="admin_rights_permission">Bescherming tegen verwijdering</string>
+	<string name="admin_rights_permission_desc">Om te beschermen tegen verwijdering, vereist de app beheerdersrechten. Met deze rechten kan de app niet worden verwijderd door het pictogram te slepen</string>
+	<string name="autostart_permission">Automatisch starten</string>
+	<string name="autostart_permission_desc">Toestemming voor automatisch starten is vereist om de app na systeemherstart te starten</string>
+	<string name="find_and_give_permission">Zoek AppLock in de lijst\nen verleen toestemming</string>
+	<string name="give_admin_permission">Activeer AppLock als een beheerdersapp</string>
+	<string name="give_data_access_permission">Sta AppLock toegang tot gegevens toe</string>
+	<string name="ok">Ok</string>
+	<string name="scroll_and_enable">Scroll naar"AppLock" en schakel in.</string>
+	<string name="app_lock_not_active">Let op!\nAppLock is niet geactiveerd!</string>
+	<string name="activate">Activeren</string>
+	<string name="search_app">Zoek apps</string>
+	<string name="apps_all">Alles</string>
+	<string name="apps_locked">Vergrendeld</string>
+	<string name="apps_unlocked">Ontgrendeld</string>
+	<string name="main_page">Startpagina</string>
+	<string name="security_page">Beveiliging</string>
+	<string name="no_apps_found">Niets gevonden.</string>
+	<string name="forgot_password">Wachtwoord vergeten?</string>
+	<string name="scan_finger">Scan vingerafdruk</string>
+	<string name="forgot_password_desc">Ben je je wachtwoord vergeten?\nDruk op "Ja" om toegang te herstellen.</string>
+	<string name="yes">Ja</string>
+	<string name="cancel">Annuleren</string>
+	<string name="back">Terug</string>
+    <string name="reset_password_desc">U kunt uw wachtwoord opnieuw instellen door\nhet juiste antwoord op de vraag in te voeren.</string>
+	<string name="answer_question">Beantwoord de vraag</string>
+	<string name="choose_question">Kies een vraag</string>
+	<string name="wrong_answer">Verkeerd antwoord</string>
+	<string name="wrong_password">Verkeerd wachtwoord</string>
+	<string name="biometric_desc">Authenticatie vereist. Raak de vingerafdrukscanner aan</string>
+	<string name="input_password">Voer wachtwoord in</string>
+	<string name="standart_version">Standaard versie</string>
+	<string name="get_pro_version">Krijg PRO versie</string>
+	<string name="rate_us">Beoordeel ons</string>
+	<string name="share">Delen</string>
+	<string name="faq">FAQ</string>
+	<string name="write_us">Schrijf ons</string>
+	<string name="privacy_policy">Privacybeleid</string>
+	<string name="user_agreement">Gebruikersovereenkomst</string>
+	<string name="release_notes">Release notes en\nlicenties</string>
+	<string name="security">Beveiliging</string>
+	<string name="correct_answer">Juist antwoord</string>
+	<string name="language_name">Nederlands</string>
+	<string name="app_language">App taal</string>
+	<string name="language_changed">Taal veranderd</string>
+	<string name="lock_type">Vergrendelingstype</string>
+	<string name="lock_type_pin">PIN vergrendeling</string>
+	<string name="lock_type_key">Patroonvergrendeling</string>
+	<string name="change">Veranderen</string>
+	<string name="biometric_unlock">Vingerafdruk ontgrendelen</string>
+	<string name="biometric_unlock_desc">Scan uw\nvingerafdruk om te ontgrendelen.</string>
+	<string name="password_changed">Wachtwoord veranderd</string>
+	<string name="recommend_apps_locked_desc">Voor verbeterde beveiliging heeft AppLock\nautomatisch aanbevolen apps beschermd</string>
+	<string name="recommend_apps_locked_title">Slimme detector\nbeschermde\naanbevolen apps</string>
+	<string name="app_lock_activated">AppLock geactiveerd</string>
+	<string name="control_question_settings_desc">Om toegang tot de applicatie te herstellen in geval van verlies van het wachtwoord, kies een beveiligingsvraag waarop u zeker het antwoord kunt herinneren.</string>
+	<string name="control_question_edit_desc">Om de vraag te herstellen, kies een beveiligingsvraag waarop u zeker het antwoord kunt herinneren.</string>
+<!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

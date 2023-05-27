@@ -6,6 +6,7 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.phonelocksoft.applock.model.LockType
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.util.*
 import javax.inject.Inject
 
 class LocalDatabase @Inject constructor(
@@ -94,5 +95,13 @@ class LocalDatabase @Inject constructor(
     fun isFirstStart() = prefs.getBoolean("firstStart", true)
     fun setFirstStart() {
         prefs.edit { putBoolean("firstStart", false) }
+    }
+
+    fun getLanguage(): String {
+        return prefs.getString("language", null) ?: Locale.getDefault().language
+    }
+
+    fun setLanguage(language: String) {
+        prefs.edit { putString("language", language) }
     }
 }

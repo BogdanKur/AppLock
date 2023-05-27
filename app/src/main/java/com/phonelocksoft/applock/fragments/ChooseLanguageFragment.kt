@@ -14,9 +14,11 @@ import androidx.navigation.fragment.findNavController
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.FragmentChooseLanguageBinding
+import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.*
+import javax.inject.Inject
 
 
 @AndroidEntryPoint
@@ -29,10 +31,25 @@ class ChooseLanguageFragment : Fragment() {
         Pair("de", "Deutsch"),
         Pair("fr", "Français"),
         Pair("es", "Español"),
-        Pair("ja", "日本")
+        Pair("ja", "日本"),
+        Pair("ca", "Català"),
+        Pair("hr", "Hrvatski"),
+        Pair("nl", "Nederlands"),
+        Pair("fi", "Suomalainen"),
+        Pair("hi", "हिंदी"),
+        Pair("in", "Bahasa Indonesia"),
+        Pair("it", "Italiano"),
+        Pair("ko", "한국인"),
+        Pair("ms", "Melayu"),
+        Pair("pl", "Polski"),
+        Pair("pt", "Português"),
+        Pair("tr", "Türkçe")
     )
     private val languageCodes = languages.map { it.first }
     private var language = ""
+
+    @Inject
+    lateinit var localDatabase: LocalDatabase
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -61,11 +78,12 @@ class ChooseLanguageFragment : Fragment() {
 
         binding.saveBtn.setOnClickListener {
             setLocale(requireActivity(), language)
+            localDatabase.setLanguage(language)
             (requireActivity() as MainActivity).showNotification(getString(R.string.language_changed))
             findNavController().popBackStack()
         }
 
-        val currentLanguage = Locale.getDefault().language
+        val currentLanguage = localDatabase.getLanguage()
         language = if (currentLanguage in languageCodes) currentLanguage else "en"
 
         binding.ruLayout.setOnClickListener {
@@ -92,16 +110,55 @@ class ChooseLanguageFragment : Fragment() {
             language = "ja"
             updateLanguage()
         }
+        binding.caLayout.setOnClickListener {
+            language = "ca"
+            updateLanguage()
+        }
+        binding.hrLayout.setOnClickListener {
+            language = "hr"
+            updateLanguage()
+        }
+        binding.nlLayout.setOnClickListener {
+            language = "nl"
+            updateLanguage()
+        }
+        binding.fiLayout.setOnClickListener {
+            language = "fi"
+            updateLanguage()
+        }
+        binding.hiLayout.setOnClickListener {
+            language = "hi"
+            updateLanguage()
+        }
+        binding.inLayout.setOnClickListener {
+            language = "in"
+            updateLanguage()
+        }
+        binding.itLayout.setOnClickListener {
+            language = "it"
+            updateLanguage()
+        }
+        binding.koLayout.setOnClickListener {
+            language = "ko"
+            updateLanguage()
+        }
+        binding.msLayout.setOnClickListener {
+            language = "ms"
+            updateLanguage()
+        }
+        binding.plLayout.setOnClickListener {
+            language = "pl"
+            updateLanguage()
+        }
+        binding.ptLayout.setOnClickListener {
+            language = "pt"
+            updateLanguage()
+        }
+        binding.trLayout.setOnClickListener {
+            language = "tr"
+            updateLanguage()
+        }
         updateLanguage()
-    }
-
-    private fun setLocale(activity: Activity, languageCode: String) {
-        val locale = Locale(languageCode)
-        Locale.setDefault(locale)
-        val resources = activity.resources
-        val config: Configuration = resources.configuration
-        config.setLocale(locale)
-        resources.updateConfiguration(config, resources.displayMetrics)
     }
 
     private fun updateLanguage() {
@@ -111,5 +168,28 @@ class ChooseLanguageFragment : Fragment() {
         binding.frBox.setImageResource(if (language == "fr") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
         binding.esBox.setImageResource(if (language == "es") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
         binding.jaBox.setImageResource(if (language == "ja") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.caBox.setImageResource(if (language == "ca") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.hrBox.setImageResource(if (language == "hr") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.nlBox.setImageResource(if (language == "nl") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.fiBox.setImageResource(if (language == "fi") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.hiBox.setImageResource(if (language == "hi") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.inBox.setImageResource(if (language == "in") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.itBox.setImageResource(if (language == "it") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.koBox.setImageResource(if (language == "ko") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.msBox.setImageResource(if (language == "ms") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.plBox.setImageResource(if (language == "pl") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.ptBox.setImageResource(if (language == "pt") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.trBox.setImageResource(if (language == "tr") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+    }
+
+    companion object {
+        fun setLocale(activity: Activity, languageCode: String) {
+            val locale = Locale(languageCode)
+            Locale.setDefault(locale)
+            val resources = activity.resources
+            val config: Configuration = resources.configuration
+            config.setLocale(locale)
+            resources.updateConfiguration(config, resources.displayMetrics)
+        }
     }
 }

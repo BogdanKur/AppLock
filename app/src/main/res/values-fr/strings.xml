@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">AppLock</string>
+	<string name="sans_serif" translatable="false">sans-serif</string>
+	<string name="init_desc_1">Protégez votre confidentialité de données.</string>
+	<string name="init_desc_2">Définissez un mot de passe d\'accès pour n\'importe quelle\napplication!</string>
+	<string name="start">Commencer</string>
+	<string name="agree">J\'accepte</string>
+	<string name="policy_desc_1">L\'utilisation de cette application et\nde ses fonctionnalités nécessite l\'accès à\ndes informations sur les applications installées pour leur blocage\nfiable.</string>
+	<string name="policy_desc_2">Pour continuer, vous devez\naccepter les <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Conditions d\'utilisation</a> et\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Politique de confidentialité</a>\nde AppLock.</string>
+	<string name="policy_desc_3">L\'application ne collecte ni\nne stocke jamais vos données!</string>
+
+    <string name="set">Définir</string>
+	<string name="pin_code">Verrouillage PIN</string>
+	<string name="graphic_key">Verrouillage par motif</string>
+	<string name="confirm_graphic_key">Confirmez votre verrouillage par motif</string>
+	<string name="confirm_pin_code">Confirmez votre verrouillage PIN</string>
+	<string name="confirm_pin_code_message">Confirmez le verrouillage PIN</string>
+	<string name="connect_4_points">Connectez au moins 4 points</string>
+	<string name="enter_4_8_points">Entrez entre 4 et 8 chiffres</string>
+	<string name="change_to_pin">Passer au PIN</string>
+	<string name="reset">Réinitialiser</string>
+	<string name="continue_text">Continuer</string>
+	<string name="figure_not_match">Les formes ne correspondent pas</string>
+	<string name="pin_not_match">Le verrouillage PIN ne correspond pas</string>
+	<string name="connect_at_least_4_points">Connectez au moins 4 points</string>
+	<string name="confirm_graphic_key_notification">Confirmez le verrouillage par motif</string>
+
+	<string name="pin_code_confirmed">Verrouillage PIN confirmé</string>
+	<string name="password_confirmed">Verrouillage par motif confirmé</string>
+
+	<string name="change_to_graphic_key">Passer au verrouillage par motif</string>
+	<string name="password_saved">Mot de passe enregistré</string>
+
+    <string name="control">Sécurité</string>
+	<string name="question">question</string>
+	<string name="control_question">Question de sécurité</string>
+	<string name="control_question_text">Pour récupérer l\'accès à l\'application en cas de perte de mot de passe, choisissez une question de sécurité à laquelle vous pouvez certainement vous rappeler la réponse.</string>
+	<string name="long_question_error">Entrez pas plus de 20 caractères</string>
+	<string-array name="control_questions">
+	<item>Votre film/série préféré(e)?</item>
+	<item>Le nom de votre grand-père/grand-mère?</item>
+	<item>Votre sport préféré?</item>
+	<item>Le nom de votre meilleur ami d\'enfance?</item>
+	<item>Votre plat préféré?</item>
+	<item>Le nom de votre premier professeur d\'école?</item>
+	<item>Votre jeu préféré?</item>
+	<item>Votre livre préféré?</item>
+	<item>Un mot de code quelconque?</item>
+	</string-array>
+	<string name="input_your_answer">Entrez votre réponse</string>
+	<string name="answer_saved">Réponse enregistrée</string>
+	<string name="save">Enregistrer</string>
+	<string name="need_permission">Permission requise</string>
+	<string name="need_permission_desc">Pour un fonctionnement correct et stable, accordez les permissions suivantes</string>
+
+    <string name="usage_stats_permission">Accès aux données d\'utilisation</string>
+	<string name="usage_stats_permission_desc">Pour détecter les applications, nous avons besoin d\'accéder aux applications les plus récemment ouvertes</string>
+	<string name="alert_window_permission">Afficher par-dessus les autres applications</string>
+	<string name="alert_window_permission_desc">Pour afficher notre écran de verrouillage, nous avons besoin de la permission de superposer des fenêtres par-dessus les autres applications</string>
+	<string name="optimization_permission">Désactiver l\'optimisation</string>
+	<string name="optimization_permission_desc">Pour que l\'application fonctionne de manière stable en arrière-plan, l\'optimisation doit être désactivée. Cela permettra à l\'application de rester active en tout temps</string>
+	<string name="admin_rights_permission">Protection contre la suppression</string>
+	<string name="admin_rights_permission_desc">Pour se protéger de la suppression, l\'application nécessite des droits d\'administrateur. Avec ces droits, l\'application ne peut pas être supprimée en faisant glisser l\'icône</string>
+	<string name="autostart_permission">Démarrage automatique</string>
+	<string name="autostart_permission_desc">La permission de démarrage automatique est nécessaire pour lancer l\'application après le redémarrage du système</string>
+	<string name="find_and_give_permission">Trouvez AppLock dans la liste\net accordez la permission</string>
+	<string name="give_admin_permission">Activez AppLock en tant qu\'application administrateur</string>
+	<string name="give_data_access_permission">Autorisez AppLock à accéder aux données</string>
+	<string name="ok">Ok</string>
+	<string name="scroll_and_enable">Faites défiler jusqu\'à "AppLock" et activez.</string>
+	<string name="app_lock_not_active">Attention!\nAppLock n\'est pas activé!</string>
+	<string name="activate">Activer</string>
+	<string name="search_app">Rechercher des applications</string>
+	<string name="apps_all">Toutes</string>
+	<string name="apps_locked">Verrouillées</string>
+	<string name="apps_unlocked">Déverrouillées</string>
+	<string name="main_page">Accueil</string>
+	<string name="security_page">Sécurité</string>
+	<string name="no_apps_found">Rien trouvé.</string>
+	<string name="forgot_password">Mot de passe oublié?</string>
+	<string name="scan_finger">Scanner l\'empreinte digitale</string>
+	<string name="forgot_password_desc">Avez-vous oublié votre mot de passe?\nAppuyez sur "Oui" pour récupérer l\'accès.</string>
+	<string name="yes">Oui</string>
+	<string name="cancel">Annuler</string>
+	<string name="back">Retour</string>
+    <string name="reset_password_desc">Vous pouvez réinitialiser votre mot de passe en entrant\nla bonne réponse à la question.</string>
+	<string name="answer_question">Répondez à la question</string>
+	<string name="choose_question">Choisissez une question</string>
+	<string name="wrong_answer">Mauvaise réponse</string>
+	<string name="wrong_password">Mauvais mot de passe</string>
+	<string name="biometric_desc">Authentification requise. Touchez le scanner d\'empreintes digitales</string>
+	<string name="input_password">Entrez le mot de passe</string>
+	<string name="standart_version">Version standard</string>
+	<string name="get_pro_version">Obtenez la version PRO</string>
+	<string name="rate_us">Évaluez-nous</string>
+	<string name="share">Partager</string>
+	<string name="faq">FAQ</string>
+	<string name="write_us">Écrivez-nous</string>
+	<string name="privacy_policy">Politique de confidentialité</string>
+	<string name="user_agreement">Accord d\'utilisateur</string>
+	<string name="release_notes">Notes de version et\nlicences</string>
+	<string name="security">Sécurité</string>
+	<string name="correct_answer">Bonne réponse</string>
+	<string name="language_name">Français</string>
+	<string name="app_language">Langue de l\'application</string>
+	<string name="language_changed">Langue modifiée</string>
+	<string name="lock_type">Type de verrouillage</string>
+	<string name="lock_type_pin">Verrouillage PIN</string>
+	<string name="lock_type_key">Verrouillage par motif</string>
+	<string name="change">Changer</string>
+	<string name="biometric_unlock">Déverrouillage par empreinte digitale</string>
+	<string name="biometric_unlock_desc">Scannez votre\nempreinte digitale pour déverrouiller.</string>
+	<string name="password_changed">Mot de passe modifié</string>
+	<string name="recommend_apps_locked_desc">Pour une sécurité renforcée, AppLock\na automatiquement protégé les applications\nrecommandées</string>
+	<string name="recommend_apps_locked_title">Le détecteur intelligent\na protégé\nles applications recommandées</string>
+	<string name="app_lock_activated">AppLock activé</string>
+	<string name="control_question_settings_desc">Pour récupérer l\'accès à l\'application en cas de perte de mot de passe, choisissez une question de sécurité à laquelle vous pouvez certainement vous rappeler la réponse.</string>
+	<string name="control_question_edit_desc">Pour récupérer la question, choisissez une question de sécurité à laquelle vous pouvez certainement vous rappeler la réponse.</string>
+<!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>
