@@ -145,7 +145,7 @@ class CreatePasswordFragment : Fragment() {
 
             override fun onProgress(ids: java.util.ArrayList<Int>) {
                 super.onProgress(ids)
-                requireContext().vibrate(70L)
+                requireContext().vibrate(50L)
             }
         })
 
@@ -396,7 +396,7 @@ class CreatePasswordFragment : Fragment() {
     }
 
     private fun handlePinUpdate(char: String) {
-        requireContext().vibrate(70L)
+        requireContext().vibrate(50L)
 
         if (currentInput.isNotEmpty() && prevInput == currentInput) {
             return

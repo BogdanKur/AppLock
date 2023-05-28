@@ -6,8 +6,8 @@
     android:layout_height="match_parent"
     android:background="@color/white"
     android:clickable="true"
-    android:focusableInTouchMode="true"
     android:focusable="true"
+    android:focusableInTouchMode="true"
     tools:context=".activities.MainActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -136,10 +136,10 @@
             app:layout_constraintBottom_toBottomOf="parent" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:visibility="gone"
             android:id="@+id/pin_code_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:visibility="gone"
             app:layout_constraintBottom_toTopOf="@id/forgot_password_text">
 
             <com.google.android.material.card.MaterialCardView
@@ -666,9 +666,9 @@
                 android:id="@+id/close_prompt_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
                 android:fontFamily="@font/medium"
                 android:padding="20dp"
-                android:layout_marginBottom="10dp"
                 android:text="@string/input_password"
                 android:textColor="@color/white"
                 android:textSize="20sp"
@@ -813,10 +813,10 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#F3F3F3"
+        android:visibility="gone"
         android:clickable="true"
         android:focusable="true"
         android:focusableInTouchMode="true"
-        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -909,6 +909,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
                     android:layout_marginTop="18dp"
+                    android:layout_marginEnd="20dp"
                     android:text="@string/reset_password_desc"
                     android:textColor="@color/forgot_password_desc_color"
                     android:textSize="13.6sp"

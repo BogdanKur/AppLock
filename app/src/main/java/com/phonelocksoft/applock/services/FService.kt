@@ -108,6 +108,7 @@ class FService : LifecycleService() {
         return START_STICKY
     }
 
+    private var lastShowTime = 0L
     private fun start() {
         if (job?.isActive == true) {
             return
@@ -125,7 +126,7 @@ class FService : LifecycleService() {
         acquireCPUWakeLock()
 
         job?.cancel()
-        job = CoroutineScope(Dispatchers.IO).launch {
+        job = CoroutineScope(Dispatchers.Default).launch {
             while (true) {
                 val topPackages = topPackageNameObservable()
                 if (packageName in topPackages) {
@@ -145,9 +146,6 @@ class FService : LifecycleService() {
                     contentAllowed =
                         config.allowedApps.sorted() == checkApps.sorted() || config.allowedAll
                 }
-                if (!contentAllowed) {
-                    startActivity()
-                }
                 if (needShowLockView) {
                     if (!contentAllowed) {
                         if (lockView == null) {
@@ -166,7 +164,12 @@ class FService : LifecycleService() {
                         }
                     }
                 }
-                delay(100L)
+                if (!contentAllowed) {
+                    if (System.currentTimeMillis() - lastShowTime >= 200) {
+                        startActivity()
+                        lastShowTime = System.currentTimeMillis()
+                    }
+                }
             }
         }
 
@@ -213,11 +216,9 @@ class FService : LifecycleService() {
     private fun showView() {
         closeView()
         Log.d(TAG, "showView")
-        val flags = WindowManager.LayoutParams.FLAG_FULLSCREEN or
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+        val flags = WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
-                WindowManager.LayoutParams.FLAG_LAYOUT_INSET_DECOR or
-                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+                WindowManager.LayoutParams.FLAG_LAYOUT_INSET_DECOR
 
         val params: WindowManager.LayoutParams
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -316,7 +317,6 @@ class FService : LifecycleService() {
     }
 
     private fun closeView() {
-        Log.d(TAG, "closeView: ")
         lockView?.let {
             it.close()
             wm.removeView(it.binding.root)

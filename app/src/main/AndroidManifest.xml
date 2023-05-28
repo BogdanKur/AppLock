@@ -167,6 +167,7 @@
             android:autoRemoveFromRecents="true"
             android:configChanges="density|keyboard|keyboardHidden|locale|navigation|orientation|screenSize|uiMode"
             android:excludeFromRecents="true"
+            android:exported="true"
             android:launchMode="singleTask"
             android:resizeableActivity="true"
             android:screenOrientation="portrait"

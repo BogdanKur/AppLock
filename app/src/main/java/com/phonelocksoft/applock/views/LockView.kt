@@ -265,7 +265,7 @@ class LockView(
 
             override fun onProgress(ids: java.util.ArrayList<Int>) {
                 super.onProgress(ids)
-                context.vibrate(70L)
+                context.vibrate(50L)
             }
         })
 
@@ -273,7 +273,7 @@ class LockView(
     }
 
     private fun handlePinUpdate(char: String) {
-        context.vibrate(70L)
+        context.vibrate(50L)
 
         if (char.isEmpty()) {
             if (currentInput.isNotEmpty()) {

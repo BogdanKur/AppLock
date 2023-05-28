@@ -106,6 +106,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
                     android:layout_marginTop="18dp"
+                    android:layout_marginEnd="20dp"
                     android:text="@string/control_question_edit_desc"
                     android:textColor="@color/forgot_password_desc_color"
                     android:textSize="13.6sp"

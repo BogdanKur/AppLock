@@ -43,6 +43,7 @@ class ChooseLanguageFragment : Fragment() {
         Pair("ms", "Melayu"),
         Pair("pl", "Polski"),
         Pair("pt", "Português"),
+        Pair("pt-rBR", "Português (Brasil)"),
         Pair("tr", "Türkçe")
     )
     private val languageCodes = languages.map { it.first }
@@ -154,6 +155,10 @@ class ChooseLanguageFragment : Fragment() {
             language = "pt"
             updateLanguage()
         }
+        binding.ptBrLayout.setOnClickListener {
+            language = "pt-rBR"
+            updateLanguage()
+        }
         binding.trLayout.setOnClickListener {
             language = "tr"
             updateLanguage()
@@ -179,12 +184,18 @@ class ChooseLanguageFragment : Fragment() {
         binding.msBox.setImageResource(if (language == "ms") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
         binding.plBox.setImageResource(if (language == "pl") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
         binding.ptBox.setImageResource(if (language == "pt") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.ptBrBox.setImageResource(if (language == "pt-rBR") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
         binding.trBox.setImageResource(if (language == "tr") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
     }
 
     companion object {
         fun setLocale(activity: Activity, languageCode: String) {
-            val locale = Locale(languageCode)
+            val arr = languageCode.split("-r")
+            val locale = if (arr.size == 1) {
+                Locale(arr[0])
+            } else {
+                Locale(arr[0], arr[1])
+            }
             Locale.setDefault(locale)
             val resources = activity.resources
             val config: Configuration = resources.configuration
