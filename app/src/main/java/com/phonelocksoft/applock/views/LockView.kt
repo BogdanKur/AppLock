@@ -19,6 +19,8 @@ import com.phonelocksoft.applock.adapters.AppListAdapter
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.LockType
+import com.phonelocksoft.applock.utils.ONE_TIME_ERROR_LONG
+import com.phonelocksoft.applock.utils.ONE_TIME_VIBRATION_LONG
 import com.phonelocksoft.applock.utils.vibrate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -198,7 +200,7 @@ class LockView(
     }
 
     private fun showError() {
-        context.vibrate(500L)
+        context.vibrate(ONE_TIME_ERROR_LONG)
 
         binding.questionErrorCard.isVisible = true
         binding.questionText.setTextColor(
@@ -238,7 +240,7 @@ class LockView(
         binding.passwordErrorCard.isVisible = true
         binding.passwordErrorText.text = message
 
-        context.vibrate(500L)
+        context.vibrate(ONE_TIME_ERROR_LONG)
 
         lifecycleScope.launch {
             delay(1000L)
@@ -265,7 +267,7 @@ class LockView(
 
             override fun onProgress(ids: java.util.ArrayList<Int>) {
                 super.onProgress(ids)
-                context.vibrate(50L)
+                context.vibrate(ONE_TIME_VIBRATION_LONG)
             }
         })
 
@@ -273,7 +275,7 @@ class LockView(
     }
 
     private fun handlePinUpdate(char: String) {
-        context.vibrate(50L)
+        context.vibrate(ONE_TIME_VIBRATION_LONG)
 
         if (char.isEmpty()) {
             if (currentInput.isNotEmpty()) {
@@ -322,7 +324,7 @@ class LockView(
         binding.passwordErrorText.text = message
         binding.dotsLayout.isVisible = true
 
-        context.vibrate(500L)
+        context.vibrate(ONE_TIME_ERROR_LONG)
 
         val shake = AnimationUtils.loadAnimation(context, R.anim.shake)
         showErrorDots()

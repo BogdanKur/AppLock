@@ -108,7 +108,6 @@ class FService : LifecycleService() {
         return START_STICKY
     }
 
-    private var lastShowTime = 0L
     private fun start() {
         if (job?.isActive == true) {
             return
@@ -126,7 +125,7 @@ class FService : LifecycleService() {
         acquireCPUWakeLock()
 
         job?.cancel()
-        job = CoroutineScope(Dispatchers.Default).launch {
+        job = CoroutineScope(Dispatchers.IO).launch {
             while (true) {
                 val topPackages = topPackageNameObservable()
                 if (packageName in topPackages) {
@@ -146,6 +145,9 @@ class FService : LifecycleService() {
                     contentAllowed =
                         config.allowedApps.sorted() == checkApps.sorted() || config.allowedAll
                 }
+                if (!contentAllowed) {
+                    startActivity()
+                }
                 if (needShowLockView) {
                     if (!contentAllowed) {
                         if (lockView == null) {
@@ -164,12 +166,7 @@ class FService : LifecycleService() {
                         }
                     }
                 }
-                if (!contentAllowed) {
-                    if (System.currentTimeMillis() - lastShowTime >= 200) {
-                        startActivity()
-                        lastShowTime = System.currentTimeMillis()
-                    }
-                }
+                delay(100L)
             }
         }
 
@@ -317,6 +314,7 @@ class FService : LifecycleService() {
     }
 
     private fun closeView() {
+        Log.d(TAG, "closeView: ")
         lockView?.let {
             it.close()
             wm.removeView(it.binding.root)

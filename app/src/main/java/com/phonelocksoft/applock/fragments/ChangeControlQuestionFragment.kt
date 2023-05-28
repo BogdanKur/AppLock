@@ -21,10 +21,7 @@ import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.ControlQuestionAdapter
 import com.phonelocksoft.applock.databinding.FragmentChangeControlQuestionBinding
 import com.phonelocksoft.applock.db.LocalDatabase
-import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
-import com.phonelocksoft.applock.utils.hideKeyboard
-import com.phonelocksoft.applock.utils.onActionDone
-import com.phonelocksoft.applock.utils.vibrate
+import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -127,7 +124,7 @@ class ChangeControlQuestionFragment : Fragment() {
             binding.questionText.setText(binding.questionText.text!!.toString().substring(0, 20))
             binding.questionText.setSelection(20)
 
-            requireContext().vibrate(500L)
+            requireContext().vibrate(ONE_TIME_ERROR_LONG)
 
             binding.questionErrorCard.isVisible = true
             viewLifecycleOwner.lifecycleScope.launch {
