@@ -52,17 +52,21 @@
             android:id="@+id/back_btn"
             android:layout_width="125dp"
             android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
             app:layout_constraintStart_toStartOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ScrollView
-        android:layout_marginBottom="12dp"
-        app:layout_constraintBottom_toTopOf="@id/save_btn"
-        app:layout_constraintTop_toBottomOf="@id/header"
+        android:scrollbars="none"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="10dp">
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintBottom_toTopOf="@id/save_btn"
+        app:layout_constraintTop_toBottomOf="@id/header">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -91,7 +95,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/ru_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -126,7 +133,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/en_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -161,7 +171,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/de_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -196,7 +209,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/fr_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -231,7 +247,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/es_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -266,7 +285,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/ja_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -301,7 +323,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/ca_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -336,7 +361,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/hr_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -371,7 +399,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/nl_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -406,7 +437,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/fi_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -441,7 +475,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/hi_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -476,7 +513,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/in_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -511,7 +551,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/it_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -546,7 +589,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/ko_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -581,7 +627,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/ms_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -616,7 +665,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/pl_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -651,7 +703,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/pt_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -687,7 +742,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/pt_br_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -723,7 +781,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/tr_layout"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:layout_width="wrap_content"

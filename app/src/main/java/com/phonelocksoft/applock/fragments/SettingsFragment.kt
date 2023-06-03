@@ -30,10 +30,7 @@ import com.phonelocksoft.applock.databinding.FragmentSettingsBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
-import com.phonelocksoft.applock.utils.AutoStartHelper
-import com.phonelocksoft.applock.utils.ServiceConfig
-import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
-import com.phonelocksoft.applock.utils.setupBottomNavigation
+import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -82,12 +79,7 @@ class SettingsFragment : Fragment() {
 
         updateLockLayout()
 
-        val biometricManager = BiometricManager.from(requireContext())
-        val hasBiometric =
-            biometricManager.canAuthenticate(BIOMETRIC_STRONG or DEVICE_CREDENTIAL) ==
-                    BiometricManager.BIOMETRIC_SUCCESS
-
-        binding.fingerprintCard.isVisible = hasBiometric
+        binding.fingerprintCard.isVisible = requireContext().isFingerprintAvailable()
         binding.biometricSwitch.isChecked = localDatabase.isUseBiometric()
         binding.biometricSwitch.setOnClickListener {
             localDatabase.setUseBiometric(!localDatabase.isUseBiometric())

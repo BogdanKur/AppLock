@@ -17,10 +17,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
-import androidx.core.view.GravityCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.isVisible
-import androidx.core.view.updatePadding
+import androidx.core.view.*
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -40,6 +37,7 @@ import com.phonelocksoft.applock.model.AppsType
 import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -136,7 +134,7 @@ class AppListFragment : Fragment() {
         }.attach()
 
         model.packagesList.observe(viewLifecycleOwner) { apps ->
-            viewLifecycleOwner.lifecycleScope.launch {
+            binding.root.postDelayed(200L) {
                 adapter = AppTypeAdapter(apps, model.packagesIcons, localDatabase)
                 binding.appsPager.adapter = adapter
                 binding.appsPager.registerOnPageChangeCallback(object : OnPageChangeCallback() {
@@ -165,7 +163,10 @@ class AppListFragment : Fragment() {
         binding.activateText.setOnClickListener {
             localDatabase.setAppActivated(true)
             updateAppStatus()
-            (requireActivity() as MainActivity).showNotification(getString(R.string.app_lock_activated))
+            (requireActivity() as MainActivity).showNotification(
+                getString(R.string.app_lock_activated),
+                true
+            )
         }
         binding.appSwitch.setOnClickListener {
             localDatabase.setAppActivated(!localDatabase.isAppActivated())
@@ -355,12 +356,20 @@ class AppListFragment : Fragment() {
                 (requireActivity() as MainActivity).waitForPermission {
                     return@waitForPermission isPermission1Enabled(it)
                 }
-                val intent = Intent(
-                    Settings.ACTION_USAGE_ACCESS_SETTINGS,
-                    Uri.parse("package:${requireContext().packageName}")
-                )
                 serviceConfig.allowedAll = true
-                startActivityForResult(intent, 0)
+                try {
+                    val intent = Intent(
+                        Settings.ACTION_USAGE_ACCESS_SETTINGS,
+                        Uri.parse("package:${requireContext().packageName}")
+                    )
+                    startActivityForResult(intent, 0)
+                } catch (e: Exception) {
+                    val intent = Intent(
+                        Settings.ACTION_USAGE_ACCESS_SETTINGS
+                    )
+                    startActivityForResult(intent, 0)
+                    startActivity(Intent(requireContext(), PermissionHintActivity::class.java))
+                }
             }
         } else {
             binding.usageStatsPermissionLayout.setOnClickListener(null)

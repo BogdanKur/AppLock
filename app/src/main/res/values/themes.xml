@@ -2,7 +2,6 @@
     <!-- Base application theme. -->
     <style name="Theme.AppLock" parent="Theme.MaterialComponents.Light.NoActionBar">
         <!-- Primary brand color. -->
-        <item name="android:windowAnimationStyle">@null</item>
         <item name="android:forceDarkAllowed">false</item>
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryVariant">@color/primary</item>
@@ -12,7 +11,7 @@
         <item name="colorSecondaryVariant">@color/teal_700</item>
         <item name="colorOnSecondary">@color/black</item>
         <!-- Status bar color. -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <item name="android:statusBarColor">@color/white</item>
         <item name="android:fontFamily">@font/regular</item>
         <item name="android:windowLightStatusBar">true</item>
         <!-- Customize your theme here. -->

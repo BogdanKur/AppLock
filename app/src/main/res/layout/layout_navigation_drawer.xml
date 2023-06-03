@@ -133,6 +133,9 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/rate_layout"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"
             android:layout_width="match_parent"
             android:layout_height="55dp">
 
@@ -161,6 +164,9 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/share_layout"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"
             android:layout_width="match_parent"
             android:layout_height="55dp">
 
@@ -190,6 +196,9 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/faq_layout"
             android:visibility="gone"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"
             android:layout_width="match_parent"
             android:layout_height="55dp">
 
@@ -219,6 +228,9 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/write_us_layout"
             android:visibility="gone"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"
             android:layout_width="match_parent"
             android:layout_height="55dp">
 
@@ -247,6 +259,9 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/policy_layout"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"
             android:layout_width="match_parent"
             android:layout_height="55dp">
 
@@ -275,6 +290,9 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/agreement_layout"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"
             android:layout_width="match_parent"
             android:layout_height="55dp">
 

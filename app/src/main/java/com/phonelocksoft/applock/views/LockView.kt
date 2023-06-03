@@ -21,6 +21,7 @@ import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.utils.ONE_TIME_ERROR_LONG
 import com.phonelocksoft.applock.utils.ONE_TIME_VIBRATION_LONG
+import com.phonelocksoft.applock.utils.isFingerprintAvailable
 import com.phonelocksoft.applock.utils.vibrate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -62,7 +63,7 @@ class LockView(
 
     private fun startBackgroundScan() {
         Log.d(TAG, "startBackgroundScan: ")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric() && isShown) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric() && context.isFingerprintAvailable() && isShown) {
             Log.d(TAG, "startBackgroundScan: SUCCESS")
             cancellationSignal = CancellationSignal()
             FingerprintManagerCompat.from(context).authenticate(
@@ -117,8 +118,8 @@ class LockView(
         val bitmap = AppListAdapter.drawableToBitmap(drawable)
         binding.appLogo.setImageBitmap(bitmap)
 
-        binding.scanFingerText.isVisible = localDatabase.isUseBiometric()
-        binding.icFingerprint.isVisible = localDatabase.isUseBiometric()
+        binding.scanFingerText.isVisible = localDatabase.isUseBiometric() && context.isFingerprintAvailable()
+        binding.icFingerprint.isVisible = localDatabase.isUseBiometric() && context.isFingerprintAvailable()
         binding.promptLayout.isVisible = false
 
         binding.icFingerprint.setOnClickListener {

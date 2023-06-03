@@ -49,8 +49,8 @@ class AppTypeAdapter(
                         notifyItemChanged(1)
                         notifyItemChanged(2)
                     }
-                    binding.appsRecycler.setItemViewCacheSize(allPackages.size)
                     binding.appsRecycler.setHasFixedSize(true)
+                    binding.appsRecycler.setItemViewCacheSize(allPackages.size)
                     binding.appsRecycler.isDrawingCacheEnabled = true
                     binding.appsRecycler.drawingCacheQuality =
                         RecyclerView.DRAWING_CACHE_QUALITY_HIGH
@@ -71,8 +71,8 @@ class AppTypeAdapter(
                         notifyItemChanged(0)
                         notifyItemChanged(2)
                     }
-                    binding.appsRecycler.setItemViewCacheSize(allPackages.size)
                     binding.appsRecycler.setHasFixedSize(true)
+                    binding.appsRecycler.setItemViewCacheSize(allPackages.size)
                     binding.appsRecycler.isDrawingCacheEnabled = true
                     binding.appsRecycler.drawingCacheQuality =
                         RecyclerView.DRAWING_CACHE_QUALITY_HIGH
@@ -93,8 +93,8 @@ class AppTypeAdapter(
                         notifyItemChanged(0)
                         notifyItemChanged(1)
                     }
-                    binding.appsRecycler.setItemViewCacheSize(allPackages.size)
                     binding.appsRecycler.setHasFixedSize(true)
+                    binding.appsRecycler.setItemViewCacheSize(allPackages.size)
                     binding.appsRecycler.isDrawingCacheEnabled = true
                     binding.appsRecycler.drawingCacheQuality =
                         RecyclerView.DRAWING_CACHE_QUALITY_HIGH

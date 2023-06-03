@@ -9,10 +9,8 @@ import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.isVisible
-import androidx.core.view.updatePadding
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.view.*
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
 import com.phonelocksoft.applock.MainViewModel
@@ -115,7 +113,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private var notificationJob: Job? = null
-    fun showNotification(message: String) {
+    fun showNotification(message: String, bottom: Boolean = false) {
+        binding.notificationLine.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            guidePercent = if (bottom) 0.9f else 0.8f
+        }
+
         binding.notificationText.text = message
 
         binding.notificationCard.alpha = 0f
@@ -174,17 +176,7 @@ class MainActivity : AppCompatActivity() {
     override fun onStop() {
         super.onStop()
         Log.d(TAG, "onStop: ")
-        lifecycleScope.launch {
-            while (needToast) {
-                lastToast = Toast.makeText(
-                    this@MainActivity,
-                    toastMessage,
-                    Toast.LENGTH_LONG
-                )
-                lastToast?.show()
-                delay(3500L)
-            }
-        }
+        showPermissionToast()
 
         lifecycleScope.launch {
             while (needWaitPermission) {
@@ -192,10 +184,25 @@ class MainActivity : AppCompatActivity() {
                     startActivity(Intent(this@MainActivity, MainActivity::class.java).apply {
                         flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
                     })
+                    break
                 }
-                delay(500L)
+                delay(100L)
             }
         }
+    }
+
+    private fun showPermissionToast() {
+//        lifecycleScope.launch {
+//            while (needToast) {
+//                lastToast = Toast.makeText(
+//                    this@MainActivity,
+//                    toastMessage,
+//                    Toast.LENGTH_LONG
+//                )
+//                lastToast?.show()
+//                delay(3500L)
+//            }
+//        }
     }
 
     fun showToastHint(message: String) {

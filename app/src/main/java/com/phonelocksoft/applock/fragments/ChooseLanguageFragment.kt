@@ -80,7 +80,7 @@ class ChooseLanguageFragment : Fragment() {
         binding.saveBtn.setOnClickListener {
             setLocale(requireActivity(), language)
             localDatabase.setLanguage(language)
-            (requireActivity() as MainActivity).showNotification(getString(R.string.language_changed))
+            (requireActivity() as MainActivity).showNotification(getString(R.string.language_changed), true)
             findNavController().popBackStack()
         }
 

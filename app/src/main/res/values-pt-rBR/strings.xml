@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">AppLock</string>
+	<string name="sans_serif" translatable="false">sans-serif</string>
+	<string name="init_desc_1">Proteja a privacidade dos seus dados.</string>
+	<string name="init_desc_2">Defina uma senha de acesso para qualquer\naplicativo!</string>
+	<string name="start">Iniciar</string>
+	<string name="agree">Eu aceito</string>
+	<string name="policy_desc_1">Usar este aplicativo e\nsuas funcionalidades requer acesso à\ninformação sobre aplicativos instalados para um bloqueio confiável.</string>
+	<string name="policy_desc_2">Para continuar, você deve\naceitar os <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Termos de Uso</a> e\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Política de Privacidade</a>\ndo AppLock.</string>
+	<string name="policy_desc_3">O aplicativo nunca coleta ou\narmazena seus dados!</string>
+
+    <string name="set">Definir</string>
+	<string name="pin_code">Bloqueio por PIN</string>
+	<string name="graphic_key">Bloqueio por Padrão</string>
+	<string name="confirm_graphic_key">Confirme seu Bloqueio por Padrão</string>
+	<string name="confirm_pin_code">Confirme seu Bloqueio por PIN</string>
+	<string name="confirm_pin_code_message">Confirme o Bloqueio por PIN</string>
+	<string name="connect_4_points">Conecte pelo menos 4 pontos</string>
+	<string name="enter_4_8_points">Digite entre 4 e 8 dígitos</string>
+	<string name="change_to_pin">Mudar para PIN</string>
+	<string name="reset">Redefinir</string>
+	<string name="continue_text">Continuar</string>
+	<string name="figure_not_match">As formas não correspondem</string>
+	<string name="pin_not_match">O Bloqueio por PIN não corresponde</string>
+	<string name="connect_at_least_4_points">Conecte pelo menos 4 pontos</string>
+	<string name="confirm_graphic_key_notification">Confirme o Bloqueio por Padrão</string>
+
+	<string name="pin_code_confirmed">Bloqueio por PIN confirmado</string>
+	<string name="password_confirmed">Bloqueio por Padrão confirmado</string>
+
+	<string name="change_to_graphic_key">Mudar para Bloqueio por Padrão</string>
+	<string name="password_saved">Senha salva</string>
+
+    <string name="control">Pergunta</string>
+	<string name="question">de segurança</string>
+	<string name="control_question">Pergunta de segurança</string>
+	<string name="control_question_text">Para recuperar o acesso ao aplicativo em caso de perda de senha, escolha uma pergunta de segurança para a qual você pode definitivamente lembrar a resposta.</string>
+	<string name="long_question_error">Digite no máximo 20 caracteres</string>
+	<string-array name="control_questions">
+		<item>Seu filme/série favorito?</item>
+		<item>O nome do seu avô/avó?</item>
+		<item>Seu esporte favorito?</item>
+		<item>Nome do seu melhor amigo na infância?</item>
+		<item>Seu prato favorito?</item>
+		<item>Nome do seu primeiro professor da escola?</item>
+		<item>Seu jogo favorito?</item>
+		<item>Seu livro favorito?</item>
+		<item>Alguma palavra-código?</item>
+	</string-array>
+	<string name="input_your_answer">Digite sua resposta</string>
+	<string name="answer_saved">Resposta salva</string>
+	<string name="save">Salvar</string>
+	<string name="need_permission">Permissão necessária</string>
+	<string name="need_permission_desc">Para um funcionamento correto e estável, conceda as seguintes permissões</string>
+
+    <string name="usage_stats_permission">Acesso aos dados de uso</string>
+	<string name="usage_stats_permission_desc">Para detectar aplicativos, precisamos de acesso aos aplicativos mais recentemente abertos</string>
+	<string name="alert_window_permission">Exibir sobre outros aplicativos</string>
+	<string name="alert_window_permission_desc">Para exibir nossa tela de bloqueio, precisamos de permissão para sobrepor janelas em cima de outros aplicativos</string>
+	<string name="optimization_permission">Desativar otimização</string>
+	<string name="optimization_permission_desc">Para que o aplicativo funcione de maneira estável em segundo plano, a otimização precisa ser desativada. Isso permitirá que o aplicativo permaneça ativo o tempo todo</string>
+	<string name="admin_rights_permission">Proteção contra exclusão</string>
+	<string name="admin_rights_permission_desc">Para proteger contra a exclusão, o aplicativo requer direitos de administrador. Com esses direitos, o aplicativo não pode ser excluído arrastando o ícone</string>
+	<string name="autostart_permission">Auto-início</string>
+	<string name="autostart_permission_desc">A permissão para auto-início é necessária para iniciar o aplicativo após a reinicialização do sistema</string>
+	<string name="find_and_give_permission">Encontre o AppLock na lista\ne conceda permissão</string>
+	<string name="give_admin_permission">Ative o AppLock como um aplicativo administrador</string>
+	<string name="give_data_access_permission">Permita que o AppLock acesse os dados</string>
+	<string name="ok">Ok</string>
+	<string name="scroll_and_enable">Role até "AppLock" e habilite.</string>
+	<string name="app_lock_not_active">Atenção!\nO AppLock não está ativado!</string>
+	<string name="activate">Ativar</string>
+	<string name="search_app">Procurar aplicativos</string>
+	<string name="apps_all">Todos</string>
+	<string name="apps_locked">Bloqueados</string>
+	<string name="apps_unlocked">Desbloqueados</string>
+	<string name="main_page">Início</string>
+	<string name="security_page">Segurança</string>
+	<string name="no_apps_found">Nada encontrado.</string>
+	<string name="forgot_password">Esqueceu a senha?</string>
+	<string name="scan_finger">Digitalizar impressão digital</string>
+	<string name="forgot_password_desc">Você esqueceu sua senha?\nPressione "Sim" para recuperar o acesso.</string>
+	<string name="yes">Sim</string>
+	<string name="cancel">Cancelar</string>
+	<string name="back">Voltar</string>
+    <string name="reset_password_desc">Você pode redefinir sua senha inserindo\na resposta correta para a pergunta.</string>
+	<string name="answer_question">Responda a pergunta</string>
+	<string name="choose_question">Escolha uma pergunta</string>
+	<string name="wrong_answer">Resposta errada</string>
+	<string name="wrong_password">Senha errada</string>
+	<string name="biometric_desc">Autenticação necessária. Toque no scanner de impressão digital</string>
+	<string name="input_password">Digite a senha</string>
+	<string name="standart_version">Versão padrão</string>
+	<string name="get_pro_version">Obter versão PRO</string>
+	<string name="rate_us">Avalie-nos</string>
+	<string name="share">Compartilhar</string>
+	<string name="faq">FAQ</string>
+	<string name="write_us">Escreva para nós</string>
+	<string name="privacy_policy">Política de privacidade</string>
+	<string name="user_agreement">Acordo do usuário</string>
+	<string name="release_notes">Notas de lançamento e\nlicenças</string>
+	<string name="security">Segurança</string>
+	<string name="correct_answer">Resposta correta</string>
+	<string name="language_name">Português\n(Brasil)</string>
+	<string name="app_language">Idioma do aplicativo</string>
+	<string name="language_changed">Idioma alterado</string>
+	<string name="lock_type">Tipo de bloqueio</string>
+	<string name="lock_type_pin">Bloqueio PIN</string>
+	<string name="lock_type_key">Bloqueio de padrão</string>
+	<string name="change">Alterar</string>
+	<string name="biometric_unlock">Desbloqueio por impressão digital</string>
+	<string name="biometric_unlock_desc">Digitalize sua\nimpressão digital para desbloquear.</string>
+	<string name="password_changed">Senha alterada</string>
+	<string name="recommend_apps_locked_desc">Para maior segurança, o AppLock\nprotegeu automaticamente os aplicativos recomendados</string>
+	<string name="recommend_apps_locked_title">Detector inteligente\nprotegeu\naplicativos recomendados</string>
+	<string name="app_lock_activated">AppLock ativado</string>
+	<string name="control_question_settings_desc">Para recuperar o acesso ao aplicativo em caso de perda de senha, escolha uma pergunta de segurança para a qual você pode definitivamente lembrar a resposta.</string>
+	<string name="control_question_edit_desc">Para recuperar a pergunta, escolha uma pergunta de segurança para a qual você pode definitivamente lembrar a resposta.</string>
+<!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

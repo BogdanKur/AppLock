@@ -12,6 +12,7 @@ import kotlinx.coroutines.launch
 
 val ONE_TIME_VIBRATION_LONG = when (Build.BRAND.lowercase()) {
     "google" -> 8L
+    "samsung" -> 30L
     else -> 50L
 }
 const val ONE_TIME_ERROR_LONG = 100L

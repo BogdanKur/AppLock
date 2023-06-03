@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">ऐपलॉक</string>
+	<string name="sans_serif" translatable="false">सांस-सेरिफ</string>
+	<string name="init_desc_1">अपनी डेटा गोपनीयता की सुरक्षा करें।</string>
+	<string name="init_desc_2">किसी भी ऐप के लिए पहुंच पासवर्ड सेट करें!</string>
+	<string name="start">शुरू करें</string>
+	<string name="agree">मैं स्वीकार करता हूं</string>
+	<string name="policy_desc_1">इस ऐप और इसकी सुविधाओं का उपयोग करने के लिए स्थापित ऐप्स के बारे में जानकारी तक पहुंच की आवश्यकता होती है ताकि वे विश्वसनीय रूप से अवरुद्ध कर सकें।</string>
+	<string name="policy_desc_2">जारी रखने के लिए, आपको <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">उपयोग की शर्तें</a> और\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">गोपनीयता नीति</a>\nको स्वीकार करना होगा।</string>
+	<string name="policy_desc_3">ऐप कभी भी आपका डेटा संग्रहित या संग्रहित नहीं करता है!</string>
+
+    <string name="set">सेट करें</string>
+	<string name="pin_code">पिन लॉक</string>
+	<string name="graphic_key">पैटर्न लॉक</string>
+	<string name="confirm_graphic_key">अपने पैटर्न लॉक की पुष्टि करें</string>
+	<string name="confirm_pin_code">अपने पिन लॉक की पुष्टि करें</string>
+	<string name="confirm_pin_code_message">पिन लॉक की पुष्टि करें</string>
+	<string name="connect_4_points">कम से कम 4 बिंदुओं को जोड़ें</string>
+	<string name="enter_4_8_points">4 से 8 अंक दर्ज करें</string>
+	<string name="change_to_pin">पिन पर स्विच करें</string>
+	<string name="reset">रीसेट करें</string>
+	<string name="continue_text">जारी रखें</string>
+	<string name="figure_not_match">आकृतियाँ मेल नहीं खातीं</string>
+	<string name="pin_not_match">पिन लॉक मेल नहीं खाता</string>
+	<string name="connect_at_least_4_points">कम से कम 4 बिंदुओं को जोड़ें</string>
+	<string name="confirm_graphic_key_notification">पैटर्न लॉक की पुष्टि करें</string>
+
+	<string name="pin_code_confirmed">पिन लॉक की पुष्टि हुई</string>
+	<string name="password_confirmed">पैटर्न लॉक की पुष्टि हुई</string>
+
+	<string name="change_to_graphic_key">पैटर्न लॉक पर स्विच करें</string>
+	<string name="password_saved">पासवर्ड सहेजा गया</string>
+
+    <string name="control">सुरक्षा</string>
+	<string name="question">प्रश्न</string>
+	<string name="control_question">सुरक्षा प्रश्न</string>
+	<string name="control_question_text">पासवर्ड खो जाने की स्थिति में ऐप्लिकेशन तक पहुंच पुनर्प्राप्त करने के लिए, ऐसा सुरक्षा प्रश्न चुनें जिसका उत्तर आप निश्चित रूप से याद कर सकते हैं।</string>
+	<string name="long_question_error">20 वर्णों से अधिक नहीं दर्ज करें</string>
+	<string-array name="control_questions">
+		<item>आपकी पसंदीदा फिल्म/सीरीज़?</item>
+		<item>आपके दादा/दादी का नाम?</item>
+		<item>आपका पसंदीदा खेल?</item>
+		<item>बचपन में आपके सबसे अच्छे दोस्त का नाम?</item>
+		<item>आपकी पसंदीदा डिश?</item>
+		<item>आपके पहले स्कूल अध्यापक का नाम?</item>
+		<item>आपका पसंदीदा खेल?</item>
+		<item>आपकी पसंदीदा किताब?</item>
+		<item>कोई कोड शब्द?</item>
+	</string-array>
+	<string name="input_your_answer">अपना उत्तर दर्ज करें</string>
+	<string name="answer_saved">उत्तर सहेजा गया</string>
+	<string name="save">सहेजें</string>
+	<string name="need_permission">अनुमति की आवश्यकता है</string>
+	<string name="need_permission_desc">सही और स्थिर संचालन के लिए, निम्नलिखित अनुमतियाँ प्रदान करें</string>
+
+    <string name="usage_stats_permission">उपयोग डेटा तक पहुंच</string>
+	<string name="usage_stats_permission_desc">ऐप्स का पता लगाने के लिए, हमें हाल ही में खोले गए ऐप्स तक पहुंच की आवश्यकता है</string>
+	<string name="alert_window_permission">अन्य ऐप्स के ऊपर प्रदर्शन</string>
+	<string name="alert_window_permission_desc">हमारी लॉक स्क्रीन को प्रदर्शित करने के लिए, हमें अन्य ऐप्स के ऊपर विंडोज को ओवरले करने की अनुमति की आवश्यकता है</string>
+	<string name="optimization_permission">अनुकूलन अक्षम करें</string>
+	<string name="optimization_permission_desc">ऐप को पृष्ठभूमि में स्थिर रूप से काम करने के लिए, अनुकूलन को अक्षम करने की आवश्यकता है। इससे ऐप सदैव सक्रिय रहेगा</string>
+	<string name="admin_rights_permission">हटाने से बचाव</string>
+	<string name="admin_rights_permission_desc">हटाने से बचाव के लिए, ऐप को व्यवस्थापक अधिकारों की आवश्यकता होती है। इन अधिकारों के साथ, ऐप को आइकन को खींचकर हटाया नहीं जा सकता</string>
+	<string name="autostart_permission">ऑटो-स्टार्ट</string>
+	<string name="autostart_permission_desc">सिस्टम रीबूट के बाद ऐप को लॉन्च करने के लिए ऑटो-स्टार्ट की अनुमति की आवश्यकता है</string>
+	<string name="find_and_give_permission">सूची में AppLock को खोजें\nऔर अनुमति दें</string>
+	<string name="give_admin_permission">AppLock को व्यवस्थापक ऐप के रूप में सक्रिय करें</string>
+	<string name="give_data_access_permission">AppLock को डेटा तक पहुंच दें</string>
+	<string name="ok">ठीक है</string>
+	<string name="scroll_and_enable">"AppLock" को स्क्रॉल करें और सक्षम करें।</string>
+	<string name="app_lock_not_active">ध्यान दें!\nAppLock सक्रिय नहीं है!</string>
+	<string name="activate">सक्रिय करें</string>
+	<string name="search_app">ऐप्स खोजें</string>
+	<string name="apps_all">सभी</string>
+	<string name="apps_locked">लॉक किए गए</string>
+	<string name="apps_unlocked">अनलॉक किए गए</string>
+	<string name="main_page">होम</string>
+	<string name="security_page">सुरक्षा</string>
+	<string name="no_apps_found">कुछ नहीं मिला।</string>
+	<string name="forgot_password">पासवर्ड भूल गए?</string>
+	<string name="scan_finger">फिंगरप्रिंट स्कैन करें</string>
+	<string name="forgot_password_desc">क्या आप अपना पासवर्ड भूल गए हैं?\nपहुंच पुनर्प्राप्त करने के लिए "हां" दबाएं।</string>
+	<string name="yes">हां</string>
+	<string name="cancel">रद्द करें</string>
+	<string name="back">वापस</string>
+    <string name="reset_password_desc">आप सवाल का सही उत्तर दर्ज करके अपना पासवर्ड रीसेट कर सकते हैं।</string>
+	<string name="answer_question">सवाल का उत्तर दें</string>
+	<string name="choose_question">एक सवाल चुनें</string>
+	<string name="wrong_answer">गलत उत्तर</string>
+	<string name="wrong_password">गलत पासवर्ड</string>
+	<string name="biometric_desc">प्रमाणीकरण आवश्यक है। फिंगरप्रिंट स्कैनर को छूंने के लिए</string>
+	<string name="input_password">पासवर्ड दर्ज करें</string>
+	<string name="standart_version">मानक संस्करण</string>
+	<string name="get_pro_version">PRO संस्करण प्राप्त करें</string>
+	<string name="rate_us">हमें रेट करें</string>
+	<string name="share">शेयर करें</string>
+	<string name="faq">सामान्य प्रश्न</string>
+	<string name="write_us">हमें लिखें</string>
+	<string name="privacy_policy">गोपनीयता नीति</string>
+	<string name="user_agreement">उपयोगकर्ता समझौता</string>
+	<string name="release_notes">रिलीज़ नोट और\nलाइसेंस</string>
+	<string name="security">सुरक्षा</string>
+	<string name="correct_answer">सही उत्तर</string>
+	<string name="language_name">हिन्दी</string>
+	<string name="app_language">ऐप भाषा</string>
+	<string name="language_changed">भाषा बदल गई</string>
+	<string name="lock_type">लॉक प्रकार</string>
+	<string name="lock_type_pin">पिन लॉक</string>
+	<string name="lock_type_key">पैटर्न लॉक</string>
+	<string name="change">बदलें</string>
+	<string name="biometric_unlock">फिंगरप्रिंट अनलॉक</string>
+	<string name="biometric_unlock_desc">अनलॉक करने के लिए अपना\nफिंगरप्रिंट स्कैन करें।</string>
+	<string name="password_changed">पासवरड बदल गया</string>
+	<string name="recommend_apps_locked_desc">बढ़िया सुरक्षा के लिए, AppLock ने\nस्वचालित रूप से सुझाए गए\nऐप्स की सुरक्षा की</string>
+	<string name="recommend_apps_locked_title">स्मार्ट डिटेक्टर ने\nसुझाए गए ऐप्स की\nसुरक्षा की</string>
+	<string name="app_lock_activated">AppLock सक्रिय किया गया</string>
+	<string name="control_question_settings_desc">पासवर्ड खोने के मामले में एप्लिकेशन की पहुंच पुनर्प्राप्त करने के लिए, ऐसा सुरक्षा प्रश्न चुनें जिसका उत्तर आप निश्चित रूप से याद कर सकते हैं।</string>
+	<string name="control_question_edit_desc">प्रश्न को पुनर्प्राप्त करने के लिए, ऐसा सुरक्षा प्रश्न चुनें जिसका उत्तर आप निश्चित रूप से याद कर सकते हैं।</string>
+<!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

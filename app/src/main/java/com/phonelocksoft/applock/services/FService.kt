@@ -122,7 +122,7 @@ class FService : LifecycleService() {
             .build()
         startForeground(NOTIFICATION_ID, notification)
 
-        acquireCPUWakeLock()
+        //acquireCPUWakeLock()
 
         job?.cancel()
         job = CoroutineScope(Dispatchers.IO).launch {

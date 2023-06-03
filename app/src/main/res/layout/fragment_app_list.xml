@@ -28,6 +28,9 @@
                     android:layout_width="50dp"
                     android:layout_height="50dp"
                     android:layout_marginStart="5dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:padding="15dp"
                     android:src="@drawable/ic_menu"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -326,9 +329,7 @@
                 android:id="@+id/navigation_view"
                 layout="@layout/layout_navigation_drawer"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                tools:layout_editor_absoluteX="-45dp"
-                tools:layout_editor_absoluteY="174dp" />
+                android:layout_height="match_parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -339,10 +340,10 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#8C282828"
-        android:visibility="gone"
         android:clickable="true"
         android:focusable="true"
-        android:focusableInTouchMode="true">
+        android:focusableInTouchMode="true"
+        android:visibility="gone">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/permission_card"
