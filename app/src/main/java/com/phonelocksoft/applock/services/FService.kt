@@ -78,7 +78,6 @@ class FService : LifecycleService() {
 
     override fun onCreate() {
         super.onCreate()
-
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
 
@@ -89,8 +88,10 @@ class FService : LifecycleService() {
             ).apply {
                 description = "Make sound"
             }
+            channel.setShowBadge(false)
             notificationManager.createNotificationChannel(channel)
         }
+
         wm = applicationContext
             .getSystemService(WINDOW_SERVICE) as WindowManager
         displayManager = getSystemService(DISPLAY_SERVICE) as DisplayManager
@@ -152,6 +153,10 @@ class FService : LifecycleService() {
         }
         prevPackages = topPackages
         Log.d(TAG, "processLock: $topPackages")
+
+        if (homeName in topPackages && config.allowedAll) {
+            config.allowedAll = false
+        }
 
         if (packageName in topPackages) {
             contentAllowed = true

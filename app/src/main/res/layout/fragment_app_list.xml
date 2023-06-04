@@ -376,13 +376,13 @@
                 android:textAlignment="center"
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp"
-                app:layout_constraintBottom_toTopOf="@id/usage_stats_permission_layout" />
+                app:layout_constraintBottom_toTopOf="@id/alert_window_permission_layout" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/usage_stats_permission_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintBottom_toTopOf="@id/alert_window_permission_layout">
+                app:layout_constraintBottom_toTopOf="@id/optimization_permission_layout">
 
                 <TextView
                     android:layout_width="0dp"
@@ -429,7 +429,7 @@
                 android:id="@+id/alert_window_permission_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintBottom_toTopOf="@id/optimization_permission_layout">
+                app:layout_constraintBottom_toTopOf="@id/usage_stats_permission_layout">
 
                 <TextView
                     android:layout_width="0dp"

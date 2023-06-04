@@ -177,7 +177,7 @@ class SettingsFragment : Fragment() {
                     )
                 }
                 allowIntent(intent)
-                startActivityForResult(intent, 0)
+                startActivity(intent)
             } else {
                 val mDPM =
                     requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager

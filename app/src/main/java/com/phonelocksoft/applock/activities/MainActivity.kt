@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.PowerManager
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.addCallback
@@ -12,9 +13,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.*
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.findNavController
 import com.phonelocksoft.applock.MainViewModel
-import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.ActivityMainBinding
 import com.phonelocksoft.applock.db.LocalDatabase
@@ -52,6 +51,7 @@ class MainActivity : AppCompatActivity() {
 
     private var needWaitPermission = false
     private var checkPermissionBody: (Context) -> Boolean = { false }
+    private var wakeLock: PowerManager.WakeLock? = null
 
     lateinit var fragmentNavigator: FragmentNavigator
 
@@ -93,12 +93,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onResume() {
+        Log.d(TAG, "onResume: ")
         super.onResume()
         serviceManager.startServiceIfNeeded()
+        releaseCPUWakeLock()
     }
 
     @SuppressLint("MissingSuperCall")
     override fun onNewIntent(intent: Intent?) {
+        Log.d(TAG, "onNewIntent: ")
         super.onNewIntent(intent)
         intent?.let {
             handleIntent(it)
@@ -147,6 +150,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        Log.d(TAG, "onStart: ")
         needToast = false
         needWaitPermission = false
         lastToast?.cancel()
@@ -213,6 +217,26 @@ class MainActivity : AppCompatActivity() {
     fun waitForPermission(body: (Context) -> Boolean) {
         needWaitPermission = true
         checkPermissionBody = body
+        acquireCPUWakeLock()
+    }
+
+    private fun acquireCPUWakeLock() {
+        Log.d(TAG, "acquireCPUWakeLock: ")
+        releaseCPUWakeLock()
+        wakeLock =
+            (getSystemService(POWER_SERVICE) as PowerManager).run {
+                newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "FService::lock").apply {
+                    acquire()
+                }
+            }
+    }
+
+    private fun releaseCPUWakeLock() {
+        wakeLock?.let {
+            if (it.isHeld) {
+                it.release()
+            }
+        }
     }
 
     companion object {

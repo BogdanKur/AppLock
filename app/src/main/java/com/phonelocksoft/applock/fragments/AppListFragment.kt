@@ -344,10 +344,11 @@ class AppListFragment : Fragment() {
                     return@waitForPermission isPermission3Enabled(it)
                 }
                 val intent = Intent(
-                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION
+                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:${requireContext().packageName}")
                 )
                 serviceConfig.allowedAll = true
-                startActivityForResult(intent, 0)
+                startActivity(intent)
                 startActivity(Intent(requireContext(), PermissionHintActivity::class.java).apply {
                     flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
                 })
@@ -364,21 +365,13 @@ class AppListFragment : Fragment() {
                     return@waitForPermission isPermission1Enabled(it)
                 }
                 serviceConfig.allowedAll = true
-                try {
-                    val intent = Intent(
-                        Settings.ACTION_USAGE_ACCESS_SETTINGS,
-                        Uri.parse("package:${requireContext().packageName}")
-                    )
-                    startActivityForResult(intent, 0)
-                } catch (e: Exception) {
-                    val intent = Intent(
-                        Settings.ACTION_USAGE_ACCESS_SETTINGS
-                    )
-                    startActivityForResult(intent, 0)
-                    startActivity(Intent(requireContext(), PermissionHintActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
-                    })
-                }
+                val intent = Intent(
+                    Settings.ACTION_USAGE_ACCESS_SETTINGS
+                )
+                startActivity(intent)
+                startActivity(Intent(requireContext(), PermissionHintActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
+                })
             }
         } else {
             binding.usageStatsPermissionLayout.setOnClickListener(null)

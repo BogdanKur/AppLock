@@ -6,7 +6,7 @@
     <string name="start">Начать</string>
     <string name="agree">Я согласен со всем</string>
     <string name="policy_desc_1">Использование этого приложения и\nего функций требует доступа к\nинформации об установленных\nприложениях для их надежной\nблокировки.</string>
-    <string name="policy_desc_2">Для продолжения работы вы должны\nпринять <a href="http://www.google.com">Условия использования</a> и\n<a href="http://www.google.com">Политику конфиденциальности</a>\nAppLock.</string>
+    <string name="policy_desc_2">Для продолжения работы вы должны\nпринять <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Условия использования</a> и\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Политику конфиденциальности</a>\nAppLock.</string>
     <string name="policy_desc_3">Приложение никогда не собирает и не\nхранит ваши данные!</string>
 
     <string name="set">Задайте</string>
