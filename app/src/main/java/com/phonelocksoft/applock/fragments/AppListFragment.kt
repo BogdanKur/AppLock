@@ -418,8 +418,8 @@ class AppListFragment : Fragment() {
 
         val nowVisible = !isPermission1Enabled(requireContext())
                 || !isPermission3Enabled(requireContext())
-                || !isPermission4Enabled()
-                || !isPermission5Enabled()
+                || !isPermission4Enabled() && localDatabase.isFirstStart()
+                || !isPermission5Enabled() && localDatabase.isFirstStart()
 
         if (!nowVisible && binding.permissionsLayout.isVisible) {
             if (!localDatabase.isAppActivated()) {

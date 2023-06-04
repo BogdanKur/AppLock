@@ -88,6 +88,7 @@ class CreateQuestionFragment : Fragment() {
             updateCount()
         }
         updateCount()
+
         binding.questionText.onActionDone {
             binding.questionText.hideKeyboard()
         }
@@ -96,7 +97,7 @@ class CreateQuestionFragment : Fragment() {
 
         binding.continueBtn.setOnClickListener {
             localDatabase.setControlQuestion(current, binding.questionText.text.toString())
-            (requireActivity() as MainActivity).showNotification(getString(R.string.answer_saved))
+            (requireActivity() as MainActivity).showNotification(getString(R.string.answer_saved), true)
             findFragmentNavigator().navigate(AppListFragment(), true)
         }
         updateContinueBtn()
