@@ -1,5 +1,6 @@
 package com.phonelocksoft.applock.adapters
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.BitmapDrawable
@@ -12,15 +13,17 @@ import com.bumptech.glide.Glide
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.ItemAppBinding
 import com.phonelocksoft.applock.model.AppsType
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class AppListAdapter(
     private val allPackages: List<Pair<String, String>>,
-    private val selectedPackages: List<String>,
-    private val icons: HashMap<String, Bitmap>
+    private val selectedPackages: List<String>
 ) : RecyclerView.Adapter<AppListAdapter.ViewHolder>() {
     private val TAG = "AppListAdapter"
+
     class ViewHolder(val view: ItemAppBinding) : RecyclerView.ViewHolder(view.root)
 
     var appsType = AppsType.ALL
@@ -60,9 +63,15 @@ class AppListAdapter(
 
             val name = app.second
 
-            Glide.with(view.logo)
-                .load(icons[app.first])
-                .into(view.logo)
+            CoroutineScope(Dispatchers.IO).launch {
+                val bitmap = getIcon(view.root.context, app.first)
+                withContext(Dispatchers.Main) {
+                    Glide.with(view.logo)
+                        .load(bitmap)
+                        .into(view.logo)
+                }
+            }
+
             view.text.text = name
 
             Glide.with(view.lockImage)
@@ -87,6 +96,11 @@ class AppListAdapter(
     }
 
     override fun getItemCount() = filteredPackages.size
+
+    private fun getIcon(context: Context, it: String): Bitmap {
+        val drawable = context.packageManager.getApplicationIcon(it)
+        return drawableToBitmap(drawable)
+    }
 
     companion object {
         fun drawableToBitmap(drawable: Drawable): Bitmap {

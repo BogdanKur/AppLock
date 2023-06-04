@@ -14,7 +14,6 @@ import kotlinx.coroutines.launch
 
 class AppTypeAdapter(
     private val allPackages: List<Pair<String, String>>,
-    private val icons: HashMap<String, Bitmap>,
     private val localDatabase: LocalDatabase,
     private val fake: Boolean = false
 ) : RecyclerView.Adapter<AppTypeAdapter.ViewHolder>() {
@@ -38,7 +37,7 @@ class AppTypeAdapter(
         when (position) {
             0 -> {
                 val selectedApps = localDatabase.getLockedApps()
-                val adapter = AppListAdapter(allPackages, selectedApps, icons)
+                val adapter = AppListAdapter(allPackages, selectedApps)
                 adapter.textFilter = textFilter
                 adapter.appsType = AppsType.ALL
                 CoroutineScope(Dispatchers.Main).launch {
@@ -60,7 +59,7 @@ class AppTypeAdapter(
             }
             1 -> {
                 val selectedApps = localDatabase.getLockedApps()
-                val adapter = AppListAdapter(allPackages, selectedApps, icons)
+                val adapter = AppListAdapter(allPackages, selectedApps)
                 adapter.textFilter = textFilter
                 adapter.appsType = AppsType.LOCKED
                 CoroutineScope(Dispatchers.Main).launch {
@@ -82,7 +81,7 @@ class AppTypeAdapter(
             }
             2 -> {
                 val selectedApps = localDatabase.getLockedApps()
-                val adapter = AppListAdapter(allPackages, selectedApps, icons)
+                val adapter = AppListAdapter(allPackages, selectedApps)
                 adapter.textFilter = textFilter
                 adapter.appsType = AppsType.UNLOCKED
                 CoroutineScope(Dispatchers.Main).launch {

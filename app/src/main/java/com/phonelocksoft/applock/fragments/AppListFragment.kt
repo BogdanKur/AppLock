@@ -71,8 +71,7 @@ class AppListFragment : Fragment() {
 
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
-        requireActivity().window.statusBarColor =
-            ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+        requireActivity().window.statusBarColor = Color.TRANSPARENT
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -131,7 +130,7 @@ class AppListFragment : Fragment() {
             updateList()
         }
 
-        adapter = AppTypeAdapter(emptyList(), model.packagesIcons, localDatabase, true)
+        adapter = AppTypeAdapter(emptyList(), localDatabase, true)
         binding.appsPager.adapter = adapter
         TabLayoutMediator(binding.tabView, binding.appsPager) { tab, position ->
             tab.text = when (position) {
@@ -142,7 +141,7 @@ class AppListFragment : Fragment() {
         }.attach()
 
         model.packagesList.observe(viewLifecycleOwner) { apps ->
-            adapter = AppTypeAdapter(apps, model.packagesIcons, localDatabase)
+            adapter = AppTypeAdapter(apps, localDatabase)
             binding.appsPager.adapter = adapter
             binding.appsPager.registerOnPageChangeCallback(object : OnPageChangeCallback() {
                 override fun onPageSelected(position: Int) {

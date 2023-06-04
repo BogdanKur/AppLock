@@ -387,7 +387,7 @@ class CreatePasswordFragment : Fragment() {
                 findFragmentNavigator().navigate(CreateQuestionFragment(), true)
             }
         } else {
-            (requireActivity() as MainActivity).showNotification(getString(R.string.password_changed))
+            (requireActivity() as MainActivity).showNotification(getString(R.string.password_changed), true)
             findFragmentNavigator().popBackStack()
         }
     }

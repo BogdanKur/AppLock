@@ -87,7 +87,10 @@ class ChangeControlQuestionFragment : Fragment() {
 
         binding.saveBtn.setOnClickListener {
             localDatabase.setControlQuestion(current, binding.questionText.text.toString())
-            (requireActivity() as MainActivity).showNotification(getString(R.string.answer_saved))
+            (requireActivity() as MainActivity).showNotification(
+                getString(R.string.answer_saved),
+                true
+            )
             findFragmentNavigator().popBackStack()
         }
         updateContinueBtn()

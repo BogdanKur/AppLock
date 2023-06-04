@@ -19,7 +19,6 @@ class MainViewModel @Inject constructor() : ViewModel() {
     private val TAG = "MainViewModel"
 
     val packagesList = MutableLiveData<List<Pair<String, String>>>()
-    val packagesIcons = hashMapOf<String, Bitmap>()
     var lockedPackage = ""
 
     fun loadApps(context: Context) {
@@ -33,13 +32,6 @@ class MainViewModel @Inject constructor() : ViewModel() {
                         it != context.packageName && context.packageManager.getLaunchIntentForPackage(it) != null
                     }
                 Log.d(TAG, "loadApps: packages")
-
-                apps.forEach {
-                    val drawable = context.packageManager.getApplicationIcon(it)
-                    val bitmap = AppListAdapter.drawableToBitmap(drawable)
-                    packagesIcons[it] = bitmap
-                }
-                Log.d(TAG, "loadApps: icons")
 
                 packagesList.postValue(apps.map {
                     val ai = context.packageManager.getApplicationInfo(it, 0)
