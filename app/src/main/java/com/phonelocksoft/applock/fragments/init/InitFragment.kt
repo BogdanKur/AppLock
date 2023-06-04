@@ -13,6 +13,7 @@ import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentInitBinding
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
+import com.phonelocksoft.applock.utils.findFragmentNavigator
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -43,8 +44,7 @@ class InitFragment : Fragment() {
         animate()
 
         binding.startBtn.setOnClickListener {
-            findNavController().popBackStack()
-            findNavController().navigate(NavGraphDirections.startPolicyFragment())
+            findFragmentNavigator().navigate(PolicyFragment(), true)
         }
     }
 

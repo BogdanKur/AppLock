@@ -18,21 +18,17 @@ import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.itsxtt.patternlock.PatternLockView
-import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.FragmentCreatePasswordBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.AppListFragment
 import com.phonelocksoft.applock.model.LockType
-import com.phonelocksoft.applock.utils.ONE_TIME_ERROR_LONG
-import com.phonelocksoft.applock.utils.ONE_TIME_VIBRATION_LONG
-import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
-import com.phonelocksoft.applock.utils.vibrate
+import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -55,7 +51,8 @@ class CreatePasswordFragment : Fragment() {
     @Inject
     lateinit var localDatabase: LocalDatabase
 
-    private val args: CreatePasswordFragmentArgs by navArgs()
+    data class Args(var changeTo: String = "")
+    private val args = Args()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -67,8 +64,12 @@ class CreatePasswordFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        arguments?.let {
+            args.changeTo = it.getString("changeTo")!!
+        }
         requireActivity().window.statusBarColor =
             ContextCompat.getColor(requireContext(), R.color.white)
+
         binding.root.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
                 top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
@@ -91,7 +92,7 @@ class CreatePasswordFragment : Fragment() {
 
         binding.backBtn.isVisible = args.changeTo.isNotEmpty()
         binding.backBtn.setOnClickListener {
-            findNavController().popBackStack()
+            findFragmentNavigator().popBackStack()
         }
     }
 
@@ -381,14 +382,13 @@ class CreatePasswordFragment : Fragment() {
         if (args.changeTo.isEmpty()) {
             (requireActivity() as MainActivity).showNotification(getString(R.string.password_saved))
             if (localDatabase.getControlQuestion().first.isNotEmpty()) {
-                findNavController().navigate(NavGraphDirections.startAppListFragmentClear())
+                findFragmentNavigator().navigate(AppListFragment(), true)
             } else {
-                findNavController().popBackStack()
-                findNavController().navigate(NavGraphDirections.startCreateQuestionFragment())
+                findFragmentNavigator().navigate(CreateQuestionFragment(), true)
             }
         } else {
             (requireActivity() as MainActivity).showNotification(getString(R.string.password_changed))
-            findNavController().popBackStack()
+            findFragmentNavigator().popBackStack()
         }
     }
 

@@ -19,13 +19,15 @@ import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.ActivityMainBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.ChooseLanguageFragment
+import com.phonelocksoft.applock.fragments.LockFragment
+import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
+import com.phonelocksoft.applock.fragments.init.InitFragment
+import com.phonelocksoft.applock.navigate.FragmentNavigator
 import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.*
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -51,9 +53,12 @@ class MainActivity : AppCompatActivity() {
     private var needWaitPermission = false
     private var checkPermissionBody: (Context) -> Boolean = { false }
 
+    lateinit var fragmentNavigator: FragmentNavigator
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         model.lockedPackage = packageName
+        fragmentNavigator = FragmentNavigator(this, R.id.nav_host_fragment)
         ChooseLanguageFragment.setLocale(this, localDatabase.getLanguage())
 
         WindowCompat.setDecorFitsSystemWindows(
@@ -71,18 +76,16 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        val navController = findNavController(R.id.nav_host_fragment)
         onBackPressedDispatcher.addCallback(this) {
-            if (navController.previousBackStackEntry != null) {
-                navController.popBackStack()
+            if (fragmentNavigator.canPopBackStack()) {
+                fragmentNavigator.popBackStack()
             } else {
                 finish()
             }
         }
 
-        if (localDatabase.getPasswordType() != null && localDatabase.getControlQuestion().first.isNotEmpty()) {
-            navController.popBackStack()
-            navController.navigate(R.id.lock_fragment)
+        if (localDatabase.getPasswordType() == null || localDatabase.getControlQuestion().first.isNotEmpty()) {
+            fragmentNavigator.navigate(InitFragment())
         }
 
         model.loadApps(this)
@@ -104,11 +107,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun handleIntent(intent: Intent) {
         this.intent = intent
-        val navController = findNavController(R.id.nav_host_fragment)
         if (intent.getBooleanExtra(ACTION_RESET, false)) {
             showNotification(getString(R.string.correct_answer))
-            navController.popBackStack()
-            navController.navigate(NavGraphDirections.startCreatePasswordFragment())
+            fragmentNavigator.navigate(CreatePasswordFragment(), true)
         }
     }
 
@@ -157,8 +158,7 @@ class MainActivity : AppCompatActivity() {
                 false
             ) && !serviceConfig.allowedAll
         ) {
-            val navController = findNavController(R.id.nav_host_fragment)
-            navController.navigate(NavGraphDirections.startLockFragmentClear())
+            fragmentNavigator.navigate(LockFragment(), true)
         }
 
         serviceConfig.allowedAll = false
@@ -178,7 +178,7 @@ class MainActivity : AppCompatActivity() {
         Log.d(TAG, "onStop: ")
         showPermissionToast()
 
-        lifecycleScope.launch {
+        CoroutineScope(Dispatchers.Default).launch {
             while (needWaitPermission) {
                 if (checkPermissionBody(this@MainActivity)) {
                     startActivity(Intent(this@MainActivity, MainActivity::class.java).apply {

@@ -1,9 +1,7 @@
 package com.phonelocksoft.applock.services
 
-import android.app.ActivityManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.usage.UsageStats
 import android.app.usage.UsageStatsManager
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -11,9 +9,11 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.res.Configuration
 import android.graphics.PixelFormat
+import android.hardware.display.DisplayManager
 import android.os.Build
 import android.os.PowerManager
 import android.util.Log
+import android.view.Display
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.WindowManager
@@ -45,6 +45,7 @@ class FService : LifecycleService() {
 
     private var wakeLock: PowerManager.WakeLock? = null
     private lateinit var wm: WindowManager
+    private lateinit var displayManager: DisplayManager
     private var homeName = ""
 
     @Inject
@@ -59,6 +60,8 @@ class FService : LifecycleService() {
     private var lockView: LockView? = null
     private var contentAllowed: Boolean = true
     private var needShowLockView = true
+    private var homeLastTimeUsed = 0L
+    private var homeChanged = false
 
     companion object {
         const val START_SERVICE = "START_SERVICE"
@@ -90,6 +93,7 @@ class FService : LifecycleService() {
         }
         wm = applicationContext
             .getSystemService(WINDOW_SERVICE) as WindowManager
+        displayManager = getSystemService(DISPLAY_SERVICE) as DisplayManager
         registerReceiver(closeViewReceiver, IntentFilter(LockActivity.ACTION_CLOSE_VIEW))
         homeName = queryHomePkgName()
 
@@ -127,52 +131,76 @@ class FService : LifecycleService() {
         job?.cancel()
         job = CoroutineScope(Dispatchers.IO).launch {
             while (true) {
-                val topPackages = topPackageNameObservable()
-                if (packageName in topPackages) {
-                    contentAllowed = true
-                } else {
-                    val lockedApps = localDatabase.getLockedApps()
-                    val checkApps = topPackages.filter { it in lockedApps }
-
-                    config.allowedApps =
-                        config.allowedApps.filter { it in checkApps }
-                    config.pendingApps =
-                        config.pendingApps.filter { it in checkApps }
-
-                    val pending = config.pendingApps.toMutableSet()
-                    pending.addAll(checkApps)
-                    config.pendingApps = pending.toList()
-                    contentAllowed =
-                        config.allowedApps.sorted() == checkApps.sorted() || config.allowedAll
+                if (isScreenOn()) {
+                    processLock()
                 }
-                if (!contentAllowed) {
-                    startActivity()
-                }
-                if (needShowLockView) {
-                    if (!contentAllowed) {
-                        if (lockView == null) {
-                            withContext(Dispatchers.Main) {
-                                showView()
-                            }
-                        }
-                    }
-                    if (contentAllowed && (packageName !in topPackages) || (topPackages.sorted() == listOf(
-                            packageName,
-                            homeName
-                        ).sorted())
-                    ) {
-                        withContext(Dispatchers.Main) {
-                            closeView()
-                        }
-                    }
-                }
-                delay(100L)
+                delay(200L)
             }
         }
 
         config.onMainActivityStarted.observe(this) {
             closeView()
         }
+    }
+
+    private var prevPackages = listOf<String>()
+    private suspend fun processLock() {
+        val topPackages = topPackageNameObservable()
+
+        if (topPackages == prevPackages && !homeChanged) {
+            return
+        }
+        prevPackages = topPackages
+        Log.d(TAG, "processLock: $topPackages")
+
+        if (packageName in topPackages) {
+            contentAllowed = true
+        } else {
+            val lockedApps = localDatabase.getLockedApps()
+            val checkApps = topPackages.filter { it in lockedApps }
+
+            config.allowedApps =
+                config.allowedApps.filter { it in checkApps }
+            config.pendingApps =
+                config.pendingApps.filter { it in checkApps }
+
+            val pending = config.pendingApps.toMutableSet()
+            pending.addAll(checkApps)
+            config.pendingApps = pending.toList()
+            contentAllowed =
+                config.allowedApps.sorted() == checkApps.sorted() || config.allowedAll
+        }
+        if (!contentAllowed) {
+            startActivity()
+        }
+        if (needShowLockView) {
+            if (!contentAllowed) {
+                if (lockView == null) {
+                    withContext(Dispatchers.Main) {
+                        showView()
+                    }
+                }
+            }
+            if (contentAllowed && (packageName !in topPackages) || (topPackages.sorted() == listOf(
+                    packageName,
+                    homeName
+                ).sorted())
+            ) {
+                withContext(Dispatchers.Main) {
+                    closeView()
+                }
+            }
+        }
+        homeChanged = false
+    }
+
+    private fun isScreenOn(): Boolean {
+        for (display in displayManager.displays) {
+            if (display.state != Display.STATE_OFF) {
+                return true
+            }
+        }
+        return false
     }
 
     private fun startActivity() {
@@ -185,7 +213,8 @@ class FService : LifecycleService() {
             })
         } else {
             startActivity(Intent(this, AppLockActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION
+                flags =
+                    Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS
                 putExtra(MainActivity.LOCKED_PACKAGE, config.pendingApps.first())
                 putExtra(MainActivity.ACTION_LOCK, true)
             })
@@ -324,37 +353,51 @@ class FService : LifecycleService() {
     }
 
     private fun topPackageNameObservable(): List<String> {
-        var topPackageNames = listOf("")
-        val mActivityManager =
-            getSystemService(ACTIVITY_SERVICE) as ActivityManager
+        var topPackageNames = mutableListOf<String>()
+        var lastTime = 0L
         try {
             val mUsageStatsManager =
                 getSystemService(USAGE_STATS_SERVICE) as UsageStatsManager
             val stats =
                 mUsageStatsManager.queryUsageStats(
                     UsageStatsManager.INTERVAL_DAILY,
-                    System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1),
-                    System.currentTimeMillis() + TimeUnit.DAYS.toMillis(1)
+                    System.currentTimeMillis() - TimeUnit.HOURS.toMillis(1),
+                    System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1)
                 )
             if (stats != null) {
-                val mySortedMap: HashMap<Long, MutableSet<UsageStats>> = hashMapOf()
-                for (usageStats in stats) {
-                    mySortedMap[usageStats.lastTimeUsed] =
-                        mySortedMap[usageStats.lastTimeUsed] ?: mutableSetOf()
-                    mySortedMap[usageStats.lastTimeUsed]!!.add(usageStats)
+                val sorted = stats.sortedByDescending { usageStats -> usageStats.lastTimeUsed }
+                for (usageStats in sorted) {
+                    if (usageStats.lastTimeUsed >= lastTime) {
+                        topPackageNames.add(usageStats.packageName)
+                        lastTime = usageStats.lastTimeUsed
+                    } else {
+                        break
+                    }
                 }
-                if (mySortedMap.keys.isNotEmpty()) {
-                    val apps = mySortedMap[mySortedMap.keys.max()]
-                    topPackageNames = apps!!.map { it.packageName }.sorted()
+
+                if (homeName in topPackageNames) {
+                    homeLastTimeUsed = lastTime
+                } else {
+                    val homeUsedTime =
+                        sorted.firstOrNull { it.packageName == homeName }?.lastTimeUsed ?: 0L
+                    if (homeLastTimeUsed != homeUsedTime) {
+                        Log.d(TAG, "topPackageNameObservable: HOME CHANGED")
+                        config.allowedApps = emptyList()
+                        homeLastTimeUsed = homeUsedTime
+                        homeChanged = true
+                    }
                 }
+
             } else {
-                topPackageNames = listOf(mActivityManager.runningAppProcesses[0].processName)
+                topPackageNames = mutableListOf(packageName)
             }
         } catch (e: java.lang.Exception) {
             e.printStackTrace()
         }
         //Log.d(TAG, "topPackageNameObservable: ${topPackageNames.joinToString(", ")}")
-        return topPackageNames
+        return topPackageNames.map {
+            if (it != "android") it else packageName
+        }.sorted()
     }
 
     private fun stopService() {

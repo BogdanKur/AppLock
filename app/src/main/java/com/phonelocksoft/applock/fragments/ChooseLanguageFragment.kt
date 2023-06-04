@@ -16,6 +16,7 @@ import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.FragmentChooseLanguageBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
+import com.phonelocksoft.applock.utils.findFragmentNavigator
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.*
 import javax.inject.Inject
@@ -74,14 +75,14 @@ class ChooseLanguageFragment : Fragment() {
         }
 
         binding.backBtn.setOnClickListener {
-            findNavController().popBackStack()
+            findFragmentNavigator().popBackStack()
         }
 
         binding.saveBtn.setOnClickListener {
             setLocale(requireActivity(), language)
             localDatabase.setLanguage(language)
             (requireActivity() as MainActivity).showNotification(getString(R.string.language_changed), true)
-            findNavController().popBackStack()
+            findFragmentNavigator().navigate(SettingsFragment(), true)
         }
 
         val currentLanguage = localDatabase.getLanguage()

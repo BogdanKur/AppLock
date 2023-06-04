@@ -69,8 +69,16 @@ class AppListFragment : Fragment() {
         return binding.root
     }
 
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        requireActivity().window.statusBarColor =
+            ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        findFragmentNavigator().rootFragments =
+            listOf(AppListFragment::class.java.name, SettingsFragment::class.java.name)
         requireActivity().window.statusBarColor = Color.TRANSPARENT
 
         binding.drawerContent.doOnApplyWindowInsets { view, insets, rect ->
@@ -134,30 +142,28 @@ class AppListFragment : Fragment() {
         }.attach()
 
         model.packagesList.observe(viewLifecycleOwner) { apps ->
-            binding.root.postDelayed(200L) {
-                adapter = AppTypeAdapter(apps, model.packagesIcons, localDatabase)
-                binding.appsPager.adapter = adapter
-                binding.appsPager.registerOnPageChangeCallback(object : OnPageChangeCallback() {
-                    override fun onPageSelected(position: Int) {
-                        super.onPageSelected(position)
-                        if (adapter!!.appsChanged) {
-                            if (position == 0) {
-                                adapter!!.notifyItemChanged(1)
-                                adapter!!.notifyItemChanged(2)
-                            }
-                            if (position == 1) {
-                                adapter!!.notifyItemChanged(0)
-                                adapter!!.notifyItemChanged(2)
-                            }
-                            if (position == 2) {
-                                adapter!!.notifyItemChanged(0)
-                                adapter!!.notifyItemChanged(1)
-                            }
-                            adapter!!.appsChanged = false
+            adapter = AppTypeAdapter(apps, model.packagesIcons, localDatabase)
+            binding.appsPager.adapter = adapter
+            binding.appsPager.registerOnPageChangeCallback(object : OnPageChangeCallback() {
+                override fun onPageSelected(position: Int) {
+                    super.onPageSelected(position)
+                    if (adapter!!.appsChanged) {
+                        if (position == 0) {
+                            adapter!!.notifyItemChanged(1)
+                            adapter!!.notifyItemChanged(2)
                         }
+                        if (position == 1) {
+                            adapter!!.notifyItemChanged(0)
+                            adapter!!.notifyItemChanged(2)
+                        }
+                        if (position == 2) {
+                            adapter!!.notifyItemChanged(0)
+                            adapter!!.notifyItemChanged(1)
+                        }
+                        adapter!!.appsChanged = false
                     }
-                })
-            }
+                }
+            })
         }
 
         binding.activateText.setOnClickListener {
@@ -343,7 +349,9 @@ class AppListFragment : Fragment() {
                 )
                 serviceConfig.allowedAll = true
                 startActivityForResult(intent, 0)
-                startActivity(Intent(requireContext(), PermissionHintActivity::class.java))
+                startActivity(Intent(requireContext(), PermissionHintActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
+                })
             }
         } else {
             binding.alertWindowPermissionLayout.setOnClickListener(null)
@@ -368,7 +376,9 @@ class AppListFragment : Fragment() {
                         Settings.ACTION_USAGE_ACCESS_SETTINGS
                     )
                     startActivityForResult(intent, 0)
-                    startActivity(Intent(requireContext(), PermissionHintActivity::class.java))
+                    startActivity(Intent(requireContext(), PermissionHintActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
+                    })
                 }
             }
         } else {

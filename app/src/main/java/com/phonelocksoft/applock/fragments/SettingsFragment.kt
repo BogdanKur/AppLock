@@ -10,6 +10,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -28,6 +29,7 @@ import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.FragmentSettingsBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
 import com.phonelocksoft.applock.utils.*
@@ -37,6 +39,7 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class SettingsFragment : Fragment() {
+    private val TAG = "SettingsFragment"
     private lateinit var binding: FragmentSettingsBinding
 
     @Inject
@@ -58,8 +61,12 @@ class SettingsFragment : Fragment() {
     @SuppressLint("SetTextI18n")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        findFragmentNavigator().rootFragments =
+            listOf(AppListFragment::class.java.name, SettingsFragment::class.java.name)
+
         requireActivity().window.statusBarColor =
             ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+
         binding.root.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
                 top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
@@ -74,7 +81,7 @@ class SettingsFragment : Fragment() {
         setupBottomNavigation(binding.bottomNavigation)
 
         binding.languageCard.setOnClickListener {
-            findNavController().navigate(NavGraphDirections.startChooseLanguageFragment())
+            findFragmentNavigator().navigate(ChooseLanguageFragment())
         }
 
         updateLockLayout()
@@ -97,11 +104,9 @@ class SettingsFragment : Fragment() {
         binding.pinCodeCard.setOnClickListener {
             if (lockType == LockType.KEY) {
                 if (!localDatabase.isPinExists()) {
-                    findNavController().navigate(
-                        NavGraphDirections.startCreatePasswordFragment(
-                            LockType.PIN.value
-                        )
-                    )
+                    val bundle = Bundle()
+                    bundle.putString("changeTo", LockType.PIN.value)
+                    findFragmentNavigator().navigate(CreatePasswordFragment(), arguments = bundle)
                 } else {
                     localDatabase.setPinCode(localDatabase.getPinCode())
                     updateLockLayout()
@@ -117,11 +122,9 @@ class SettingsFragment : Fragment() {
         binding.graphicKeyCard.setOnClickListener {
             if (lockType == LockType.PIN) {
                 if (!localDatabase.isGraphicKeyExists()) {
-                    findNavController().navigate(
-                        NavGraphDirections.startCreatePasswordFragment(
-                            LockType.KEY.value
-                        )
-                    )
+                    val bundle = Bundle()
+                    bundle.putString("changeTo", LockType.KEY.value)
+                    findFragmentNavigator().navigate(CreatePasswordFragment(), arguments = bundle)
                 } else {
                     localDatabase.setGraphicKey(localDatabase.getGraphicKey())
                     updateLockLayout()
@@ -135,16 +138,20 @@ class SettingsFragment : Fragment() {
             ))
 
         binding.changePasswordBtn.setOnClickListener {
-            findNavController().navigate(
-                NavGraphDirections.startCreatePasswordFragment(
-                    lockType.value
-                )
-            )
+            val bundle = Bundle()
+            bundle.putString("changeTo", lockType.value)
+            findFragmentNavigator().navigate(CreatePasswordFragment(), arguments = bundle)
         }
 
         binding.controlQuestionCard.setOnClickListener {
-            findNavController().navigate(NavGraphDirections.startChangeControlQuestionFragment())
+            findFragmentNavigator().navigate(ChangeControlQuestionFragment())
         }
+    }
+
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        requireActivity().window.statusBarColor =
+            ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
     }
 
     override fun onResume() {

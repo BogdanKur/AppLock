@@ -58,7 +58,7 @@ class ChangeControlQuestionFragment : Fragment() {
         }
 
         binding.forgotBackBtn.setOnClickListener {
-            findNavController().popBackStack()
+            findFragmentNavigator().popBackStack()
         }
 
         questions = requireContext().resources.getStringArray(R.array.control_questions).toList()
@@ -88,7 +88,7 @@ class ChangeControlQuestionFragment : Fragment() {
         binding.saveBtn.setOnClickListener {
             localDatabase.setControlQuestion(current, binding.questionText.text.toString())
             (requireActivity() as MainActivity).showNotification(getString(R.string.answer_saved))
-            findNavController().popBackStack()
+            findFragmentNavigator().popBackStack()
         }
         updateContinueBtn()
     }

@@ -22,6 +22,8 @@ import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.ControlQuestionAdapter
 import com.phonelocksoft.applock.databinding.FragmentCreateQuestionBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.AppListFragment
+import com.phonelocksoft.applock.fragments.SettingsFragment
 import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
@@ -48,7 +50,8 @@ class CreateQuestionFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        requireActivity().window.statusBarColor = ContextCompat.getColor(requireContext(), R.color.white)
+        requireActivity().window.statusBarColor =
+            ContextCompat.getColor(requireContext(), R.color.white)
 
         binding.root.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
@@ -94,8 +97,7 @@ class CreateQuestionFragment : Fragment() {
         binding.continueBtn.setOnClickListener {
             localDatabase.setControlQuestion(current, binding.questionText.text.toString())
             (requireActivity() as MainActivity).showNotification(getString(R.string.answer_saved))
-            findNavController().popBackStack()
-            findNavController().navigate(NavGraphDirections.startAppListFragmentClear())
+            findFragmentNavigator().navigate(AppListFragment(), true)
         }
         updateContinueBtn()
     }

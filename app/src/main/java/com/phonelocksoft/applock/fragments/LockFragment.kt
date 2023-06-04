@@ -13,14 +13,17 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.phonelocksoft.applock.App
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.FragmentLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
 import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
+import com.phonelocksoft.applock.utils.findFragmentNavigator
 import com.phonelocksoft.applock.views.LockView
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -94,8 +97,7 @@ class LockFragment : Fragment() {
             requireActivity().moveTaskToBack(true)
             requireActivity().overridePendingTransition(0, 0)
         } else {
-            findNavController().popBackStack()
-            findNavController().navigate(R.id.app_list_fragment)
+            findFragmentNavigator().navigate(AppListFragment(), true)
         }
     }
 
@@ -103,8 +105,7 @@ class LockFragment : Fragment() {
         localDatabase.resetPassword()
         if (requireActivity() is MainActivity) {
             (requireActivity() as MainActivity).showNotification(getString(R.string.correct_answer))
-            findNavController().popBackStack()
-            findNavController().navigate(NavGraphDirections.startCreatePasswordFragment())
+            findFragmentNavigator().navigate(CreatePasswordFragment(), true)
         } else {
             startActivity(Intent(requireContext(), MainActivity::class.java).apply {
                 putExtra(MainActivity.ACTION_RESET, true)
