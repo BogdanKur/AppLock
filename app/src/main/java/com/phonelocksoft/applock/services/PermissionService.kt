@@ -114,7 +114,6 @@ class PermissionService : LifecycleService() {
                             Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
                         putExtra(MainActivity.ACTION_APP_LIST, true)
                     })
-                    break
                 }
                 delay(100L)
             }

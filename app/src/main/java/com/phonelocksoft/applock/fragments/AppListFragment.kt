@@ -17,7 +17,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
-import androidx.core.view.*
+import androidx.core.view.GravityCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -30,6 +33,7 @@ import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.activities.PermissionHintActivity
+import com.phonelocksoft.applock.activities.XiaomiOverlayHintActivity
 import com.phonelocksoft.applock.adapters.AppTypeAdapter
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
 import com.phonelocksoft.applock.db.LocalDatabase
@@ -37,7 +41,6 @@ import com.phonelocksoft.applock.model.AppsType
 import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -339,21 +342,44 @@ class AppListFragment : Fragment() {
         binding.alertWindowSwitch.isChecked = isPermission3Enabled(requireContext())
         if (!isPermission3Enabled(requireContext())) {
             binding.alertWindowPermissionLayout.setOnClickListener {
-                (requireActivity() as MainActivity).showToastHint(getString(R.string.scroll_and_enable))
                 (requireActivity() as MainActivity).waitForPermission {
                     return@waitForPermission isPermission3Enabled(it)
                 }
 
-                val intent = Intent(
-                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                    Uri.parse("package:${requireContext().packageName}")
-                )
-                serviceConfig.allowedAll = true
-                serviceConfig.permissionScreenMain = true
-                startActivity(intent)
-                startActivity(Intent(requireContext(), PermissionHintActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
-                })
+                try {
+                    val intent = Intent("miui.intent.action.APP_PERM_EDITOR")
+                    intent.setClassName(
+                        "com.miui.securitycenter",
+                        "com.miui.permcenter.permissions.PermissionsEditorActivity"
+                    )
+                    intent.putExtra("extra_pkgname", requireContext().packageName)
+
+                    serviceConfig.allowedAll = true
+                    serviceConfig.permissionScreenMain = true
+                    startActivity(intent)
+                    startActivity(
+                        Intent(
+                            requireContext(),
+                            XiaomiOverlayHintActivity::class.java
+                        ).apply {
+                            flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
+                        })
+                } catch (e: Exception) {
+                    (requireActivity() as MainActivity).showToastHint(getString(R.string.scroll_and_enable))
+                    val intent = Intent(
+                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION
+                    )
+                    serviceConfig.allowedAll = true
+                    serviceConfig.permissionScreenMain = true
+                    startActivity(intent)
+                    startActivity(
+                        Intent(
+                            requireContext(),
+                            PermissionHintActivity::class.java
+                        ).apply {
+                            flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
+                        })
+                }
             }
         } else {
             binding.alertWindowPermissionLayout.setOnClickListener(null)

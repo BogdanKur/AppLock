@@ -57,6 +57,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setTheme(R.style.Theme_AppLock)
         model.lockedPackage = packageName
         fragmentNavigator = FragmentNavigator(this, R.id.nav_host_fragment)
         ChooseLanguageFragment.setLocale(this, localDatabase.getLanguage())
@@ -88,9 +89,11 @@ class MainActivity : AppCompatActivity() {
         handleIntent(intent)
     }
 
+    private var lastResumeTime = 0L
     override fun onResume() {
         Log.d(TAG, "onResume: ")
         super.onResume()
+        lastResumeTime = System.currentTimeMillis()
         serviceManager.startServiceIfNeeded()
     }
 
@@ -193,10 +196,11 @@ class MainActivity : AppCompatActivity() {
     override fun onPause() {
         super.onPause()
         Log.d(TAG, "onPause: ")
-        if (!serviceConfig.allowedAll && !intent.getBooleanExtra(
+        if (!(serviceConfig.allowedAll || intent.getBooleanExtra(
                 ACTION_APP_LIST,
                 false
-            )
+            ) && System.currentTimeMillis() - lastResumeTime <= 1000L
+                    )
         ) {
             finish()
         }
@@ -212,8 +216,8 @@ class MainActivity : AppCompatActivity() {
                 if (serviceConfig.checkPermissionBody(this@MainActivity)) {
                     startActivity(Intent(this@MainActivity, MainActivity::class.java).apply {
                         flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        putExtra(ACTION_APP_LIST, true)
                     })
-                    break
                 }
                 delay(100L)
             }

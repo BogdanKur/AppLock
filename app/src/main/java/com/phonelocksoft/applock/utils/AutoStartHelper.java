@@ -6,7 +6,11 @@ import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import android.text.TextUtils;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.List;
 
 public class AutoStartHelper {
@@ -84,6 +88,7 @@ public class AutoStartHelper {
     public void getAutoStartPermission(Context context, boolean needStart) {
         String build_info = Build.BRAND.toLowerCase();
         this.needStart = needStart;
+
         switch (build_info) {
             case BRAND_ASUS:
                 autoStartAsus(context);
@@ -227,5 +232,31 @@ public class AutoStartHelper {
             }
         }
         return false;
+    }
+
+    public static boolean isMiUi() {
+        return !TextUtils.isEmpty(getSystemProperty("ro.miui.ui.version.name"));
+    }
+
+    public static String getSystemProperty(String propName) {
+        String line;
+        BufferedReader input = null;
+        try {
+            java.lang.Process p = Runtime.getRuntime().exec("getprop " + propName);
+            input = new BufferedReader(new InputStreamReader(p.getInputStream()), 1024);
+            line = input.readLine();
+            input.close();
+        } catch (IOException ex) {
+            return null;
+        } finally {
+            if (input != null) {
+                try {
+                    input.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+        return line;
     }
 }
