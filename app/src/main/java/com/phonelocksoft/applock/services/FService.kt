@@ -99,7 +99,7 @@ class FService : LifecycleService() {
         homeName = queryHomePkgName()
 
         val brand = Build.BRAND.lowercase()
-        needShowLockView = brand != "google"
+        needShowLockView = brand != "google" && brand != "samsung"
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

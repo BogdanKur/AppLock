@@ -13,13 +13,18 @@ import androidx.navigation.fragment.findNavController
 import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentPolicyBinding
+import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class PolicyFragment : Fragment() {
     private lateinit var binding: FragmentPolicyBinding
+
+    @Inject
+    lateinit var localDatabase: LocalDatabase
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -82,6 +87,7 @@ class PolicyFragment : Fragment() {
 
         binding.startBtn.setOnClickListener {
             findFragmentNavigator().navigate(CreatePasswordFragment(), true)
+            localDatabase.setInitCompleted()
         }
     }
 }

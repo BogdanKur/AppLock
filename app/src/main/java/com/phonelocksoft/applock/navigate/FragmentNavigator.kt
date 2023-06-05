@@ -16,6 +16,10 @@ class FragmentNavigator(private val activity: AppCompatActivity, private val con
 
     fun navigate(fragment: Fragment, clear: Boolean = false, arguments: Bundle? = null) {
         val name = fragment::class.java.name
+        if (currentFragmentName == name) {
+            return
+        }
+
         Log.d(TAG, "navigate: $name")
         if (clear) {
             clearBackStack()

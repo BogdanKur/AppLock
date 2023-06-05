@@ -343,11 +343,13 @@ class AppListFragment : Fragment() {
                 (requireActivity() as MainActivity).waitForPermission {
                     return@waitForPermission isPermission3Enabled(it)
                 }
+
                 val intent = Intent(
                     Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                     Uri.parse("package:${requireContext().packageName}")
                 )
                 serviceConfig.allowedAll = true
+                serviceConfig.permissionScreenMain = true
                 startActivity(intent)
                 startActivity(Intent(requireContext(), PermissionHintActivity::class.java).apply {
                     flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
@@ -364,10 +366,11 @@ class AppListFragment : Fragment() {
                 (requireActivity() as MainActivity).waitForPermission {
                     return@waitForPermission isPermission1Enabled(it)
                 }
-                serviceConfig.allowedAll = true
                 val intent = Intent(
                     Settings.ACTION_USAGE_ACCESS_SETTINGS
                 )
+                serviceConfig.allowedAll = true
+                serviceConfig.permissionScreenMain = true
                 startActivity(intent)
                 startActivity(Intent(requireContext(), PermissionHintActivity::class.java).apply {
                     flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
@@ -386,6 +389,7 @@ class AppListFragment : Fragment() {
 
                 if (helper.readyIntent != null) {
                     serviceConfig.allowedAll = true
+                    serviceConfig.permissionScreenMain = true
                     helper.getAutoStartPermission(requireContext(), true)
                 } else {
                     checkPermissions()
@@ -403,6 +407,7 @@ class AppListFragment : Fragment() {
                 intent.data = Uri.parse("package:${requireContext().packageName}")
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
                 serviceConfig.allowedAll = true
+                serviceConfig.permissionScreenMain = true
                 startActivity(intent)
             }
         } else {

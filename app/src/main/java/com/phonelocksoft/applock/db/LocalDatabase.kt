@@ -97,6 +97,11 @@ class LocalDatabase @Inject constructor(
         prefs.edit { putBoolean("firstStart", false) }
     }
 
+    fun isInitCompleted() = prefs.getBoolean("initCompleted", false)
+    fun setInitCompleted() {
+        prefs.edit { putBoolean("initCompleted", true) }
+    }
+
     fun getLanguage(): String {
         return prefs.getString("language", null) ?: Locale.getDefault().language
     }

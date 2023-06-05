@@ -3,8 +3,8 @@ package com.phonelocksoft.applock.activities
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
-import android.os.PowerManager
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.addCallback
@@ -17,11 +17,15 @@ import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.ActivityMainBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.AppListFragment
 import com.phonelocksoft.applock.fragments.ChooseLanguageFragment
 import com.phonelocksoft.applock.fragments.LockFragment
+import com.phonelocksoft.applock.fragments.SettingsFragment
 import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
+import com.phonelocksoft.applock.fragments.init.CreateQuestionFragment
 import com.phonelocksoft.applock.fragments.init.InitFragment
 import com.phonelocksoft.applock.navigate.FragmentNavigator
+import com.phonelocksoft.applock.services.PermissionService
 import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
@@ -48,10 +52,6 @@ class MainActivity : AppCompatActivity() {
     private var needToast = false
     private var toastMessage: String = ""
     private var lastToast: Toast? = null
-
-    private var needWaitPermission = false
-    private var checkPermissionBody: (Context) -> Boolean = { false }
-    private var wakeLock: PowerManager.WakeLock? = null
 
     lateinit var fragmentNavigator: FragmentNavigator
 
@@ -84,10 +84,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        if (localDatabase.getPasswordType() == null || localDatabase.getControlQuestion().first.isNotEmpty()) {
-            fragmentNavigator.navigate(InitFragment())
-        }
-
         model.loadApps(this)
         handleIntent(intent)
     }
@@ -96,7 +92,6 @@ class MainActivity : AppCompatActivity() {
         Log.d(TAG, "onResume: ")
         super.onResume()
         serviceManager.startServiceIfNeeded()
-        releaseCPUWakeLock()
     }
 
     @SuppressLint("MissingSuperCall")
@@ -110,10 +105,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun handleIntent(intent: Intent) {
         this.intent = intent
-        if (intent.getBooleanExtra(ACTION_RESET, false)) {
-            showNotification(getString(R.string.correct_answer))
-            fragmentNavigator.navigate(CreatePasswordFragment(), true)
-        }
+        initNavigate()
     }
 
     private var notificationJob: Job? = null
@@ -152,7 +144,6 @@ class MainActivity : AppCompatActivity() {
         super.onStart()
         Log.d(TAG, "onStart: ")
         needToast = false
-        needWaitPermission = false
         lastToast?.cancel()
 
         if (localDatabase.getPasswordType() != null
@@ -160,19 +151,53 @@ class MainActivity : AppCompatActivity() {
             && !intent.getBooleanExtra(
                 ACTION_RESET,
                 false
-            ) && !serviceConfig.allowedAll
+            ) && !serviceConfig.allowedAll && !intent.getBooleanExtra(
+                ACTION_APP_LIST,
+                false
+            )
         ) {
             fragmentNavigator.navigate(LockFragment(), true)
         }
 
+        serviceConfig.needWaitPermission = false
         serviceConfig.allowedAll = false
         serviceConfig.onMainActivityStarted.postValue(Unit)
+    }
+
+    private fun initNavigate() {
+        val passwordType = localDatabase.getPasswordType()
+        val controlQuestion = localDatabase.getControlQuestion()
+
+        if (!localDatabase.isInitCompleted()) {
+            fragmentNavigator.navigate(InitFragment(), true)
+        } else if (passwordType == null) {
+            fragmentNavigator.navigate(CreatePasswordFragment(), true)
+        } else if (controlQuestion.first.isEmpty()) {
+            fragmentNavigator.navigate(CreateQuestionFragment(), true)
+        } else if (intent.getBooleanExtra(ACTION_RESET, false)) {
+            showNotification(getString(R.string.correct_answer))
+            fragmentNavigator.navigate(CreatePasswordFragment(), true)
+        } else if (intent.getBooleanExtra(
+                ACTION_APP_LIST,
+                false
+            )
+        ) {
+            if (serviceConfig.permissionScreenMain) {
+                fragmentNavigator.navigate(AppListFragment(), true)
+            } else {
+                fragmentNavigator.navigate(SettingsFragment(), true)
+            }
+        }
     }
 
     override fun onPause() {
         super.onPause()
         Log.d(TAG, "onPause: ")
-        if (!serviceConfig.allowedAll) {
+        if (!serviceConfig.allowedAll && !intent.getBooleanExtra(
+                ACTION_APP_LIST,
+                false
+            )
+        ) {
             finish()
         }
     }
@@ -183,8 +208,8 @@ class MainActivity : AppCompatActivity() {
         showPermissionToast()
 
         CoroutineScope(Dispatchers.Default).launch {
-            while (needWaitPermission) {
-                if (checkPermissionBody(this@MainActivity)) {
+            while (serviceConfig.needWaitPermission) {
+                if (serviceConfig.checkPermissionBody(this@MainActivity)) {
                     startActivity(Intent(this@MainActivity, MainActivity::class.java).apply {
                         flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
                     })
@@ -210,32 +235,21 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun showToastHint(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
         needToast = true
         toastMessage = message
     }
 
     fun waitForPermission(body: (Context) -> Boolean) {
-        needWaitPermission = true
-        checkPermissionBody = body
-        acquireCPUWakeLock()
-    }
+        serviceConfig.needWaitPermission = true
+        serviceConfig.checkPermissionBody = body
 
-    private fun acquireCPUWakeLock() {
-        Log.d(TAG, "acquireCPUWakeLock: ")
-        releaseCPUWakeLock()
-        wakeLock =
-            (getSystemService(POWER_SERVICE) as PowerManager).run {
-                newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "FService::lock").apply {
-                    acquire()
-                }
-            }
-    }
-
-    private fun releaseCPUWakeLock() {
-        wakeLock?.let {
-            if (it.isHeld) {
-                it.release()
-            }
+        val intent = Intent(this, PermissionService::class.java)
+        intent.action = PermissionService.START_SERVICE
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            startForegroundService(intent)
+        } else {
+            startService(intent)
         }
     }
 
@@ -243,5 +257,6 @@ class MainActivity : AppCompatActivity() {
         const val ACTION_LOCK = "ACTION_LOCK"
         const val LOCKED_PACKAGE = "LOCKED_PACKAGE"
         const val ACTION_RESET = "ACTION_RESET"
+        const val ACTION_APP_LIST = "ACTION_APP_LIST"
     }
 }

@@ -226,6 +226,7 @@ class SettingsFragment : Fragment() {
         if (pName.isNotEmpty()) {
             serviceConfig.allowedApps = pName
             serviceConfig.allowedAll = true
+            serviceConfig.permissionScreenMain = false
         }
     }
 
