@@ -63,6 +63,9 @@ class FService : LifecycleService() {
     private var homeLastTimeUsed = 0L
     private var homeChanged = false
 
+    private lateinit var mainView: LayoutLockBinding
+    private var viewLanguage: String = ""
+
     companion object {
         const val START_SERVICE = "START_SERVICE"
         const val STOP_SERVICE = "STOP_SERVICE"
@@ -100,6 +103,8 @@ class FService : LifecycleService() {
 
         val brand = Build.BRAND.lowercase()
         needShowLockView = brand != "google" && brand != "samsung"
+
+        inflateView()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -244,6 +249,25 @@ class FService : LifecycleService() {
         return result
     }
 
+    private fun inflateView() {
+        viewLanguage = localDatabase.getLanguage()
+        val configuration: Configuration = resources.configuration
+        configuration.locale = Locale(viewLanguage)
+        resources.updateConfiguration(
+            configuration,
+            resources.displayMetrics
+        )
+
+        mainView = LayoutLockBinding.inflate(
+            LayoutInflater.from(
+                ContextThemeWrapper(
+                    this,
+                    R.style.Theme_AppLock
+                )
+            )
+        )
+    }
+
     private fun showView() {
         closeView()
         Log.d(TAG, "showView")
@@ -269,22 +293,14 @@ class FService : LifecycleService() {
                 PixelFormat.TRANSLUCENT
             )
         }
+        Log.d(TAG, "showView: params")
 
-        val configuration: Configuration = resources.configuration
-        configuration.locale = Locale(localDatabase.getLanguage())
-        resources.updateConfiguration(
-            configuration,
-            resources.displayMetrics
-        )
+        if (localDatabase.getLanguage() != viewLanguage) {
+            inflateView()
+        }
+        val binding = mainView
+        Log.d(TAG, "showView: inflated")
 
-        val binding = LayoutLockBinding.inflate(
-            LayoutInflater.from(
-                ContextThemeWrapper(
-                    this,
-                    R.style.Theme_AppLock
-                )
-            )
-        )
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             binding.root.addOnUnhandledKeyEventListener { v, event ->
                 Log.d(TAG, "showView: Unhandled key")
