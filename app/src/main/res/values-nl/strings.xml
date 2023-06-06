@@ -118,4 +118,6 @@
 	<string name="control_question_edit_desc">Om de vraag te herstellen, kies een beveiligingsvraag waarop u zeker het antwoord kunt herinneren.</string>
 <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="pop_up_top_hint">Pop-up vensters weergeven terwijl het op de achtergrond utigevoerd wordt</string>
+	<string name="pop_up_bottom_hint">Popup venster weergeven</string>
 </resources>

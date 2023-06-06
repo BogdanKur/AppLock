@@ -118,4 +118,6 @@
 	<string name="control_question_edit_desc">Aby odzyskać pytanie, wybierz pytanie bezpieczeństwa, na które na pewno pamiętasz odpowiedź.</string>
 <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="pop_up_top_hint">Wyświetlaj wyskakujące okna podczas pracy w tle</string>
+	<string name="pop_up_bottom_hint">Wyświetl wyskakujące okna</string>
 </resources>

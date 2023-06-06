@@ -8,15 +8,16 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnPreDraw
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.FragmentChooseLanguageBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
+import com.phonelocksoft.applock.utils.setupBackText
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.*
 import javax.inject.Inject
@@ -65,6 +66,9 @@ class ChooseLanguageFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         requireActivity().window.statusBarColor =
             ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+        binding.backText.doOnPreDraw {
+            setupBackText(binding.backText, binding.headerTitle)
+        }
 
         binding.root.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(

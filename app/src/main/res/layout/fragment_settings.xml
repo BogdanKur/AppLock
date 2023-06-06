@@ -27,9 +27,9 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ScrollView
-        android:scrollbars="none"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:scrollbars="none"
         app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
         app:layout_constraintTop_toBottomOf="@id/header">
 
@@ -64,17 +64,20 @@
                         app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_marginEnd="12dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="7dp"
                         android:text="@string/app_language"
                         android:textColor="@color/black"
                         android:textSize="15sp"
                         app:layout_constraintBottom_toBottomOf="@id/language_icon"
+                        app:layout_constraintEnd_toStartOf="@id/language_text"
                         app:layout_constraintStart_toEndOf="@id/language_icon"
                         app:layout_constraintTop_toTopOf="@id/language_icon" />
 
                     <TextView
+                        android:id="@+id/language_text"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="20dp"
@@ -227,12 +230,12 @@
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/change_password_btn"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:background="?attr/selectableItemBackground"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="23dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         app:layout_constraintTop_toBottomOf="@id/pin_code_label">
 
                         <TextView
@@ -297,20 +300,19 @@
                     <TextView
                         android:id="@+id/biometric_title"
                         android:layout_width="0dp"
-                        android:layout_marginEnd="20dp"
-                        app:layout_constraintEnd_toStartOf="@id/biometric_switch"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="20dp"
                         android:layout_marginTop="10dp"
+                        android:layout_marginEnd="20dp"
+                        android:fontFamily="@font/semi_bold"
                         android:text="@string/biometric_unlock"
                         android:textColor="@color/text_primary"
-                        android:fontFamily="@font/semi_bold"
                         android:textSize="15sp"
+                        app:layout_constraintEnd_toStartOf="@id/biometric_switch"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/blue_biometric_card" />
 
                     <TextView
-                        app:layout_constraintEnd_toEndOf="@id/biometric_title"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="20dp"
@@ -319,6 +321,7 @@
                         android:text="@string/biometric_unlock_desc"
                         android:textColor="@color/text_secondary"
                         android:textSize="14sp"
+                        app:layout_constraintEnd_toEndOf="@id/biometric_title"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/biometric_title" />
 

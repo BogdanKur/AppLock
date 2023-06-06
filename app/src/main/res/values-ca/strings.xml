@@ -118,4 +118,6 @@
 	<string name="control_question_edit_desc">Per recuperar la pregunta, tria una pregunta de seguretat a la qual puguis recordar definitivament la resposta.</string>
 <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="pop_up_top_hint">Mostra les finestres emergents mentre s\'executa en segon pla</string>
+	<string name="pop_up_bottom_hint">Mostra finestres emergents</string>
 </resources>

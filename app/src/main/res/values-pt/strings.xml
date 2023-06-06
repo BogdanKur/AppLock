@@ -118,4 +118,6 @@
 	<string name="control_question_edit_desc">Para recuperar a pergunta, escolha uma pergunta de segurança para a qual você pode definitivamente lembrar a resposta.</string>
 <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="pop_up_top_hint">Mostrar janelas pop-up enquanto executar em segundo plano</string>
+	<string name="pop_up_bottom_hint">Mostrar janela pop-up</string>
 </resources>

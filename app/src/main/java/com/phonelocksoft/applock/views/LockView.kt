@@ -2,6 +2,7 @@ package com.phonelocksoft.applock.views
 
 import android.os.Build
 import android.util.Log
+import android.view.ViewTreeObserver
 import android.view.animation.AnimationUtils
 import android.view.animation.DecelerateInterpolator
 import android.widget.ImageView
@@ -19,10 +20,7 @@ import com.phonelocksoft.applock.adapters.AppListAdapter
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.LockType
-import com.phonelocksoft.applock.utils.ONE_TIME_ERROR_LONG
-import com.phonelocksoft.applock.utils.ONE_TIME_VIBRATION_LONG
-import com.phonelocksoft.applock.utils.isFingerprintAvailable
-import com.phonelocksoft.applock.utils.vibrate
+import com.phonelocksoft.applock.utils.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -107,6 +105,12 @@ class LockView(
         isShown = true
         initPasswordLayout()
         startBackgroundScan()
+
+        val listener = ViewTreeObserver.OnPreDrawListener {
+            setupBackText(binding.backText, binding.headerTitle)
+            true
+        }
+        binding.backText.viewTreeObserver.addOnPreDrawListener(listener)
 
         binding.forgotPasswordText.setOnClickListener {
             initResetLayout()

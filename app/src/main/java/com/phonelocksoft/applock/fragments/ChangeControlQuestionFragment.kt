@@ -1,23 +1,17 @@
 package com.phonelocksoft.applock.fragments
 
-import android.content.Context
 import android.os.Bundle
-import android.os.Vibrator
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.isVisible
-import androidx.core.view.updateLayoutParams
-import androidx.core.view.updatePadding
+import androidx.core.view.*
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.fragment.findNavController
-import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.adapters.ControlQuestionAdapter
 import com.phonelocksoft.applock.databinding.FragmentChangeControlQuestionBinding
 import com.phonelocksoft.applock.db.LocalDatabase
@@ -49,6 +43,10 @@ class ChangeControlQuestionFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         requireActivity().window.statusBarColor =
             ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+        binding.backText.doOnPreDraw {
+            setupBackText(binding.backText, binding.headerTitle)
+        }
+
         binding.root.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
                 top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,

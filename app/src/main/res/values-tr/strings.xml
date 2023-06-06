@@ -118,4 +118,6 @@
 	<string name="control_question_edit_desc">Soruyu geri kazanmak için, kesinlikle cevabını hatırlayabileceğiniz bir güvenlik sorusu seçin.</string>
 <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="pop_up_top_hint">Arka planda çalışırken açılır pencereleri görüntüle</string>
+	<string name="pop_up_bottom_hint">Açılır pencere gösterme</string>
 </resources>

@@ -118,4 +118,6 @@
 	<string name="control_question_edit_desc">प्रश्न को पुनर्प्राप्त करने के लिए, ऐसा सुरक्षा प्रश्न चुनें जिसका उत्तर आप निश्चित रूप से याद कर सकते हैं।</string>
 <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="pop_up_top_hint">बैकग्राउंड में चलते समय पॉप-अप विंडो दिखाएं</string>
+	<string name="pop_up_bottom_hint">"पॉप-अप विंडो प्रदर्शित करे "</string>
 </resources>

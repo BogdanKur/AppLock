@@ -118,4 +118,6 @@
 	<string name="control_question_edit_desc">Untuk mendapatkan semula soalan, pilih soalan keselamatan yang anda pasti dapat mengingat jawapannya.</string>
 <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="pop_up_top_hint">Paparkan tetingkap pop-up semasa berjalan di latar belakang</string>
+	<string name="pop_up_bottom_hint">Paparan tetingkap</string>
 </resources>

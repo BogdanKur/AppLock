@@ -101,7 +101,7 @@
 	<string name="release_notes">Catatan rilis dan\nlisensi</string>
 	<string name="security">Keamanan</string>
 	<string name="correct_answer">Jawaban yang benar</string>
-	<string name="language_name">Bahasa Indonesia</string>
+	<string name="language_name">Indonesia</string>
 	<string name="app_language">Bahasa aplikasi</string>
 	<string name="language_changed">Bahasa telah diubah</string>
 	<string name="lock_type">Jenis kunci</string>
@@ -118,4 +118,6 @@
 	<string name="control_question_edit_desc">Untuk memulihkan pertanyaan, pilih pertanyaan keamanan yang jawabannya pasti bisa Anda ingat.</string>
 <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="pop_up_top_hint">Menampilkan jendela pop-up saat berjalan di latar belakang</string>
+	<string name="pop_up_bottom_hint">Tampil jendela pop-up</string>
 </resources>

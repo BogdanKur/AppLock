@@ -116,6 +116,8 @@
     <string name="app_lock_activated">AppLock activated</string>
     <string name="control_question_settings_desc">To recover access to the application in case of password loss, choose a security question to which you can definitely recall the answer.</string>
     <string name="control_question_edit_desc">To recover the question, choose a security question to which you can definitely recall the answer.</string>
+    <string name="pop_up_top_hint">Display pop-up windows while running in the background</string>
+    <string name="pop_up_bottom_hint">Display pop-up window</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

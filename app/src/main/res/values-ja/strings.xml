@@ -118,4 +118,6 @@
 	<string name="control_question_edit_desc">質問を回復するために、必ず答えを思い出せるセキュリティ質問を選んでください。</string>
 <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="pop_up_top_hint">バックグラウンドで実行中にポップアップウィンドウを表示する</string>
+	<string name="pop_up_bottom_hint">ポップアップウィンドウを表示</string>
 </resources>

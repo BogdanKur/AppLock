@@ -118,4 +118,6 @@
 	<string name="control_question_edit_desc">질문을 복구하려면 반드시 답을 기억할 수 있는 보안 질문을 선택하세요.</string>
 <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="pop_up_top_hint">백그라운드에서 실행되는 동안 팝업창 표시</string>
+	<string name="pop_up_bottom_hint">팝업 창 표시</string>
 </resources>
