@@ -17,7 +17,7 @@ class XiaomiOverlayHintActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         val uri: Uri =
-            Uri.parse("android.resource://" + packageName.toString() + "/" + R.raw.xiaomi_pop_up2)
+            Uri.parse("android.resource://" + packageName.toString() + "/" + R.raw.xiaomi_pop_up_high_quality)
         binding.hintView.setVideoURI(uri)
         binding.hintView.setBackgroundColor(Color.WHITE)
         binding.hintView.setZOrderOnTop(true)
