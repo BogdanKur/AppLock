@@ -57,7 +57,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setTheme(R.style.Theme_AppLock)
         model.lockedPackage = packageName
         fragmentNavigator = FragmentNavigator(this, R.id.nav_host_fragment)
         ChooseLanguageFragment.setLocale(this, localDatabase.getLanguage())

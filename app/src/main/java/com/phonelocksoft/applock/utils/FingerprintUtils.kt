@@ -5,8 +5,13 @@ import android.hardware.fingerprint.FingerprintManager
 
 
 fun Context.isFingerprintAvailable(): Boolean {
-    val fingerprintManager = getSystemService(Context.FINGERPRINT_SERVICE) as FingerprintManager
-    return if (!fingerprintManager.isHardwareDetected) {
+    return try {
+        val fingerprintManager = getSystemService(Context.FINGERPRINT_SERVICE) as FingerprintManager
+        return if (!fingerprintManager.isHardwareDetected) {
+            false
+        } else fingerprintManager.hasEnrolledFingerprints()
+    } catch (e: Exception) {
+        e.printStackTrace()
         false
-    } else fingerprintManager.hasEnrolledFingerprints()
+    }
 }
