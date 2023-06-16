@@ -2,6 +2,7 @@ package com.phonelocksoft.applock.fragments.init
 
 import android.os.Bundle
 import android.text.SpannableStringBuilder
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,6 +14,8 @@ import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import com.google.firebase.analytics.ktx.analytics
+import com.google.firebase.ktx.Firebase
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.adapters.ControlQuestionAdapter
@@ -103,6 +106,9 @@ class CreateQuestionFragment : Fragment() {
             findFragmentNavigator().navigate(AppListFragment(), true)
         }
         updateContinueBtn()
+
+        Firebase.analytics.logEvent("ekran_kontrolnogo_voprosa", null)
+        Log.d("Analytics", "Log event: ekran_kontrolnogo_voprosa")
     }
 
     private fun openQuestion() {

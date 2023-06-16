@@ -1,6 +1,7 @@
 package com.phonelocksoft.applock.fragments.init
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,6 +10,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import com.google.firebase.analytics.ktx.analytics
+import com.google.firebase.ktx.Firebase
 import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentInitBinding
@@ -46,6 +49,9 @@ class InitFragment : Fragment() {
         binding.startBtn.setOnClickListener {
             findFragmentNavigator().navigate(PolicyFragment(), true)
         }
+
+        Firebase.analytics.logEvent("pervyy_ekran_posle_ustanovk", null)
+        Log.d("Analytics", "Log event: pervyy_ekran_posle_ustanovk")
     }
 
     private fun animate() {

@@ -12,6 +12,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -29,6 +30,9 @@ import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.google.android.material.tabs.TabLayoutMediator
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.analytics.ktx.analytics
+import com.google.firebase.ktx.Firebase
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
@@ -339,6 +343,11 @@ class AppListFragment : Fragment() {
         permissionPrefs =
             requireContext().getSharedPreferences("permissionPrefs", Context.MODE_PRIVATE)
 
+        if (binding.permissionsLayout.isVisible && isPermission3Enabled(requireContext()) && !binding.alertWindowSwitch.isChecked) {
+            Firebase.analytics.logEvent("ekran_posle_vydachi_prav_1", null)
+            Log.d("Analytics", "Log event: ekran_posle_vydachi_prav_1")
+        }
+
         binding.alertWindowSwitch.isChecked = isPermission3Enabled(requireContext())
         if (!isPermission3Enabled(requireContext())) {
             binding.alertWindowPermissionLayout.setOnClickListener {
@@ -385,6 +394,11 @@ class AppListFragment : Fragment() {
             binding.alertWindowPermissionLayout.setOnClickListener(null)
         }
 
+        if (binding.permissionsLayout.isVisible && isPermission1Enabled(requireContext()) && !binding.usageStatsSwitch.isChecked) {
+            Firebase.analytics.logEvent("ekran_posle_vydachi_prav_2", null)
+            Log.d("Analytics", "Log event: ekran_posle_vydachi_prav_2")
+        }
+
         binding.usageStatsSwitch.isChecked = isPermission1Enabled(requireContext())
         if (!isPermission1Enabled(requireContext())) {
             binding.usageStatsPermissionLayout.setOnClickListener {
@@ -406,6 +420,31 @@ class AppListFragment : Fragment() {
             binding.usageStatsPermissionLayout.setOnClickListener(null)
         }
 
+        if (binding.permissionsLayout.isVisible && isPermission4Enabled() && !binding.optimizationSwitch.isChecked) {
+            Firebase.analytics.logEvent("ekran_posle_vydachi_prav_3", null)
+            Log.d("Analytics", "Log event: ekran_posle_vydachi_prav_3")
+        }
+
+        binding.optimizationSwitch.isChecked = isPermission4Enabled()
+        if (!isPermission4Enabled()) {
+            binding.optimizationPermissionLayout.setOnClickListener {
+                permissionPrefs.edit { putBoolean("optimizationSet", true) }
+                val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                intent.data = Uri.parse("package:${requireContext().packageName}")
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                serviceConfig.allowedAll = true
+                serviceConfig.permissionScreenMain = true
+                startActivity(intent)
+            }
+        } else {
+            binding.optimizationPermissionLayout.setOnClickListener(null)
+        }
+
+        if (binding.permissionsLayout.isVisible && isPermission5Enabled() && !binding.autostartSwitch.isChecked) {
+            Firebase.analytics.logEvent("ekran_posle_vydachi_prav_4", null)
+            Log.d("Analytics", "Log event: ekran_posle_vydachi_prav_4")
+        }
+
         binding.autostartSwitch.isChecked = isPermission5Enabled()
         if (!isPermission5Enabled()) {
             binding.autostartPermissionLayout.setOnClickListener {
@@ -425,21 +464,6 @@ class AppListFragment : Fragment() {
             binding.autostartPermissionLayout.setOnClickListener(null)
         }
 
-        binding.optimizationSwitch.isChecked = isPermission4Enabled()
-        if (!isPermission4Enabled()) {
-            binding.optimizationPermissionLayout.setOnClickListener {
-                permissionPrefs.edit { putBoolean("optimizationSet", true) }
-                val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
-                intent.data = Uri.parse("package:${requireContext().packageName}")
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                serviceConfig.allowedAll = true
-                serviceConfig.permissionScreenMain = true
-                startActivity(intent)
-            }
-        } else {
-            binding.optimizationPermissionLayout.setOnClickListener(null)
-        }
-
         val nowVisible = !isPermission1Enabled(requireContext())
                 || !isPermission3Enabled(requireContext())
                 || !isPermission4Enabled() && localDatabase.isFirstStart()
@@ -456,8 +480,15 @@ class AppListFragment : Fragment() {
                 binding.recommendAppsLockedLayout.isVisible = true
                 binding.recommendOkBtn.setOnClickListener {
                     binding.recommendAppsLockedLayout.isVisible = false
+                    Firebase.analytics.logEvent("ekran_glavnyy_pervyy_prosmotr", null)
+                    Log.d("Analytics", "Log event: ekran_glavnyy_pervyy_prosmotr")
                 }
             }
+        }
+
+        if (nowVisible && !binding.permissionsLayout.isVisible) {
+            Firebase.analytics.logEvent("ekran_vydachi_razresheniy", null)
+            Log.d("Analytics", "Log event: ekran_vydachi_razresheniy")
         }
         binding.permissionsLayout.isVisible = nowVisible
     }

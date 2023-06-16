@@ -2,6 +2,7 @@ package com.phonelocksoft.applock.fragments.init
 
 import android.os.Bundle
 import android.text.method.LinkMovementMethod
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -10,6 +11,8 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.navigation.fragment.findNavController
+import com.google.firebase.analytics.ktx.analytics
+import com.google.firebase.ktx.Firebase
 import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentPolicyBinding
@@ -89,5 +92,8 @@ class PolicyFragment : Fragment() {
             findFragmentNavigator().navigate(CreatePasswordFragment(), true)
             localDatabase.setInitCompleted()
         }
+
+        Firebase.analytics.logEvent("vtoroy_ekran_posle_ustanovki", null)
+        Log.d("Analytics", "Log event: vtoroy_ekran_posle_ustanovki")
     }
 }

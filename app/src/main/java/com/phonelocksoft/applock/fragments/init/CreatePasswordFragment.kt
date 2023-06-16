@@ -20,6 +20,8 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
+import com.google.firebase.analytics.ktx.analytics
+import com.google.firebase.ktx.Firebase
 import com.itsxtt.patternlock.PatternLockView
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
@@ -138,6 +140,8 @@ class CreatePasswordFragment : Fragment() {
                     binding.resetGraphicKeyText.isVisible = true
                     binding.changeToPinText.isVisible = false
                     (requireActivity() as MainActivity).showNotification(getString(R.string.confirm_graphic_key_notification))
+                    Firebase.analytics.logEvent("ekran_podtverzhdeniya_graf_klyucha", null)
+                    Log.d("Analytics", "Log event: ekran_podtverzhdeniya_graf_klyucha")
                     return true
                 } else {
                     if (prevKey == ids) {
@@ -175,6 +179,9 @@ class CreatePasswordFragment : Fragment() {
             localDatabase.setGraphicKey(prevKey!!)
             navigateNext()
         }
+
+        Firebase.analytics.logEvent("ekran_ustanovki_graficheskogo_klyucha", null)
+        Log.d("Analytics", "Log event: ekran_ustanovki_graficheskogo_klyucha")
     }
 
     private fun showGraphicError(message: String) {
@@ -385,11 +392,16 @@ class CreatePasswordFragment : Fragment() {
                 binding.pinCodeSubtitle.text = getString(R.string.confirm_pin_code)
                 it.isEnabled = false
                 (requireActivity() as MainActivity).showNotification(getString(R.string.confirm_pin_code_message))
+                Firebase.analytics.logEvent("ekran_podtverzhdeniya_PIN_koda", null)
+                Log.d("Analytics", "Log event: ekran_podtverzhdeniya_PIN_koda")
             } else {
                 localDatabase.setPinCode(currentInput)
                 navigateNext()
             }
         }
+
+        Firebase.analytics.logEvent("ekran_ustanovki_PIN_koda", null)
+        Log.d("Analytics", "Log event: ekran_ustanovki_PIN_koda")
     }
 
     private fun navigateNext() {
