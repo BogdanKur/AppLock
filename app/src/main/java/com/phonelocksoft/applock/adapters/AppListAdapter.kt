@@ -66,9 +66,13 @@ class AppListAdapter(
             CoroutineScope(Dispatchers.IO).launch {
                 val bitmap = getIcon(view.root.context, app.first)
                 withContext(Dispatchers.Main) {
-                    Glide.with(view.logo)
-                        .load(bitmap)
-                        .into(view.logo)
+                    try {
+                        Glide.with(view.logo)
+                            .load(bitmap)
+                            .into(view.logo)
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
                 }
             }
 

@@ -1,8 +1,6 @@
 package com.phonelocksoft.applock.fragments.init
 
-import android.content.Context
 import android.os.Bundle
-import android.os.Vibrator
 import android.text.SpannableStringBuilder
 import android.view.LayoutInflater
 import android.view.View
@@ -15,15 +13,12 @@ import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.fragment.findNavController
-import com.phonelocksoft.applock.activities.MainActivity
-import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.adapters.ControlQuestionAdapter
 import com.phonelocksoft.applock.databinding.FragmentCreateQuestionBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.AppListFragment
-import com.phonelocksoft.applock.fragments.SettingsFragment
 import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
@@ -61,14 +56,18 @@ class CreateQuestionFragment : Fragment() {
             insets
         }
 
-        binding.title.text = SpannableStringBuilder()
-            .append(getString(R.string.control)).append("\n")
-            .color(
-                ContextCompat.getColor(
-                    requireContext(),
-                    R.color.primary
-                )
-            ) { append(getString(R.string.question)) }
+        binding.title.text = try {
+            SpannableStringBuilder()
+                .append(getString(R.string.control)).append("\n")
+                .color(
+                    ContextCompat.getColor(
+                        requireContext(),
+                        R.color.primary
+                    )
+                ) { append(getString(R.string.question)) }
+        } catch (e: Exception) {
+            getString(R.string.control) + "\n" + getString(R.string.question)
+        }
 
         questions = requireContext().resources.getStringArray(R.array.control_questions).toList()
         current = questions[0]
@@ -97,7 +96,10 @@ class CreateQuestionFragment : Fragment() {
 
         binding.continueBtn.setOnClickListener {
             localDatabase.setControlQuestion(current, binding.questionText.text.toString())
-            (requireActivity() as MainActivity).showNotification(getString(R.string.answer_saved), true)
+            (requireActivity() as MainActivity).showNotification(
+                getString(R.string.answer_saved),
+                true
+            )
             findFragmentNavigator().navigate(AppListFragment(), true)
         }
         updateContinueBtn()

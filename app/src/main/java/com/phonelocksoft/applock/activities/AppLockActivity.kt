@@ -33,9 +33,13 @@ class AppLockActivity : AppCompatActivity() {
             if (navController.previousBackStackEntry != null) {
                 navController.popBackStack()
             } else {
-                val intent = Intent("android.intent.action.MAIN")
-                intent.addCategory("android.intent.category.HOME")
-                startActivity(intent)
+                try {
+                    val intent = Intent("android.intent.action.MAIN")
+                    intent.addCategory("android.intent.category.HOME")
+                    startActivity(intent)
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
             }
         }
     }

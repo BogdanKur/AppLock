@@ -91,28 +91,36 @@ class LockFragment : Fragment() {
     }
 
     private fun onUnlock() {
-        config.allowedApps = config.pendingApps
-        config.pendingApps = emptyList()
-        if (requireActivity().intent.getBooleanExtra(MainActivity.ACTION_LOCK, false)) {
-            requireActivity().moveTaskToBack(true)
-            requireActivity().overridePendingTransition(0, 0)
-        } else {
-            findFragmentNavigator().navigate(AppListFragment(), true)
+        try {
+            config.allowedApps = config.pendingApps
+            config.pendingApps = emptyList()
+            if (requireActivity().intent.getBooleanExtra(MainActivity.ACTION_LOCK, false)) {
+                requireActivity().moveTaskToBack(true)
+                requireActivity().overridePendingTransition(0, 0)
+            } else {
+                findFragmentNavigator().navigate(AppListFragment(), true)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 
     private fun onPasswordReset() {
-        localDatabase.resetPassword()
-        if (requireActivity() is MainActivity) {
-            (requireActivity() as MainActivity).showNotification(getString(R.string.correct_answer))
-            findFragmentNavigator().navigate(CreatePasswordFragment(), true)
-        } else {
-            startActivity(Intent(requireContext(), MainActivity::class.java).apply {
-                putExtra(MainActivity.ACTION_RESET, true)
-                flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
-            })
-            requireActivity().overridePendingTransition(0, 0)
-            requireActivity().finish()
+        try {
+            localDatabase.resetPassword()
+            if (requireActivity() is MainActivity) {
+                (requireActivity() as MainActivity).showNotification(getString(R.string.correct_answer))
+                findFragmentNavigator().navigate(CreatePasswordFragment(), true)
+            } else {
+                startActivity(Intent(requireContext(), MainActivity::class.java).apply {
+                    putExtra(MainActivity.ACTION_RESET, true)
+                    flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
+                })
+                requireActivity().overridePendingTransition(0, 0)
+                requireActivity().finish()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 }

@@ -18,7 +18,6 @@ import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.fragment.navArgs
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.itsxtt.patternlock.PatternLockView
@@ -101,18 +100,26 @@ class CreatePasswordFragment : Fragment() {
         binding.pinCodeLayout.isVisible = false
         binding.graphicKeyLayout.isVisible = true
 
-        binding.graphicKeyTitle.text = SpannableStringBuilder()
-            .append(getString(R.string.set)).append("\n")
-            .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
-                append(getString(R.string.graphic_key))
-            }
+        binding.graphicKeyTitle.text = try {
+            SpannableStringBuilder()
+                .append(getString(R.string.set)).append("\n")
+                .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
+                    append(getString(R.string.graphic_key))
+                }
+        } catch (e: Exception) {
+            getString(R.string.set) + "\n" + getString(R.string.graphic_key)
+        }
 
         val subtitle = getString(R.string.connect_4_points).split("4")
-        binding.graphicKeySubtitle.text = SpannableStringBuilder()
-            .append(subtitle[0].trim())
-            .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
-                append(" 4 ")
-            }.append(subtitle[1].trim())
+        binding.graphicKeySubtitle.text = try {
+            SpannableStringBuilder()
+                .append(subtitle[0].trim())
+                .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
+                    append(" 4 ")
+                }.append(subtitle[1].trim())
+        } catch (e: Exception) {
+            subtitle[0].trim() + " 4 " + subtitle[1].trim()
+        }
 
         binding.continueGraphicKeyBtn.isEnabled = false
 
@@ -264,24 +271,31 @@ class CreatePasswordFragment : Fragment() {
         binding.pinCodeLayout.isVisible = true
         binding.graphicKeyLayout.isVisible = false
 
-        binding.pinCodeTitle.text = SpannableStringBuilder()
-            .append(getString(R.string.set)).append(" ")
-            .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
-                append(getString(R.string.pin_code))
-            }
+        binding.pinCodeTitle.text = try {
+            SpannableStringBuilder()
+                .append(getString(R.string.set)).append(" ")
+                .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
+                    append(getString(R.string.pin_code))
+                }
+        } catch (e: Exception) {
+            getString(R.string.set) + " " + getString(R.string.pin_code)
+        }
 
         val subtitle =
             getString(R.string.enter_4_8_points).split("4").map { it.split("8") }.flatten()
 
-        binding.pinCodeSubtitle.text = SpannableStringBuilder()
-            .append(subtitle[0].trim())
-            .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
-                append(" 4 ")
-            }.append(subtitle[1].trim())
-            .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
-                append(" 8 ")
-            }.append(subtitle[2].trim())
-
+        binding.pinCodeSubtitle.text = try {
+            SpannableStringBuilder()
+                .append(subtitle[0].trim())
+                .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
+                    append(" 4 ")
+                }.append(subtitle[1].trim())
+                .color(ContextCompat.getColor(requireContext(), R.color.primary)) {
+                    append(" 8 ")
+                }.append(subtitle[2].trim())
+        } catch (e: Exception) {
+            subtitle[0].trim() + " 4 " + subtitle[1].trim() + " 8 " + subtitle[2].trim()
+        }
 
         binding.pinErrorCard.isVisible = false
 

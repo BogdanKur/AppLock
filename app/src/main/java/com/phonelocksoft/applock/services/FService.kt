@@ -180,9 +180,6 @@ class FService : LifecycleService() {
             contentAllowed =
                 config.allowedApps.sorted() == checkApps.sorted() || config.allowedAll
         }
-        if (!contentAllowed) {
-            startActivity()
-        }
         if (needShowLockView) {
             if (!contentAllowed) {
                 if (lockView == null) {
@@ -200,6 +197,9 @@ class FService : LifecycleService() {
                     closeView()
                 }
             }
+        }
+        if (!contentAllowed) {
+            startActivity()
         }
         homeChanged = false
     }
@@ -315,7 +315,19 @@ class FService : LifecycleService() {
         }
         binding.root.requestFocus()
 
-        wm.addView(binding.root, params)
+        try {
+            wm.addView(binding.root, params)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            needShowLockView = false
+            try {
+                wm.removeView(binding.root)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            return
+        }
+
         binding.root.doOnPreDraw {
             val loc = IntArray(2)
             it.getLocationOnScreen(loc)
