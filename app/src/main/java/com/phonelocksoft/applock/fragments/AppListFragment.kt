@@ -429,12 +429,16 @@ class AppListFragment : Fragment() {
         if (!isPermission4Enabled()) {
             binding.optimizationPermissionLayout.setOnClickListener {
                 permissionPrefs.edit { putBoolean("optimizationSet", true) }
-                val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
-                intent.data = Uri.parse("package:${requireContext().packageName}")
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                serviceConfig.allowedAll = true
-                serviceConfig.permissionScreenMain = true
-                startActivity(intent)
+                try {
+                    val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                    intent.data = Uri.parse("package:${requireContext().packageName}")
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    serviceConfig.allowedAll = true
+                    serviceConfig.permissionScreenMain = true
+                    startActivity(intent)
+                } catch (e: Exception) {
+                    checkPermissions()
+                }
             }
         } else {
             binding.optimizationPermissionLayout.setOnClickListener(null)
@@ -476,6 +480,9 @@ class AppListFragment : Fragment() {
 
             if (localDatabase.isFirstStart()) {
                 localDatabase.setFirstStart()
+
+                Firebase.analytics.logEvent("Vydali_vse_prava", null)
+                Log.d("Analytics", "Log event: Vydali_vse_prava")
 
                 binding.recommendAppsLockedLayout.isVisible = true
                 binding.recommendOkBtn.setOnClickListener {

@@ -52,6 +52,10 @@ class AppLockActivity : AppCompatActivity() {
     }
 
     private fun updateImage(intent: Intent) {
-        model.lockedPackage = intent.getStringExtra(MainActivity.LOCKED_PACKAGE)!!
+        try {
+            model.lockedPackage = intent.getStringExtra(MainActivity.LOCKED_PACKAGE)!!
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 }

@@ -206,11 +206,15 @@ class SettingsFragment : Fragment() {
         binding.optimizationPermissionLayout.setOnClickListener {
             if (!isPermission4Enabled()) {
                 permissionPrefs.edit { putBoolean("optimizationSet", true) }
-                val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
-                intent.data = Uri.parse("package:${requireContext().packageName}")
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                allowIntent(intent)
-                startActivity(intent)
+                try {
+                    val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                    intent.data = Uri.parse("package:${requireContext().packageName}")
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    allowIntent(intent)
+                    startActivity(intent)
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
             } else {
                 permissionPrefs.edit { putBoolean("optimizationSet", false) }
             }
