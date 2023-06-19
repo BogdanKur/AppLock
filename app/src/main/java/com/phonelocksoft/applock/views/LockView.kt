@@ -60,38 +60,42 @@ class LockView(
     }
 
     private fun startBackgroundScan() {
-        Log.d(TAG, "startBackgroundScan: ")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric() && context.isFingerprintAvailable() && isShown) {
-            Log.d(TAG, "startBackgroundScan: SUCCESS")
-            cancellationSignal = CancellationSignal()
-            FingerprintManagerCompat.from(context).authenticate(
-                null,
-                0,
-                cancellationSignal,
-                object : FingerprintManagerCompat.AuthenticationCallback() {
-                    override fun onAuthenticationSucceeded(result: FingerprintManagerCompat.AuthenticationResult?) {
-                        Log.d(TAG, "onAuthenticationSucceeded: ")
-                        super.onAuthenticationSucceeded(result)
-                        onUnlock()
-                    }
+        try {
+            Log.d(TAG, "startBackgroundScan: ")
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric() && context.isFingerprintAvailable() && isShown) {
+                Log.d(TAG, "startBackgroundScan: SUCCESS")
+                cancellationSignal = CancellationSignal()
+                FingerprintManagerCompat.from(context).authenticate(
+                    null,
+                    0,
+                    cancellationSignal,
+                    object : FingerprintManagerCompat.AuthenticationCallback() {
+                        override fun onAuthenticationSucceeded(result: FingerprintManagerCompat.AuthenticationResult?) {
+                            Log.d(TAG, "onAuthenticationSucceeded: ")
+                            super.onAuthenticationSucceeded(result)
+                            onUnlock()
+                        }
 
-                    override fun onAuthenticationFailed() {
-                        super.onAuthenticationFailed()
-                        Log.d(TAG, "onAuthenticationFailed: ")
-                        stopBackgroundScan()
-                        startBackgroundScan()
-                    }
-
-                    override fun onAuthenticationError(errMsgId: Int, errString: CharSequence?) {
-                        Log.d(TAG, "onAuthenticationError: $errMsgId $errString")
-                        super.onAuthenticationError(errMsgId, errString)
-                        if (errMsgId != 7) {
+                        override fun onAuthenticationFailed() {
+                            super.onAuthenticationFailed()
+                            Log.d(TAG, "onAuthenticationFailed: ")
                             stopBackgroundScan()
                             startBackgroundScan()
                         }
-                    }
-                }, null
-            )
+
+                        override fun onAuthenticationError(errMsgId: Int, errString: CharSequence?) {
+                            Log.d(TAG, "onAuthenticationError: $errMsgId $errString")
+                            super.onAuthenticationError(errMsgId, errString)
+                            if (errMsgId != 7) {
+                                stopBackgroundScan()
+                                startBackgroundScan()
+                            }
+                        }
+                    }, null
+                )
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 
