@@ -120,4 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">백그라운드에서 실행되는 동안 팝업창 표시</string>
 	<string name="pop_up_bottom_hint">팝업 창 표시</string>
+    <string name="recommended">추천</string>
 </resources>

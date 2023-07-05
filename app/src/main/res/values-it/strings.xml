@@ -120,4 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Visualizza finestre pop-up durante l\'esecuzione in background</string>
     <string name="pop_up_bottom_hint">Mostrare finestre pop-up</string>
+    <string name="recommended">Consigliato</string>
 </resources>

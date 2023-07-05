@@ -105,6 +105,10 @@ class FService : LifecycleService() {
         needShowLockView = brand != "google" && brand != "samsung"
 
         inflateView()
+
+        config.onMainActivityStarted.observe(this) {
+            closeView()
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -119,10 +123,6 @@ class FService : LifecycleService() {
     }
 
     private fun start() {
-        if (job?.isActive == true) {
-            return
-        }
-
         val notification = notificationBuilder.setOngoing(true)
             .setContentTitle(getString(R.string.app_name))
             .setShowWhen(false)
@@ -142,10 +142,6 @@ class FService : LifecycleService() {
                 }
                 delay(200L)
             }
-        }
-
-        config.onMainActivityStarted.observe(this) {
-            closeView()
         }
     }
 
@@ -218,14 +214,20 @@ class FService : LifecycleService() {
         if (needShowLockView) {
             startActivity(Intent(this, LockActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION
-                putExtra(MainActivity.LOCKED_PACKAGE, config.pendingApps.first())
+                putExtra(
+                    MainActivity.LOCKED_PACKAGE,
+                    config.pendingApps.firstOrNull() ?: packageName
+                )
                 putExtra(MainActivity.ACTION_LOCK, true)
             })
         } else {
             startActivity(Intent(this, AppLockActivity::class.java).apply {
                 flags =
                     Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS
-                putExtra(MainActivity.LOCKED_PACKAGE, config.pendingApps.first())
+                putExtra(
+                    MainActivity.LOCKED_PACKAGE,
+                    config.pendingApps.firstOrNull() ?: packageName
+                )
                 putExtra(MainActivity.ACTION_LOCK, true)
             })
         }

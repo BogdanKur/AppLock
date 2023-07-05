@@ -120,4 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Paparkan tetingkap pop-up semasa berjalan di latar belakang</string>
 	<string name="pop_up_bottom_hint">Paparan tetingkap</string>
+    <string name="recommended">Disyorkan</string>
 </resources>

@@ -120,4 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Afficher les fenêtres pop-up pendant que vous parcourez en arrière plan</string>
 	<string name="pop_up_bottom_hint">Afficher une fenêtre indépendante</string>
+    <string name="recommended">Recommandé</string>
 </resources>

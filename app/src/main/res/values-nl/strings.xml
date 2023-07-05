@@ -32,7 +32,7 @@
 	<string name="password_saved">Wachtwoord opgeslagen</string>
 
     <string name="control">Beveiligingsvraag</string>
-	<string name="question"></string>
+	<string name="question">spørgsmål</string>
 	<string name="control_question">Beveiligingsvraag</string>
 	<string name="control_question_text">Om toegang tot de applicatie te herstellen in geval van verlies van het wachtwoord, kies een beveiligingsvraag waarop u zeker het antwoord kunt herinneren.</string>
 	<string name="long_question_error">Voer niet meer dan 20 tekens in</string>
@@ -120,4 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Pop-up vensters weergeven terwijl het op de achtergrond utigevoerd wordt</string>
 	<string name="pop_up_bottom_hint">Popup venster weergeven</string>
+    <string name="recommended">Anbefalede</string>
 </resources>

@@ -18,7 +18,7 @@ class ServiceManager @Inject constructor(
     private val TAG = "ServiceManager"
     private val alarmManager =
         context.getSystemService(LifecycleService.ALARM_SERVICE) as AlarmManager
-    private val alarmInterval = 10000
+    private val alarmInterval = 90000
     private var pendingIntent: PendingIntent? = null
     private val prefs = context.getSharedPreferences("prefs", Context.MODE_PRIVATE)
 
@@ -55,10 +55,14 @@ class ServiceManager @Inject constructor(
 
         val intent = Intent(context, FService::class.java)
         intent.action = FService.START_SERVICE
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            context.startForegroundService(intent)
-        } else {
-            context.startService(intent)
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                context.startForegroundService(intent)
+            } else {
+                context.startService(intent)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 

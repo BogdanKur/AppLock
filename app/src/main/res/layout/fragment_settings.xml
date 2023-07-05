@@ -64,10 +64,10 @@
                         app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
-                        android:layout_marginEnd="12dp"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="7dp"
+                        android:layout_marginEnd="12dp"
                         android:text="@string/app_language"
                         android:textColor="@color/black"
                         android:textSize="15sp"
@@ -363,6 +363,7 @@
                         app:layout_constraintBottom_toTopOf="@id/autostart_permission_layout">
 
                         <TextView
+                            android:id="@+id/disable_optimization_title"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="20dp"
@@ -377,12 +378,25 @@
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintVertical_bias="0" />
 
+                        <TextView
+                            android:id="@+id/disable_optimization_hint"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/semi_bold"
+                            android:text="@string/recommended"
+                            android:textColor="@color/light_green"
+                            android:textSize="12sp"
+                            app:layout_constraintStart_toStartOf="@id/disable_optimization_title"
+                            app:layout_constraintTop_toBottomOf="@id/disable_optimization_title" />
+
                         <androidx.appcompat.widget.SwitchCompat
                             android:id="@+id/optimization_switch"
                             android:layout_width="wrap_content"
                             android:layout_height="26dp"
+                            android:layout_marginTop="6dp"
                             android:layout_marginEnd="30dp"
-                            android:layout_marginBottom="9dp"
+                            android:layout_marginBottom="19dp"
                             android:clickable="false"
                             android:thumb="@drawable/thumb_selector"
                             app:layout_constraintBottom_toTopOf="@id/optimization_desc"
@@ -410,6 +424,7 @@
                         app:layout_constraintBottom_toTopOf="@id/admin_permission_layout">
 
                         <TextView
+                            android:id="@+id/auto_start_title"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="20dp"
@@ -424,12 +439,25 @@
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintVertical_bias="0" />
 
+                        <TextView
+                            android:id="@+id/auto_start_hint"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/semi_bold"
+                            android:text="@string/recommended"
+                            android:textColor="@color/light_green"
+                            android:textSize="12sp"
+                            app:layout_constraintStart_toStartOf="@id/auto_start_title"
+                            app:layout_constraintTop_toBottomOf="@id/auto_start_title" />
+
                         <androidx.appcompat.widget.SwitchCompat
                             android:id="@+id/autostart_switch"
                             android:layout_width="wrap_content"
                             android:layout_height="26dp"
+                            android:layout_marginTop="6dp"
                             android:layout_marginEnd="30dp"
-                            android:layout_marginBottom="9dp"
+                            android:layout_marginBottom="19dp"
                             android:clickable="false"
                             android:thumb="@drawable/thumb_selector"
                             app:layout_constraintBottom_toTopOf="@id/autostart_desc"
@@ -457,6 +485,7 @@
                         app:layout_constraintBottom_toBottomOf="parent">
 
                         <TextView
+                            android:id="@+id/admin_title"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="20dp"
@@ -471,12 +500,25 @@
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintVertical_bias="0" />
 
+                        <TextView
+                            android:id="@+id/admin_hint"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/semi_bold"
+                            android:text="@string/recommended"
+                            android:textColor="@color/light_green"
+                            android:textSize="12sp"
+                            app:layout_constraintStart_toStartOf="@id/admin_title"
+                            app:layout_constraintTop_toBottomOf="@id/admin_title" />
+
                         <androidx.appcompat.widget.SwitchCompat
                             android:id="@+id/admin_switch"
                             android:layout_width="wrap_content"
                             android:layout_height="26dp"
+                            android:layout_marginTop="6dp"
                             android:layout_marginEnd="30dp"
-                            android:layout_marginBottom="9dp"
+                            android:layout_marginBottom="19dp"
                             android:clickable="false"
                             android:thumb="@drawable/thumb_selector"
                             app:layout_constraintBottom_toTopOf="@id/admin_desc"

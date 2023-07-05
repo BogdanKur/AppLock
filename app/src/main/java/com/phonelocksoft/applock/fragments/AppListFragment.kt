@@ -1,6 +1,5 @@
 package com.phonelocksoft.applock.fragments
 
-import android.animation.ObjectAnimator
 import android.app.AppOpsManager
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -16,7 +15,6 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.GravityCompat
 import androidx.core.view.WindowInsetsCompat
@@ -26,11 +24,8 @@ import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
-import androidx.transition.AutoTransition
-import androidx.transition.TransitionManager
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.google.android.material.tabs.TabLayoutMediator
-import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
 import com.phonelocksoft.applock.MainViewModel
@@ -130,7 +125,6 @@ class AppListFragment : Fragment() {
             insets
         }
 
-        setupTabs()
         setupBottomNavigation(binding.bottomNavigation)
 
         binding.searchEdittext.addTextChangedListener {
@@ -265,75 +259,6 @@ class AppListFragment : Fragment() {
         }
     }
 
-    private fun setupTabs() {
-        binding.appsAllBtn.setOnClickListener {
-            appsType = AppsType.ALL
-            updateTabs()
-            updateList()
-        }
-        binding.appsLockedBtn.setOnClickListener {
-            appsType = AppsType.LOCKED
-            updateTabs()
-            updateList()
-        }
-        binding.appsUnlockedBtn.setOnClickListener {
-            appsType = AppsType.UNLOCKED
-            updateTabs()
-            updateList()
-        }
-    }
-
-    private fun updateTabs() {
-        TransitionManager.beginDelayedTransition(binding.tabView, AutoTransition())
-        binding.appsAllText.setTextColor(
-            ContextCompat.getColor(
-                requireContext(),
-                if (appsType == AppsType.ALL) R.color.primary else R.color.inactive_tab_text
-            )
-        )
-        binding.appsAllLine.isVisible = appsType == AppsType.ALL
-
-        binding.appsLockedText.setTextColor(
-            ContextCompat.getColor(
-                requireContext(),
-                if (appsType == AppsType.LOCKED) R.color.primary else R.color.inactive_tab_text
-            )
-        )
-        binding.appsLockedLine.isVisible = appsType == AppsType.LOCKED
-
-        binding.appsUnlockedText.setTextColor(
-            ContextCompat.getColor(
-                requireContext(),
-                if (appsType == AppsType.UNLOCKED) R.color.primary else R.color.inactive_tab_text
-            )
-        )
-        binding.appsUnlockedLine.isVisible = appsType == AppsType.UNLOCKED
-
-        val scrollDuration = 500L
-        when (appsType) {
-            AppsType.ALL -> {
-                ObjectAnimator.ofInt(binding.tabView, "scrollX", 0).setDuration(scrollDuration)
-                    .start()
-            }
-            AppsType.LOCKED -> {
-                ObjectAnimator.ofInt(
-                    binding.tabView,
-                    "scrollX",
-                    binding.appsLockedBtn.x.toInt() - (binding.tabView.width - binding.appsLockedBtn.x.toInt()) / 2
-                ).setDuration(scrollDuration)
-                    .start()
-            }
-            AppsType.UNLOCKED -> {
-                ObjectAnimator.ofInt(
-                    binding.tabView,
-                    "scrollX",
-                    binding.appsUnlockedBtn.x.toInt() - (binding.tabView.width - binding.appsUnlockedBtn.x.toInt()) / 2
-                ).setDuration(scrollDuration)
-                    .start()
-            }
-        }
-    }
-
     override fun onResume() {
         super.onResume()
         checkPermissions()
@@ -343,16 +268,16 @@ class AppListFragment : Fragment() {
         permissionPrefs =
             requireContext().getSharedPreferences("permissionPrefs", Context.MODE_PRIVATE)
 
-        if (binding.permissionsLayout.isVisible && isPermission3Enabled(requireContext()) && !binding.alertWindowSwitch.isChecked) {
+        if (binding.permissionsLayout.isVisible && isPermissionOverlayEnabled(requireContext()) && !binding.alertWindowSwitch.isChecked) {
             Firebase.analytics.logEvent("ekran_posle_vydachi_prav_1", null)
             Log.d("Analytics", "Log event: ekran_posle_vydachi_prav_1")
         }
 
-        binding.alertWindowSwitch.isChecked = isPermission3Enabled(requireContext())
-        if (!isPermission3Enabled(requireContext())) {
+        binding.alertWindowSwitch.isChecked = isPermissionOverlayEnabled(requireContext())
+        if (!isPermissionOverlayEnabled(requireContext())) {
             binding.alertWindowPermissionLayout.setOnClickListener {
                 (requireActivity() as MainActivity).waitForPermission {
-                    return@waitForPermission isPermission3Enabled(it)
+                    return@waitForPermission isPermissionOverlayEnabled(it)
                 }
 
                 try {
@@ -394,17 +319,17 @@ class AppListFragment : Fragment() {
             binding.alertWindowPermissionLayout.setOnClickListener(null)
         }
 
-        if (binding.permissionsLayout.isVisible && isPermission1Enabled(requireContext()) && !binding.usageStatsSwitch.isChecked) {
+        if (binding.permissionsLayout.isVisible && isPermissionUsageStatsEnabled(requireContext()) && !binding.usageStatsSwitch.isChecked) {
             Firebase.analytics.logEvent("ekran_posle_vydachi_prav_2", null)
             Log.d("Analytics", "Log event: ekran_posle_vydachi_prav_2")
         }
 
-        binding.usageStatsSwitch.isChecked = isPermission1Enabled(requireContext())
-        if (!isPermission1Enabled(requireContext())) {
+        binding.usageStatsSwitch.isChecked = isPermissionUsageStatsEnabled(requireContext())
+        if (!isPermissionUsageStatsEnabled(requireContext())) {
             binding.usageStatsPermissionLayout.setOnClickListener {
                 (requireActivity() as MainActivity).showToastHint(getString(R.string.give_data_access_permission))
                 (requireActivity() as MainActivity).waitForPermission {
-                    return@waitForPermission isPermission1Enabled(it)
+                    return@waitForPermission isPermissionUsageStatsEnabled(it)
                 }
                 val intent = Intent(
                     Settings.ACTION_USAGE_ACCESS_SETTINGS
@@ -468,10 +393,10 @@ class AppListFragment : Fragment() {
             binding.autostartPermissionLayout.setOnClickListener(null)
         }
 
-        val nowVisible = !isPermission1Enabled(requireContext())
-                || !isPermission3Enabled(requireContext())
-                || !isPermission4Enabled() && localDatabase.isFirstStart()
-                || !isPermission5Enabled() && localDatabase.isFirstStart()
+        val nowVisible = !isPermissionUsageStatsEnabled(requireContext())
+                || !isPermissionOverlayEnabled(requireContext())
+//                || !isPermission4Enabled() && localDatabase.isFirstStart()
+//                || !isPermission5Enabled() && localDatabase.isFirstStart()
 
         if (!nowVisible && binding.permissionsLayout.isVisible) {
             if (!localDatabase.isAppActivated()) {
@@ -500,7 +425,7 @@ class AppListFragment : Fragment() {
         binding.permissionsLayout.isVisible = nowVisible
     }
 
-    private fun isPermission1Enabled(context: Context): Boolean {
+    private fun isPermissionUsageStatsEnabled(context: Context): Boolean {
         return try {
             val packageManager = context.packageManager
             val applicationInfo = packageManager.getApplicationInfo(context.packageName, 0)
@@ -517,7 +442,7 @@ class AppListFragment : Fragment() {
         }
     }
 
-    private fun isPermission3Enabled(context: Context): Boolean = Settings.canDrawOverlays(context)
+    private fun isPermissionOverlayEnabled(context: Context): Boolean = Settings.canDrawOverlays(context)
 
     private fun isPermission4Enabled(): Boolean {
         return permissionPrefs.getBoolean("optimizationSet", false)

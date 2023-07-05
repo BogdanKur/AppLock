@@ -120,4 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Отображать всплывающие окна, когда запущено в фоновом режиме</string>
     <string name="pop_up_bottom_hint">Всплывающие окна</string>
+    <string name="recommended">Рекомендуется</string>
 </resources>

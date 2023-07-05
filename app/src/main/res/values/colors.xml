@@ -35,4 +35,5 @@
     <color name="forgot_password_desc_color">#C6C6C6</color>
     <color name="language_color">#DADADA</color>
     <color name="inactive_lock_type_border">#DEDEDE</color>
+    <color name="light_green">#6ABD63</color>
 </resources>

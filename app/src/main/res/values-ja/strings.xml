@@ -120,4 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">バックグラウンドで実行中にポップアップウィンドウを表示する</string>
 	<string name="pop_up_bottom_hint">ポップアップウィンドウを表示</string>
+    <string name="recommended">おすすめされた</string>
 </resources>

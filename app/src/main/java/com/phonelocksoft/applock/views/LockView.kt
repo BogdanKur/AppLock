@@ -56,7 +56,11 @@ class LockView(
 
     fun stopBackgroundScan() {
         Log.d(TAG, "stopBackgroundScan: ")
-        cancellationSignal?.cancel()
+        try {
+            cancellationSignal?.cancel()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     private fun startBackgroundScan() {
@@ -120,11 +124,16 @@ class LockView(
             initResetLayout()
         }
 
-        val lockedPackage = packageName
-        val drawable =
-            context.packageManager.getApplicationIcon(lockedPackage)
-        val bitmap = AppListAdapter.drawableToBitmap(drawable)
-        binding.appLogo.setImageBitmap(bitmap)
+        try {
+            val lockedPackage = packageName
+            val drawable =
+                context.packageManager.getApplicationIcon(lockedPackage)
+            val bitmap = AppListAdapter.drawableToBitmap(drawable)
+            binding.appLogo.setImageBitmap(bitmap)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            binding.appLogo.setImageResource(R.drawable.logo)
+        }
 
         binding.scanFingerText.isVisible = localDatabase.isUseBiometric() && context.isFingerprintAvailable()
         binding.icFingerprint.isVisible = localDatabase.isUseBiometric() && context.isFingerprintAvailable()
