@@ -2,12 +2,12 @@
     <string name="app_name">AppLock</string>
 	<string name="sans_serif" translatable="false">sans-serif</string>
 	<string name="init_desc_1">Proteja a privacidade dos seus dados.</string>
-	<string name="init_desc_2">Defina uma senha de acesso para qualquer\naplicativo!</string>
+	<string name="init_desc_2">Defina uma senha de acesso para qualquer aplicativo!</string>
 	<string name="start">Iniciar</string>
 	<string name="agree">Eu aceito</string>
-	<string name="policy_desc_1">Usar este aplicativo e\nsuas funcionalidades requer acesso à\ninformação sobre aplicativos instalados para o bloqueio confiável deles.</string>
-	<string name="policy_desc_2">Para continuar, você deve\naceitar os <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Termos de Uso</a> e\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Política de Privacidade</a>\ndo AppLock.</string>
-	<string name="policy_desc_3">O aplicativo nunca coleta ou\narmazena seus dados!</string>
+	<string name="policy_desc_1">Usar este aplicativo e suas funcionalidades requer acesso à informação sobre aplicativos instalados para o bloqueio confiável deles.</string>
+	<string name="policy_desc_2">Para continuar, você deve aceitar os <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Termos de Uso</a> e <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Política de Privacidade</a> do AppLock.</string>
+	<string name="policy_desc_3">O aplicativo nunca coleta ou armazena seus dados!</string>
 
     <string name="set">Definir</string>
 	<string name="pin_code">Bloqueio por PIN</string>
@@ -120,5 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Mostrar janelas pop-up enquanto executar em segundo plano</string>
 	<string name="pop_up_bottom_hint">Mostrar janela pop-up</string>
-	<string name="recommended">Recomendado</string>
+	<string name="recommended">Recomendado!</string>
 </resources>

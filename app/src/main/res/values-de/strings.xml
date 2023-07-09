@@ -2,12 +2,12 @@
     <string name="app_name">AppLock</string>
 	<string name="sans_serif" translatable="false">sans-serif</string>
 	<string name="init_desc_1">Schützen Sie Ihre Datenprivatsphäre.</string>
-	<string name="init_desc_2">Legen Sie ein Zugangspasswort für jede\nApp fest!</string>
+	<string name="init_desc_2">Legen Sie ein Zugangspasswort für jede App fest!</string>
 	<string name="start">Start</string>
 	<string name="agree">Ich akzeptiere</string>
-	<string name="policy_desc_1">Die Nutzung dieser App und\nihrer Funktionen erfordert den Zugriff auf\nInformationen über installierte\nApps für ihre zuverlässige\nBlockierung.</string>
-	<string name="policy_desc_2">Um fortzufahren, müssen Sie die <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Nutzungsbedingungen</a> und\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Datenschutzrichtlinie</a>\nvon AppLock akzeptieren.</string>
-	<string name="policy_desc_3">Die App sammelt oder\nspeichert niemals Ihre Daten!</string>
+	<string name="policy_desc_1">Die Nutzung dieser App und ihrer Funktionen erfordert den Zugriff auf Informationen über installierte Apps für ihre zuverlässige Blockierung.</string>
+	<string name="policy_desc_2">Um fortzufahren, müssen Sie die <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Nutzungsbedingungen</a> und <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Datenschutzrichtlinie</a> von AppLock akzeptieren.</string>
+	<string name="policy_desc_3">Die App sammelt oder speichert niemals Ihre Daten!</string>
 
     <string name="set">Festlegen</string>
 	<string name="pin_code">PIN-Sperre</string>
@@ -120,5 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Zeigen Sie Popup-Fenster an, während Sie im Hintergrund arbeiten</string>
 	<string name="pop_up_bottom_hint">Popup-Fenster anzeigen</string>
-    <string name="recommended">Empfohlen</string>
+    <string name="recommended">Empfohlen!</string>
 </resources>

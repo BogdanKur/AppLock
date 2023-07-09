@@ -35,6 +35,7 @@
             app:layout_constraintTop_toBottomOf="@id/logo" />
 
         <TextView
+            android:layout_marginHorizontal="20dp"
             android:id="@+id/desc_1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -48,6 +49,7 @@
             app:layout_constraintTop_toBottomOf="@id/title" />
 
         <TextView
+            android:layout_marginHorizontal="20dp"
             android:id="@+id/desc_2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -61,6 +63,7 @@
             app:layout_constraintTop_toBottomOf="@id/desc_1" />
 
         <TextView
+            android:layout_marginHorizontal="20dp"
             android:id="@+id/desc_3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -2,12 +2,12 @@
     <string name="app_name">AppLock</string>
 	<string name="sans_serif" translatable="false">sans-serif</string>
 	<string name="init_desc_1">Suojaa tietosuojasi.</string>
-	<string name="init_desc_2">Aseta käyttöoikeussalasana mille tahansa\nsovellukselle!</string>
+	<string name="init_desc_2">Aseta käyttöoikeussalasana mille tahansa sovellukselle!</string>
 	<string name="start">Aloita</string>
 	<string name="agree">Hyväksyn</string>
-	<string name="policy_desc_1">Tämän sovelluksen ja\nsen ominaisuuksien käyttäminen vaatii pääsyn\ntietoihin asennetuista\nsovelluksista niiden luotettavaa\nestämistä varten.</string>
-	<string name="policy_desc_2">Jatkaaksesi, sinun on\nhyväksyttävä <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Käyttöehdot</a> ja\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Tietosuojakäytäntö</a>\nAppLock:sta.</string>
-	<string name="policy_desc_3">Sovellus ei koskaan kerää tai\ntallenna tietojasi!</string>
+	<string name="policy_desc_1">Tämän sovelluksen ja sen ominaisuuksien käyttäminen vaatii pääsyn tietoihin asennetuista sovelluksista niiden luotettavaa estämistä varten.</string>
+	<string name="policy_desc_2">Jatkaaksesi, sinun on hyväksyttävä <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Käyttöehdot</a> ja <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Tietosuojakäytäntö</a> AppLock:sta.</string>
+	<string name="policy_desc_3">Sovellus ei koskaan kerää tai tallenna tietojasi!</string>
 
     <string name="set">Aseta</string>
 	<string name="pin_code">PIN-lukko</string>
@@ -120,5 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Näytä ponnahdusikkunat taustalla käynnissä</string>
 	<string name="pop_up_bottom_hint">Näytä ponnahdusikkuna</string>
-    <string name="recommended">Suositeltava</string>
+    <string name="recommended">Suositeltava!</string>
 </resources>

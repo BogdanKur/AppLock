@@ -372,7 +372,6 @@
                             android:text="@string/optimization_permission"
                             android:textColor="@color/text_primary"
                             android:textSize="15sp"
-                            app:layout_constraintBottom_toTopOf="@id/optimization_desc"
                             app:layout_constraintEnd_toStartOf="@id/optimization_switch"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
@@ -386,7 +385,7 @@
                             android:fontFamily="@font/semi_bold"
                             android:text="@string/recommended"
                             android:textColor="@color/light_green"
-                            android:textSize="12sp"
+                            android:textSize="13sp"
                             app:layout_constraintStart_toStartOf="@id/disable_optimization_title"
                             app:layout_constraintTop_toBottomOf="@id/disable_optimization_title" />
 
@@ -396,10 +395,8 @@
                             android:layout_height="26dp"
                             android:layout_marginTop="6dp"
                             android:layout_marginEnd="30dp"
-                            android:layout_marginBottom="19dp"
                             android:clickable="false"
                             android:thumb="@drawable/thumb_selector"
-                            app:layout_constraintBottom_toTopOf="@id/optimization_desc"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
                             app:track="@drawable/track_selector" />
@@ -409,11 +406,12 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginHorizontal="20dp"
-                            android:layout_marginBottom="20dp"
+                            android:layout_marginTop="6dp"
+                            android:paddingBottom="20dp"
                             android:text="@string/optimization_permission_desc"
                             android:textColor="@color/text_secondary"
                             android:textSize="14sp"
-                            app:layout_constraintBottom_toBottomOf="parent" />
+                            app:layout_constraintTop_toBottomOf="@id/disable_optimization_hint" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -433,7 +431,6 @@
                             android:text="@string/autostart_permission"
                             android:textColor="@color/text_primary"
                             android:textSize="15sp"
-                            app:layout_constraintBottom_toTopOf="@id/autostart_desc"
                             app:layout_constraintEnd_toStartOf="@id/autostart_switch"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
@@ -447,7 +444,7 @@
                             android:fontFamily="@font/semi_bold"
                             android:text="@string/recommended"
                             android:textColor="@color/light_green"
-                            android:textSize="12sp"
+                            android:textSize="13sp"
                             app:layout_constraintStart_toStartOf="@id/auto_start_title"
                             app:layout_constraintTop_toBottomOf="@id/auto_start_title" />
 
@@ -457,10 +454,8 @@
                             android:layout_height="26dp"
                             android:layout_marginTop="6dp"
                             android:layout_marginEnd="30dp"
-                            android:layout_marginBottom="19dp"
                             android:clickable="false"
                             android:thumb="@drawable/thumb_selector"
-                            app:layout_constraintBottom_toTopOf="@id/autostart_desc"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
                             app:track="@drawable/track_selector" />
@@ -470,11 +465,12 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginHorizontal="20dp"
-                            android:layout_marginBottom="20dp"
+                            android:layout_marginTop="6dp"
+                            android:paddingBottom="20dp"
                             android:text="@string/autostart_permission_desc"
                             android:textColor="@color/text_secondary"
                             android:textSize="14sp"
-                            app:layout_constraintBottom_toBottomOf="parent" />
+                            app:layout_constraintTop_toBottomOf="@id/auto_start_hint" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -494,7 +490,6 @@
                             android:text="@string/admin_rights_permission"
                             android:textColor="@color/text_primary"
                             android:textSize="15sp"
-                            app:layout_constraintBottom_toTopOf="@id/admin_desc"
                             app:layout_constraintEnd_toStartOf="@id/admin_switch"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
@@ -508,7 +503,7 @@
                             android:fontFamily="@font/semi_bold"
                             android:text="@string/recommended"
                             android:textColor="@color/light_green"
-                            android:textSize="12sp"
+                            android:textSize="13sp"
                             app:layout_constraintStart_toStartOf="@id/admin_title"
                             app:layout_constraintTop_toBottomOf="@id/admin_title" />
 
@@ -518,10 +513,8 @@
                             android:layout_height="26dp"
                             android:layout_marginTop="6dp"
                             android:layout_marginEnd="30dp"
-                            android:layout_marginBottom="19dp"
                             android:clickable="false"
                             android:thumb="@drawable/thumb_selector"
-                            app:layout_constraintBottom_toTopOf="@id/admin_desc"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
                             app:track="@drawable/track_selector" />
@@ -531,11 +524,12 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginHorizontal="20dp"
-                            android:layout_marginBottom="20dp"
+                            android:layout_marginTop="6dp"
+                            android:paddingBottom="20dp"
                             android:text="@string/admin_rights_permission_desc"
                             android:textColor="@color/text_secondary"
                             android:textSize="14sp"
-                            app:layout_constraintBottom_toBottomOf="parent" />
+                            app:layout_constraintTop_toBottomOf="@id/admin_hint" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
 

@@ -2,12 +2,12 @@
     <string name="app_name">AppLock</string>
 	<string name="sans_serif" translatable="false">sans-serif</string>
 	<string name="init_desc_1">Bescherm uw gegevensprivacy.</string>
-	<string name="init_desc_2">Stel een toegangswachtwoord in voor elke\napp!</string>
+	<string name="init_desc_2">Stel een toegangswachtwoord in voor elke app!</string>
 	<string name="start">Start</string>
 	<string name="agree">Ik accepteer</string>
-	<string name="policy_desc_1">Het gebruik van deze app en\nzijn functies vereist toegang tot\ninformatie over geïnstalleerde\napps voor hun betrouwbare\nblokkering.</string>
-	<string name="policy_desc_2">Om door te gaan, moet u de <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Gebruiksvoorwaarden</a> en\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Privacybeleid</a>\nvan AppLock accepteren.</string>
-	<string name="policy_desc_3">De app verzamelt of\nbewaart nooit uw gegevens!</string>
+	<string name="policy_desc_1">Het gebruik van deze app en zijn functies vereist toegang tot informatie over geïnstalleerde apps voor hun betrouwbare blokkering.</string>
+	<string name="policy_desc_2">Om door te gaan, moet u de <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Gebruiksvoorwaarden</a> en <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Privacybeleid</a> van AppLock accepteren.</string>
+	<string name="policy_desc_3">De app verzamelt of bewaart nooit uw gegevens!</string>
 
     <string name="set">Instellen</string>
 	<string name="pin_code">PIN-vergrendeling</string>
@@ -120,5 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Pop-up vensters weergeven terwijl het op de achtergrond utigevoerd wordt</string>
 	<string name="pop_up_bottom_hint">Popup venster weergeven</string>
-    <string name="recommended">Anbefalede</string>
+    <string name="recommended">Anbefalede!</string>
 </resources>

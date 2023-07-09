@@ -2,12 +2,12 @@
     <string name="app_name">AppLock</string>
 	<string name="sans_serif" translatable="false">sans-serif</string>
 	<string name="init_desc_1">Zaštitite privatnost svojih podataka.</string>
-	<string name="init_desc_2">Postavite pristupnu lozinku za bilo koju\naplikaciju!</string>
+	<string name="init_desc_2">Postavite pristupnu lozinku za bilo koju aplikaciju!</string>
 	<string name="start">Početak</string>
 	<string name="agree">Prihvaćam</string>
-	<string name="policy_desc_1">Korištenje ove aplikacije i\nnjenih funkcija zahtijeva pristup\ninformacijama o instaliranim\naplikacijama za njihovo pouzdano\nblokiranje.</string>
-	<string name="policy_desc_2">Da biste nastavili, morate\nprihvatiti <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Uvjete korištenja</a> i\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Politiku privatnosti</a>\nAppLocka.</string>
-	<string name="policy_desc_3">Aplikacija nikada ne prikuplja niti\npohranjuje vaše podatke!</string>
+	<string name="policy_desc_1">Korištenje ove aplikacije i njenih funkcija zahtijeva pristup informacijama o instaliranim aplikacijama za njihovo pouzdano blokiranje.</string>
+	<string name="policy_desc_2">Da biste nastavili, morate prihvatiti <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Uvjete korištenja</a> i <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Politiku privatnosti</a> AppLocka.</string>
+	<string name="policy_desc_3">Aplikacija nikada ne prikuplja niti pohranjuje vaše podatke!</string>
 
     <string name="set">Postavi</string>
 	<string name="pin_code">PIN zaključavanje</string>
@@ -120,5 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Prikažite skočne prozore dok pokrećete u pozadini</string>
 	<string name="pop_up_bottom_hint">Prikaz skočnih obavijesti</string>
-    <string name="recommended">Preporučeno</string>
+    <string name="recommended">Preporučeno!</string>
 </resources>

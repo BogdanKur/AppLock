@@ -2,12 +2,12 @@
     <string name="app_name">AppLock</string>
 	<string name="sans_serif" translatable="false">sans-serif</string>
 	<string name="init_desc_1">Protegeix la teva privacitat de dades.</string>
-	<string name="init_desc_2">Estableix una contrasenya d\'accés per a qualsevol\naplicació!</string>
+	<string name="init_desc_2">Estableix una contrasenya d\'accés per a qualsevol aplicació!</string>
 	<string name="start">Comença</string>
 	<string name="agree">Accepto</string>
-	<string name="policy_desc_1">L\'ús d\'aquesta aplicació i\nles seves funcions requereix accés a\ninformació sobre les aplicacions instal·lades\nper al seu bloqueig fiable.</string>
-	<string name="policy_desc_2">Per continuar, has d\'acceptar els <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Termes d\'ús</a> i la <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Política de privacitat</a>\nde AppLock.</string>
-	<string name="policy_desc_3">L\'aplicació mai recull ni\nemmagatzema les teves dades!</string>
+	<string name="policy_desc_1">L\'ús d\'aquesta aplicació i les seves funcions requereix accés a informació sobre les aplicacions instal·lades per al seu bloqueig fiable.</string>
+	<string name="policy_desc_2">Per continuar, has d\'acceptar els <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Termes d\'ús</a> i la <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Política de privacitat</a> de AppLock.</string>
+	<string name="policy_desc_3">L\'aplicació mai recull ni emmagatzema les teves dades!</string>
 
     <string name="set">Estableix</string>
 	<string name="pin_code">Bloqueig PIN</string>
@@ -120,5 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Mostra les finestres emergents mentre s\'executa en segon pla</string>
 	<string name="pop_up_bottom_hint">Mostra finestres emergents</string>
-    <string name="recommended">Recomanat</string>
+    <string name="recommended">Recomanat!</string>
 </resources>

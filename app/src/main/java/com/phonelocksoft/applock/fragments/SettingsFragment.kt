@@ -10,21 +10,16 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.biometric.BiometricManager
-import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
-import androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL
+import android.view.animation.AnimationUtils
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
-import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.FragmentSettingsBinding
@@ -49,6 +44,8 @@ class SettingsFragment : Fragment() {
     lateinit var serviceConfig: ServiceConfig
 
     private lateinit var permissionPrefs: SharedPreferences
+    lateinit var dpm: DevicePolicyManager
+    lateinit var mDeviceAdminSample: ComponentName
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -63,6 +60,11 @@ class SettingsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         findFragmentNavigator().rootFragments =
             listOf(AppListFragment::class.java.name, SettingsFragment::class.java.name)
+
+        dpm =
+            requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+        mDeviceAdminSample =
+            ComponentName(requireContext(), MyDeviceAdminReceiver::class.java)
 
         requireActivity().window.statusBarColor =
             ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
@@ -160,32 +162,41 @@ class SettingsFragment : Fragment() {
     }
 
     private fun checkPermissions() {
-        binding.adminSwitch.isChecked = isPermission2Enabled()
+        if (!localDatabase.getAdminConfigured()) {
+            localDatabase.setAdminConfigured(true)
+            localDatabase.setAdminEnabled(dpm.isAdminActive(mDeviceAdminSample))
+        }
+
+        updateAdminHintAnim()
+        binding.adminSwitch.isChecked = isPermissionAdminEnabled()
         binding.adminPermissionLayout.setOnClickListener {
-            val mDeviceAdminSample =
-                ComponentName(requireContext(), MyDeviceAdminReceiver::class.java)
-            if (!isPermission2Enabled()) {
-                (requireActivity() as MainActivity).showToastHint(getString(R.string.give_admin_permission))
-                (requireActivity() as MainActivity).waitForPermission {
-                    return@waitForPermission isPermission2Enabled()
+            if (!isPermissionAdminEnabled()) {
+                localDatabase.setAdminEnabled(true)
+                if (!dpm.isAdminActive(mDeviceAdminSample)) {
+                    (requireActivity() as MainActivity).showToastHint(getString(R.string.give_admin_permission))
+                    (requireActivity() as MainActivity).waitForPermission {
+                        return@waitForPermission isPermissionAdminEnabled()
+                    }
+                    val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
+                        putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, mDeviceAdminSample)
+                        putExtra(
+                            DevicePolicyManager.EXTRA_ADD_EXPLANATION,
+                            getString(R.string.app_name)
+                        )
+                    }
+                    allowIntent(intent)
+                    startActivity(intent)
+                } else {
+                    checkPermissions()
                 }
-                val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
-                    putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, mDeviceAdminSample)
-                    putExtra(
-                        DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                        getString(R.string.app_name)
-                    )
-                }
-                allowIntent(intent)
-                startActivity(intent)
             } else {
-                val mDPM =
-                    requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-                mDPM.removeActiveAdmin(mDeviceAdminSample)
-                binding.adminSwitch.isChecked = false
+                dpm.removeActiveAdmin(mDeviceAdminSample)
+                localDatabase.setAdminEnabled(false)
+                checkPermissions()
             }
         }
 
+        updateAutoStartHintAnim()
         binding.autostartSwitch.isChecked = isPermission5Enabled()
         binding.autostartPermissionLayout.setOnClickListener {
             if (!isPermission5Enabled()) {
@@ -202,6 +213,7 @@ class SettingsFragment : Fragment() {
             checkPermissions()
         }
 
+        updateOptimizationHintAnim()
         binding.optimizationSwitch.isChecked = isPermission4Enabled()
         binding.optimizationPermissionLayout.setOnClickListener {
             if (!isPermission4Enabled()) {
@@ -222,6 +234,45 @@ class SettingsFragment : Fragment() {
         }
     }
 
+    private fun updateAdminHintAnim() {
+        if (isPermissionAdminEnabled()) {
+            binding.adminHint.clearAnimation()
+        } else {
+            binding.adminHint.startAnimation(
+                AnimationUtils.loadAnimation(
+                    requireContext(),
+                    R.anim.alpha_anim
+                )
+            )
+        }
+    }
+
+    private fun updateAutoStartHintAnim() {
+        if (isPermission5Enabled()) {
+            binding.autoStartHint.clearAnimation()
+        } else {
+            binding.autoStartHint.startAnimation(
+                AnimationUtils.loadAnimation(
+                    requireContext(),
+                    R.anim.alpha_anim
+                )
+            )
+        }
+    }
+
+    private fun updateOptimizationHintAnim() {
+        if (isPermission4Enabled()) {
+            binding.disableOptimizationHint.clearAnimation()
+        } else {
+            binding.disableOptimizationHint.startAnimation(
+                AnimationUtils.loadAnimation(
+                    requireContext(),
+                    R.anim.alpha_anim
+                )
+            )
+        }
+    }
+
     private fun allowIntent(intent: Intent) {
         val pName = requireContext().packageManager.queryIntentActivities(
             intent,
@@ -234,11 +285,8 @@ class SettingsFragment : Fragment() {
         }
     }
 
-    private fun isPermission2Enabled(): Boolean {
-        val dpm =
-            requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        val list = dpm.activeAdmins ?: return false
-        return list.any { it.packageName == requireContext().packageName }
+    private fun isPermissionAdminEnabled(): Boolean {
+        return dpm.isAdminActive(mDeviceAdminSample) && localDatabase.getAdminEnabled()
     }
 
     private fun isPermission4Enabled(): Boolean {

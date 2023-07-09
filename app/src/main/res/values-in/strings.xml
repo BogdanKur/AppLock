@@ -2,12 +2,12 @@
     <string name="app_name">AppLock</string>
 	<string name="sans_serif" translatable="false">sans-serif</string>
 	<string name="init_desc_1">Lindungi privasi data Anda.</string>
-	<string name="init_desc_2">Atur kata sandi akses untuk setiap\naplikasi!</string>
+	<string name="init_desc_2">Atur kata sandi akses untuk setiap aplikasi!</string>
 	<string name="start">Mulai</string>
 	<string name="agree">Saya setuju</string>
-	<string name="policy_desc_1">Menggunakan aplikasi ini dan\nfitur-fiturnya memerlukan akses ke\ninformasi tentang aplikasi yang terpasang\nuntuk pemblokiran yang dapat diandalkan.</string>
-	<string name="policy_desc_2">Untuk melanjutkan, Anda harus\nmenerima <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Syarat Penggunaan</a> dan\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Kebijakan Privasi</a>\ndari AppLock.</string>
-	<string name="policy_desc_3">Aplikasi ini tidak pernah mengumpulkan atau\nmenyimpan data Anda!</string>
+	<string name="policy_desc_1">Menggunakan aplikasi ini dan fitur-fiturnya memerlukan akses ke informasi tentang aplikasi yang terpasang untuk pemblokiran yang dapat diandalkan.</string>
+	<string name="policy_desc_2">Untuk melanjutkan, Anda harus menerima <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Syarat Penggunaan</a> dan <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Kebijakan Privasi</a> dari AppLock.</string>
+	<string name="policy_desc_3">Aplikasi ini tidak pernah mengumpulkan atau menyimpan data Anda!</string>
 
     <string name="set">Atur</string>
 	<string name="pin_code">Kunci PIN</string>
@@ -120,5 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Menampilkan jendela pop-up saat berjalan di latar belakang</string>
 	<string name="pop_up_bottom_hint">Tampil jendela pop-up</string>
-    <string name="recommended">Direkomendasikan</string>
+    <string name="recommended">Direkomendasikan!</string>
 </resources>

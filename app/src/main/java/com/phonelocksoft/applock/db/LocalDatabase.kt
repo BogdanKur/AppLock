@@ -109,4 +109,14 @@ class LocalDatabase @Inject constructor(
     fun setLanguage(language: String) {
         prefs.edit { putString("language", language) }
     }
+
+    fun setAdminEnabled(f: Boolean) {
+        prefs.edit { putBoolean("adminEnabled", f) }
+    }
+    fun getAdminEnabled() = prefs.getBoolean("adminEnabled", false)
+
+    fun setAdminConfigured(f: Boolean) {
+        prefs.edit { putBoolean("adminConfigured", f) }
+    }
+    fun getAdminConfigured() = prefs.getBoolean("adminConfigured", false)
 }

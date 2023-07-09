@@ -2,12 +2,12 @@
     <string name="app_name">AppLock</string>
 	<string name="sans_serif" translatable="false">sans-serif</string>
 	<string name="init_desc_1">Protégez votre confidentialité de données.</string>
-	<string name="init_desc_2">Définissez un mot de passe d\'accès pour n\'importe quelle\napplication!</string>
+	<string name="init_desc_2">Définissez un mot de passe d\'accès pour n\'importe quelle application!</string>
 	<string name="start">Commencer</string>
 	<string name="agree">J\'accepte</string>
-	<string name="policy_desc_1">L\'utilisation de cette application et\nde ses fonctionnalités nécessite l\'accès à\ndes informations sur les applications installées pour leur blocage\nfiable.</string>
-	<string name="policy_desc_2">Pour continuer, vous devez\naccepter les <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Conditions d\'utilisation</a> et\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Politique de confidentialité</a>\nde AppLock.</string>
-	<string name="policy_desc_3">L\'application ne collecte ni\nne stocke jamais vos données!</string>
+	<string name="policy_desc_1">L\'utilisation de cette application et de ses fonctionnalités nécessite l\'accès à des informations sur les applications installées pour leur blocage fiable.</string>
+	<string name="policy_desc_2">Pour continuer, vous devez accepter les <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Conditions d\'utilisation</a> et <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Politique de confidentialité</a> de AppLock.</string>
+	<string name="policy_desc_3">L\'application ne collecte ni ne stocke jamais vos données!</string>
 
     <string name="set">Définir</string>
 	<string name="pin_code">Verrouillage PIN</string>
@@ -120,5 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Afficher les fenêtres pop-up pendant que vous parcourez en arrière plan</string>
 	<string name="pop_up_bottom_hint">Afficher une fenêtre indépendante</string>
-    <string name="recommended">Recommandé</string>
+    <string name="recommended">Recommandé!</string>
 </resources>

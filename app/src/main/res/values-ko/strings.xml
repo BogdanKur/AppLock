@@ -5,9 +5,9 @@
 	<string name="init_desc_2">어떤 앱이든 액세스 비밀번호를 설정하세요!</string>
 	<string name="start">시작</string>
 	<string name="agree">동의합니다</string>
-	<string name="policy_desc_1">이 앱과 그 기능을 사용하려면\n설치된 앱에 대한 정보에 액세스해야 합니다\n그들을 신뢰할 수 있게 차단합니다.</string>
-	<string name="policy_desc_2">계속하려면, <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">이용 약관</a>과\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">개인정보 보호정책</a>\nAppLock을 수락해야 합니다.</string>
-	<string name="policy_desc_3">이 앱은 절대로 데이터를 수집하거나\n저장하지 않습니다!</string>
+	<string name="policy_desc_1">이 앱과 그 기능을 사용하려면 설치된 앱에 대한 정보에 액세스해야 합니다 그들을 신뢰할 수 있게 차단합니다.</string>
+	<string name="policy_desc_2">계속하려면, <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">이용 약관</a>과 <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">개인정보 보호정책</a> AppLock을 수락해야 합니다.</string>
+	<string name="policy_desc_3">이 앱은 절대로 데이터를 수집하거나 저장하지 않습니다!</string>
 
     <string name="set">설정</string>
 	<string name="pin_code">PIN 잠금</string>
@@ -120,5 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">백그라운드에서 실행되는 동안 팝업창 표시</string>
 	<string name="pop_up_bottom_hint">팝업 창 표시</string>
-    <string name="recommended">추천</string>
+    <string name="recommended">추천!</string>
 </resources>

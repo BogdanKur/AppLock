@@ -2,12 +2,12 @@
     <string name="app_name">AppLock</string>
 	<string name="sans_serif" translatable="false">sans-serif</string>
 	<string name="init_desc_1">Lindungi privasi data anda.</string>
-	<string name="init_desc_2">Tetapkan kata laluan akses untuk apa\npun aplikasi!</string>
+	<string name="init_desc_2">Tetapkan kata laluan akses untuk apa pun aplikasi!</string>
 	<string name="start">Mula</string>
 	<string name="agree">Saya terima</string>
-	<string name="policy_desc_1">Menggunakan aplikasi ini dan\nfiturnya memerlukan akses ke\ninformasi tentang aplikasi yang dipasang\nuntuk pemblokiran yang dapat dipercaya.</string>
-	<string name="policy_desc_2">Untuk meneruskan, anda mesti\nterima <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Syarat Penggunaan</a> dan\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Dasar Privasi</a>\ndari AppLock.</string>
-	<string name="policy_desc_3">Aplikasi ini tidak pernah mengumpulkan atau\nmenyimpan data anda!</string>
+	<string name="policy_desc_1">Menggunakan aplikasi ini dan fiturnya memerlukan akses ke informasi tentang aplikasi yang dipasang untuk pemblokiran yang dapat dipercaya.</string>
+	<string name="policy_desc_2">Untuk meneruskan, anda mesti terima <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Syarat Penggunaan</a> dan <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Dasar Privasi</a> dari AppLock.</string>
+	<string name="policy_desc_3">Aplikasi ini tidak pernah mengumpulkan atau menyimpan data anda!</string>
 
     <string name="set">Tetapkan</string>
 	<string name="pin_code">Kunci PIN</string>
@@ -120,5 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Paparkan tetingkap pop-up semasa berjalan di latar belakang</string>
 	<string name="pop_up_bottom_hint">Paparan tetingkap</string>
-    <string name="recommended">Disyorkan</string>
+    <string name="recommended">Disyorkan!</string>
 </resources>

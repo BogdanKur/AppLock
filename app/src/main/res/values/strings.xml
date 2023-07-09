@@ -2,12 +2,12 @@
     <string name="app_name">AppLock</string>
     <string name="sans_serif" translatable="false">sans-serif</string>
     <string name="init_desc_1">Protect your data privacy.</string>
-    <string name="init_desc_2">Set access password for any\napp!</string>
+    <string name="init_desc_2">Set access password for any app!</string>
     <string name="start">Start</string>
     <string name="agree">I accept</string>
-    <string name="policy_desc_1">Using this app and\nits features requires access to\ninformation about installed\napps for their reliable\nblocking.</string>
-    <string name="policy_desc_2">To continue, you must\naccept the <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Terms of Use</a> and\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Privacy Policy</a>\nof AppLock.</string>
-    <string name="policy_desc_3">The app never collects or\nstores your data!</string>
+    <string name="policy_desc_1">Using this app and its features requires access to information about installed apps for their reliable blocking.</string>
+    <string name="policy_desc_2">To continue, you must accept the <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Terms of Use</a> and <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Privacy Policy</a> of AppLock.</string>
+    <string name="policy_desc_3">The app never collects or stores your data!</string>
 
     <string name="set">Set</string>
     <string name="pin_code">PIN Lock</string>
@@ -120,5 +120,5 @@
     <string name="pop_up_bottom_hint">Display pop-up window</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="recommended">Recommended</string>
+    <string name="recommended">Recommended!</string>
 </resources>

@@ -194,15 +194,21 @@ class MainActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
-        Log.d(TAG, "onPause: ")
-        if (!(serviceConfig.allowedAll || intent.getBooleanExtra(
-                ACTION_APP_LIST,
-                false
-            ) && System.currentTimeMillis() - lastResumeTime <= 1000L
-                    )
-        ) {
-            finish()
+        val notNeedLock = serviceConfig.allowedAll || intent.getBooleanExtra(
+            ACTION_APP_LIST,
+            false
+        )
+        val wasResumed = System.currentTimeMillis() - lastResumeTime <= 1000L
+        if (wasResumed) {
+            Log.d(TAG, "onPause: wasResumed")
+            return
         }
+        if (notNeedLock) {
+            Log.d(TAG, "onPause: notNeedLock")
+            return
+        }
+        Log.d(TAG, "onPause: finish")
+        finish()
     }
 
     override fun onStop() {

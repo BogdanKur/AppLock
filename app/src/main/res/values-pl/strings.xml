@@ -2,12 +2,12 @@
     <string name="app_name">AppLock</string>
 	<string name="sans_serif" translatable="false">sans-serif</string>
 	<string name="init_desc_1">Chroń swoją prywatność danych.</string>
-	<string name="init_desc_2">Ustaw hasło dostępu dla dowolnej\naplikacji!</string>
+	<string name="init_desc_2">Ustaw hasło dostępu dla dowolnej aplikacji!</string>
 	<string name="start">Start</string>
 	<string name="agree">Akceptuję</string>
-	<string name="policy_desc_1">Korzystanie z tej aplikacji i\njej funkcji wymaga dostępu do\ninformacji o zainstalowanych\naplikacjach dla ich niezawodnego\nblokowania.</string>
-	<string name="policy_desc_2">Aby kontynuować, musisz\nzaakceptować <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Warunki użytkowania</a> i\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Politykę prywatności</a>\nAppLock.</string>
-	<string name="policy_desc_3">Aplikacja nigdy nie zbiera ani\nnie przechowuje twoich danych!</string>
+	<string name="policy_desc_1">Korzystanie z tej aplikacji i jej funkcji wymaga dostępu do informacji o zainstalowanych aplikacjach dla ich niezawodnego blokowania.</string>
+	<string name="policy_desc_2">Aby kontynuować, musisz zaakceptować <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Warunki użytkowania</a> i <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Politykę prywatności</a> AppLock.</string>
+	<string name="policy_desc_3">Aplikacja nigdy nie zbiera ani nie przechowuje twoich danych!</string>
 
     <string name="set">Ustaw</string>
 	<string name="pin_code">Blokada PIN</string>
@@ -120,5 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Wyświetlaj wyskakujące okna podczas pracy w tle</string>
 	<string name="pop_up_bottom_hint">Wyświetl wyskakujące okna</string>
-    <string name="recommended">Zalecana</string>
+    <string name="recommended">Zalecana!</string>
 </resources>

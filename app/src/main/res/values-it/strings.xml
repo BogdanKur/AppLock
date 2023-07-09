@@ -2,12 +2,12 @@
     <string name="app_name">AppLock</string>
     <string name="sans_serif" translatable="false">sans-serif</string>
     <string name="init_desc_1">Proteggi la tua privacy dei dati.</string>
-    <string name="init_desc_2">Imposta una password di accesso per qualsiasi\napp!</string>
+    <string name="init_desc_2">Imposta una password di accesso per qualsiasi app!</string>
     <string name="start">Inizia</string>
     <string name="agree">Accetto</string>
-    <string name="policy_desc_1">L\'uso di questa app e delle sue\nfunzionalità richiede l\'accesso alle\ninformazioni sulle app installate per il loro affidabile\nblocco.</string>
-    <string name="policy_desc_2">Per continuare, devi\naccettare i <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Termini di Uso</a> e la\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Politica sulla Privacy</a>\ndi AppLock.</string>
-    <string name="policy_desc_3">L\'app non raccoglie né\nconserva i tuoi dati!</string>
+    <string name="policy_desc_1">L\'uso di questa app e delle sue funzionalità richiede l\'accesso alle informazioni sulle app installate per il loro affidabile blocco.</string>
+    <string name="policy_desc_2">Per continuare, devi accettare i <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Termini di Uso</a> e la <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Politica sulla Privacy</a> di AppLock.</string>
+    <string name="policy_desc_3">L\'app non raccoglie né conserva i tuoi dati!</string>
 
     <string name="set">Imposta</string>
     <string name="pin_code">Blocco PIN</string>
@@ -120,5 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Visualizza finestre pop-up durante l\'esecuzione in background</string>
     <string name="pop_up_bottom_hint">Mostrare finestre pop-up</string>
-    <string name="recommended">Consigliato</string>
+    <string name="recommended">Consigliato!</string>
 </resources>

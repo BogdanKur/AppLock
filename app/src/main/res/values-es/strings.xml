@@ -2,12 +2,12 @@
     <string name="app_name">AppLock</string>
 	<string name="sans_serif" translatable="false">sans-serif</string>
 	<string name="init_desc_1">Protege tu privacidad de datos.</string>
-	<string name="init_desc_2">¡Establece una contraseña de acceso para cualquier\naplicación!</string>
+	<string name="init_desc_2">¡Establece una contraseña de acceso para cualquier aplicación!</string>
 	<string name="start">Iniciar</string>
 	<string name="agree">Acepto</string>
-	<string name="policy_desc_1">El uso de esta aplicación y\nsus características requiere acceso a\ninformación sobre las aplicaciones instaladas para su bloqueo\nconfiable.</string>
-	<string name="policy_desc_2">Para continuar, debes\naceptar los <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Términos de Uso</a> y\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Política de Privacidad</a>\nde AppLock.</string>
-	<string name="policy_desc_3">¡La aplicación nunca recopila ni\nalmacena tus datos!</string>
+	<string name="policy_desc_1">El uso de esta aplicación y sus características requiere acceso a información sobre las aplicaciones instaladas para su bloqueo confiable.</string>
+	<string name="policy_desc_2">Para continuar, debes aceptar los <a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">Términos de Uso</a> y <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">Política de Privacidad</a> de AppLock.</string>
+	<string name="policy_desc_3">¡La aplicación nunca recopila ni almacena tus datos!</string>
 
    <string name="set">Establecer</string>
 	<string name="pin_code">Bloqueo PIN</string>
@@ -120,5 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">Mostrar ventanas emergentes mientras se ejecuta en segundo plano</string>
 	<string name="pop_up_bottom_hint">Visualización de ventanas emergentes</string>
-    <string name="recommended">Recomendado</string>
+    <string name="recommended">Recomendado!</string>
 </resources>

@@ -5,9 +5,9 @@
 	<string name="init_desc_2">任意の\nアプリにアクセスパスワードを設定します！</string>
 	<string name="start">開始</string>
 	<string name="agree">同意する</string>
-	<string name="policy_desc_1">このアプリと\nその機能を使用するには、信頼性のある\nブロックのためにインストールされた\nアプリに関する情報へのアクセスが必要です。</string>
-	<string name="policy_desc_2">続行するには、<a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">利用規約</a>と\n<a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">プライバシーポリシー</a>\nのAppLockを受け入れる必要があります。</string>
-	<string name="policy_desc_3">アプリは決してあなたのデータを収集または\n保存しません！</string>
+	<string name="policy_desc_1">このアプリと その機能を使用するには、信頼性のある ブロックのためにインストールされた\nアプリに関する情報へのアクセスが必要です。</string>
+	<string name="policy_desc_2">続行するには、<a href="https://docs.google.com/document/d/1lyMHXwb_f3PZd_mH-cTVgQ7O0bb5bFAS4CFSlhqRuK8/edit?usp=sharing">利用規約</a>と <a href="https://docs.google.com/document/d/12gmVufDq9s6avdBMglprASN_vgh29y6h9mgUuNp_cEU/edit?usp=sharing">プライバシーポリシー</a> のAppLockを受け入れる必要があります。</string>
+	<string name="policy_desc_3">アプリは決してあなたのデータを収集または 保存しません！</string>
 
     <string name="set">設定</string>
 	<string name="pin_code">PINロック</string>
@@ -120,5 +120,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pop_up_top_hint">バックグラウンドで実行中にポップアップウィンドウを表示する</string>
 	<string name="pop_up_bottom_hint">ポップアップウィンドウを表示</string>
-    <string name="recommended">おすすめされた</string>
+    <string name="recommended">おすすめされた!</string>
 </resources>
