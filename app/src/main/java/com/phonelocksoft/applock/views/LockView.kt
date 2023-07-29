@@ -22,6 +22,7 @@ import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.utils.*
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -224,10 +225,34 @@ class LockView(
         }
     }
 
+    private var notificationJob: Job? = null
     private fun showError() {
+        Log.d(TAG, "showError: ")
         context.vibrate(ONE_TIME_ERROR_LONG)
 
         binding.questionErrorCard.isVisible = true
+        binding.questionErrorCard.alpha = 0f
+
+        binding.questionErrorCard.clearAnimation()
+        notificationJob?.cancel()
+
+        binding.questionErrorCard.animate()
+            .alpha(1f)
+            .setDuration(600L)
+            .withEndAction {
+                notificationJob?.cancel()
+                notificationJob = lifecycleScope.launch {
+                    delay(1000L)
+                    binding.questionErrorCard.animate()
+                        .alpha(0f)
+                        .setDuration(600L)
+                        .withEndAction {
+                            binding.questionErrorCard.isVisible = false
+                        }
+                        .start()
+                }
+            }.start()
+
         binding.questionText.setTextColor(
             ContextCompat.getColor(
                 context,
@@ -236,7 +261,6 @@ class LockView(
         )
         lifecycleScope.launch {
             delay(1000L)
-            binding.questionErrorCard.isVisible = false
             binding.questionText.setTextColor(
                 ContextCompat.getColor(
                     context,
@@ -262,7 +286,7 @@ class LockView(
     }
 
     private fun showGraphicError(message: String) {
-        binding.passwordErrorCard.isVisible = true
+        //binding.passwordErrorCard.isVisible = true
         binding.passwordErrorText.text = message
 
         context.vibrate(ONE_TIME_ERROR_LONG)
@@ -345,7 +369,7 @@ class LockView(
     }
 
     private fun showPinError(message: String) {
-        binding.passwordErrorCard.isVisible = true
+        //binding.passwordErrorCard.isVisible = true
         binding.passwordErrorText.text = message
         binding.dotsLayout.isVisible = true
 
