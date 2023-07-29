@@ -76,6 +76,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        Log.d(TAG, "onCreate: Add back callback")
         onBackPressedDispatcher.addCallback(this) {
             if (fragmentNavigator.canPopBackStack()) {
                 fragmentNavigator.popBackStack()

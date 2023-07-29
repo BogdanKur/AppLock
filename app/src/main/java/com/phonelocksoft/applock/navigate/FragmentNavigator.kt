@@ -82,7 +82,7 @@ class FragmentNavigator(private val activity: AppCompatActivity, private val con
     }
 
     fun canPopBackStack(): Boolean {
-        return fragmentManager.backStackEntryCount > 0 && currentFragmentName !in rootFragments
+        return fragmentManager.backStackEntryCount > 1 && currentFragmentName !in rootFragments
     }
 
 //    fun canPopBackStack(): Boolean {

@@ -6,6 +6,8 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -17,6 +19,7 @@ import com.phonelocksoft.applock.App
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.activities.AppLockActivity
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.FragmentLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
@@ -42,7 +45,8 @@ class LockFragment : Fragment() {
 
     private val model: MainViewModel by activityViewModels()
 
-    private lateinit var lockView: LockView
+    private var lockView: LockView? = null
+    lateinit var callback: OnBackPressedCallback
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -64,7 +68,20 @@ class LockFragment : Fragment() {
             )
             insets
         }
-        Log.d(TAG, "onViewCreated: call init")
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Log.d(TAG, "onStart: Add back callback")
+        callback = requireActivity().onBackPressedDispatcher.addCallback(enabled = false) {
+            lockView?.initPasswordLayout()
+        }
+        if (requireActivity() is AppLockActivity) {
+            (requireActivity() as AppLockActivity).needBack = false
+            (requireActivity() as AppLockActivity).backQuestionCallback = {
+                lockView?.initPasswordLayout()
+            }
+        }
     }
 
     override fun onResume() {
@@ -80,14 +97,21 @@ class LockFragment : Fragment() {
             },
             {
                 onPasswordReset()
+            },
+            {
+                Log.d(TAG, "Change callback state $it")
+                callback.isEnabled = it
+                if (requireActivity() is AppLockActivity) {
+                    (requireActivity() as AppLockActivity).needBack = it
+                }
             }
         )
-        lockView.init()
+        lockView?.init()
     }
 
     override fun onPause() {
         super.onPause()
-        lockView.close()
+        lockView?.close()
     }
 
     private fun onUnlock() {

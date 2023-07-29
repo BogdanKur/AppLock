@@ -32,7 +32,8 @@ class LockView(
     private val packageName: String,
     private val activity: FragmentActivity?,
     private val onUnlock: () -> Unit,
-    private val onPasswordReset: () -> Unit
+    private val onPasswordReset: () -> Unit,
+    private val onBackPressStateChanged: (Boolean) -> Unit = {}
 ) {
     private val TAG = "LockView"
 
@@ -164,7 +165,7 @@ class LockView(
         }
     }
 
-    private fun initPasswordLayout() {
+    fun initPasswordLayout() {
         activity?.window?.statusBarColor = ContextCompat.getColor(context, R.color.white)
         binding.forgotPasswordLayout.isVisible = false
         binding.passwordLayout.isVisible = true
@@ -174,7 +175,11 @@ class LockView(
         } else {
             initPinLayout()
         }
+
+        onBackPressStateChanged(false)
     }
+
+    fun canGoBack() = binding.forgotPasswordLayout.isVisible
 
     private fun initResetLayout() {
         activity?.window?.statusBarColor = ContextCompat.getColor(context, R.color.app_screen_bg)
@@ -208,6 +213,8 @@ class LockView(
         }
 
         updateCount()
+
+        onBackPressStateChanged(true)
     }
 
     private fun updateError() {

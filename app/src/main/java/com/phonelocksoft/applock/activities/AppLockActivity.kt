@@ -20,6 +20,8 @@ class AppLockActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAppLockBinding
 
     private val model: MainViewModel by viewModels()
+    var backQuestionCallback: () -> Unit = {}
+    var needBack: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,17 +30,23 @@ class AppLockActivity : AppCompatActivity() {
         binding = ActivityAppLockBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        Log.d(TAG, "onCreate: Add back callback")
         val navController = findNavController(R.id.nav_host_fragment)
         onBackPressedDispatcher.addCallback(this) {
-            if (navController.previousBackStackEntry != null) {
-                navController.popBackStack()
+            Log.d(TAG, "onCreate: BACK")
+            if (needBack) {
+                backQuestionCallback()
             } else {
-                try {
-                    val intent = Intent("android.intent.action.MAIN")
-                    intent.addCategory("android.intent.category.HOME")
-                    startActivity(intent)
-                } catch (e: Exception) {
-                    e.printStackTrace()
+                if (navController.previousBackStackEntry != null) {
+                    navController.popBackStack()
+                } else {
+                    try {
+                        val intent = Intent("android.intent.action.MAIN")
+                        intent.addCategory("android.intent.category.HOME")
+                        startActivity(intent)
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
                 }
             }
         }

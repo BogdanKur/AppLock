@@ -58,6 +58,7 @@ class LockActivity : AppCompatActivity() {
     }
 
     private fun performBack() {
+        Log.d(TAG, "performBack: ")
         val intent = Intent("android.intent.action.MAIN")
         intent.addCategory("android.intent.category.HOME")
         startActivity(intent)

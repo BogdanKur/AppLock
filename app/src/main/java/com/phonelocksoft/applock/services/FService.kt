@@ -367,7 +367,11 @@ class FService : LifecycleService() {
 
     private fun handleKeyEvent(event: KeyEvent) {
         if (event.action == KeyEvent.ACTION_UP && event.keyCode == KeyEvent.KEYCODE_BACK) {
-            sendBroadcast(Intent(LockActivity.ACTION_CLOSE))
+            if (lockView?.canGoBack() == true) {
+                lockView?.initPasswordLayout()
+            } else {
+                sendBroadcast(Intent(LockActivity.ACTION_CLOSE))
+            }
         }
     }
 
