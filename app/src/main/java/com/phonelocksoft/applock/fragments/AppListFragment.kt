@@ -211,6 +211,8 @@ class AppListFragment : Fragment() {
                 }
             }
             shareLayout.setOnClickListener {
+                serviceConfig.allowedAll = true
+                serviceConfig.permissionScreenMain = true
                 val sendIntent: Intent = Intent().apply {
                     action = Intent.ACTION_SEND
                     putExtra(
