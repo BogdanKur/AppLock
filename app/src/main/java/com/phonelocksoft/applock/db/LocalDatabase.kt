@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.core.content.edit
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.phonelocksoft.applock.model.LockFrequency
 import com.phonelocksoft.applock.model.LockType
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.*
@@ -113,10 +114,19 @@ class LocalDatabase @Inject constructor(
     fun setAdminEnabled(f: Boolean) {
         prefs.edit { putBoolean("adminEnabled", f) }
     }
+
     fun getAdminEnabled() = prefs.getBoolean("adminEnabled", false)
 
     fun setAdminConfigured(f: Boolean) {
         prefs.edit { putBoolean("adminConfigured", f) }
     }
+
     fun getAdminConfigured() = prefs.getBoolean("adminConfigured", false)
+
+    fun getLockFrequency() = LockFrequency.fromValue(prefs.getString("lockFrequency", "")!!)
+    fun setLockFrequency(frequency: LockFrequency) {
+        prefs.edit {
+            putString("lockFrequency", frequency.value)
+        }
+    }
 }

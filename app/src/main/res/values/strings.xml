@@ -104,6 +104,7 @@
     <string name="language_name">English</string>
     <string name="app_language">App language</string>
     <string name="language_changed">Language changed</string>
+    <string name="frequency_changed">Frequency changed</string>
     <string name="lock_type">Lock type</string>
     <string name="lock_type_pin">PIN Lock</string>
     <string name="lock_type_key">Pattern Lock</string>
@@ -121,4 +122,14 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="recommended">Recommended!</string>
+    <string name="block_frequency">Blocking frequency</string>
+    <string name="block_frequency_desc">Timeout to re-lock after unlock.</string>
+    <string name="frequency_screen_desc">Set the timeout for re-blocking after the app is unlocked.</string>
+    <string name="auto_lock">After exiting the application</string>
+    <string name="after_screen_lock">After screen lock</string>
+    <string name="seconds_30">30 seconds</string>
+    <string name="minute_1">1 minute</string>
+    <string name="minutes_5">5 minutes</string>
+    <string name="minutes_10">10 minutes</string>
+    <string name="minutes_15">15 minutes</string>
 </resources>

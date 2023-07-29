@@ -85,6 +85,9 @@ class SettingsFragment : Fragment() {
         binding.languageCard.setOnClickListener {
             findFragmentNavigator().navigate(ChooseLanguageFragment())
         }
+        binding.lockFrequencyCard.setOnClickListener {
+            findFragmentNavigator().navigate(BlockFrequencyFragment())
+        }
 
         updateLockLayout()
 
