@@ -19,8 +19,10 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.activityViewModels
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.ktx.remoteConfig
+import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.FragmentRatingBinding
@@ -47,6 +49,8 @@ class RatingFragment : DialogFragment() {
     lateinit var localDatabase: LocalDatabase
     lateinit var metrics: DisplayMetrics
 
+    private val model: MainViewModel by activityViewModels()
+
     lateinit var ratingList: List<ItemRatingBinding>
     lateinit var stars: LayoutStarsBinding
     private var selectedRating: Int? = null
@@ -72,7 +76,7 @@ class RatingFragment : DialogFragment() {
 
         metrics = DisplayMetrics()
         requireActivity().windowManager.defaultDisplay.getMetrics(metrics)
-
+        model.ratingWasShown = true
         initUi()
     }
 
@@ -161,14 +165,22 @@ class RatingFragment : DialogFragment() {
     }
 
     private fun closeView() {
-        when (selectedRating) {
-            null -> {
-                localDatabase.setRatingStatus(RatingStatus.REPEAT_SHOW)
+        if (localDatabase.getRatingStatus() == RatingStatus.FIRST_SHOW) {
+            when (selectedRating) {
+                null -> {
+                    localDatabase.setRatingStatus(RatingStatus.REPEAT_SHOW)
+                }
+                5 -> {
+                    localDatabase.setRatingStatus(RatingStatus.REPEAT_FIVE_STARS_SHOW)
+                }
+                else -> {
+                    localDatabase.setRatingStatus(RatingStatus.NOT_SHOW)
+                }
             }
-            5 -> {
+        } else {
+            if (selectedRating == 5) {
                 localDatabase.setRatingStatus(RatingStatus.REPEAT_FIVE_STARS_SHOW)
-            }
-            else -> {
+            } else {
                 localDatabase.setRatingStatus(RatingStatus.NOT_SHOW)
             }
         }
@@ -234,7 +246,7 @@ class RatingFragment : DialogFragment() {
             intent.putExtra(Intent.EXTRA_EMAIL, Array(1) { "keigooplay@gmail.com" })
             intent.putExtra(
                 Intent.EXTRA_SUBJECT,
-                "Feedback for AppLock ${Locale.getDefault().language}/${Locale.getDefault().country}/${getDeviceName()}"
+                "Feedback for AppLock ${Locale.getDefault().language}/${getDeviceName()}"
             )
             val text = """
                 Rating - $selectedRating
@@ -242,8 +254,7 @@ class RatingFragment : DialogFragment() {
                 Device - ${getDeviceName()}
                 Android version - ${Build.VERSION.SDK_INT}
                 Language - ${Locale.getDefault().language}
-                Country - ${Locale.getDefault().country}
-            """.trimIndent()
+            """.trimIndent() + "\n\n"
             intent.putExtra(
                 Intent.EXTRA_TEXT,
                 text

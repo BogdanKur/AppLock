@@ -119,19 +119,34 @@ class MainActivity : AppCompatActivity() {
     private fun startRatingTask() {
         val firstTime = Firebase.remoteConfig.getLong("first_time_show_rating")
         val repeatTime = Firebase.remoteConfig.getLong("repeat_time_show_rating")
+        val repeatFiveStarTime = Firebase.remoteConfig.getLong("five_star_repeat_time_show_rating")
         val sessionTime = Firebase.remoteConfig.getLong("session_time_show_rating")
+
+        Log.d(TAG, "startRatingTask: firstTime $firstTime")
+        Log.d(TAG, "startRatingTask: repeatTime $repeatTime")
+        Log.d(TAG, "startRatingTask: repeatFiveStarTime $repeatFiveStarTime")
+        Log.d(TAG, "startRatingTask: sessionTime $sessionTime")
 
         var lastShowTime = localDatabase.getRatingShowTime()
         if (lastShowTime == 0L) {
             localDatabase.updateRatingShowTime()
             lastShowTime = localDatabase.getRatingShowTime()
         }
+        Log.d(TAG, "startRatingTask: lastShowTime ${System.currentTimeMillis() - lastShowTime}")
 
         val ratingStatus = localDatabase.getRatingStatus()
+        Log.d(TAG, "startRatingTask: ratingStatus ${ratingStatus.value}")
         if (ratingStatus == RatingStatus.NOT_SHOW) {
             return
         }
-        val time = if (ratingStatus == RatingStatus.FIRST_SHOW) firstTime else repeatTime
+
+        val time = when (ratingStatus) {
+            RatingStatus.FIRST_SHOW -> firstTime
+            RatingStatus.REPEAT_SHOW -> repeatTime
+            else -> repeatFiveStarTime
+        } * 1000
+
+        Log.d(TAG, "startRatingTask: waitTime $time")
 
         var currentSessionTime = 0
         lifecycleScope.launch {
@@ -139,7 +154,7 @@ class MainActivity : AppCompatActivity() {
                 delay(1000L)
                 currentSessionTime += 1
 
-                if (currentSessionTime >= sessionTime && System.currentTimeMillis() >= lastShowTime + time) {
+                if (currentSessionTime >= sessionTime && System.currentTimeMillis() >= lastShowTime + time && !model.ratingWasShown) {
                     RatingFragment().show(supportFragmentManager, RatingFragment::class.java.name)
                     break
                 }
