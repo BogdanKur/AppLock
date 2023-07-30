@@ -6,6 +6,7 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.phonelocksoft.applock.model.LockFrequency
 import com.phonelocksoft.applock.model.LockType
+import com.phonelocksoft.applock.model.RatingStatus
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.*
 import javax.inject.Inject
@@ -134,6 +135,20 @@ class LocalDatabase @Inject constructor(
     fun updateLastLockTime() {
         prefs.edit {
             putLong("lastLockTime", System.currentTimeMillis())
+        }
+    }
+
+    fun getRatingStatus() = RatingStatus.fromValue(prefs.getString("ratingStatus", "")!!)
+    fun setRatingStatus(ratingStatus: RatingStatus) {
+        prefs.edit {
+            putString("ratingStatus", ratingStatus.value)
+        }
+    }
+
+    fun getRatingShowTime() = prefs.getLong("ratingShowTime", 0L)
+    fun updateRatingShowTime() {
+        prefs.edit {
+            putLong("ratingShowTime", System.currentTimeMillis())
         }
     }
 }

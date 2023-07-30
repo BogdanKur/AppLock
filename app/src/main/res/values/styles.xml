@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <style name="button" parent="Widget.MaterialComponents.Button">
         <item name="android:textAppearance">?attr/textAppearanceBody1</item>
         <item name="android:stateListAnimator">@null</item>
@@ -10,6 +11,44 @@
         <item name="android:paddingTop">20dp</item>
         <item name="android:paddingBottom">20dp</item>
     </style>
+
+    <style name="button_regular" parent="Widget.MaterialComponents.Button">
+        <item name="android:textAppearance">?attr/textAppearanceBody1</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textSize">15sp</item>
+        <item name="cornerRadius">15dp</item>
+        <item name="fontFamily">@font/regular</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:paddingTop">20dp</item>
+        <item name="android:paddingBottom">20dp</item>
+    </style>
+
+    <style name="outlinedButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:textAppearance">?attr/textAppearanceBody1</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textSize">15sp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/primary</item>
+        <item name="cornerRadius">15dp</item>
+        <item name="fontFamily">@font/semi_bold</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:paddingTop">20dp</item>
+        <item name="android:paddingBottom">20dp</item>
+    </style>
+
+    <style name="outlinedButton_caps" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:textAppearance">?attr/textAppearanceBody1</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textSize">15sp</item>
+        <item name="cornerRadius">15dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/primary</item>
+        <item name="fontFamily">@font/semi_bold</item>
+        <item name="textAllCaps">true</item>
+        <item name="android:paddingTop">20dp</item>
+        <item name="android:paddingBottom">20dp</item>
+    </style>
+
     <style name="button_caps" parent="Widget.MaterialComponents.Button">
         <item name="android:textAppearance">?attr/textAppearanceBody1</item>
         <item name="android:stateListAnimator">@null</item>
@@ -20,6 +59,7 @@
         <item name="android:paddingTop">20dp</item>
         <item name="android:paddingBottom">20dp</item>
     </style>
+
     <style name="MineCustomTabText" parent="TextAppearance.Design.Tab">
         <item name="android:textSize">12sp</item>
         <item name="textAllCaps">false</item>

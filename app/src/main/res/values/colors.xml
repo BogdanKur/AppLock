@@ -11,6 +11,7 @@
     <color name="primary">#25A2E0</color>
     <color name="text_primary">#363636</color>
     <color name="text_secondary">#C6C6C6</color>
+    <color name="text_rating_desc">#979797</color>
     <color name="error">#FF4444</color>
     <color name="btn_inactive">#CEEFFF</color>
     <color name="graphic_dot_color">#C2C2C2</color>
@@ -36,4 +37,6 @@
     <color name="language_color">#DADADA</color>
     <color name="inactive_lock_type_border">#DEDEDE</color>
     <color name="light_green">#6ABD63</color>
+    <color name="five_stars_color">#FCAD36</color>
+    <color name="inactive_star_color">#DEDEDE</color>
 </resources>

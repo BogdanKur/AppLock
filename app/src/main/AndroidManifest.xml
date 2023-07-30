@@ -172,6 +172,7 @@
             android:taskAffinity=".activities.LockActivity"
             android:theme="@style/Theme.AppCompat.Translucent" />
         <activity
+            android:hardwareAccelerated="true"
             android:theme="@style/Theme.AppLock"
             android:name=".activities.MainActivity"
             android:autoRemoveFromRecents="true"

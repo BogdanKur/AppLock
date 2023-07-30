@@ -132,4 +132,20 @@
     <string name="minutes_5">5 minutes</string>
     <string name="minutes_10">10 minutes</string>
     <string name="minutes_15">15 minutes</string>
+    <string name="do_you_like_applock">Do you like AppLock?</string>
+    <string name="no">No</string>
+    <string name="main_rating_desc_1">We are working hard to improve the app.</string>
+    <string name="main_rating_desc_2">We will be very grateful if you rate us.</string>
+    <string name="main_smile_text">The best we can get! :)</string>
+    <string name="sorry_text">We are very sorry 😔</string>
+    <string name="rate_1_title">Absolutely not!</string>
+    <string name="rate_2_title">Probably not</string>
+    <string name="rate_1_2_desc">We are very sorry! Tell us more about the problem and we\'ll fix it!</string>
+    <string name="rate_3_title">Not bad!</string>
+    <string name="rate_4_title">Really like!</string>
+    <string name="rate_3_4_desc">Thank you! Tell us more about what we need to improve?</string>
+    <string name="rate_5_title">Super!</string>
+    <string name="rate_5_desc">Thanks a lot!\nWe are happy to work for you!</string>
+    <string name="rate">Rate</string>
+    <string name="rate_on_google">Rate on Google Play</string>
 </resources>

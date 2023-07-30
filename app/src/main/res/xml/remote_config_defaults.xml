@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<defaults>
+    <entry>
+        <key>rating_view_variant</key>
+        <value>1</value>
+    </entry>
+    <entry>
+        <key>first_time_show_rating</key>
+        <value>600</value>
+    </entry>
+    <entry>
+        <key>repeat_time_show_rating</key>
+        <value>300</value>
+    </entry>
+    <entry>
+        <key>session_time_show_rating</key>
+        <value>30</value>
+    </entry>
+    <entry>
+        <key>five_star_repeat_time_show_rating</key>
+        <value>300</value>
+    </entry>
+</defaults>

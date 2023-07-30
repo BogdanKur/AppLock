@@ -13,18 +13,20 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.*
 import androidx.lifecycle.lifecycleScope
+import com.google.firebase.ktx.Firebase
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.google.firebase.remoteconfig.ktx.remoteConfig
+import com.google.firebase.remoteconfig.ktx.remoteConfigSettings
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.ActivityMainBinding
 import com.phonelocksoft.applock.db.LocalDatabase
-import com.phonelocksoft.applock.fragments.AppListFragment
-import com.phonelocksoft.applock.fragments.ChooseLanguageFragment
-import com.phonelocksoft.applock.fragments.LockFragment
-import com.phonelocksoft.applock.fragments.SettingsFragment
+import com.phonelocksoft.applock.fragments.*
 import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
 import com.phonelocksoft.applock.fragments.init.CreateQuestionFragment
 import com.phonelocksoft.applock.fragments.init.InitFragment
 import com.phonelocksoft.applock.model.LockFrequency
+import com.phonelocksoft.applock.model.RatingStatus
 import com.phonelocksoft.applock.navigate.FragmentNavigator
 import com.phonelocksoft.applock.services.FService
 import com.phonelocksoft.applock.services.PermissionService
@@ -91,6 +93,58 @@ class MainActivity : AppCompatActivity() {
         handleIntent(intent)
 
         serviceManager.startService()
+        initRemoteConfig()
+    }
+
+    private fun initRemoteConfig() {
+        val remoteConfig: FirebaseRemoteConfig = Firebase.remoteConfig
+        val configSettings = remoteConfigSettings {
+            minimumFetchIntervalInSeconds = 0
+        }
+        remoteConfig.setConfigSettingsAsync(configSettings)
+        remoteConfig.setDefaultsAsync(R.xml.remote_config_defaults)
+
+        remoteConfig.fetchAndActivate()
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    val updated = task.result
+                    Log.d(TAG, "Config params updated: $updated")
+                } else {
+                    Log.d(TAG, "Config params fetch failed")
+                }
+                startRatingTask()
+            }
+    }
+
+    private fun startRatingTask() {
+        val firstTime = Firebase.remoteConfig.getLong("first_time_show_rating")
+        val repeatTime = Firebase.remoteConfig.getLong("repeat_time_show_rating")
+        val sessionTime = Firebase.remoteConfig.getLong("session_time_show_rating")
+
+        var lastShowTime = localDatabase.getRatingShowTime()
+        if (lastShowTime == 0L) {
+            localDatabase.updateRatingShowTime()
+            lastShowTime = localDatabase.getRatingShowTime()
+        }
+
+        val ratingStatus = localDatabase.getRatingStatus()
+        if (ratingStatus == RatingStatus.NOT_SHOW) {
+            return
+        }
+        val time = if (ratingStatus == RatingStatus.FIRST_SHOW) firstTime else repeatTime
+
+        var currentSessionTime = 0
+        lifecycleScope.launch {
+            while (true) {
+                delay(1000L)
+                currentSessionTime += 1
+
+                if (currentSessionTime >= sessionTime && System.currentTimeMillis() >= lastShowTime + time) {
+                    RatingFragment().show(supportFragmentManager, RatingFragment::class.java.name)
+                    break
+                }
+            }
+        }
     }
 
     private var lastResumeTime = 0L
