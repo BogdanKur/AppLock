@@ -49,7 +49,6 @@ class AppListFragment : Fragment() {
     private lateinit var binding: FragmentAppListBinding
     private lateinit var permissionPrefs: SharedPreferences
 
-    private var appsType = AppsType.ALL
     private var adapter: AppTypeAdapter? = null
 
     @Inject
@@ -247,7 +246,7 @@ class AppListFragment : Fragment() {
         if (localDatabase.isAppActivated()) {
             serviceManager.startService()
         } else {
-            serviceManager.stopService()
+            serviceManager.startService()
         }
         binding.appInactiveCard.isVisible = !localDatabase.isAppActivated()
         binding.appSwitch.isChecked = localDatabase.isAppActivated()
@@ -428,23 +427,10 @@ class AppListFragment : Fragment() {
     }
 
     private fun isPermissionUsageStatsEnabled(context: Context): Boolean {
-        return try {
-            val packageManager = context.packageManager
-            val applicationInfo = packageManager.getApplicationInfo(context.packageName, 0)
-            val appOpsManager =
-                context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
-            val mode = appOpsManager.checkOpNoThrow(
-                AppOpsManager.OPSTR_GET_USAGE_STATS,
-                applicationInfo.uid,
-                applicationInfo.packageName
-            )
-            mode == AppOpsManager.MODE_ALLOWED
-        } catch (e: PackageManager.NameNotFoundException) {
-            false
-        }
+        return context.isPermissionUsageStatsEnabled()
     }
 
-    private fun isPermissionOverlayEnabled(context: Context): Boolean = Settings.canDrawOverlays(context)
+    private fun isPermissionOverlayEnabled(context: Context): Boolean = context.isPermissionOverlayEnabled()
 
     private fun isPermission4Enabled(): Boolean {
         return permissionPrefs.getBoolean("optimizationSet", false)

@@ -31,6 +31,8 @@ import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.db.queryHomePkgName
 import com.phonelocksoft.applock.utils.ServiceConfig
+import com.phonelocksoft.applock.utils.isPermissionOverlayEnabled
+import com.phonelocksoft.applock.utils.isPermissionUsageStatsEnabled
 import com.phonelocksoft.applock.views.LockView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.*
@@ -134,12 +136,19 @@ class FService : LifecycleService() {
 
         //acquireCPUWakeLock()
 
+        val hasPermissions = isPermissionOverlayEnabled() && isPermissionUsageStatsEnabled()
+        val appActivated = localDatabase.isAppActivated()
+
         job?.cancel()
         job = CoroutineScope(Dispatchers.IO).launch {
             while (true) {
-                if (isScreenOn()) {
-                    processLock()
+                val screenOn = isScreenOn()
+                if (hasPermissions && appActivated) {
+                    if (screenOn) {
+                        processLock()
+                    }
                 }
+                config.wasLocked = config.wasLocked || !screenOn
                 delay(200L)
             }
         }
@@ -147,57 +156,61 @@ class FService : LifecycleService() {
 
     private var prevPackages = listOf<String>()
     private suspend fun processLock() {
-        val topPackages = topPackageNameObservable()
+        try {
+            val topPackages = topPackageNameObservable()
 
-        if (topPackages == prevPackages && !homeChanged) {
-            return
-        }
-        prevPackages = topPackages
-        Log.d(TAG, "processLock: $topPackages")
+            if (topPackages == prevPackages && !homeChanged) {
+                return
+            }
+            prevPackages = topPackages
+            Log.d(TAG, "processLock: $topPackages")
 
-        if (homeName in topPackages && config.allowedAll) {
-            config.allowedAll = false
-        }
+            if (homeName in topPackages && config.allowedAll) {
+                config.allowedAll = false
+            }
 
-        if (packageName in topPackages) {
-            contentAllowed = true
-        } else {
-            val lockedApps = localDatabase.getLockedApps()
-            val checkApps = topPackages.filter { it in lockedApps }
+            if (packageName in topPackages) {
+                contentAllowed = true
+            } else {
+                val lockedApps = localDatabase.getLockedApps()
+                val checkApps = topPackages.filter { it in lockedApps }
 
-            config.allowedApps =
-                config.allowedApps.filter { it in checkApps }
-            config.pendingApps =
-                config.pendingApps.filter { it in checkApps }
+                config.allowedApps =
+                    config.allowedApps.filter { it in checkApps }
+                config.pendingApps =
+                    config.pendingApps.filter { it in checkApps }
 
-            val pending = config.pendingApps.toMutableSet()
-            pending.addAll(checkApps)
-            config.pendingApps = pending.toList()
-            contentAllowed =
-                config.allowedApps.sorted() == checkApps.sorted() || config.allowedAll
-        }
-        if (needShowLockView) {
-            if (!contentAllowed) {
-                if (lockView == null) {
+                val pending = config.pendingApps.toMutableSet()
+                pending.addAll(checkApps)
+                config.pendingApps = pending.toList()
+                contentAllowed =
+                    config.allowedApps.sorted() == checkApps.sorted() || config.allowedAll
+            }
+            if (needShowLockView) {
+                if (!contentAllowed) {
+                    if (lockView == null) {
+                        withContext(Dispatchers.Main) {
+                            showView()
+                        }
+                    }
+                }
+                if (contentAllowed && (packageName !in topPackages) || (topPackages.sorted() == listOf(
+                        packageName,
+                        homeName
+                    ).sorted())
+                ) {
                     withContext(Dispatchers.Main) {
-                        showView()
+                        closeView()
                     }
                 }
             }
-            if (contentAllowed && (packageName !in topPackages) || (topPackages.sorted() == listOf(
-                    packageName,
-                    homeName
-                ).sorted())
-            ) {
-                withContext(Dispatchers.Main) {
-                    closeView()
-                }
+            if (!contentAllowed) {
+                startActivity()
             }
+            homeChanged = false
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
-        if (!contentAllowed) {
-            startActivity()
-        }
-        homeChanged = false
     }
 
     private fun isScreenOn(): Boolean {

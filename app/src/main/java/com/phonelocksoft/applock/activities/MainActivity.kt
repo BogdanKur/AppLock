@@ -24,7 +24,9 @@ import com.phonelocksoft.applock.fragments.SettingsFragment
 import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
 import com.phonelocksoft.applock.fragments.init.CreateQuestionFragment
 import com.phonelocksoft.applock.fragments.init.InitFragment
+import com.phonelocksoft.applock.model.LockFrequency
 import com.phonelocksoft.applock.navigate.FragmentNavigator
+import com.phonelocksoft.applock.services.FService
 import com.phonelocksoft.applock.services.PermissionService
 import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.utils.ServiceConfig
@@ -87,6 +89,8 @@ class MainActivity : AppCompatActivity() {
 
         model.loadApps(this)
         handleIntent(intent)
+
+        serviceManager.startService()
     }
 
     private var lastResumeTime = 0L
@@ -159,12 +163,45 @@ class MainActivity : AppCompatActivity() {
                 false
             )
         ) {
-            fragmentNavigator.navigate(LockFragment(), true)
+            processEnterLock()
         }
 
         serviceConfig.needWaitPermission = false
         serviceConfig.allowedAll = false
         serviceConfig.onMainActivityStarted.postValue(Unit)
+    }
+
+    private fun startLockFragment() {
+        fragmentNavigator.navigate(LockFragment(), true)
+    }
+
+    private fun startAppList() {
+        fragmentNavigator.navigate(AppListFragment(), true)
+    }
+
+    private fun processEnterLock() {
+        val lastLockTime = localDatabase.getLastLockTime()
+
+        val needLock = when (localDatabase.getLockFrequency()) {
+            LockFrequency.AFTER_EXIT -> true
+            LockFrequency.AFTER_LOCK -> !ServiceManager.isServiceRunning(
+                this,
+                FService::class.java
+            ) || serviceConfig.wasLocked
+            LockFrequency.SECONDS_30 -> System.currentTimeMillis() - lastLockTime >= 30 * 1000
+            LockFrequency.MINUTE_1 -> System.currentTimeMillis() - lastLockTime >= 60 * 1000
+            LockFrequency.MINUTES_5 -> System.currentTimeMillis() - lastLockTime >= 5 * 60 * 1000
+            LockFrequency.MINUTES_10 -> System.currentTimeMillis() - lastLockTime >= 10 * 60 * 1000
+            LockFrequency.MINUTES_15 -> System.currentTimeMillis() - lastLockTime >= 15 * 60 * 1000
+        }
+
+        serviceConfig.wasLocked = false
+
+        if (needLock) {
+            startLockFragment()
+        } else {
+            startAppList()
+        }
     }
 
     private fun initNavigate() {

@@ -16,4 +16,6 @@ class ServiceConfig @Inject constructor() {
     var checkPermissionBody: (Context) -> Boolean = { false }
     var needWaitPermission = false
     var permissionScreenMain = true
+
+    var wasLocked = false
 }

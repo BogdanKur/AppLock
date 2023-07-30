@@ -14,10 +14,7 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.fragment.findNavController
-import com.phonelocksoft.applock.App
 import com.phonelocksoft.applock.MainViewModel
-import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.AppLockActivity
 import com.phonelocksoft.applock.activities.MainActivity
@@ -122,6 +119,7 @@ class LockFragment : Fragment() {
                 requireActivity().moveTaskToBack(true)
                 requireActivity().overridePendingTransition(0, 0)
             } else {
+                localDatabase.updateLastLockTime()
                 findFragmentNavigator().navigate(AppListFragment(), true)
             }
         } catch (e: Exception) {

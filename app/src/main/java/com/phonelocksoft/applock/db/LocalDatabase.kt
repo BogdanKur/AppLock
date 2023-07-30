@@ -129,4 +129,11 @@ class LocalDatabase @Inject constructor(
             putString("lockFrequency", frequency.value)
         }
     }
+
+    fun getLastLockTime() = prefs.getLong("lastLockTime", 0L)
+    fun updateLastLockTime() {
+        prefs.edit {
+            putLong("lastLockTime", System.currentTimeMillis())
+        }
+    }
 }
