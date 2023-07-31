@@ -224,8 +224,8 @@
         android:layout_height="match_parent"
         android:background="#8C282828"
         android:clickable="true"
-        android:focusable="true"
         android:visibility="gone"
+        android:focusable="true"
         android:focusableInTouchMode="true">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -358,7 +358,6 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/optimization_permission_layout"
                 android:layout_width="match_parent"
-                android:visibility="gone"
                 android:layout_height="wrap_content"
                 app:layout_constraintBottom_toTopOf="@id/autostart_permission_layout">
 
@@ -407,7 +406,6 @@
                 android:id="@+id/autostart_permission_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="parent">
 
                 <TextView

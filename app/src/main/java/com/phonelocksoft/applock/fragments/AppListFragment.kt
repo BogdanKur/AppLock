@@ -1,7 +1,5 @@
 package com.phonelocksoft.applock.fragments
 
-import android.app.AppOpsManager
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -36,7 +34,6 @@ import com.phonelocksoft.applock.activities.XiaomiOverlayHintActivity
 import com.phonelocksoft.applock.adapters.AppTypeAdapter
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
 import com.phonelocksoft.applock.db.LocalDatabase
-import com.phonelocksoft.applock.model.AppsType
 import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint
@@ -80,7 +77,6 @@ class AppListFragment : Fragment() {
         findFragmentNavigator().rootFragments =
             listOf(AppListFragment::class.java.name, SettingsFragment::class.java.name)
         requireActivity().window.statusBarColor = Color.TRANSPARENT
-        (requireActivity() as MainActivity).updateConfigAndStartRatingTask()
 
         binding.drawerContent.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
@@ -383,8 +379,8 @@ class AppListFragment : Fragment() {
 
         val nowVisible = !isPermissionUsageStatsEnabled(requireContext())
                 || !isPermissionOverlayEnabled(requireContext())
-//                || !isPermission4Enabled() && localDatabase.isFirstStart()
-//                || !isPermission5Enabled() && localDatabase.isFirstStart()
+                || !isPermission4Enabled() && localDatabase.isFirstStart()
+                || !isPermission5Enabled() && localDatabase.isFirstStart()
 
         if (!nowVisible && binding.permissionsLayout.isVisible) {
             if (!localDatabase.isAppActivated()) {
@@ -411,6 +407,10 @@ class AppListFragment : Fragment() {
             Log.d("Analytics", "Log event: ekran_vydachi_razresheniy")
         }
         binding.permissionsLayout.isVisible = nowVisible
+
+        if (!nowVisible) {
+            (requireActivity() as MainActivity).updateConfigAndStartRatingTask()
+        }
     }
 
     private fun isPermissionUsageStatsEnabled(context: Context): Boolean {
