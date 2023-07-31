@@ -80,6 +80,7 @@ class AppListFragment : Fragment() {
         findFragmentNavigator().rootFragments =
             listOf(AppListFragment::class.java.name, SettingsFragment::class.java.name)
         requireActivity().window.statusBarColor = Color.TRANSPARENT
+        (requireActivity() as MainActivity).updateConfigAndStartRatingTask()
 
         binding.drawerContent.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(

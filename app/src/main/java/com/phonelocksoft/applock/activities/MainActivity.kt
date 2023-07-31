@@ -64,6 +64,7 @@ class MainActivity : AppCompatActivity() {
         model.lockedPackage = packageName
         fragmentNavigator = FragmentNavigator(this, R.id.nav_host_fragment)
         ChooseLanguageFragment.setLocale(this, localDatabase.getLanguage())
+        initRemoteConfig()
 
         WindowCompat.setDecorFitsSystemWindows(
             window,
@@ -93,7 +94,6 @@ class MainActivity : AppCompatActivity() {
         handleIntent(intent)
 
         serviceManager.startService()
-        initRemoteConfig()
     }
 
     private fun initRemoteConfig() {
@@ -103,8 +103,10 @@ class MainActivity : AppCompatActivity() {
         }
         remoteConfig.setConfigSettingsAsync(configSettings)
         remoteConfig.setDefaultsAsync(R.xml.remote_config_defaults)
+    }
 
-        remoteConfig.fetchAndActivate()
+    fun updateConfigAndStartRatingTask() {
+        Firebase.remoteConfig.fetchAndActivate()
             .addOnCompleteListener { task ->
                 if (task.isSuccessful) {
                     val updated = task.result
@@ -116,7 +118,12 @@ class MainActivity : AppCompatActivity() {
             }
     }
 
+    private var ratingJob: Job? = null
     private fun startRatingTask() {
+        if (ratingJob?.isActive == true) {
+            return
+        }
+
         val firstTime = Firebase.remoteConfig.getLong("first_time_show_rating")
         val repeatTime = Firebase.remoteConfig.getLong("repeat_time_show_rating")
         val repeatFiveStarTime = Firebase.remoteConfig.getLong("five_star_repeat_time_show_rating")
@@ -149,7 +156,7 @@ class MainActivity : AppCompatActivity() {
         Log.d(TAG, "startRatingTask: waitTime $time")
 
         var currentSessionTime = 0
-        lifecycleScope.launch {
+        ratingJob = lifecycleScope.launch {
             while (true) {
                 delay(1000L)
                 currentSessionTime += 1
