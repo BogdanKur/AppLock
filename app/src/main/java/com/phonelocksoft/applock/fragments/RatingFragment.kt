@@ -358,23 +358,18 @@ class RatingFragment : DialogFragment() {
         set.applyTo(binding.rootLayout)
 
         stars.icMainStar1.setOnClickListener {
-            selectedRating = 1
             openRatingSecond(1)
         }
         stars.icMainStar2.setOnClickListener {
-            selectedRating = 2
             openRatingSecond(2)
         }
         stars.icMainStar3.setOnClickListener {
-            selectedRating = 3
             openRatingSecond(3)
         }
         stars.icMainStar4.setOnClickListener {
-            selectedRating = 4
             openRatingSecond(4)
         }
         stars.icMainStar5.setOnClickListener {
-            selectedRating = 5
             openRatingSecond(5)
         }
 
@@ -412,28 +407,53 @@ class RatingFragment : DialogFragment() {
     }
 
     private fun openRatingSecond(p: Int) {
+        if (p == selectedRating) {
+            return
+        }
+
         binding.animationRating.root.isVisible = true
 
         val current = ratingList[1]
         current.fillData(p)
-        current.root.translationX = metrics.widthPixels.toFloat()
-        current.root.animate()
-            .setInterpolator(DecelerateInterpolator())
-            .setDuration(700)
-            .translationX(0f)
-            .start()
 
         val prev = ratingList[0]
-        prev.root.translationX = 0f
-        prev.root.animate()
-            .setInterpolator(DecelerateInterpolator())
-            .setDuration(700)
-            .translationX(-metrics.widthPixels.toFloat())
-            .start()
+
+        if (p > selectedRating!!) {
+            current.root.translationX = metrics.widthPixels.toFloat()
+            current.root.animate()
+                .setInterpolator(DecelerateInterpolator())
+                .setDuration(700)
+                .translationX(0f)
+                .start()
+
+            prev.root.translationX = 0f
+            prev.root.animate()
+                .setInterpolator(DecelerateInterpolator())
+                .setDuration(700)
+                .translationX(-metrics.widthPixels.toFloat())
+                .start()
+        } else {
+            current.root.translationX = -metrics.widthPixels.toFloat()
+            current.root.animate()
+                .setInterpolator(DecelerateInterpolator())
+                .setDuration(700)
+                .translationX(0f)
+                .start()
+
+            prev.root.translationX = 0f
+            prev.root.animate()
+                .setInterpolator(DecelerateInterpolator())
+                .setDuration(700)
+                .translationX(metrics.widthPixels.toFloat())
+                .start()
+        }
+
         prev.ratingView.cancelAnimation()
         prev.confettiView.cancelAnimation()
         ratingList = ratingList.reversed()
         updateStars(p)
+
+        selectedRating = p
     }
 
     private fun updateStars(p: Int) {
@@ -481,6 +501,8 @@ class RatingFragment : DialogFragment() {
         when (p) {
             1 -> {
                 ratingView.setAnimation(R.raw.star_1)
+                ratingView.scaleX = 1.2f
+                ratingView.scaleY = 1.2f
                 ratingView.playAnimation()
                 ratingTitle.text = getString(R.string.rate_1_title)
                 ratingDesc.text = getString(R.string.rate_1_2_desc)
@@ -491,6 +513,8 @@ class RatingFragment : DialogFragment() {
             }
             2 -> {
                 ratingView.setAnimation(R.raw.star_2)
+                ratingView.scaleX = 1.2f
+                ratingView.scaleY = 1.2f
                 ratingView.playAnimation()
                 ratingTitle.text = getString(R.string.rate_2_title)
                 ratingDesc.text = getString(R.string.rate_1_2_desc)
@@ -501,6 +525,8 @@ class RatingFragment : DialogFragment() {
             }
             3 -> {
                 ratingView.setAnimation(R.raw.star_3)
+                ratingView.scaleX = 1f
+                ratingView.scaleY = 1f
                 ratingView.playAnimation()
                 ratingTitle.text = getString(R.string.rate_3_title)
                 ratingDesc.text = getString(R.string.rate_3_4_desc)
@@ -511,6 +537,8 @@ class RatingFragment : DialogFragment() {
             }
             4 -> {
                 ratingView.setAnimation(R.raw.star_4)
+                ratingView.scaleX = 1f
+                ratingView.scaleY = 1f
                 ratingView.playAnimation()
                 ratingTitle.text = getString(R.string.rate_4_title)
                 ratingDesc.text = getString(R.string.rate_3_4_desc)
@@ -521,13 +549,14 @@ class RatingFragment : DialogFragment() {
             }
             5 -> {
                 ratingView.setAnimation(R.raw.star_5)
+                ratingView.scaleX = 1f
+                ratingView.scaleY = 1f
                 ratingView.playAnimation()
                 ratingTitle.text = getString(R.string.rate_4_title)
                 ratingDesc.text = getString(R.string.rate_3_4_desc)
                 binding.rateBtn.text = getString(R.string.rate_on_google)
                 confettiView.setAnimation(R.raw.confetti)
                 confettiView.isVisible = true
-                confettiView.repeatCount = 1
                 confettiView.playAnimation()
                 topStarView.isVisible = true
                 topStarView.playAnimation()
