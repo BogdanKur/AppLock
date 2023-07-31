@@ -233,7 +233,7 @@ class AppListFragment : Fragment() {
         if (localDatabase.isAppActivated()) {
             serviceManager.startService()
         } else {
-            serviceManager.startService()
+            serviceManager.stopService()
         }
         binding.appInactiveCard.isVisible = !localDatabase.isAppActivated()
         binding.appSwitch.isChecked = localDatabase.isAppActivated()

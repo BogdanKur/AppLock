@@ -30,6 +30,7 @@ import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.db.queryHomePkgName
+import com.phonelocksoft.applock.model.LockFrequency
 import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.utils.isPermissionOverlayEnabled
 import com.phonelocksoft.applock.utils.isPermissionUsageStatsEnabled
@@ -147,9 +148,12 @@ class FService : LifecycleService() {
                     if (screenOn) {
                         processLock()
                     }
+                    config.wasLocked = config.wasLocked || !screenOn
+                    if (!screenOn && config.unlockedAppsInSession.isNotEmpty()) {
+                        config.unlockedAppsInSession.clear()
+                    }
                 }
-                config.wasLocked = config.wasLocked || !screenOn
-                delay(200L)
+                delay(300L)
             }
         }
     }
@@ -183,8 +187,15 @@ class FService : LifecycleService() {
                 val pending = config.pendingApps.toMutableSet()
                 pending.addAll(checkApps)
                 config.pendingApps = pending.toList()
+
                 contentAllowed =
                     config.allowedApps.sorted() == checkApps.sorted() || config.allowedAll
+
+                if (!contentAllowed && config.pendingApps.all { checkAppAllowed(it) }) {
+                    config.allowedApps = config.pendingApps
+                    config.pendingApps = emptyList()
+                    contentAllowed = true
+                }
             }
             if (needShowLockView) {
                 if (!contentAllowed) {
@@ -210,6 +221,21 @@ class FService : LifecycleService() {
             homeChanged = false
         } catch (e: Exception) {
             e.printStackTrace()
+        }
+    }
+
+    private fun checkAppAllowed(app: String): Boolean {
+        val frequency = localDatabase.getLockFrequency()
+        val lastLockTime = config.lastAppLockTimes[app] ?: 0L
+
+        return when (frequency) {
+            LockFrequency.AFTER_EXIT -> false
+            LockFrequency.AFTER_LOCK -> config.unlockedAppsInSession.contains(app)
+            LockFrequency.SECONDS_30 -> System.currentTimeMillis() <= lastLockTime + 30 * 1000
+            LockFrequency.MINUTE_1 -> System.currentTimeMillis() <= lastLockTime + 60 * 1000
+            LockFrequency.MINUTES_5 -> System.currentTimeMillis() <= lastLockTime + 5 * 60 * 1000
+            LockFrequency.MINUTES_10 -> System.currentTimeMillis() <= lastLockTime + 10 * 60 * 1000
+            LockFrequency.MINUTES_15 -> System.currentTimeMillis() <= lastLockTime + 15 * 60 * 1000
         }
     }
 
@@ -361,8 +387,7 @@ class FService : LifecycleService() {
             config.pendingApps.firstOrNull() ?: packageName,
             null,
             {
-                config.allowedApps = config.pendingApps
-                config.pendingApps = emptyList()
+                config.unlock()
                 config.isLockViewShown.value = false
                 closeView()
             },

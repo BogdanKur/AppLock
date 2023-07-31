@@ -18,4 +18,20 @@ class ServiceConfig @Inject constructor() {
     var permissionScreenMain = true
 
     var wasLocked = false
+
+    val unlockedAppsInSession = mutableListOf<String>()
+    val lastAppLockTimes = hashMapOf<String, Long>()
+
+    fun updateUnlockedAppsInfo(apps: List<String>) {
+        unlockedAppsInSession.addAll(apps)
+        for (app in apps) {
+            lastAppLockTimes[app] = System.currentTimeMillis()
+        }
+    }
+
+    fun unlock() {
+        allowedApps = pendingApps
+        updateUnlockedAppsInfo(pendingApps)
+        pendingApps = emptyList()
+    }
 }

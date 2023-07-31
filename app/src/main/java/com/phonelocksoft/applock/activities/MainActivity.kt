@@ -92,8 +92,6 @@ class MainActivity : AppCompatActivity() {
 
         model.loadApps(this)
         handleIntent(intent)
-
-        serviceManager.startService()
     }
 
     private fun initRemoteConfig() {
@@ -239,7 +237,8 @@ class MainActivity : AppCompatActivity() {
                 false
             )
         ) {
-            processEnterLock()
+            startLockFragment()
+            //processEnterLock()
         }
 
         serviceConfig.needWaitPermission = false
@@ -255,6 +254,7 @@ class MainActivity : AppCompatActivity() {
         fragmentNavigator.navigate(AppListFragment(), true)
     }
 
+    //Функция блокировки начального экрана
     private fun processEnterLock() {
         val lastLockTime = localDatabase.getLastLockTime()
 

@@ -113,8 +113,7 @@ class LockFragment : Fragment() {
 
     private fun onUnlock() {
         try {
-            config.allowedApps = config.pendingApps
-            config.pendingApps = emptyList()
+            config.unlock()
             if (requireActivity().intent.getBooleanExtra(MainActivity.ACTION_LOCK, false)) {
                 requireActivity().moveTaskToBack(true)
                 requireActivity().overridePendingTransition(0, 0)

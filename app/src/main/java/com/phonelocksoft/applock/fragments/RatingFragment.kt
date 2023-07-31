@@ -252,8 +252,13 @@ class RatingFragment : DialogFragment() {
                 Rating - $selectedRating
                 App version - $versionName
                 Device - ${getDeviceName()}
-                Android version - ${Build.VERSION.SDK_INT}
+                SDK version - ${Build.VERSION.SDK_INT}
+                Android version - ${Build.VERSION.RELEASE}
                 Language - ${Locale.getDefault().language}
+                
+                ----------------------------
+                
+                ${getString(R.string.rate_email_hint)}
             """.trimIndent() + "\n\n"
             intent.putExtra(
                 Intent.EXTRA_TEXT,
