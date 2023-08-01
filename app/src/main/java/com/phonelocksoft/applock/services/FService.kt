@@ -7,6 +7,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.hardware.display.DisplayManager
@@ -32,12 +33,15 @@ import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.db.queryHomePkgName
 import com.phonelocksoft.applock.model.LockFrequency
 import com.phonelocksoft.applock.utils.ServiceConfig
-import com.phonelocksoft.applock.utils.isPermissionOverlayEnabled
-import com.phonelocksoft.applock.utils.isPermissionUsageStatsEnabled
 import com.phonelocksoft.applock.views.LockView
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.*
-import java.util.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -62,7 +66,7 @@ class FService : LifecycleService() {
     private var job: Job? = null
     private var lockView: LockView? = null
     private var contentAllowed: Boolean = true
-    private var needShowLockView = true
+    private var needShowLockView = false
     private var homeLastTimeUsed = 0L
     private var homeChanged = false
 
@@ -105,7 +109,11 @@ class FService : LifecycleService() {
         homeName = queryHomePkgName()
 
         val brand = Build.BRAND.lowercase()
-        needShowLockView = brand != "google" && brand != "samsung"
+
+        CoroutineScope(Dispatchers.Default).launch {
+            needShowLockView = isMiui()
+            Log.d(TAG, "onCreate: isMiui - $needShowLockView")
+        }
 
         inflateView()
 
@@ -137,21 +145,15 @@ class FService : LifecycleService() {
 
         //acquireCPUWakeLock()
 
-        val hasPermissions = isPermissionOverlayEnabled() && isPermissionUsageStatsEnabled()
-        val appActivated = localDatabase.isAppActivated()
-
         job?.cancel()
         job = CoroutineScope(Dispatchers.IO).launch {
             while (true) {
                 val screenOn = isScreenOn()
-                if (hasPermissions && appActivated) {
-                    if (screenOn) {
-                        processLock()
-                    }
-                    config.wasLocked = config.wasLocked || !screenOn
-                    if (!screenOn && config.unlockedAppsInSession.isNotEmpty()) {
-                        config.unlockedAppsInSession.clear()
-                    }
+                if (screenOn) {
+                    processLock()
+                }
+                if (!screenOn && config.unlockedAppsInSession.isNotEmpty()) {
+                    config.unlockedAppsInSession.clear()
                 }
                 delay(300L)
             }
@@ -505,5 +507,18 @@ class FService : LifecycleService() {
                 it.release()
             }
         }
+    }
+
+    private fun isMiui(): Boolean {
+        val apps = packageManager.getInstalledPackages(PackageManager.GET_META_DATA)
+            .map {
+                it.applicationInfo.packageName!!
+            }
+        for (packageName in apps) {
+            if (packageName.startsWith("com.miui.")) {
+                return true
+            }
+        }
+        return false
     }
 }

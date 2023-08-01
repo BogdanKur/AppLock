@@ -160,7 +160,11 @@ class MainActivity : AppCompatActivity() {
                 currentSessionTime += 1
 
                 if (currentSessionTime >= sessionTime && System.currentTimeMillis() >= lastShowTime + time && !model.ratingWasShown) {
-                    RatingFragment().show(supportFragmentManager, RatingFragment::class.java.name)
+                    try {
+                        RatingFragment().show(supportFragmentManager, RatingFragment::class.java.name)
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
                     break
                 }
             }
