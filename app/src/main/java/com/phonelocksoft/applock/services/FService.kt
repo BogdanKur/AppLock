@@ -114,6 +114,7 @@ class FService : LifecycleService() {
             needShowLockView = isMiui()
             Log.d(TAG, "onCreate: isMiui - $needShowLockView")
         }
+        //needShowLockView = brand != "google" && brand != "samsung"
 
         inflateView()
 
@@ -155,7 +156,7 @@ class FService : LifecycleService() {
                 if (!screenOn && config.unlockedAppsInSession.isNotEmpty()) {
                     config.unlockedAppsInSession.clear()
                 }
-                delay(300L)
+                delay(200L)
             }
         }
     }

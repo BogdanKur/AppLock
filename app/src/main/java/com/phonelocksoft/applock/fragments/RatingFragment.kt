@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.DisplayMetrics
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -20,6 +21,7 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.activityViewModels
+import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.phonelocksoft.applock.MainViewModel
@@ -55,6 +57,8 @@ class RatingFragment : DialogFragment() {
     lateinit var stars: LayoutStarsBinding
     private var selectedRating: Int? = null
 
+    private var version = 1L
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -78,9 +82,13 @@ class RatingFragment : DialogFragment() {
         requireActivity().windowManager.defaultDisplay.getMetrics(metrics)
         model.ratingWasShown = true
         initUi()
+
+        Firebase.analytics.logEvent("show_any_rating", null)
+        Log.d("Analytics", "Log event: show_any_rating")
     }
 
     private fun initUi() {
+        version = Firebase.remoteConfig.getLong("rating_view_variant")
         when (Firebase.remoteConfig.getLong("rating_view_variant")) {
             1L -> initVariant1()
             2L -> initVariant2()
@@ -102,6 +110,9 @@ class RatingFragment : DialogFragment() {
         binding.mainSmileText.typeface = typeface
 
         initMainCard()
+
+        Firebase.analytics.logEvent("show_rating_v1", null)
+        Log.d("Analytics", "Log event: show_rating_v1")
     }
 
     private fun initVariant2() {
@@ -118,6 +129,9 @@ class RatingFragment : DialogFragment() {
         binding.mainSmileText.typeface = typeface
 
         initMainCard()
+
+        Firebase.analytics.logEvent("show_rating_v2", null)
+        Log.d("Analytics", "Log event: show_rating_v2")
     }
 
     private fun initVariant3() {
@@ -131,6 +145,9 @@ class RatingFragment : DialogFragment() {
                 true
             )
             dismiss()
+
+            Firebase.analytics.logEvent("сlicked_No_in_rating_v3", null)
+            Log.d("Analytics", "Log event: сlicked_No_in_rating_v3")
         }
 
         binding.yesBtnStart.setOnClickListener {
@@ -161,7 +178,13 @@ class RatingFragment : DialogFragment() {
                 .start()
 
             initMainCard()
+
+            Firebase.analytics.logEvent("сlicked_Yes_in_rating_v3", null)
+            Log.d("Analytics", "Log event: сlicked_Yes_in_rating_v3")
         }
+
+        Firebase.analytics.logEvent("show_rating_v3", null)
+        Log.d("Analytics", "Log event: show_rating_v3")
     }
 
     private fun closeView() {
@@ -185,6 +208,14 @@ class RatingFragment : DialogFragment() {
             }
         }
         dismiss()
+
+        if (version == 1L) {
+            Firebase.analytics.logEvent("сlicked_close_rating_v1", null)
+            Log.d("Analytics", "Log event: сlicked_close_rating_v1")
+        } else if (version == 2L) {
+            Firebase.analytics.logEvent("сlicked_close_rating_v2", null)
+            Log.d("Analytics", "Log event: сlicked_close_rating_v2")
+        }
     }
 
     private fun initMainCard() {
@@ -217,6 +248,32 @@ class RatingFragment : DialogFragment() {
     }
 
     private fun rate() {
+        Firebase.analytics.logEvent("сlicked_send_rating_button_all", null)
+        Log.d("Analytics", "Log event: сlicked_send_rating_button_all")
+
+        when(selectedRating) {
+            1 -> {
+                Firebase.analytics.logEvent("send_1_star", null)
+                Log.d("Analytics", "Log event: send_1_star")
+            }
+            2 -> {
+                Firebase.analytics.logEvent("send_2_star", null)
+                Log.d("Analytics", "Log event: send_2_star")
+            }
+            3 -> {
+                Firebase.analytics.logEvent("send_3_star", null)
+                Log.d("Analytics", "Log event: send_3_star")
+            }
+            4 -> {
+                Firebase.analytics.logEvent("send_4_star", null)
+                Log.d("Analytics", "Log event: send_4_star")
+            }
+            5 -> {
+                Firebase.analytics.logEvent("send_5_star", null)
+                Log.d("Analytics", "Log event: send_5_star")
+            }
+        }
+
         localDatabase.setRatingStatus(RatingStatus.NOT_SHOW)
         if (selectedRating == 5) {
             try {
