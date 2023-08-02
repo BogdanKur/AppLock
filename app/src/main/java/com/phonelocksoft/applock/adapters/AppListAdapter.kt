@@ -64,15 +64,19 @@ class AppListAdapter(
             val name = app.second
 
             CoroutineScope(Dispatchers.IO).launch {
-                val bitmap = getIcon(view.root.context, app.first)
-                withContext(Dispatchers.Main) {
-                    try {
-                        Glide.with(view.logo)
-                            .load(bitmap)
-                            .into(view.logo)
-                    } catch (e: Exception) {
-                        e.printStackTrace()
+                try {
+                    val bitmap = getIcon(view.root.context, app.first)
+                    withContext(Dispatchers.Main) {
+                        try {
+                            Glide.with(view.logo)
+                                .load(bitmap)
+                                .into(view.logo)
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                        }
                     }
+                } catch (e: Exception) {
+                    e.printStackTrace()
                 }
             }
 

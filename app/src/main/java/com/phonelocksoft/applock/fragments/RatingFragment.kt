@@ -614,8 +614,8 @@ class RatingFragment : DialogFragment() {
                 ratingView.scaleX = 1f
                 ratingView.scaleY = 1f
                 ratingView.playAnimation()
-                ratingTitle.text = getString(R.string.rate_4_title)
-                ratingDesc.text = getString(R.string.rate_3_4_desc)
+                ratingTitle.text = getString(R.string.rate_5_title)
+                ratingDesc.text = getString(R.string.rate_5_desc)
                 binding.rateBtn.text = getString(R.string.rate_on_google)
                 confettiView.setAnimation(R.raw.confetti)
                 confettiView.isVisible = true

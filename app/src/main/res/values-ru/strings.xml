@@ -145,7 +145,7 @@
     <string name="rate_4_title">Очень нравится!</string>
     <string name="rate_3_4_desc">Спасибо! Расскажите нам больше о том, что нам нужно улучшить?</string>
     <string name="rate_5_title">Супер!</string>
-    <string name="rate_5_desc">Большое спасибо!</string>
+    <string name="rate_5_desc">Мы очень рады! Оцените нас в Google Play!</string>
     <string name="rate">Оценить</string>
     <string name="rate_on_google">Оценить на Google Play</string>
     <string name="rate_email_hint">Напишите здесь ваш комментарий о том, что мы могли бы улучшить или что не работает для вас в приложении</string>
