@@ -29,7 +29,7 @@
     <string name="password_confirmed">Pattern Lock confirmed</string>
 
     <string name="change_to_graphic_key">Switch to Pattern Lock</string>
-    <string name="password_saved">Password saved</string>
+    <string name="password_saved">Write here your comment on what we could improve or what does not work for you in the application</string>
 
     <string name="control">Security</string>
     <string name="question">question</string>
@@ -123,8 +123,8 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="recommended">Recommended!</string>
     <string name="block_frequency">Blocking frequency</string>
-    <string name="block_frequency_desc">Timeout to re-lock after unlock.</string>
-    <string name="frequency_screen_desc">Set the timeout for re-blocking after the app is unlocked.</string>
+    <string name="block_frequency_desc">"The time after which the applications will be blocked again after unlocking "</string>
+    <string name="frequency_screen_desc">"Set the time after which the applications will be blocked again after unlocking      "</string>
     <string name="auto_lock">After exiting the application</string>
     <string name="after_screen_lock">After screen lock</string>
     <string name="seconds_30">30 seconds</string>
