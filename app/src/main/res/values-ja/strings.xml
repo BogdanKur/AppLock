@@ -145,7 +145,7 @@
 	<string name="rate_4_title">本当に好き！</string>
 	<string name="rate_3_4_desc">ありがとう！私たちが改善すべき点についてもっと教えてください？</string>
 	<string name="rate_5_title">スーパー！</string>
-	<string name="rate_5_desc">大変ありがとうございます！</string>
+	<string name="rate_5_desc">私たちはとても幸せです！Google Playで評価してください！</string>
 	<string name="rate">評価</string>
 	<string name="rate_on_google">Google Playで評価する</string>
 	<string name="rate_email_hint">ここに、私たちが改善できる点やアプリケーションでうまく動かない部分についてのコメントを書いてください</string>

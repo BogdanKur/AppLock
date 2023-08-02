@@ -145,7 +145,7 @@
 	<string name="rate_4_title">Stvarno mi se sviđa!</string>
 	<string name="rate_3_4_desc">Hvala vam! Recite nam više o tome što trebamo poboljšati?</string>
 	<string name="rate_5_title">Super!</string>
-	<string name="rate_5_desc">Hvala puno!</string>
+	<string name="rate_5_desc">"Jako smo sretni! Ocenite nas na Google Playu!      "</string>
 	<string name="rate">Ocijeni</string>
 	<string name="rate_on_google">Ocijeni na Google Playu</string>
 	<string name="rate_email_hint">Napišite ovdje svoj komentar o tome što bismo mogli poboljšati ili što vam ne radi u aplikaciji</string>

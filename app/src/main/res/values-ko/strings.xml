@@ -145,7 +145,7 @@
 	<string name="rate_4_title">정말 좋아요!</string>
 	<string name="rate_3_4_desc">감사합니다! 우리가 무엇을 개선해야 하는지 더 말해주십시오?</string>
 	<string name="rate_5_title">슈퍼!</string>
-	<string name="rate_5_desc">많은 감사!</string>
+	<string name="rate_5_desc">우리는 매우 행복합니다! Google Play에서 평가해주세요!</string>
 	<string name="rate">평가</string>
 	<string name="rate_on_google">Google Play에서 평가하기</string>
 	<string name="rate_email_hint">여기에 우리가 개선할 수 있는 부분 또는 애플리케이션에서 작동하지 않는 부분에 대한 당신의 의견을 작성하십시오.</string>

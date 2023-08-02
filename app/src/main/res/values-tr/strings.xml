@@ -145,7 +145,7 @@
 	<string name="rate_4_title">Gerçekten beğenildi!</string>
 	<string name="rate_3_4_desc">Teşekkür ederiz! Daha neyi geliştirmemiz gerektiğini bize anlatır mısınız?</string>
 	<string name="rate_5_title">Süper!</string>
-	<string name="rate_5_desc">Çok teşekkürler!</string>
+	<string name="rate_5_desc">"Çok mutluyuz! Bizi Google Play'de değerlendirin!      "</string>
 	<string name="rate">Değerlendir</string>
 	<string name="rate_on_google">Google Play\'de değerlendir</string>
 	<string name="rate_email_hint">Uygulamada iyileştirebileceğimiz veya sizin için çalışmayan şey üzerine yorumunuzu buraya yazın.</string>
