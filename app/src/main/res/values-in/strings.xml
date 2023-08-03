@@ -145,7 +145,7 @@
 	<string name="rate_4_title">Suka sekali!</string>
 	<string name="rate_3_4_desc">Terima kasih! Beri tahu kami lebih banyak tentang apa yang perlu kami perbaiki?</string>
 	<string name="rate_5_title">Super!</string>
-	<string name="rate_5_desc">"Kami sangat bahagia! Beri kami penilaian di Google Play!      "</string>
+	<string name="rate_5_desc">Kami sangat bahagia! Beri kami penilaian di Google Play!</string>
 	<string name="rate">"Berikan nilai "</string>
 	<string name="rate_on_google">Berikan nilai di Google Play</string>
 	<string name="rate_email_hint">Tulis di sini komentar Anda tentang apa yang bisa kami perbaiki atau apa yang tidak berfungsi untuk Anda dalam aplikasi</string>

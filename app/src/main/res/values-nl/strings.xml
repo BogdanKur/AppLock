@@ -145,7 +145,7 @@
 	<string name="rate_4_title">Echt leuk!</string>
 	<string name="rate_3_4_desc">Dank je! Vertel ons meer over wat we moeten verbeteren?</string>
 	<string name="rate_5_title">Super!</string>
-	<string name="rate_5_desc">"We zijn erg blij! Beoordeel ons op Google Play!      "</string>
+	<string name="rate_5_desc">We zijn erg blij! Beoordeel ons op Google Play!</string>
 	<string name="rate">Beoordeel</string>
 	<string name="rate_on_google">Beoordeel op Google Play</string>
 	<string name="rate_email_hint">Schrijf hier je opmerking over wat we zouden kunnen verbeteren of wat niet voor je werkt in de applicatie</string>

@@ -145,7 +145,7 @@
 	<string name="rate_4_title">Wirklich mögen!</string>
 	<string name="rate_3_4_desc">Vielen Dank! Erzählen Sie uns mehr darüber, was wir verbessern müssen?</string>
 	<string name="rate_5_title">Super!</string>
-	<string name="rate_5_desc">"Wir sind sehr glücklich! Bewerte uns auf Google Play!      "</string>
+	<string name="rate_5_desc">Wir sind sehr glücklich! Bewerte uns auf Google Play!</string>
 	<string name="rate">Bewerten</string>
 	<string name="rate_on_google">Bewerten Sie auf Google Play</string>
 	<string name="rate_email_hint">Schreiben Sie hier Ihren Kommentar zu dem, was wir verbessern könnten oder was in der Anwendung für Sie nicht funktioniert</string>

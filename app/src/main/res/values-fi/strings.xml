@@ -145,7 +145,7 @@
 	<string name="rate_4_title">Todella tykkää!</string>
 	<string name="rate_3_4_desc">Kiitos! Kerro meille enemmän, mitä meidän pitäisi parantaa?</string>
 	<string name="rate_5_title">Super!</string>
-	<string name="rate_5_desc">"Olemme erittäin iloisia! Arvostele meidät Google Playssa!      "</string>
+	<string name="rate_5_desc">Olemme erittäin iloisia! Arvostele meidät Google Playssa!</string>
 	<string name="rate">Arvostele</string>
 	<string name="rate_on_google">Arvostele Google Playssa</string>
 	<string name="rate_email_hint">Kirjoita tähän kommenttisi siitä, mitä voisimme parantaa tai mikä ei toimi sinulle sovelluksessa</string>

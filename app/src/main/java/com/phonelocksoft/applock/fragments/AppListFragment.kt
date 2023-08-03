@@ -1,5 +1,6 @@
 package com.phonelocksoft.applock.fragments
 
+import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -7,12 +8,15 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.GravityCompat
 import androidx.core.view.WindowInsetsCompat
@@ -47,6 +51,17 @@ class AppListFragment : Fragment() {
     private lateinit var permissionPrefs: SharedPreferences
 
     private var adapter: AppTypeAdapter? = null
+
+    private val pushPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+            if (it) {
+                pushPermissionBody()
+            } else {
+                binding.appSwitch.isChecked = false
+            }
+        }
+
+    private var pushPermissionBody: () -> Unit = {}
 
     @Inject
     lateinit var localDatabase: LocalDatabase
@@ -163,16 +178,26 @@ class AppListFragment : Fragment() {
         }
 
         binding.activateText.setOnClickListener {
-            localDatabase.setAppActivated(true)
-            updateAppStatus()
-            (requireActivity() as MainActivity).showNotification(
-                getString(R.string.app_lock_activated),
-                true
-            )
+            pushPermissionBody = {
+                localDatabase.setAppActivated(true)
+                updateAppStatus()
+                (requireActivity() as MainActivity).showNotification(
+                    getString(R.string.app_lock_activated),
+                    true
+                )
+            }
+            processPushPermission()
         }
         binding.appSwitch.setOnClickListener {
-            localDatabase.setAppActivated(!localDatabase.isAppActivated())
-            updateAppStatus()
+            pushPermissionBody = {
+                localDatabase.setAppActivated(!localDatabase.isAppActivated())
+                updateAppStatus()
+            }
+            if (!localDatabase.isAppActivated()) {
+                processPushPermission()
+            } else {
+                pushPermissionBody()
+            }
         }
         updateAppStatus()
 
@@ -183,6 +208,24 @@ class AppListFragment : Fragment() {
         setupNavDrawer()
     }
 
+    private fun processPushPermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            pushPermissionBody()
+        } else {
+            if (ContextCompat.checkSelfPermission(
+                    requireContext(),
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) == PackageManager.PERMISSION_GRANTED
+            ) {
+                pushPermissionBody()
+            } else {
+                serviceConfig.allowedAll = true
+                serviceConfig.permissionScreenMain = true
+                pushPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+    }
+
     private fun setupNavDrawer() {
         with(binding.navigationView) {
             val packageName = requireContext().packageName
@@ -190,7 +233,10 @@ class AppListFragment : Fragment() {
                 binding.content.closeDrawer(GravityCompat.START)
             }
             rateLayout.setOnClickListener {
-                RatingFragment().show(requireActivity().supportFragmentManager, RatingFragment::class.java.name)
+                RatingFragment().show(
+                    requireActivity().supportFragmentManager,
+                    RatingFragment::class.java.name
+                )
             }
             shareLayout.setOnClickListener {
                 serviceConfig.allowedAll = true
@@ -417,7 +463,8 @@ class AppListFragment : Fragment() {
         return context.isPermissionUsageStatsEnabled()
     }
 
-    private fun isPermissionOverlayEnabled(context: Context): Boolean = context.isPermissionOverlayEnabled()
+    private fun isPermissionOverlayEnabled(context: Context): Boolean =
+        context.isPermissionOverlayEnabled()
 
     private fun isPermission4Enabled(): Boolean {
         return permissionPrefs.getBoolean("optimizationSet", false)

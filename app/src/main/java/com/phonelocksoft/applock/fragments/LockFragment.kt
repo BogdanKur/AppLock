@@ -98,8 +98,12 @@ class LockFragment : Fragment() {
             {
                 Log.d(TAG, "Change callback state $it")
                 callback.isEnabled = it
-                if (requireActivity() is AppLockActivity) {
-                    (requireActivity() as AppLockActivity).needBack = it
+                try {
+                    if (requireActivity() is AppLockActivity) {
+                        (requireActivity() as AppLockActivity).needBack = it
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
                 }
             }
         )
