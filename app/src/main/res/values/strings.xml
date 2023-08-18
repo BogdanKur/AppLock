@@ -29,7 +29,7 @@
     <string name="password_confirmed">Pattern Lock confirmed</string>
 
     <string name="change_to_graphic_key">Switch to Pattern Lock</string>
-    <string name="password_saved">Write here your comment on what we could improve or what does not work for you in the application</string>
+    <string name="password_saved">Password saved</string>
 
     <string name="control">Security</string>
     <string name="question">question</string>
@@ -149,4 +149,11 @@
     <string name="rate">Rate</string>
     <string name="rate_on_google">Rate on Google Play</string>
     <string name="rate_email_hint">Write here your comment on what we could improve or what does not work for you in the application</string>
+    <string name="auto_block_new_apps">Auto block new apps</string>
+    <string name="auto_lock_desc">After installing new apps, AppLocker will ask for permission to lock</string>
+    <string name="vibration_when_entering_password">Vibration when entering password</string>
+    <string name="vibration_on_password_entry_error">Vibration on password entry error</string>
+    <string name="status_bar_icon">Status bar icon</string>
+    <string name="hide_notification_desc">You can hide the app icon in the device status bar for more security</string>
+    <string name="activated">Activated</string>
 </resources>

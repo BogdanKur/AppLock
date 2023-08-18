@@ -25,8 +25,10 @@ import com.google.firebase.ktx.Firebase
 import com.itsxtt.patternlock.PatternLockView
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
+import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentCreatePasswordBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.ActivatedFragment
 import com.phonelocksoft.applock.fragments.AppListFragment
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.utils.*
@@ -51,6 +53,9 @@ class CreatePasswordFragment : Fragment() {
 
     @Inject
     lateinit var localDatabase: LocalDatabase
+
+    @Inject
+    lateinit var adsManager: AdsManager
 
     data class Args(var changeTo: String = "")
     private val args = Args()
@@ -415,6 +420,16 @@ class CreatePasswordFragment : Fragment() {
         } else {
             (requireActivity() as MainActivity).showNotification(getString(R.string.password_changed), true)
             findFragmentNavigator().popBackStack()
+
+            if (args.changeTo == LockType.KEY.value) {
+                adsManager.currentBannerKey = "pattern_change_confirm_banner"
+                adsManager.currentInterstitialKey = "pattern_change_confirm"
+                findFragmentNavigator().navigate(ActivatedFragment())
+            } else if (args.changeTo == LockType.PIN.value) {
+                adsManager.currentBannerKey = "pin_change_confirm_banner"
+                adsManager.currentInterstitialKey = "pin_change_confirm"
+                findFragmentNavigator().navigate(ActivatedFragment())
+            }
         }
     }
 

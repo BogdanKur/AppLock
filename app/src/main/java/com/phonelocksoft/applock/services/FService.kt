@@ -28,6 +28,7 @@ import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.AppLockActivity
 import com.phonelocksoft.applock.activities.LockActivity
 import com.phonelocksoft.applock.activities.MainActivity
+import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.db.queryHomePkgName
@@ -60,6 +61,9 @@ class FService : LifecycleService() {
 
     @Inject
     lateinit var config: ServiceConfig
+
+    @Inject
+    lateinit var adsManager: AdsManager
 
     private val notificationBuilder = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
 
@@ -389,6 +393,7 @@ class FService : LifecycleService() {
             lifecycleScope,
             config.pendingApps.firstOrNull() ?: packageName,
             null,
+            adsManager,
             {
                 config.unlock()
                 config.isLockViewShown.value = false

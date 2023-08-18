@@ -30,16 +30,26 @@ import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.google.android.material.tabs.TabLayoutMediator
 import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
+import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.activities.PermissionHintActivity
 import com.phonelocksoft.applock.activities.XiaomiOverlayHintActivity
 import com.phonelocksoft.applock.adapters.AppTypeAdapter
+import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.services.ServiceManager
-import com.phonelocksoft.applock.utils.*
+import com.phonelocksoft.applock.utils.AutoStartHelper
+import com.phonelocksoft.applock.utils.ServiceConfig
+import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
+import com.phonelocksoft.applock.utils.findFragmentNavigator
+import com.phonelocksoft.applock.utils.isPermissionOverlayEnabled
+import com.phonelocksoft.applock.utils.isPermissionUsageStatsEnabled
+import com.phonelocksoft.applock.utils.openUrl
+import com.phonelocksoft.applock.utils.setupBottomNavigation
+import com.phonelocksoft.applock.utils.showAds
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -72,7 +82,12 @@ class AppListFragment : Fragment() {
     @Inject
     lateinit var serviceConfig: ServiceConfig
 
+    @Inject
+    lateinit var adsManager: AdsManager
+
     private val model: MainViewModel by activityViewModels()
+
+    private var lockClickCount = 0
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -84,7 +99,10 @@ class AppListFragment : Fragment() {
 
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
-        requireActivity().window.statusBarColor = Color.TRANSPARENT
+        if (!hidden) {
+            requireActivity().window.statusBarColor = Color.TRANSPARENT
+            adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -92,6 +110,7 @@ class AppListFragment : Fragment() {
         findFragmentNavigator().rootFragments =
             listOf(AppListFragment::class.java.name, SettingsFragment::class.java.name)
         requireActivity().window.statusBarColor = Color.TRANSPARENT
+        adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
 
         binding.drawerContent.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
@@ -153,7 +172,15 @@ class AppListFragment : Fragment() {
         }.attach()
 
         model.packagesList.observe(viewLifecycleOwner) { apps ->
-            adapter = AppTypeAdapter(apps, localDatabase)
+            adapter = AppTypeAdapter(apps, localDatabase, onLockClicked = {
+                lockClickCount++
+                if (lockClickCount % Firebase.remoteConfig.getLong("main_page_ads_trigger_count") == 0L) {
+                    adsManager.showInterstitial(
+                        "main_page_lock",
+                        requireActivity()
+                    )
+                }
+            })
             binding.appsPager.adapter = adapter
             binding.appsPager.registerOnPageChangeCallback(object : OnPageChangeCallback() {
                 override fun onPageSelected(position: Int) {
@@ -444,6 +471,11 @@ class AppListFragment : Fragment() {
                     binding.recommendAppsLockedLayout.isVisible = false
                     Firebase.analytics.logEvent("ekran_glavnyy_pervyy_prosmotr", null)
                     Log.d("Analytics", "Log event: ekran_glavnyy_pervyy_prosmotr")
+
+                    adsManager.showInterstitial(
+                        "recommended_apps_block",
+                        requireActivity()
+                    )
                 }
             }
         }

@@ -22,6 +22,7 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
+import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentSettingsBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
@@ -43,9 +44,13 @@ class SettingsFragment : Fragment() {
     @Inject
     lateinit var serviceConfig: ServiceConfig
 
+    @Inject
+    lateinit var adsManager: AdsManager
+
     private lateinit var permissionPrefs: SharedPreferences
-    lateinit var dpm: DevicePolicyManager
-    lateinit var mDeviceAdminSample: ComponentName
+    private lateinit var dpm: DevicePolicyManager
+    private lateinit var mDeviceAdminSample: ComponentName
+    private var firstPermissionLaunch = true
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -60,6 +65,7 @@ class SettingsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         findFragmentNavigator().rootFragments =
             listOf(AppListFragment::class.java.name, SettingsFragment::class.java.name)
+        adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
 
         dpm =
             requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
@@ -93,9 +99,43 @@ class SettingsFragment : Fragment() {
 
         binding.fingerprintCard.isVisible = requireContext().isFingerprintAvailable()
         binding.biometricSwitch.isChecked = localDatabase.isUseBiometric()
-        binding.biometricSwitch.setOnClickListener {
-            localDatabase.setUseBiometric(!localDatabase.isUseBiometric())
-            binding.biometricSwitch.isChecked = localDatabase.isUseBiometric()
+        binding.biometricSwitch.setOnCheckedChangeListener { buttonView, isChecked ->
+            if (isChecked) {
+                adsManager.currentBannerKey = "fingerprint_banner"
+                adsManager.currentInterstitialKey = "fingerprint"
+                findFragmentNavigator().navigate(ActivatedFragment())
+            }
+            localDatabase.setUseBiometric(isChecked)
+        }
+
+        binding.newAppLockSwitch.isChecked = localDatabase.getAutoLockNewApps()
+        binding.newAppLockSwitch.setOnCheckedChangeListener { buttonView, isChecked ->
+            if (isChecked) {
+                adsManager.currentBannerKey = "auto_block_apps_banner"
+                adsManager.currentInterstitialKey = "auto_block_apps"
+                findFragmentNavigator().navigate(ActivatedFragment())
+            }
+            localDatabase.setAutoLockNewApps(isChecked)
+        }
+
+        binding.passwordVibrationSwitch.isChecked = localDatabase.getPasswordVibration()
+        binding.passwordVibrationSwitch.setOnCheckedChangeListener { buttonView, isChecked ->
+            if (isChecked) {
+                adsManager.currentBannerKey = "password_vibration_banner"
+                adsManager.currentInterstitialKey = "password_vibration"
+                findFragmentNavigator().navigate(ActivatedFragment())
+            }
+            localDatabase.setPasswordVibration(isChecked)
+        }
+
+        binding.passwordErrorVibrationSwitch.isChecked = localDatabase.getPasswordErrorVibration()
+        binding.passwordErrorVibrationSwitch.setOnCheckedChangeListener { buttonView, isChecked ->
+            if (isChecked) {
+                adsManager.currentBannerKey = "password_error_vibration_banner"
+                adsManager.currentInterstitialKey = "password_error_vibration"
+                findFragmentNavigator().navigate(ActivatedFragment())
+            }
+            localDatabase.setPasswordErrorVibration(isChecked)
         }
     }
 
@@ -155,8 +195,11 @@ class SettingsFragment : Fragment() {
 
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
-        requireActivity().window.statusBarColor =
-            ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+        if (!hidden) {
+            requireActivity().window.statusBarColor =
+                ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+            adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
+        }
     }
 
     override fun onResume() {
@@ -200,24 +243,43 @@ class SettingsFragment : Fragment() {
         }
 
         updateAutoStartHintAnim()
-        binding.autostartSwitch.isChecked = isPermission5Enabled()
+
+        val isAutoStartEnabled = isPermission5Enabled()
+        if (isAutoStartEnabled && !firstPermissionLaunch && !binding.autostartSwitch.isChecked) {
+            adsManager.currentBannerKey = "applock_autoload_banner"
+            adsManager.currentInterstitialKey = "applock_autoload"
+            findFragmentNavigator().navigate(ActivatedFragment())
+        }
+
+        binding.autostartSwitch.isChecked = isAutoStartEnabled
         binding.autostartPermissionLayout.setOnClickListener {
             if (!isPermission5Enabled()) {
                 permissionPrefs.edit { putBoolean("autoStartSet", true) }
                 val helper = AutoStartHelper.getInstance()
                 helper.getAutoStartPermission(requireContext(), false)
-                helper.readyIntent?.let {
-                    allowIntent(it)
+
+                if (helper.readyIntent != null) {
+                    allowIntent(helper.readyIntent)
+                    helper.getAutoStartPermission(requireContext(), true)
+                } else {
+                    checkPermissions()
                 }
-                helper.getAutoStartPermission(requireContext(), true)
             } else {
                 permissionPrefs.edit { putBoolean("autoStartSet", false) }
+                checkPermissions()
             }
-            checkPermissions()
         }
 
         updateOptimizationHintAnim()
-        binding.optimizationSwitch.isChecked = isPermission4Enabled()
+
+        val isOptimizationEnabled = isPermission4Enabled()
+        if (isOptimizationEnabled && !firstPermissionLaunch && !binding.optimizationSwitch.isChecked) {
+            adsManager.currentBannerKey = "disabling_optimization_banner"
+            adsManager.currentInterstitialKey = "disabling_optimization"
+            findFragmentNavigator().navigate(ActivatedFragment())
+        }
+
+        binding.optimizationSwitch.isChecked = isOptimizationEnabled
         binding.optimizationPermissionLayout.setOnClickListener {
             if (!isPermission4Enabled()) {
                 permissionPrefs.edit { putBoolean("optimizationSet", true) }
@@ -229,12 +291,15 @@ class SettingsFragment : Fragment() {
                     startActivity(intent)
                 } catch (e: Exception) {
                     e.printStackTrace()
+                    checkPermissions()
                 }
             } else {
                 permissionPrefs.edit { putBoolean("optimizationSet", false) }
+                checkPermissions()
             }
-            checkPermissions()
         }
+
+        firstPermissionLaunch = false
     }
 
     private fun updateAdminHintAnim() {

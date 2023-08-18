@@ -1,12 +1,13 @@
 package com.phonelocksoft.applock.utils
 
+import android.view.View
+import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
-import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
+import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.LayoutBottomNavigationBinding
 import com.phonelocksoft.applock.fragments.AppListFragment
 import com.phonelocksoft.applock.fragments.SettingsFragment
@@ -45,3 +46,15 @@ fun Fragment.setupBottomNavigation(binding: LayoutBottomNavigationBinding) {
 }
 
 fun Fragment.findFragmentNavigator() = (requireActivity() as MainActivity).fragmentNavigator
+
+fun LayoutBottomNavigationBinding.showAds(adsManager: AdsManager) {
+    adsManager.bannerAds["menu_banner"]?.let {
+        it.parent?.let { parent ->
+            (parent as ViewGroup).removeView(it)
+        }
+        it.id = View.generateViewId()
+        bannerContainer.addView(
+            it
+        )
+    }
+}

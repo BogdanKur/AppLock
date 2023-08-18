@@ -15,7 +15,8 @@ import kotlinx.coroutines.launch
 class AppTypeAdapter(
     private val allPackages: List<Pair<String, String>>,
     private val localDatabase: LocalDatabase,
-    private val fake: Boolean = false
+    private val fake: Boolean = false,
+    private val onLockClicked: () -> Unit = {}
 ) : RecyclerView.Adapter<AppTypeAdapter.ViewHolder>() {
     class ViewHolder(val binding: ItemAppsPagerBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -45,6 +46,7 @@ class AppTypeAdapter(
                     adapter.setOnPackageChanged {
                         localDatabase.setLockedApps(it)
                         appsChanged = true
+                        onLockClicked()
                         notifyItemChanged(1)
                         notifyItemChanged(2)
                     }
@@ -67,6 +69,7 @@ class AppTypeAdapter(
                     adapter.setOnPackageChanged {
                         localDatabase.setLockedApps(it)
                         appsChanged = true
+                        onLockClicked()
                         notifyItemChanged(0)
                         notifyItemChanged(2)
                     }
@@ -89,6 +92,7 @@ class AppTypeAdapter(
                     adapter.setOnPackageChanged {
                         localDatabase.setLockedApps(it)
                         appsChanged = true
+                        onLockClicked()
                         notifyItemChanged(0)
                         notifyItemChanged(1)
                     }

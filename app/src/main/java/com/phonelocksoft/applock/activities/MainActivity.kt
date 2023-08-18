@@ -13,12 +13,18 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.*
 import androidx.lifecycle.lifecycleScope
+import com.google.android.gms.ads.AdListener
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.google.firebase.remoteconfig.ktx.remoteConfigSettings
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.ActivityMainBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.*
@@ -37,6 +43,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.*
 import javax.inject.Inject
 
+
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     private val TAG = "MainActivity"
@@ -50,6 +57,9 @@ class MainActivity : AppCompatActivity() {
 
     @Inject
     lateinit var serviceConfig: ServiceConfig
+
+    @Inject
+    lateinit var adsManager: AdsManager
 
     private val model: MainViewModel by viewModels()
 
@@ -65,6 +75,7 @@ class MainActivity : AppCompatActivity() {
         fragmentNavigator = FragmentNavigator(this, R.id.nav_host_fragment)
         ChooseLanguageFragment.setLocale(this, localDatabase.getLanguage())
         initRemoteConfig()
+        adsManager.init()
 
         WindowCompat.setDecorFitsSystemWindows(
             window,
@@ -105,13 +116,7 @@ class MainActivity : AppCompatActivity() {
 
     fun updateConfigAndStartRatingTask() {
         Firebase.remoteConfig.fetchAndActivate()
-            .addOnCompleteListener { task ->
-                if (task.isSuccessful) {
-                    val updated = task.result
-                    Log.d(TAG, "Config params updated: $updated")
-                } else {
-                    Log.d(TAG, "Config params fetch failed")
-                }
+            .addOnCompleteListener {
                 startRatingTask()
             }
     }
@@ -161,7 +166,10 @@ class MainActivity : AppCompatActivity() {
 
                 if (currentSessionTime >= sessionTime && System.currentTimeMillis() >= lastShowTime + time && !model.ratingWasShown) {
                     try {
-                        RatingFragment().show(supportFragmentManager, RatingFragment::class.java.name)
+                        RatingFragment().show(
+                            supportFragmentManager,
+                            RatingFragment::class.java.name
+                        )
                     } catch (e: Exception) {
                         e.printStackTrace()
                     }
@@ -268,6 +276,7 @@ class MainActivity : AppCompatActivity() {
                 this,
                 FService::class.java
             ) || serviceConfig.wasLocked
+
             LockFrequency.SECONDS_30 -> System.currentTimeMillis() - lastLockTime >= 30 * 1000
             LockFrequency.MINUTE_1 -> System.currentTimeMillis() - lastLockTime >= 60 * 1000
             LockFrequency.MINUTES_5 -> System.currentTimeMillis() - lastLockTime >= 5 * 60 * 1000

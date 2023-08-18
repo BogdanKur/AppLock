@@ -29,6 +29,17 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias=".3" />
 
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/banner_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
         <ImageView
             android:id="@+id/ic_fingerprint"
             android:layout_width="47dp"
@@ -128,11 +139,10 @@
 
         </LinearLayout>
 
-
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/bottom_layout"
             android:layout_width="match_parent"
-            android:layout_height="400dp"
+            android:layout_height="350dp"
             app:layout_constraintBottom_toBottomOf="parent" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -450,7 +460,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    app:layout_constraintGuide_percent=".836" />
+                    app:layout_constraintGuide_percent=".834" />
 
                 <androidx.constraintlayout.widget.Guideline
                     android:id="@+id/horizontal_line_1"
@@ -471,7 +481,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    app:layout_constraintGuide_percent=".836" />
+                    app:layout_constraintGuide_percent=".834" />
 
                 <ImageView
                     android:layout_width="20dp"

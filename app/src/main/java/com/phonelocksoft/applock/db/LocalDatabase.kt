@@ -151,4 +151,22 @@ class LocalDatabase @Inject constructor(
             putLong("ratingShowTime", System.currentTimeMillis())
         }
     }
+
+    fun setAutoLockNewApps(f: Boolean) {
+        prefs.edit { putBoolean("autoLockNewApps", f) }
+    }
+
+    fun getAutoLockNewApps() = prefs.getBoolean("autoLockNewApps", true)
+
+    fun setPasswordVibration(f: Boolean) {
+        prefs.edit { putBoolean("passwordVibration", f) }
+    }
+
+    fun getPasswordVibration() = prefs.getBoolean("passwordVibration", true)
+
+    fun setPasswordErrorVibration(f: Boolean) {
+        prefs.edit { putBoolean("passwordErrorVibration", f) }
+    }
+
+    fun getPasswordErrorVibration() = prefs.getBoolean("passwordErrorVibration", true)
 }

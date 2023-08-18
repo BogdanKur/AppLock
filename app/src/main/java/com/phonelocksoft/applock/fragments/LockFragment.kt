@@ -18,6 +18,7 @@ import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.AppLockActivity
 import com.phonelocksoft.applock.activities.MainActivity
+import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
@@ -39,6 +40,9 @@ class LockFragment : Fragment() {
 
     @Inject
     lateinit var config: ServiceConfig
+
+    @Inject
+    lateinit var adsManager: AdsManager
 
     private val model: MainViewModel by activityViewModels()
 
@@ -89,6 +93,7 @@ class LockFragment : Fragment() {
             viewLifecycleOwner.lifecycleScope,
             model.lockedPackage,
             requireActivity(),
+            adsManager,
             {
                 onUnlock()
             },

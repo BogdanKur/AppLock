@@ -2,10 +2,13 @@ package com.phonelocksoft.applock.views
 
 import android.os.Build
 import android.util.Log
+import android.view.View
+import android.view.ViewGroup
 import android.view.ViewTreeObserver
 import android.view.animation.AnimationUtils
 import android.view.animation.DecelerateInterpolator
 import android.widget.ImageView
+import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.content.ContextCompat
 import androidx.core.hardware.fingerprint.FingerprintManagerCompat
 import androidx.core.os.CancellationSignal
@@ -17,6 +20,8 @@ import androidx.transition.TransitionManager
 import com.itsxtt.patternlock.PatternLockView
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.AppListAdapter
+import com.phonelocksoft.applock.ads.AdsInitializeListener
+import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.LockType
@@ -32,6 +37,7 @@ class LockView(
     private val lifecycleScope: CoroutineScope,
     private val packageName: String,
     private val activity: FragmentActivity?,
+    private val adsManager: AdsManager,
     private val onUnlock: () -> Unit,
     private val onPasswordReset: () -> Unit,
     private val onBackPressStateChanged: (Boolean) -> Unit = {}
@@ -89,7 +95,10 @@ class LockView(
                             startBackgroundScan()
                         }
 
-                        override fun onAuthenticationError(errMsgId: Int, errString: CharSequence?) {
+                        override fun onAuthenticationError(
+                            errMsgId: Int,
+                            errString: CharSequence?
+                        ) {
                             Log.d(TAG, "onAuthenticationError: $errMsgId $errString")
                             super.onAuthenticationError(errMsgId, errString)
                             if (errMsgId != 7) {
@@ -115,6 +124,7 @@ class LockView(
         isShown = true
         initPasswordLayout()
         startBackgroundScan()
+        initAds()
 
         val listener = ViewTreeObserver.OnPreDrawListener {
             setupBackText(binding.backText, binding.headerTitle)
@@ -137,8 +147,10 @@ class LockView(
             binding.appLogo.setImageResource(R.drawable.logo)
         }
 
-        binding.scanFingerText.isVisible = localDatabase.isUseBiometric() && context.isFingerprintAvailable()
-        binding.icFingerprint.isVisible = localDatabase.isUseBiometric() && context.isFingerprintAvailable()
+        binding.scanFingerText.isVisible =
+            localDatabase.isUseBiometric() && context.isFingerprintAvailable()
+        binding.icFingerprint.isVisible =
+            localDatabase.isUseBiometric() && context.isFingerprintAvailable()
         binding.promptLayout.isVisible = false
 
         binding.icFingerprint.setOnClickListener {
@@ -149,6 +161,46 @@ class LockView(
         binding.closePromptText.setOnClickListener {
             TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
             binding.promptLayout.isVisible = false
+        }
+    }
+
+    private fun initAds() {
+        adsManager.addInitializeListener {
+            adsManager.bannerAds["main_page_banner"]?.let {
+                it.parent?.let { parent ->
+                    (parent as ViewGroup).removeView(it)
+                }
+
+                it.id = View.generateViewId()
+
+                val set = ConstraintSet()
+                binding.bannerContainer.addView(
+                    it
+                )
+                set.clone(binding.bannerContainer)
+                set.connect(
+                    it.id,
+                    ConstraintSet.TOP,
+                    binding.bannerContainer.id,
+                    ConstraintSet.TOP,
+                    0
+                )
+                set.connect(
+                    it.id,
+                    ConstraintSet.START,
+                    binding.bannerContainer.id,
+                    ConstraintSet.START,
+                    0
+                )
+                set.connect(
+                    it.id,
+                    ConstraintSet.END,
+                    binding.bannerContainer.id,
+                    ConstraintSet.END,
+                    0
+                )
+                set.applyTo(binding.bannerContainer)
+            }
         }
     }
 

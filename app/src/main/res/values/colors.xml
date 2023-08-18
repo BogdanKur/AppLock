@@ -39,4 +39,5 @@
     <color name="light_green">#6ABD63</color>
     <color name="five_stars_color">#FCAD36</color>
     <color name="inactive_star_color">#DEDEDE</color>
+    <color name="green">#6ABD63</color>
 </resources>
