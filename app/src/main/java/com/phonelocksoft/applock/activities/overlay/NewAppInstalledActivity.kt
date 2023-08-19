@@ -124,7 +124,7 @@ class NewAppInstalledActivity : AppCompatActivity() {
             }
         }
 
-        private fun getNewInstalledApps(context: Context): List<Pair<String, String>> {
+        fun getNewInstalledApps(context: Context): List<Pair<String, String>> {
             val localDatabase = LocalDatabase(context)
             val apps = context.packageManager.getInstalledPackages(PackageManager.GET_META_DATA)
                 .map {
@@ -167,7 +167,7 @@ class NewAppInstalledActivity : AppCompatActivity() {
 
         fun checkNewApps(context: Context, fromActivity: Boolean, serviceConfig: ServiceConfig? = null) {
             val newData = getNewInstalledApps(context)
-            if (newData.isNotEmpty()) {
+            if (newData.isNotEmpty() && LocalDatabase(context).getAutoLockNewApps()) {
                 Log.d(TAG, "checkNewApps: START ACTIVITY")
                 val flags = if (fromActivity) {
                     Intent.FLAG_ACTIVITY_NO_ANIMATION

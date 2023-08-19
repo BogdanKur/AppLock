@@ -52,6 +52,8 @@ import com.phonelocksoft.applock.utils.openUrl
 import com.phonelocksoft.applock.utils.setupBottomNavigation
 import com.phonelocksoft.applock.utils.showAds
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -301,7 +303,10 @@ class AppListFragment : Fragment() {
 
     private fun updateAppStatus() {
         if (localDatabase.isAppActivated()) {
-            serviceManager.startService()
+            CoroutineScope(Dispatchers.Default).launch {
+                NewAppInstalledActivity.getNewInstalledApps(requireContext())
+                serviceManager.startService()
+            }
         } else {
             serviceManager.stopService()
         }
@@ -489,7 +494,7 @@ class AppListFragment : Fragment() {
 
         if (!nowVisible) {
             (requireActivity() as MainActivity).updateConfigAndStartRatingTask()
-            NewAppInstalledActivity.checkNewApps(requireContext(), true, serviceConfig)
+            //NewAppInstalledActivity.checkNewApps(requireContext(), true, serviceConfig)
         }
     }
 
