@@ -1,20 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <defaults>
     <entry>
-        <key>disabling_optimization_replace_code</key>
-        <value>ca-app-pub-5134887793845046/2468444413</value>
-    </entry>
-    <entry>
-        <key>disabling_optimization_banner_replace_code</key>
-        <value>ca-app-pub-5134887793845046/4739384539</value>
-    </entry>
-    <entry>
-        <key>disabling_optimization_show</key>
+        <key>delete_security_show</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>disabling_optimization_banner_show</key>
+        <key>delete_security_replace_code</key>
+        <value>TODO</value>
+    </entry>
+    <entry>
+        <key>delete_security_banner_show</key>
         <value>true</value>
+    </entry>
+    <entry>
+        <key>delete_security_banner_replace_code</key>
+        <value>TODO</value>
+    </entry>
+    <entry>
+        <key>hide_icon_show</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>hide_icon_replace_code</key>
+        <value>TODO</value>
+    </entry>
+    <entry>
+        <key>hide_icon_banner_show</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>hide_icon_banner_replace_code</key>
+        <value>TODO</value>
     </entry>
     <entry>
         <key>recommended_apps_block_replace_code</key>
@@ -43,10 +59,6 @@
     <entry>
         <key>five_star_repeat_time_show_rating</key>
         <value>300</value>
-    </entry>
-    <entry>
-        <key>main_page_ads_trigger_count</key>
-        <value>5</value>
     </entry>
     <entry>
         <key>fingerprint_banner_show</key>
@@ -125,6 +137,10 @@
         <value>ca-app-pub-5134887793845046/3457318063</value>
     </entry>
     <entry>
+        <key>disabling_optimization_replace_code</key>
+        <value>ca-app-pub-5134887793845046/2468444413</value>
+    </entry>
+    <entry>
         <key>applock_autoload_banner_show</key>
         <value>true</value>
     </entry>
@@ -135,6 +151,14 @@
     <entry>
         <key>pin_change_confirm_show</key>
         <value>true</value>
+    </entry>
+    <entry>
+        <key>main_page_ads_trigger_count</key>
+        <value>5</value>
+    </entry>
+    <entry>
+        <key>disabling_optimization_banner_replace_code</key>
+        <value>ca-app-pub-5134887793845046/4739384539</value>
     </entry>
     <entry>
         <key>pattern_change_confirm_banner_replace_code</key>
@@ -169,6 +193,10 @@
         <value>ca-app-pub-5134887793845046/2472110270</value>
     </entry>
     <entry>
+        <key>disabling_optimization_show</key>
+        <value>true</value>
+    </entry>
+    <entry>
         <key>pin_change_confirm_banner_replace_code</key>
         <value>ca-app-pub-5134887793845046/5074222882</value>
     </entry>
@@ -190,6 +218,10 @@
     </entry>
     <entry>
         <key>pattern_change_confirm_banner_show</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>disabling_optimization_banner_show</key>
         <value>true</value>
     </entry>
 </defaults>

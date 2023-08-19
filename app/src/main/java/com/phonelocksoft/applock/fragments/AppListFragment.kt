@@ -34,8 +34,9 @@ import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
-import com.phonelocksoft.applock.activities.PermissionHintActivity
-import com.phonelocksoft.applock.activities.XiaomiOverlayHintActivity
+import com.phonelocksoft.applock.activities.overlay.NewAppInstalledActivity
+import com.phonelocksoft.applock.activities.overlay.PermissionHintActivity
+import com.phonelocksoft.applock.activities.overlay.XiaomiOverlayHintActivity
 import com.phonelocksoft.applock.adapters.AppTypeAdapter
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
@@ -488,6 +489,7 @@ class AppListFragment : Fragment() {
 
         if (!nowVisible) {
             (requireActivity() as MainActivity).updateConfigAndStartRatingTask()
+            NewAppInstalledActivity.checkNewApps(requireContext(), true, serviceConfig)
         }
     }
 

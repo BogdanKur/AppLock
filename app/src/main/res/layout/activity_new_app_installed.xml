@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activities.overlay.PermissionHintActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/permissions_hint_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#8C282828"
+        android:clickable="true"
+        android:focusable="true"
+        android:focusableInTouchMode="true">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/medium"
+                    android:text="@string/new_application_found"
+                    android:textAlignment="center"
+                    android:textColor="@color/black"
+                    android:textSize="16sp"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:id="@+id/alert_top_hor_line"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:src="@color/question_underline"
+                    app:layout_constraintTop_toBottomOf="@id/title" />
+
+                <ImageView
+                    android:id="@+id/app_logo"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="14dp"
+                    android:src="@drawable/app_logo_template"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/alert_top_hor_line" />
+
+                <TextView
+                    android:id="@+id/block_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/regular"
+                    android:text="@string/do_you_want_to_block"
+                    android:textAlignment="center"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    app:layout_constraintTop_toBottomOf="@id/app_logo" />
+
+                <ImageView
+                    android:id="@+id/alert_hor_line"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="23dp"
+                    android:src="@color/question_underline"
+                    app:layout_constraintTop_toBottomOf="@id/block_title" />
+
+                <TextView
+                    android:id="@+id/cancel_text_alert"
+                    android:layout_width="0dp"
+                    android:layout_height="54dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/medium"
+                    android:gravity="center"
+                    android:text="@string/later"
+                    android:textColor="@color/count_text_error"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toStartOf="@id/yes_text_alert"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/alert_hor_line" />
+
+                <TextView
+                    android:id="@+id/yes_text_alert"
+                    android:layout_width="0dp"
+                    android:layout_height="54dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/medium"
+                    android:gravity="center"
+                    android:text="@string/yes"
+                    android:textAllCaps="true"
+                    android:textColor="@color/primary"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/cancel_text_alert"
+                    app:layout_constraintTop_toBottomOf="@id/alert_hor_line" />
+
+                <ImageView
+                    android:id="@+id/alert_vert_line"
+                    android:layout_width="1dp"
+                    android:layout_height="0dp"
+                    android:src="@color/question_underline"
+                    app:layout_constraintBottom_toBottomOf="@id/yes_text_alert"
+                    app:layout_constraintStart_toStartOf="@id/yes_text_alert"
+                    app:layout_constraintTop_toTopOf="@id/yes_text_alert" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

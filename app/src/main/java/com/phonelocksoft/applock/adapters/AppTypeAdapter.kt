@@ -1,6 +1,5 @@
 package com.phonelocksoft.applock.adapters
 
-import android.graphics.Bitmap
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isVisible

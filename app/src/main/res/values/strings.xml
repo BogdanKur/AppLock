@@ -153,7 +153,10 @@
     <string name="auto_lock_desc">After installing new apps, AppLocker will ask for permission to lock</string>
     <string name="vibration_when_entering_password">Vibration when entering password</string>
     <string name="vibration_on_password_entry_error">Vibration on password entry error</string>
-    <string name="status_bar_icon">Status bar icon</string>
+    <string name="status_bar_icon">Hide the icon in the status bar</string>
     <string name="hide_notification_desc">You can hide the app icon in the device status bar for more security</string>
     <string name="activated">Activated</string>
+    <string name="later">Later</string>
+    <string name="new_application_found">New application found</string>
+    <string name="do_you_want_to_block">Do you want to block</string>
 </resources>

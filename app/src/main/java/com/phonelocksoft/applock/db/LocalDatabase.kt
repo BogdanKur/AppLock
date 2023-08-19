@@ -8,7 +8,7 @@ import com.phonelocksoft.applock.model.LockFrequency
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.model.RatingStatus
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.util.*
+import java.util.Locale
 import javax.inject.Inject
 
 class LocalDatabase @Inject constructor(
@@ -76,6 +76,22 @@ class LocalDatabase @Inject constructor(
         return try {
             Gson().fromJson(
                 prefs.getString("lockedApps", Gson().toJson(defaultLockedApps)),
+                object : TypeToken<List<String>>() {}.type
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+            emptyList()
+        }
+    }
+
+    fun setInstalledApps(apps: List<String>) {
+        prefs.edit { putString("installedApps", Gson().toJson(apps)) }
+    }
+
+    fun getInstalledApps(): List<String> {
+        return try {
+            Gson().fromJson(
+                prefs.getString("installedApps", ""),
                 object : TypeToken<List<String>>() {}.type
             )
         } catch (e: Exception) {

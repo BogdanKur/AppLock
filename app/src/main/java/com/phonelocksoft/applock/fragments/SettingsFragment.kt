@@ -1,6 +1,7 @@
 package com.phonelocksoft.applock.fragments
 
 import android.annotation.SuppressLint
+import android.app.NotificationManager
 import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Context
@@ -8,12 +9,15 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.text.TextUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AnimationUtils
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.WindowInsetsCompat
@@ -28,6 +32,7 @@ import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
+import com.phonelocksoft.applock.services.FService
 import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -208,13 +213,53 @@ class SettingsFragment : Fragment() {
     }
 
     private fun checkPermissions() {
+        val isHideSwitchActive =
+            !isNotificationChannelEnabled(requireContext(), FService.NOTIFICATION_CHANNEL_ID)
+
+        if (isHideSwitchActive && !firstPermissionLaunch && !binding.hideNotificationSwitch.isChecked) {
+            adsManager.currentBannerKey = "hide_icon_banner"
+            adsManager.currentInterstitialKey = "hide_icon"
+            findFragmentNavigator().navigate(ActivatedFragment())
+        }
+
+        binding.hideNotificationSwitch.isChecked = isHideSwitchActive
+        binding.hideNotificationSwitch.setOnClickListener {
+            val nowStatus =
+                isNotificationChannelEnabled(requireContext(), FService.NOTIFICATION_CHANNEL_ID)
+            binding.hideNotificationSwitch.isChecked =
+                !nowStatus
+
+            (requireActivity() as MainActivity).waitForPermission {
+                return@waitForPermission if (nowStatus) {
+                    !isNotificationChannelEnabled(
+                        requireContext(),
+                        FService.NOTIFICATION_CHANNEL_ID
+                    )
+                } else {
+                    isNotificationChannelEnabled(requireContext(), FService.NOTIFICATION_CHANNEL_ID)
+                }
+            }
+
+            serviceConfig.allowedAll = true
+            serviceConfig.permissionScreenMain = false
+            goToNotificationSettings(FService.NOTIFICATION_CHANNEL_ID, requireContext())
+        }
+
         if (!localDatabase.getAdminConfigured()) {
             localDatabase.setAdminConfigured(true)
             localDatabase.setAdminEnabled(dpm.isAdminActive(mDeviceAdminSample))
         }
 
         updateAdminHintAnim()
-        binding.adminSwitch.isChecked = isPermissionAdminEnabled()
+
+        val isAdminEnabled = isPermissionAdminEnabled()
+        if (isAdminEnabled && !firstPermissionLaunch && !binding.adminSwitch.isChecked) {
+            adsManager.currentBannerKey = "delete_security_banner"
+            adsManager.currentInterstitialKey = "delete_security"
+            findFragmentNavigator().navigate(ActivatedFragment())
+        }
+
+        binding.adminSwitch.isChecked = isAdminEnabled
         binding.adminPermissionLayout.setOnClickListener {
             if (!isPermissionAdminEnabled()) {
                 localDatabase.setAdminEnabled(true)
@@ -362,4 +407,36 @@ class SettingsFragment : Fragment() {
     }
 
     private fun isPermission5Enabled() = permissionPrefs.getBoolean("autoStartSet", false)
+
+    private fun goToNotificationSettings(channel: String?, context: Context) {
+        val intent = Intent()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            if (channel != null) {
+                intent.action = Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS
+                intent.putExtra(Settings.EXTRA_CHANNEL_ID, channel)
+            } else {
+                intent.action = Settings.ACTION_APP_NOTIFICATION_SETTINGS
+            }
+            intent.putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+        } else {
+            intent.action = "android.settings.APP_NOTIFICATION_SETTINGS"
+            intent.putExtra("app_package", context.packageName)
+            intent.putExtra("app_uid", context.applicationInfo.uid)
+        }
+        context.startActivity(intent)
+    }
+
+    private fun isNotificationChannelEnabled(context: Context, channelId: String?): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            if (!TextUtils.isEmpty(channelId)) {
+                val manager =
+                    context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                val channel = manager.getNotificationChannel(channelId)
+                return channel.importance != NotificationManager.IMPORTANCE_NONE
+            }
+            false
+        } else {
+            NotificationManagerCompat.from(context).areNotificationsEnabled()
+        }
+    }
 }

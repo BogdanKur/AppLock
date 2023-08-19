@@ -142,6 +142,9 @@ class AdsManager @Inject constructor(
         loadInterstitial("disabling_optimization")
         loadInterstitial("pattern_change_confirm")
         loadInterstitial("pin_change_confirm")
+        loadInterstitial("pin_change_confirm")
+        loadInterstitial("delete_security")
+        loadInterstitial("hide_icon")
     }
 
     fun loadAllBanners() {
@@ -155,6 +158,8 @@ class AdsManager @Inject constructor(
         loadBanner("pattern_change_confirm_banner", AdSize.MEDIUM_RECTANGLE)
         loadBanner("pin_change_confirm_banner", AdSize.MEDIUM_RECTANGLE)
         loadBanner("main_page_banner", AdSize.MEDIUM_RECTANGLE)
+        loadBanner("delete_security_banner", AdSize.MEDIUM_RECTANGLE)
+        loadBanner("hide_icon_banner", AdSize.MEDIUM_RECTANGLE)
         loadBanner("menu_banner", AdSize.BANNER)
     }
 
