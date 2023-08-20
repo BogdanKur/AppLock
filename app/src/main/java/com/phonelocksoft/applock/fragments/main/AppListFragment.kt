@@ -1,4 +1,4 @@
-package com.phonelocksoft.applock.fragments
+package com.phonelocksoft.applock.fragments.main
 
 import android.Manifest
 import android.content.Context
@@ -41,6 +41,7 @@ import com.phonelocksoft.applock.adapters.AppTypeAdapter
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.RatingFragment
 import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.utils.AutoStartHelper
 import com.phonelocksoft.applock.utils.ServiceConfig
@@ -111,7 +112,11 @@ class AppListFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         findFragmentNavigator().rootFragments =
-            listOf(AppListFragment::class.java.name, SettingsFragment::class.java.name)
+            listOf(
+                AppListFragment::class.java.name,
+                SettingsFragment::class.java.name,
+                AdvancedFragment::class.java.name
+            )
         requireActivity().window.statusBarColor = Color.TRANSPARENT
         adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
 

@@ -29,7 +29,7 @@ import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentCreatePasswordBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.ActivatedFragment
-import com.phonelocksoft.applock.fragments.AppListFragment
+import com.phonelocksoft.applock.fragments.main.AppListFragment
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint

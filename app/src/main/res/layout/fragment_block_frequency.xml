@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/app_screen_bg"
-    tools:context=".fragments.BlockFrequencyFragment">
+    tools:context=".fragments.settings.BlockFrequencyFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
@@ -71,7 +71,6 @@
         android:textColor="#ADADAD"
         android:textSize="14sp"
         app:layout_constraintTop_toBottomOf="@id/header" />
-
 
     <ScrollView
         android:scrollbars="none"

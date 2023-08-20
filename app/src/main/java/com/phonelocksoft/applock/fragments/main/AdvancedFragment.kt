@@ -1,0 +1,79 @@
+package com.phonelocksoft.applock.fragments.main
+
+import android.os.Bundle
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
+import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.ads.AdsManager
+import com.phonelocksoft.applock.databinding.FragmentAdvancedBinding
+import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.settings.FakeErrorFragment
+import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
+import com.phonelocksoft.applock.utils.findFragmentNavigator
+import com.phonelocksoft.applock.utils.setupBottomNavigation
+import com.phonelocksoft.applock.utils.showAds
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+
+@AndroidEntryPoint
+class AdvancedFragment : Fragment() {
+    private lateinit var binding: FragmentAdvancedBinding
+
+    @Inject
+    lateinit var adsManager: AdsManager
+
+    @Inject
+    lateinit var localDatabase: LocalDatabase
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        binding = FragmentAdvancedBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        findFragmentNavigator().rootFragments =
+            listOf(
+                AppListFragment::class.java.name,
+                SettingsFragment::class.java.name,
+                AdvancedFragment::class.java.name
+            )
+        adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
+
+        requireActivity().window.statusBarColor =
+            ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+
+        binding.root.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
+                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            )
+            insets
+        }
+
+        setupBottomNavigation(binding.bottomNavigation)
+
+        binding.fakeErrorSwitch.isChecked = localDatabase.getFakeErrorEnabled()
+        binding.fakeErrorSwitch.setOnClickListener {
+            binding.fakeErrorSwitch.isChecked = localDatabase.getFakeErrorEnabled()
+            findFragmentNavigator().navigate(FakeErrorFragment())
+        }
+    }
+
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (!hidden) {
+            requireActivity().window.statusBarColor =
+                ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
+            adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
+        }
+    }
+}

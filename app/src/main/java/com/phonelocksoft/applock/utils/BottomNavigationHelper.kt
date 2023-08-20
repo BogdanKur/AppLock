@@ -9,8 +9,9 @@ import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.LayoutBottomNavigationBinding
-import com.phonelocksoft.applock.fragments.AppListFragment
-import com.phonelocksoft.applock.fragments.SettingsFragment
+import com.phonelocksoft.applock.fragments.main.AdvancedFragment
+import com.phonelocksoft.applock.fragments.main.AppListFragment
+import com.phonelocksoft.applock.fragments.main.SettingsFragment
 
 fun Fragment.setupBottomNavigation(binding: LayoutBottomNavigationBinding) {
     val activity = requireActivity() as MainActivity
@@ -41,6 +42,21 @@ fun Fragment.setupBottomNavigation(binding: LayoutBottomNavigationBinding) {
     if (this !is SettingsFragment) {
         binding.securityBtn.setOnClickListener {
             navigator.navigate(SettingsFragment())
+        }
+    }
+
+
+    binding.advancedIcon.setImageResource(if (this is AdvancedFragment) R.drawable.ic_advanced_active else R.drawable.ic_advanced_inactive)
+    binding.advancedText.setTextColor(
+        ContextCompat.getColor(
+            requireContext(),
+            if (this is AdvancedFragment) R.color.primary else R.color.text_primary
+        )
+    )
+    binding.advancedLine.isVisible = this is AdvancedFragment
+    if (this !is AdvancedFragment) {
+        binding.advancedBtn.setOnClickListener {
+            navigator.navigate(AdvancedFragment())
         }
     }
 }

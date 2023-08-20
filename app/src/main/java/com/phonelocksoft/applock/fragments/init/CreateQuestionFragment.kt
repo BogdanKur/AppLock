@@ -21,7 +21,7 @@ import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.adapters.ControlQuestionAdapter
 import com.phonelocksoft.applock.databinding.FragmentCreateQuestionBinding
 import com.phonelocksoft.applock.db.LocalDatabase
-import com.phonelocksoft.applock.fragments.AppListFragment
+import com.phonelocksoft.applock.fragments.main.AppListFragment
 import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay

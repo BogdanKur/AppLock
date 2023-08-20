@@ -1,4 +1,4 @@
-package com.phonelocksoft.applock.fragments
+package com.phonelocksoft.applock.fragments.settings
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -12,6 +12,7 @@ import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.FragmentBlockFrequencyBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.main.SettingsFragment
 import com.phonelocksoft.applock.model.LockFrequency
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator

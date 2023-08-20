@@ -159,4 +159,15 @@
     <string name="later">Later</string>
     <string name="new_application_found">New application found</string>
     <string name="do_you_want_to_block">Do you want to block</string>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="advanced">Advanced</string>
+    <string name="fake_crash_message">Fake crash message</string>
+    <string name="error">Error!</string>
+    <string name="fake_error_desc">When AppLock detects the opening of a locked app, instead of the normal lock screen, it will display an app launch error screen that will let the user think that the app is not running.</string>
+    <string name="fake_message">Fake message</string>
+    <string name="how_it_works">How it works?</string>
+    <string name="fake_error_step_1">Press and hold the “OK” button for a long time and the application will be unlocked</string>
+    <string name="fake_error_step_2">If pressed with a short press, the application will close and the user will be sent to the home screen.</string>
+    <string name="information">Information</string>
+    <string name="fake_error_card_desc">Unfortunately, the application has stopped working.</string>
 </resources>

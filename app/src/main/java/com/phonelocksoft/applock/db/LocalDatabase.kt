@@ -185,4 +185,10 @@ class LocalDatabase @Inject constructor(
     }
 
     fun getPasswordErrorVibration() = prefs.getBoolean("passwordErrorVibration", true)
+
+    fun setFakeErrorEnabled(f: Boolean) {
+        prefs.edit { putBoolean("fakeErrorEnabled", f) }
+    }
+
+    fun getFakeErrorEnabled() = prefs.getBoolean("fakeErrorEnabled", false)
 }

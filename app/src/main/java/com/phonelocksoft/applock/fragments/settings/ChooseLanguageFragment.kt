@@ -1,4 +1,4 @@
-package com.phonelocksoft.applock.fragments
+package com.phonelocksoft.applock.fragments.settings
 
 import android.app.Activity
 import android.content.res.Configuration
@@ -15,6 +15,7 @@ import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.databinding.FragmentChooseLanguageBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.main.SettingsFragment
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
 import com.phonelocksoft.applock.utils.setupBackText

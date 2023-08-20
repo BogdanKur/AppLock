@@ -1,4 +1,4 @@
-package com.phonelocksoft.applock.fragments
+package com.phonelocksoft.applock.fragments.settings
 
 import android.os.Bundle
 import android.view.LayoutInflater

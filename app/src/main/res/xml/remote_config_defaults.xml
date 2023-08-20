@@ -1,35 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <defaults>
     <entry>
-        <key>delete_security_show</key>
+        <key>fake_error_show</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>delete_security_replace_code</key>
+        <key>fake_error_replace_code</key>
         <value>TODO</value>
     </entry>
     <entry>
-        <key>delete_security_banner_show</key>
+        <key>fake_error_banner_show</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>delete_security_banner_replace_code</key>
-        <value>TODO</value>
-    </entry>
-    <entry>
-        <key>hide_icon_show</key>
-        <value>true</value>
-    </entry>
-    <entry>
-        <key>hide_icon_replace_code</key>
-        <value>TODO</value>
-    </entry>
-    <entry>
-        <key>hide_icon_banner_show</key>
-        <value>true</value>
-    </entry>
-    <entry>
-        <key>hide_icon_banner_replace_code</key>
+        <key>fake_error_banner_replace_code</key>
         <value>TODO</value>
     </entry>
     <entry>
@@ -81,7 +65,15 @@
         <value>ca-app-pub-5134887793845046/5587791415</value>
     </entry>
     <entry>
+        <key>hide_icon_banner_show</key>
+        <value>true</value>
+    </entry>
+    <entry>
         <key>auto_block_apps_banner_show</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>delete_security_banner_show</key>
         <value>true</value>
     </entry>
     <entry>
@@ -137,6 +129,10 @@
         <value>ca-app-pub-5134887793845046/3457318063</value>
     </entry>
     <entry>
+        <key>delete_security_replace_code</key>
+        <value>TODO</value>
+    </entry>
+    <entry>
         <key>disabling_optimization_replace_code</key>
         <value>ca-app-pub-5134887793845046/2468444413</value>
     </entry>
@@ -169,12 +165,28 @@
         <value>true</value>
     </entry>
     <entry>
+        <key>hide_icon_show</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>delete_security_show</key>
+        <value>true</value>
+    </entry>
+    <entry>
         <key>password_error_vibration_replace_code</key>
         <value>ca-app-pub-5134887793845046/8317132196</value>
     </entry>
     <entry>
         <key>fullscreen_ads_timeout</key>
         <value>0</value>
+    </entry>
+    <entry>
+        <key>hide_icon_replace_code</key>
+        <value>TODO</value>
+    </entry>
+    <entry>
+        <key>delete_security_banner_replace_code</key>
+        <value>TODO</value>
     </entry>
     <entry>
         <key>main_page_banner_show</key>
@@ -211,6 +223,10 @@
     <entry>
         <key>pin_change_confirm_replace_code</key>
         <value>ca-app-pub-5134887793845046/3529470259</value>
+    </entry>
+    <entry>
+        <key>hide_icon_banner_replace_code</key>
+        <value>TODO</value>
     </entry>
     <entry>
         <key>password_error_vibration_show</key>

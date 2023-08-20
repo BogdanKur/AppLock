@@ -1,4 +1,4 @@
-package com.phonelocksoft.applock.fragments
+package com.phonelocksoft.applock.fragments.main
 
 import android.annotation.SuppressLint
 import android.app.NotificationManager
@@ -29,6 +29,10 @@ import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentSettingsBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.ActivatedFragment
+import com.phonelocksoft.applock.fragments.settings.BlockFrequencyFragment
+import com.phonelocksoft.applock.fragments.settings.ChangeControlQuestionFragment
+import com.phonelocksoft.applock.fragments.settings.ChooseLanguageFragment
 import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
@@ -69,7 +73,11 @@ class SettingsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         findFragmentNavigator().rootFragments =
-            listOf(AppListFragment::class.java.name, SettingsFragment::class.java.name)
+            listOf(
+                AppListFragment::class.java.name,
+                SettingsFragment::class.java.name,
+                AdvancedFragment::class.java.name
+            )
         adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
 
         dpm =

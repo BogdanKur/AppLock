@@ -13,11 +13,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.*
 import androidx.lifecycle.lifecycleScope
-import com.google.android.gms.ads.AdListener
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.MobileAds
-import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.ktx.remoteConfig
@@ -31,6 +26,9 @@ import com.phonelocksoft.applock.fragments.*
 import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
 import com.phonelocksoft.applock.fragments.init.CreateQuestionFragment
 import com.phonelocksoft.applock.fragments.init.InitFragment
+import com.phonelocksoft.applock.fragments.main.AppListFragment
+import com.phonelocksoft.applock.fragments.main.SettingsFragment
+import com.phonelocksoft.applock.fragments.settings.ChooseLanguageFragment
 import com.phonelocksoft.applock.model.LockFrequency
 import com.phonelocksoft.applock.model.RatingStatus
 import com.phonelocksoft.applock.navigate.FragmentNavigator

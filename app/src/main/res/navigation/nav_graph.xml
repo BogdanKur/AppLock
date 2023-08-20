@@ -70,7 +70,7 @@
 
     <fragment
         android:id="@+id/app_list_fragment"
-        android:name="com.phonelocksoft.applock.fragments.AppListFragment"
+        android:name="com.phonelocksoft.applock.fragments.main.AppListFragment"
         android:label=""
         tools:layout="@layout/fragment_app_list" />
 
@@ -108,13 +108,13 @@
 
     <fragment
         android:id="@+id/settings_fragment"
-        android:name="com.phonelocksoft.applock.fragments.SettingsFragment"
+        android:name="com.phonelocksoft.applock.fragments.main.SettingsFragment"
         android:label=""
         tools:layout="@layout/fragment_settings" />
 
     <fragment
         android:id="@+id/choose_language_fragment"
-        android:name="com.phonelocksoft.applock.fragments.ChooseLanguageFragment"
+        android:name="com.phonelocksoft.applock.fragments.settings.ChooseLanguageFragment"
         android:label=""
         tools:layout="@layout/fragment_choose_language" />
 
@@ -128,7 +128,7 @@
 
     <fragment
         android:id="@+id/change_control_question_fragment"
-        android:name="com.phonelocksoft.applock.fragments.ChangeControlQuestionFragment"
+        android:name="com.phonelocksoft.applock.fragments.settings.ChangeControlQuestionFragment"
         android:label=""
         tools:layout="@layout/fragment_change_control_question" />
 
