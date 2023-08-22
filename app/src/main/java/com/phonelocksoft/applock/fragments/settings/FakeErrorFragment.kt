@@ -64,10 +64,13 @@ class FakeErrorFragment : Fragment() {
         }
 
         binding.errorCardBtn.setOnLongClickListener {
-            localDatabase.setFakeErrorEnabled(true)
-            adsManager.currentBannerKey = "fake_error_banner"
-            adsManager.currentInterstitialKey = "fake_error"
-            findFragmentNavigator().navigate(ActivatedFragment())
+            if (!binding.fakeErrorSwitch.isChecked) {
+                binding.fakeErrorSwitch.isChecked = true
+            } else {
+                adsManager.currentBannerKey = "fake_error_banner"
+                adsManager.currentInterstitialKey = "fake_error"
+                findFragmentNavigator().navigate(ActivatedFragment())
+            }
             true
         }
     }

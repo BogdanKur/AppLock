@@ -1,5 +1,6 @@
 package com.phonelocksoft.applock.views
 
+import android.content.Intent
 import android.os.Build
 import android.util.Log
 import android.view.View
@@ -19,13 +20,18 @@ import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.itsxtt.patternlock.PatternLockView
 import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.activities.AppLockActivity
+import com.phonelocksoft.applock.activities.LockActivity
 import com.phonelocksoft.applock.adapters.AppListAdapter
-import com.phonelocksoft.applock.ads.AdsInitializeListener
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.LockType
-import com.phonelocksoft.applock.utils.*
+import com.phonelocksoft.applock.utils.ONE_TIME_ERROR_LONG
+import com.phonelocksoft.applock.utils.ONE_TIME_VIBRATION_LONG
+import com.phonelocksoft.applock.utils.isFingerprintAvailable
+import com.phonelocksoft.applock.utils.setupBackText
+import com.phonelocksoft.applock.utils.vibrate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -122,6 +128,7 @@ class LockView(
     fun init() {
         Log.d(TAG, "init")
         isShown = true
+        initFakeError()
         initPasswordLayout()
         startBackgroundScan()
         initAds()
@@ -161,6 +168,19 @@ class LockView(
         binding.closePromptText.setOnClickListener {
             TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
             binding.promptLayout.isVisible = false
+        }
+    }
+
+    private fun initFakeError() {
+        binding.fakeErrorLayout.isVisible =
+            (activity == null || activity is AppLockActivity) && localDatabase.getFakeErrorEnabled()
+        binding.errorCardBtn.setOnClickListener {
+            binding.root.context.sendBroadcast(Intent(LockActivity.ACTION_CLOSE))
+        }
+        binding.errorCardBtn.setOnLongClickListener {
+            TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
+            binding.fakeErrorLayout.isVisible = false
+            true
         }
     }
 

@@ -1,7 +1,10 @@
 package com.phonelocksoft.applock.activities
 
 import android.annotation.SuppressLint
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
@@ -23,6 +26,12 @@ class AppLockActivity : AppCompatActivity() {
     var backQuestionCallback: () -> Unit = {}
     var needBack: Boolean = false
 
+    private val closeReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            performBack()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Log.d(TAG, "onCreate: ")
@@ -40,15 +49,26 @@ class AppLockActivity : AppCompatActivity() {
                 if (navController.previousBackStackEntry != null) {
                     navController.popBackStack()
                 } else {
-                    try {
-                        val intent = Intent("android.intent.action.MAIN")
-                        intent.addCategory("android.intent.category.HOME")
-                        startActivity(intent)
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                    }
+                    performBack()
                 }
             }
+        }
+
+        registerReceiver(closeReceiver, IntentFilter(LockActivity.ACTION_CLOSE))
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        unregisterReceiver(closeReceiver)
+    }
+
+    private fun performBack() {
+        try {
+            val intent = Intent("android.intent.action.MAIN")
+            intent.addCategory("android.intent.category.HOME")
+            startActivity(intent)
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 

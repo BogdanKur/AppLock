@@ -78,6 +78,7 @@ class FService : LifecycleService() {
 
     private lateinit var mainView: LayoutLockBinding
     private var viewLanguage: String = ""
+    private var currentViewId = 0
 
     companion object {
         const val START_SERVICE = "START_SERVICE"
@@ -87,8 +88,13 @@ class FService : LifecycleService() {
     }
 
     private val closeViewReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context?, intent: Intent?) {
-            closeView()
+        override fun onReceive(context: Context?, intent: Intent) {
+            if (intent.getIntExtra(LockActivity.LOCK_VIEW_ID, 0) == currentViewId) {
+                Log.d(TAG, "close view from receiver")
+                closeView()
+            } else {
+                Log.d(TAG, "onReceive: invalid close view")
+            }
         }
     }
 
@@ -125,6 +131,7 @@ class FService : LifecycleService() {
         inflateView()
 
         config.onMainActivityStarted.observe(this) {
+            Log.d(TAG, "close view from onMainActivityStarted")
             closeView()
         }
     }
@@ -228,6 +235,7 @@ class FService : LifecycleService() {
                     ).sorted())
                 ) {
                     withContext(Dispatchers.Main) {
+                        Log.d(TAG, "close view from processLock")
                         closeView()
                     }
                 }
@@ -274,6 +282,7 @@ class FService : LifecycleService() {
                     MainActivity.LOCKED_PACKAGE,
                     config.pendingApps.firstOrNull() ?: packageName
                 )
+                putExtra(LockActivity.LOCK_VIEW_ID, currentViewId)
                 putExtra(MainActivity.ACTION_LOCK, true)
             })
         } else {
@@ -327,6 +336,7 @@ class FService : LifecycleService() {
     }
 
     private fun showView() {
+        Log.d(TAG, "close view from showView")
         closeView()
         Log.d(TAG, "showView")
         val flags = WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
@@ -407,6 +417,7 @@ class FService : LifecycleService() {
             {
                 config.unlock()
                 config.isLockViewShown.value = false
+                Log.d(TAG, "close view from onUnlock")
                 closeView()
             },
             {
@@ -419,6 +430,7 @@ class FService : LifecycleService() {
         )
         Log.d(TAG, "showView: call init")
         lockView?.init()
+        currentViewId++
     }
 
     private fun handleKeyEvent(event: KeyEvent) {
@@ -433,6 +445,7 @@ class FService : LifecycleService() {
 
     override fun onDestroy() {
         super.onDestroy()
+        Log.d(TAG, "close view from onDestroy")
         closeView()
         unregisterReceiver(closeViewReceiver)
     }

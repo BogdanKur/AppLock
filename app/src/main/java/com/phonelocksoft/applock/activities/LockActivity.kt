@@ -1,5 +1,6 @@
 package com.phonelocksoft.applock.activities
 
+import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -31,6 +32,8 @@ class LockActivity : AppCompatActivity() {
         }
     }
 
+    private var currentViewId = 0
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Log.d(TAG, "onCreate: ")
@@ -49,12 +52,23 @@ class LockActivity : AppCompatActivity() {
         }
 
         registerReceiver(broadcastReceiver, IntentFilter(ACTION_CLOSE))
+
+        currentViewId = intent.getIntExtra(LOCK_VIEW_ID, 0)
+    }
+
+    @SuppressLint("MissingSuperCall")
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        currentViewId = intent.getIntExtra(LOCK_VIEW_ID, 0)
     }
 
     override fun onDestroy() {
         super.onDestroy()
         unregisterReceiver(broadcastReceiver)
-        sendBroadcast(Intent(ACTION_CLOSE_VIEW))
+
+        sendBroadcast(Intent(ACTION_CLOSE_VIEW).apply {
+            putExtra(LOCK_VIEW_ID, currentViewId)
+        })
     }
 
     private fun performBack() {
@@ -78,5 +92,6 @@ class LockActivity : AppCompatActivity() {
     companion object {
         const val ACTION_CLOSE_VIEW = "ACTION_CLOSE_VIEW"
         const val ACTION_CLOSE = "ACTION_CLOSE"
+        const val LOCK_VIEW_ID = "LOCK_VIEW_ID"
     }
 }
