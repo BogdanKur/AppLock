@@ -14,7 +14,12 @@ class FragmentNavigator(private val activity: AppCompatActivity, private val con
 
     var rootFragments = listOf<String>()
 
-    fun navigate(fragment: Fragment, clear: Boolean = false, arguments: Bundle? = null) {
+    fun navigate(
+        fragment: Fragment,
+        clear: Boolean = false,
+        arguments: Bundle? = null,
+        slideAnim: Boolean = false
+    ) {
         val name = fragment::class.java.name
         if (currentFragmentName == name) {
             return
@@ -29,12 +34,21 @@ class FragmentNavigator(private val activity: AppCompatActivity, private val con
 
         if (existFragment != null && !clear) {
             fragmentManager.commit {
-                setCustomAnimations(
-                    R.anim.fade_in_custom,
-                    R.anim.fade_out_custom,
-                    R.anim.fade_in_custom,
-                    R.anim.fade_out_custom
-                )
+                if (slideAnim) {
+                    setCustomAnimations(
+                        R.anim.enter_from_right,
+                        R.anim.exit_to_left,
+                        R.anim.enter_from_left,
+                        R.anim.exit_to_right
+                    )
+                } else {
+                    setCustomAnimations(
+                        R.anim.fade_in_custom,
+                        R.anim.fade_out_custom,
+                        R.anim.fade_in_custom,
+                        R.anim.fade_out_custom
+                    )
+                }
                 fragmentManager.findFragmentByTag(currentFragmentName)?.let {
                     hide(it)
                 }
@@ -44,12 +58,21 @@ class FragmentNavigator(private val activity: AppCompatActivity, private val con
             }
         } else {
             fragmentManager.commit {
-                setCustomAnimations(
-                    R.anim.fade_in_custom,
-                    R.anim.fade_out_custom,
-                    R.anim.fade_in_custom,
-                    R.anim.fade_out_custom
-                )
+                if (slideAnim) {
+                    setCustomAnimations(
+                        R.anim.enter_from_right,
+                        R.anim.exit_to_left,
+                        R.anim.enter_from_left,
+                        R.anim.exit_to_right
+                    )
+                } else {
+                    setCustomAnimations(
+                        R.anim.fade_in_custom,
+                        R.anim.fade_out_custom,
+                        R.anim.fade_in_custom,
+                        R.anim.fade_out_custom
+                    )
+                }
                 fragmentManager.findFragmentByTag(currentFragmentName)?.let {
                     hide(it)
                 }

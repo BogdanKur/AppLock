@@ -154,4 +154,8 @@ class LockFragment : Fragment() {
             e.printStackTrace()
         }
     }
+
+    companion object {
+
+    }
 }

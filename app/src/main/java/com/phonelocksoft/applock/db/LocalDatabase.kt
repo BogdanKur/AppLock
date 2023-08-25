@@ -191,4 +191,16 @@ class LocalDatabase @Inject constructor(
     }
 
     fun getFakeErrorEnabled() = prefs.getBoolean("fakeErrorEnabled", false)
+
+    fun setInvisibleLinesEnabled(f: Boolean) {
+        prefs.edit { putBoolean("invisibleLinesEnabled", f) }
+    }
+
+    fun getInvisibleLinesEnabled() = prefs.getBoolean("invisibleLinesEnabled", false)
+
+    fun setRandomKeyboardEnabled(f: Boolean) {
+        prefs.edit { putBoolean("randomKeyboardEnabled", f) }
+    }
+
+    fun getRandomKeyboardEnabled() = prefs.getBoolean("randomKeyboardEnabled", false)
 }

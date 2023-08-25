@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.util.Log
 import androidx.activity.addCallback
 import androidx.activity.viewModels
+import androidx.core.view.WindowCompat
 import androidx.navigation.findNavController
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
@@ -36,6 +37,12 @@ class AppLockActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         Log.d(TAG, "onCreate: ")
         updateImage(intent)
+
+        WindowCompat.setDecorFitsSystemWindows(
+            window,
+            false
+        )
+
         binding = ActivityAppLockBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

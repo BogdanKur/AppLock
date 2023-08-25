@@ -102,10 +102,10 @@ class SettingsFragment : Fragment() {
         setupBottomNavigation(binding.bottomNavigation)
 
         binding.languageCard.setOnClickListener {
-            findFragmentNavigator().navigate(ChooseLanguageFragment())
+            findFragmentNavigator().navigate(ChooseLanguageFragment(), slideAnim = true)
         }
         binding.lockFrequencyCard.setOnClickListener {
-            findFragmentNavigator().navigate(BlockFrequencyFragment())
+            findFragmentNavigator().navigate(BlockFrequencyFragment(), slideAnim = true)
         }
 
         updateLockLayout()
@@ -116,7 +116,7 @@ class SettingsFragment : Fragment() {
             if (isChecked) {
                 adsManager.currentBannerKey = "fingerprint_banner"
                 adsManager.currentInterstitialKey = "fingerprint"
-                findFragmentNavigator().navigate(ActivatedFragment())
+                findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
             }
             localDatabase.setUseBiometric(isChecked)
         }
@@ -126,7 +126,7 @@ class SettingsFragment : Fragment() {
             if (isChecked) {
                 adsManager.currentBannerKey = "auto_block_apps_banner"
                 adsManager.currentInterstitialKey = "auto_block_apps"
-                findFragmentNavigator().navigate(ActivatedFragment())
+                findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
             }
             localDatabase.setAutoLockNewApps(isChecked)
         }
@@ -136,7 +136,7 @@ class SettingsFragment : Fragment() {
             if (isChecked) {
                 adsManager.currentBannerKey = "password_vibration_banner"
                 adsManager.currentInterstitialKey = "password_vibration"
-                findFragmentNavigator().navigate(ActivatedFragment())
+                findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
             }
             localDatabase.setPasswordVibration(isChecked)
         }
@@ -146,7 +146,7 @@ class SettingsFragment : Fragment() {
             if (isChecked) {
                 adsManager.currentBannerKey = "password_error_vibration_banner"
                 adsManager.currentInterstitialKey = "password_error_vibration"
-                findFragmentNavigator().navigate(ActivatedFragment())
+                findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
             }
             localDatabase.setPasswordErrorVibration(isChecked)
         }
@@ -204,6 +204,24 @@ class SettingsFragment : Fragment() {
         binding.controlQuestionCard.setOnClickListener {
             findFragmentNavigator().navigate(ChangeControlQuestionFragment())
         }
+
+        binding.passwordSettingsSwitch.setOnCheckedChangeListener { _, _ ->  }
+
+        if (lockType == LockType.KEY) {
+            binding.passwordSettingsTitle.text = getString(R.string.invisible_lines)
+            binding.passwordSettingsDesc.text = getString(R.string.invisible_lines_desc)
+            binding.passwordSettingsSwitch.isChecked = localDatabase.getInvisibleLinesEnabled()
+            binding.passwordSettingsSwitch.setOnCheckedChangeListener { buttonView, isChecked ->
+                localDatabase.setInvisibleLinesEnabled(isChecked)
+            }
+        } else {
+            binding.passwordSettingsTitle.text = getString(R.string.random_keyboard)
+            binding.passwordSettingsDesc.text = getString(R.string.random_keyboard_desc)
+            binding.passwordSettingsSwitch.isChecked = localDatabase.getRandomKeyboardEnabled()
+            binding.passwordSettingsSwitch.setOnCheckedChangeListener { buttonView, isChecked ->
+                localDatabase.setRandomKeyboardEnabled(isChecked)
+            }
+        }
     }
 
     override fun onHiddenChanged(hidden: Boolean) {
@@ -222,12 +240,12 @@ class SettingsFragment : Fragment() {
 
     private fun checkPermissions() {
         val isHideSwitchActive =
-            !isNotificationChannelEnabled(requireContext(), FService.NOTIFICATION_CHANNEL_ID)
+            isNotificationChannelEnabled(requireContext(), FService.NOTIFICATION_CHANNEL_ID)
 
         if (isHideSwitchActive && !firstPermissionLaunch && !binding.hideNotificationSwitch.isChecked) {
             adsManager.currentBannerKey = "hide_icon_banner"
             adsManager.currentInterstitialKey = "hide_icon"
-            findFragmentNavigator().navigate(ActivatedFragment())
+            findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
         }
 
         binding.hideNotificationSwitch.isChecked = isHideSwitchActive
@@ -235,7 +253,7 @@ class SettingsFragment : Fragment() {
             val nowStatus =
                 isNotificationChannelEnabled(requireContext(), FService.NOTIFICATION_CHANNEL_ID)
             binding.hideNotificationSwitch.isChecked =
-                !nowStatus
+                nowStatus
 
             (requireActivity() as MainActivity).waitForPermission {
                 return@waitForPermission if (nowStatus) {
@@ -264,7 +282,7 @@ class SettingsFragment : Fragment() {
         if (isAdminEnabled && !firstPermissionLaunch && !binding.adminSwitch.isChecked) {
             adsManager.currentBannerKey = "delete_security_banner"
             adsManager.currentInterstitialKey = "delete_security"
-            findFragmentNavigator().navigate(ActivatedFragment())
+            findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
         }
 
         binding.adminSwitch.isChecked = isAdminEnabled
@@ -301,7 +319,7 @@ class SettingsFragment : Fragment() {
         if (isAutoStartEnabled && !firstPermissionLaunch && !binding.autostartSwitch.isChecked) {
             adsManager.currentBannerKey = "applock_autoload_banner"
             adsManager.currentInterstitialKey = "applock_autoload"
-            findFragmentNavigator().navigate(ActivatedFragment())
+            findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
         }
 
         binding.autostartSwitch.isChecked = isAutoStartEnabled
@@ -329,7 +347,7 @@ class SettingsFragment : Fragment() {
         if (isOptimizationEnabled && !firstPermissionLaunch && !binding.optimizationSwitch.isChecked) {
             adsManager.currentBannerKey = "disabling_optimization_banner"
             adsManager.currentInterstitialKey = "disabling_optimization"
-            findFragmentNavigator().navigate(ActivatedFragment())
+            findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
         }
 
         binding.optimizationSwitch.isChecked = isOptimizationEnabled

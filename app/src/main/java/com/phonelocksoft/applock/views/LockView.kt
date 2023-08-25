@@ -128,10 +128,11 @@ class LockView(
     fun init() {
         Log.d(TAG, "init")
         isShown = true
-        initFakeError()
+
         initPasswordLayout()
         startBackgroundScan()
         initAds()
+        initFakeError()
 
         val listener = ViewTreeObserver.OnPreDrawListener {
             setupBackText(binding.backText, binding.headerTitle)
@@ -174,13 +175,20 @@ class LockView(
     private fun initFakeError() {
         binding.fakeErrorLayout.isVisible =
             (activity == null || activity is AppLockActivity) && localDatabase.getFakeErrorEnabled()
+
         binding.errorCardBtn.setOnClickListener {
             binding.root.context.sendBroadcast(Intent(LockActivity.ACTION_CLOSE))
         }
+
         binding.errorCardBtn.setOnLongClickListener {
             TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
             binding.fakeErrorLayout.isVisible = false
+            activity?.window?.statusBarColor = ContextCompat.getColor(context, R.color.white)
             true
+        }
+
+        if (binding.fakeErrorLayout.isVisible) {
+            activity?.window?.statusBarColor = ContextCompat.getColor(context, R.color.fake_error_bg)
         }
     }
 
@@ -378,6 +386,12 @@ class LockView(
         binding.graphicKeyLayout.isVisible = true
         binding.dotsLayout.isVisible = false
 
+        if (localDatabase.getInvisibleLinesEnabled()) {
+            binding.patternLockView.enableSecureMode()
+        } else {
+            binding.patternLockView.disableSecureMode()
+        }
+
         binding.patternLockView.setOnPatternListener(object : PatternLockView.OnPatternListener {
             override fun onComplete(ids: ArrayList<Int>): Boolean {
                 Log.d(TAG, "onComplete: ${ids.joinToString(" ")}")
@@ -459,6 +473,7 @@ class LockView(
 
         val shake = AnimationUtils.loadAnimation(context, R.anim.shake)
         showErrorDots()
+        updatePinChars()
         dots.forEach {
             it.startAnimation(shake)
         }
@@ -481,39 +496,68 @@ class LockView(
 
         binding.passwordErrorCard.isVisible = false
         updateDots()
+        updatePinChars()
 
         binding.btn0.setOnClickListener {
-            handlePinUpdate("0")
+            handlePinUpdate(binding.text0.text.toString())
         }
         binding.btn1.setOnClickListener {
-            handlePinUpdate("1")
+            handlePinUpdate(binding.text1.text.toString())
         }
         binding.btn2.setOnClickListener {
-            handlePinUpdate("2")
+            handlePinUpdate(binding.text2.text.toString())
         }
         binding.btn3.setOnClickListener {
-            handlePinUpdate("3")
+            handlePinUpdate(binding.text3.text.toString())
         }
         binding.btn4.setOnClickListener {
-            handlePinUpdate("4")
+            handlePinUpdate(binding.text4.text.toString())
         }
         binding.btn5.setOnClickListener {
-            handlePinUpdate("5")
+            handlePinUpdate(binding.text5.text.toString())
         }
         binding.btn6.setOnClickListener {
-            handlePinUpdate("6")
+            handlePinUpdate(binding.text6.text.toString())
         }
         binding.btn7.setOnClickListener {
-            handlePinUpdate("7")
+            handlePinUpdate(binding.text7.text.toString())
         }
         binding.btn8.setOnClickListener {
-            handlePinUpdate("8")
+            handlePinUpdate(binding.text8.text.toString())
         }
         binding.btn9.setOnClickListener {
-            handlePinUpdate("9")
+            handlePinUpdate(binding.text9.text.toString())
         }
         binding.backImage.setOnClickListener {
             handlePinUpdate("")
+        }
+    }
+
+    private fun updatePinChars() {
+        if (localDatabase.getRandomKeyboardEnabled()) {
+            val chars = mutableListOf("0", "1", "2", "3", "4", "5", "6", "7", "8", "9")
+            chars.shuffle()
+            binding.text0.text = chars[0]
+            binding.text1.text = chars[1]
+            binding.text2.text = chars[2]
+            binding.text3.text = chars[3]
+            binding.text4.text = chars[4]
+            binding.text5.text = chars[5]
+            binding.text6.text = chars[6]
+            binding.text7.text = chars[7]
+            binding.text8.text = chars[8]
+            binding.text9.text = chars[9]
+        } else {
+            binding.text0.text = "0"
+            binding.text1.text = "1"
+            binding.text2.text = "2"
+            binding.text3.text = "3"
+            binding.text4.text = "4"
+            binding.text5.text = "5"
+            binding.text6.text = "6"
+            binding.text7.text = "7"
+            binding.text8.text = "8"
+            binding.text9.text = "9"
         }
     }
 }

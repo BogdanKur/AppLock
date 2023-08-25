@@ -58,7 +58,7 @@ class FakeErrorFragment : Fragment() {
             if (isChecked) {
                 adsManager.currentBannerKey = "fake_error_banner"
                 adsManager.currentInterstitialKey = "fake_error"
-                findFragmentNavigator().navigate(ActivatedFragment())
+                findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
             }
             localDatabase.setFakeErrorEnabled(isChecked)
         }
@@ -69,7 +69,7 @@ class FakeErrorFragment : Fragment() {
             } else {
                 adsManager.currentBannerKey = "fake_error_banner"
                 adsManager.currentInterstitialKey = "fake_error"
-                findFragmentNavigator().navigate(ActivatedFragment())
+                findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
             }
             true
         }

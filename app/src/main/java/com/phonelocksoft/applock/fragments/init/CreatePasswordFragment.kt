@@ -424,11 +424,11 @@ class CreatePasswordFragment : Fragment() {
             if (args.changeTo == LockType.KEY.value) {
                 adsManager.currentBannerKey = "pattern_change_confirm_banner"
                 adsManager.currentInterstitialKey = "pattern_change_confirm"
-                findFragmentNavigator().navigate(ActivatedFragment())
+                findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
             } else if (args.changeTo == LockType.PIN.value) {
                 adsManager.currentBannerKey = "pin_change_confirm_banner"
                 adsManager.currentInterstitialKey = "pin_change_confirm"
-                findFragmentNavigator().navigate(ActivatedFragment())
+                findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
             }
         }
     }

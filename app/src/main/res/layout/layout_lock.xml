@@ -164,6 +164,7 @@
                 app:layout_constraintTop_toTopOf="@id/btn_2">
 
                 <TextView
+                    android:id="@+id/text_1"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/medium"
@@ -188,6 +189,7 @@
                 app:layout_constraintTop_toTopOf="@id/btn_2">
 
                 <TextView
+                    android:id="@+id/text_3"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/medium"
@@ -212,6 +214,7 @@
                 app:layout_constraintStart_toStartOf="parent">
 
                 <TextView
+                    android:id="@+id/text_2"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/medium"
@@ -236,6 +239,7 @@
                 app:layout_constraintTop_toTopOf="@id/btn_5">
 
                 <TextView
+                    android:id="@+id/text_4"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/medium"
@@ -246,7 +250,6 @@
                     android:textSize="26sp" />
 
             </com.google.android.material.card.MaterialCardView>
-
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btn_6"
@@ -261,6 +264,7 @@
                 app:layout_constraintTop_toTopOf="@id/btn_5">
 
                 <TextView
+                    android:id="@+id/text_6"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/medium"
@@ -285,6 +289,7 @@
                 app:layout_constraintStart_toStartOf="parent">
 
                 <TextView
+                    android:id="@+id/text_5"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/medium"
@@ -309,6 +314,7 @@
                 app:layout_constraintTop_toTopOf="@id/btn_8">
 
                 <TextView
+                    android:id="@+id/text_7"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/medium"
@@ -319,7 +325,6 @@
                     android:textSize="26sp" />
 
             </com.google.android.material.card.MaterialCardView>
-
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btn_9"
@@ -334,6 +339,7 @@
                 app:layout_constraintTop_toTopOf="@id/btn_8">
 
                 <TextView
+                    android:id="@+id/text_9"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/medium"
@@ -358,6 +364,7 @@
                 app:layout_constraintStart_toStartOf="parent">
 
                 <TextView
+                    android:id="@+id/text_8"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/medium"
@@ -382,6 +389,7 @@
                 app:layout_constraintStart_toStartOf="parent">
 
                 <TextView
+                    android:id="@+id/text_0"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/medium"

@@ -64,7 +64,7 @@ class AdvancedFragment : Fragment() {
         binding.fakeErrorSwitch.isChecked = localDatabase.getFakeErrorEnabled()
         binding.fakeErrorSwitch.setOnClickListener {
             binding.fakeErrorSwitch.isChecked = localDatabase.getFakeErrorEnabled()
-            findFragmentNavigator().navigate(FakeErrorFragment())
+            findFragmentNavigator().navigate(FakeErrorFragment(), slideAnim = true)
         }
     }
 

@@ -15,6 +15,10 @@ import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.phonelocksoft.applock.utils.ServiceConfig
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.collections.set
@@ -65,6 +69,12 @@ class AdsManager @Inject constructor(
             override fun onAdFailedToLoad(p0: LoadAdError) {
                 super.onAdFailedToLoad(p0)
                 Log.d(TAG, "onAdFailedToLoad: $key $p0")
+                interstitialAds[key] = null
+
+                CoroutineScope(Dispatchers.Main).launch {
+                    delay(10000L)
+                    loadInterstitial(key)
+                }
             }
         })
     }
