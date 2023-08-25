@@ -112,7 +112,7 @@ class NewAppInstalledActivity : AppCompatActivity() {
         const val APP_NAME = "APP_NAME"
         const val PACKAGE_DATA = "PACKAGE_DATA"
 
-        private fun isPackageInstalled(
+        fun isPackageInstalled(
             packageName: String,
             packageManager: PackageManager
         ): Boolean {
@@ -163,6 +163,34 @@ class NewAppInstalledActivity : AppCompatActivity() {
             }
 
             return data
+        }
+
+        fun showNewApp(context: Context, packageName: String) {
+            try {
+                val ai = context.packageManager.getApplicationInfo(packageName, 0)
+                val label = context.packageManager.getApplicationLabel(ai).toString()
+
+                if (LocalDatabase(context).getAutoLockNewApps()) {
+                    Log.d(TAG, "checkNewApps: START ACTIVITY")
+
+                    val flags = Intent.FLAG_ACTIVITY_NO_ANIMATION or Intent.FLAG_ACTIVITY_NEW_TASK
+                    val data = listOf(Pair(packageName, label))
+                    try {
+                        context.startActivity(
+                            Intent(
+                                context,
+                                NewAppInstalledActivity::class.java
+                            ).apply {
+                                this.flags = flags
+                                putExtra(PACKAGE_DATA, Gson().toJson(data))
+                            })
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
 
         fun checkNewApps(context: Context, fromActivity: Boolean, serviceConfig: ServiceConfig? = null) {

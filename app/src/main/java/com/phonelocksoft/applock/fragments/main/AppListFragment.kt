@@ -308,10 +308,7 @@ class AppListFragment : Fragment() {
 
     private fun updateAppStatus() {
         if (localDatabase.isAppActivated()) {
-            CoroutineScope(Dispatchers.Default).launch {
-                NewAppInstalledActivity.getNewInstalledApps(requireContext())
-                serviceManager.startService()
-            }
+            serviceManager.startService()
         } else {
             serviceManager.stopService()
         }

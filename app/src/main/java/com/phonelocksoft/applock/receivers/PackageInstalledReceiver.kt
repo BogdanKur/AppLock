@@ -2,19 +2,22 @@ package com.phonelocksoft.applock.receivers
 
 import android.content.Context
 import android.content.Intent
-import android.util.Log
 import com.phonelocksoft.applock.activities.overlay.NewAppInstalledActivity
-import com.phonelocksoft.applock.services.ServiceManager
-import com.phonelocksoft.applock.utils.ServiceConfig
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class PackageInstalledReceiver : HiltBroadcastReceiver() {
     private val TAG = "PackageInstalled"
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
-        Log.d(TAG, "onReceive")
-        NewAppInstalledActivity.checkNewApps(context, false)
+
+        val uid = intent.getIntExtra(Intent.EXTRA_UID, -1)
+        val packageName = context.packageManager.getNameForUid(uid) ?: ""
+        val replacing = intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)
+        val isInstalled = NewAppInstalledActivity.isPackageInstalled(packageName, context.packageManager)
+
+        if (uid != -1 && packageName.isNotEmpty() && !replacing && isInstalled) {
+            NewAppInstalledActivity.showNewApp(context, packageName)
+        }
     }
 }

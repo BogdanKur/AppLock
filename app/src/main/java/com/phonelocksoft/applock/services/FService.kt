@@ -28,12 +28,12 @@ import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.AppLockActivity
 import com.phonelocksoft.applock.activities.LockActivity
 import com.phonelocksoft.applock.activities.MainActivity
-import com.phonelocksoft.applock.activities.overlay.NewAppInstalledActivity
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.db.queryHomePkgName
 import com.phonelocksoft.applock.model.LockFrequency
+import com.phonelocksoft.applock.receivers.PackageInstalledReceiver
 import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.views.LockView
 import dagger.hilt.android.AndroidEntryPoint
@@ -69,7 +69,6 @@ class FService : LifecycleService() {
     private val notificationBuilder = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
 
     private var job: Job? = null
-    private var newAppsJob: Job? = null
     private var lockView: LockView? = null
     private var contentAllowed: Boolean = true
     private var needShowLockView = false
@@ -97,6 +96,8 @@ class FService : LifecycleService() {
             }
         }
     }
+
+    private val packageInstalledReceiver = PackageInstalledReceiver()
 
     override fun onCreate() {
         super.onCreate()
@@ -134,6 +135,13 @@ class FService : LifecycleService() {
             Log.d(TAG, "close view from onMainActivityStarted")
             closeView()
         }
+
+        val intentFilter = IntentFilter().apply {
+            addAction(Intent.ACTION_PACKAGE_ADDED)
+            addDataScheme("package")
+        }
+        intentFilter.priority = 999
+        registerReceiver(packageInstalledReceiver, intentFilter)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -170,14 +178,6 @@ class FService : LifecycleService() {
                     config.unlockedAppsInSession.clear()
                 }
                 delay(200L)
-            }
-        }
-
-        newAppsJob?.cancel()
-        newAppsJob = CoroutineScope(Dispatchers.Default).launch {
-            while (true) {
-                NewAppInstalledActivity.checkNewApps(this@FService, false)
-                delay(10000L)
             }
         }
     }
@@ -448,6 +448,7 @@ class FService : LifecycleService() {
         Log.d(TAG, "close view from onDestroy")
         closeView()
         unregisterReceiver(closeViewReceiver)
+        unregisterReceiver(packageInstalledReceiver)
     }
 
     private fun closeView() {
@@ -510,7 +511,6 @@ class FService : LifecycleService() {
 
     private fun stopService() {
         job?.cancel()
-        newAppsJob?.cancel()
         releaseCPUWakeLock()
 
         try {
