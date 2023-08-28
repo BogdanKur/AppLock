@@ -55,7 +55,7 @@
             android:id="@+id/scan_finger_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="60dp"
+            android:layout_marginBottom="40dp"
             android:text="@string/scan_finger"
             android:textColor="@color/scan_finger_color"
             android:textSize="15sp"
@@ -67,7 +67,7 @@
             android:id="@+id/dots_layout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="25dp"
+            android:layout_marginBottom="10dp"
             android:orientation="horizontal"
             app:layout_constraintBottom_toTopOf="@id/bottom_layout"
             app:layout_constraintEnd_toEndOf="parent"
@@ -142,7 +142,7 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/bottom_layout"
             android:layout_width="match_parent"
-            android:layout_height="350dp"
+            android:layout_height="280dp"
             app:layout_constraintBottom_toBottomOf="parent" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -153,11 +153,11 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btn_1"
-                android:layout_width="58dp"
-                android:layout_height="58dp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
                 android:layout_marginEnd="35dp"
                 app:cardBackgroundColor="#F9F9F9"
-                app:cardCornerRadius="29dp"
+                app:cardCornerRadius="25dp"
                 app:cardElevation="0dp"
                 app:layout_constraintBottom_toBottomOf="@id/btn_2"
                 app:layout_constraintEnd_toStartOf="@id/btn_2"
@@ -178,11 +178,11 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btn_3"
-                android:layout_width="58dp"
-                android:layout_height="58dp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
                 android:layout_marginStart="35dp"
                 app:cardBackgroundColor="#F9F9F9"
-                app:cardCornerRadius="29dp"
+                app:cardCornerRadius="25dp"
                 app:cardElevation="0dp"
                 app:layout_constraintBottom_toBottomOf="@id/btn_2"
                 app:layout_constraintStart_toEndOf="@id/btn_2"
@@ -203,11 +203,11 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btn_2"
-                android:layout_width="58dp"
-                android:layout_height="58dp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
                 android:layout_marginBottom="10dp"
                 app:cardBackgroundColor="#F9F9F9"
-                app:cardCornerRadius="29dp"
+                app:cardCornerRadius="25dp"
                 app:cardElevation="0dp"
                 app:layout_constraintBottom_toTopOf="@id/btn_5"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -228,11 +228,11 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btn_4"
-                android:layout_width="58dp"
-                android:layout_height="58dp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
                 android:layout_marginEnd="35dp"
                 app:cardBackgroundColor="#F9F9F9"
-                app:cardCornerRadius="29dp"
+                app:cardCornerRadius="25dp"
                 app:cardElevation="0dp"
                 app:layout_constraintBottom_toBottomOf="@id/btn_5"
                 app:layout_constraintEnd_toStartOf="@id/btn_5"
@@ -253,11 +253,11 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btn_6"
-                android:layout_width="58dp"
-                android:layout_height="58dp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
                 android:layout_marginStart="35dp"
                 app:cardBackgroundColor="#F9F9F9"
-                app:cardCornerRadius="29dp"
+                app:cardCornerRadius="25dp"
                 app:cardElevation="0dp"
                 app:layout_constraintBottom_toBottomOf="@id/btn_5"
                 app:layout_constraintStart_toEndOf="@id/btn_5"
@@ -278,11 +278,11 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btn_5"
-                android:layout_width="58dp"
-                android:layout_height="58dp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
                 android:layout_marginBottom="10dp"
                 app:cardBackgroundColor="#F9F9F9"
-                app:cardCornerRadius="29dp"
+                app:cardCornerRadius="25dp"
                 app:cardElevation="0dp"
                 app:layout_constraintBottom_toTopOf="@id/btn_8"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -303,11 +303,11 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btn_7"
-                android:layout_width="58dp"
-                android:layout_height="58dp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
                 android:layout_marginEnd="35dp"
                 app:cardBackgroundColor="#F9F9F9"
-                app:cardCornerRadius="29dp"
+                app:cardCornerRadius="25dp"
                 app:cardElevation="0dp"
                 app:layout_constraintBottom_toBottomOf="@id/btn_8"
                 app:layout_constraintEnd_toStartOf="@id/btn_8"
@@ -328,11 +328,11 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btn_9"
-                android:layout_width="58dp"
-                android:layout_height="58dp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
                 android:layout_marginStart="35dp"
                 app:cardBackgroundColor="#F9F9F9"
-                app:cardCornerRadius="29dp"
+                app:cardCornerRadius="25dp"
                 app:cardElevation="0dp"
                 app:layout_constraintBottom_toBottomOf="@id/btn_8"
                 app:layout_constraintStart_toEndOf="@id/btn_8"
@@ -353,11 +353,11 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btn_8"
-                android:layout_width="58dp"
-                android:layout_height="58dp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
                 android:layout_marginBottom="10dp"
                 app:cardBackgroundColor="#F9F9F9"
-                app:cardCornerRadius="29dp"
+                app:cardCornerRadius="25dp"
                 app:cardElevation="0dp"
                 app:layout_constraintBottom_toTopOf="@id/btn_0"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -378,11 +378,11 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btn_0"
-                android:layout_width="58dp"
-                android:layout_height="58dp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
                 android:layout_marginBottom="5dp"
                 app:cardBackgroundColor="#F9F9F9"
-                app:cardCornerRadius="29dp"
+                app:cardCornerRadius="25dp"
                 app:cardElevation="0dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -403,8 +403,8 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/back_image"
-                android:layout_width="58dp"
-                android:layout_height="58dp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
                 android:layout_marginStart="35dp"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="29dp"
@@ -435,9 +435,9 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/graphic_key_layout"
+            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="gone"
             app:layout_constraintBottom_toTopOf="@id/forgot_password_text">
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -576,8 +576,8 @@
 
             <com.itsxtt.patternlock.PatternLockView
                 android:id="@+id/pattern_lock_view"
-                android:layout_width="280dp"
-                android:layout_height="280dp"
+                android:layout_width="240dp"
+                android:layout_height="240dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -598,7 +598,7 @@
             android:id="@+id/password_error_card"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="90dp"
+            android:layout_marginBottom="60dp"
             android:alpha="0.85"
             app:cardBackgroundColor="@color/error"
             app:cardCornerRadius="20dp"
@@ -646,8 +646,8 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/medium"
             android:paddingHorizontal="20dp"
-            android:paddingTop="20dp"
-            android:paddingBottom="32dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
             android:text="@string/forgot_password"
             android:textColor="@color/primary"
             android:textSize="14sp"
