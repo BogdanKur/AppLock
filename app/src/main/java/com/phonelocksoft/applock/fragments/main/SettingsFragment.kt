@@ -1,5 +1,6 @@
 package com.phonelocksoft.applock.fragments.main
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.app.NotificationManager
 import android.app.admin.DevicePolicyManager
@@ -17,6 +18,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AnimationUtils
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
@@ -30,10 +32,10 @@ import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentSettingsBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.ActivatedFragment
+import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
 import com.phonelocksoft.applock.fragments.settings.BlockFrequencyFragment
 import com.phonelocksoft.applock.fragments.settings.ChangeControlQuestionFragment
 import com.phonelocksoft.applock.fragments.settings.ChooseLanguageFragment
-import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
 import com.phonelocksoft.applock.services.FService
@@ -60,6 +62,15 @@ class SettingsFragment : Fragment() {
     private lateinit var dpm: DevicePolicyManager
     private lateinit var mDeviceAdminSample: ComponentName
     private var firstPermissionLaunch = true
+
+    private val pushPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+            if (it) {
+                checkPermissions()
+            } else {
+                startNotificationScreen(true)
+            }
+        }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -205,7 +216,7 @@ class SettingsFragment : Fragment() {
             findFragmentNavigator().navigate(ChangeControlQuestionFragment())
         }
 
-        binding.passwordSettingsSwitch.setOnCheckedChangeListener { _, _ ->  }
+        binding.passwordSettingsSwitch.setOnCheckedChangeListener { _, _ -> }
 
         if (lockType == LockType.KEY) {
             binding.passwordSettingsTitle.text = getString(R.string.invisible_lines)
@@ -238,9 +249,31 @@ class SettingsFragment : Fragment() {
         checkPermissions()
     }
 
+    private fun startNotificationScreen(blockedPermission: Boolean) {
+        val nowStatus = isNotificationsEnabled()
+        (requireActivity() as MainActivity).waitForPermission {
+            return@waitForPermission if (nowStatus) {
+                !isNotificationsEnabled()
+            } else {
+                isNotificationsEnabled()
+            }
+        }
+
+        serviceConfig.allowedAll = true
+        serviceConfig.permissionScreenMain = false
+
+        if (blockedPermission) {
+            val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+            val uri = Uri.fromParts("package", requireContext().packageName, null)
+            intent.data = uri
+            startActivity(intent)
+        } else {
+            goToNotificationSettings(FService.NOTIFICATION_CHANNEL_ID, requireContext())
+        }
+    }
+
     private fun checkPermissions() {
-        val isHideSwitchActive =
-            isNotificationChannelEnabled(requireContext(), FService.NOTIFICATION_CHANNEL_ID)
+        val isHideSwitchActive = isNotificationsEnabled()
 
         if (isHideSwitchActive && !firstPermissionLaunch && !binding.hideNotificationSwitch.isChecked) {
             adsManager.currentBannerKey = "hide_icon_banner"
@@ -250,25 +283,21 @@ class SettingsFragment : Fragment() {
 
         binding.hideNotificationSwitch.isChecked = isHideSwitchActive
         binding.hideNotificationSwitch.setOnClickListener {
-            val nowStatus =
-                isNotificationChannelEnabled(requireContext(), FService.NOTIFICATION_CHANNEL_ID)
+            val nowStatus = isNotificationsEnabled()
             binding.hideNotificationSwitch.isChecked =
                 nowStatus
 
-            (requireActivity() as MainActivity).waitForPermission {
-                return@waitForPermission if (nowStatus) {
-                    !isNotificationChannelEnabled(
-                        requireContext(),
-                        FService.NOTIFICATION_CHANNEL_ID
-                    )
-                } else {
-                    isNotificationChannelEnabled(requireContext(), FService.NOTIFICATION_CHANNEL_ID)
-                }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && ContextCompat.checkSelfPermission(
+                    requireContext(),
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                serviceConfig.allowedAll = true
+                serviceConfig.permissionScreenMain = false
+                pushPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                startNotificationScreen(false)
             }
-
-            serviceConfig.allowedAll = true
-            serviceConfig.permissionScreenMain = false
-            goToNotificationSettings(FService.NOTIFICATION_CHANNEL_ID, requireContext())
         }
 
         if (!localDatabase.getAdminConfigured()) {
@@ -450,6 +479,18 @@ class SettingsFragment : Fragment() {
             intent.putExtra("app_uid", context.applicationInfo.uid)
         }
         context.startActivity(intent)
+    }
+
+    private fun isNotificationsEnabled(): Boolean {
+        val channelEnabled =
+            isNotificationChannelEnabled(requireContext(), FService.NOTIFICATION_CHANNEL_ID)
+        val pushEnabled =
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || ContextCompat.checkSelfPermission(
+                requireContext(),
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+
+        return channelEnabled && pushEnabled
     }
 
     private fun isNotificationChannelEnabled(context: Context, channelId: String?): Boolean {

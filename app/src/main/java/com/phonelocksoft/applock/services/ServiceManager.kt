@@ -1,5 +1,6 @@
 package com.phonelocksoft.applock.services
 
+import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -66,6 +67,7 @@ class ServiceManager @Inject constructor(
         }
     }
 
+    @SuppressLint("ScheduleExactAlarm")
     private fun enableAlarmManager() {
         try {
             pendingIntent?.let {

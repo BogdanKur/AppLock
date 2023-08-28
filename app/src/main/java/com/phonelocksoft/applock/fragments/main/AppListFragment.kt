@@ -244,7 +244,7 @@ class AppListFragment : Fragment() {
     }
 
     private fun processPushPermission() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || true) {
             pushPermissionBody()
         } else {
             if (ContextCompat.checkSelfPermission(

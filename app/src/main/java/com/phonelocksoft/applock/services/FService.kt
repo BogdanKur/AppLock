@@ -177,7 +177,7 @@ class FService : LifecycleService() {
                 if (!screenOn && config.unlockedAppsInSession.isNotEmpty()) {
                     config.unlockedAppsInSession.clear()
                 }
-                delay(200L)
+                delay(100L)
             }
         }
     }
