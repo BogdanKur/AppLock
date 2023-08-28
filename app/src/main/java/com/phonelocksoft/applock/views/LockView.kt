@@ -6,6 +6,8 @@ import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
+import android.view.animation.Animation
+import android.view.animation.Animation.AnimationListener
 import android.view.animation.AnimationUtils
 import android.view.animation.DecelerateInterpolator
 import android.widget.ImageView
@@ -188,7 +190,8 @@ class LockView(
         }
 
         if (binding.fakeErrorLayout.isVisible) {
-            activity?.window?.statusBarColor = ContextCompat.getColor(context, R.color.fake_error_bg)
+            activity?.window?.statusBarColor =
+                ContextCompat.getColor(context, R.color.fake_error_bg)
         }
     }
 
@@ -235,9 +238,13 @@ class LockView(
     private fun onFail() {
         failsCount++
         if (failsCount == 3) {
+            activity?.window?.statusBarColor = ContextCompat.getColor(context, R.color.forgot_password_dim)
+            TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
+
             binding.alertLayout.isVisible = true
             binding.cancelTextAlert.setOnClickListener {
                 binding.alertLayout.isVisible = false
+                activity?.window?.statusBarColor = ContextCompat.getColor(context, R.color.white)
             }
             binding.yesTextAlert.setOnClickListener {
                 binding.alertLayout.isVisible = false
@@ -248,7 +255,22 @@ class LockView(
 
     fun initPasswordLayout() {
         activity?.window?.statusBarColor = ContextCompat.getColor(context, R.color.white)
-        binding.forgotPasswordLayout.isVisible = false
+        if (binding.forgotPasswordLayout.isVisible) {
+            binding.forgotPasswordLayout.startAnimation(
+                AnimationUtils.loadAnimation(
+                    context,
+                    R.anim.exit_to_right
+                ).apply {
+                    setAnimationListener(object : AnimationListener {
+                        override fun onAnimationStart(animation: Animation?) {}
+                        override fun onAnimationEnd(animation: Animation?) {
+                            binding.forgotPasswordLayout.isVisible = false
+                        }
+                        override fun onAnimationRepeat(animation: Animation?) {}
+                    })
+                }
+            )
+        }
         binding.passwordLayout.isVisible = true
 
         if (localDatabase.getPasswordType() == LockType.KEY) {
@@ -266,6 +288,13 @@ class LockView(
         activity?.window?.statusBarColor = ContextCompat.getColor(context, R.color.app_screen_bg)
         binding.passwordLayout.isVisible = false
         binding.forgotPasswordLayout.isVisible = true
+
+        binding.forgotPasswordLayout.startAnimation(
+            AnimationUtils.loadAnimation(
+                context,
+                R.anim.enter_from_right
+            )
+        )
 
         binding.forgotBackBtn.setOnClickListener {
             initPasswordLayout()

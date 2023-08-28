@@ -35,6 +35,7 @@ class NewAppInstalledActivity : AppCompatActivity() {
         Log.d(TAG, "onCreate: ")
 
         binding = ActivityNewAppInstalledBinding.inflate(layoutInflater)
+        binding.root.alpha = 0f
         setContentView(binding.root)
 
         packageData = Gson().fromJson(
@@ -44,6 +45,17 @@ class NewAppInstalledActivity : AppCompatActivity() {
         nowIndex = 0
 
         handlePackage()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        binding.root.translationY = 500f
+        binding.root.alpha = 0f
+        binding.root.animate()
+            .translationY(0f)
+            .alpha(1f)
+            .setDuration(400L)
+            .start()
     }
 
     private fun handlePackage() {

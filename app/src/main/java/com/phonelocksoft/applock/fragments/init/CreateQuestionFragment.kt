@@ -19,6 +19,7 @@ import com.google.firebase.ktx.Firebase
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.adapters.ControlQuestionAdapter
+import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentCreateQuestionBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.main.AppListFragment
@@ -37,6 +38,9 @@ class CreateQuestionFragment : Fragment() {
 
     @Inject
     lateinit var localDatabase: LocalDatabase
+
+    @Inject
+    lateinit var adsManager: AdsManager
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -104,6 +108,7 @@ class CreateQuestionFragment : Fragment() {
                 true
             )
             findFragmentNavigator().navigate(AppListFragment(), true)
+            adsManager.showInterstitial("after_security_question", requireActivity())
         }
         updateContinueBtn()
 

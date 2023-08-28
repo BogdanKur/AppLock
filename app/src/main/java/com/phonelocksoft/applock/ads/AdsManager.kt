@@ -155,6 +155,7 @@ class AdsManager @Inject constructor(
         loadInterstitial("pin_change_confirm")
         loadInterstitial("delete_security")
         loadInterstitial("hide_icon")
+        loadInterstitial("after_security_question")
     }
 
     fun loadAllBanners() {

@@ -66,6 +66,9 @@ class AdvancedFragment : Fragment() {
             binding.fakeErrorSwitch.isChecked = localDatabase.getFakeErrorEnabled()
             findFragmentNavigator().navigate(FakeErrorFragment(), slideAnim = true)
         }
+        binding.fakeErrorCard.setOnClickListener {
+            findFragmentNavigator().navigate(FakeErrorFragment(), slideAnim = true)
+        }
     }
 
     override fun onHiddenChanged(hidden: Boolean) {
@@ -74,6 +77,8 @@ class AdvancedFragment : Fragment() {
             requireActivity().window.statusBarColor =
                 ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
             adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
+
+            binding.fakeErrorSwitch.isChecked = localDatabase.getFakeErrorEnabled()
         }
     }
 }

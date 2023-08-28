@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <defaults>
     <entry>
-        <key>fake_error_show</key>
-        <value>true</value>
-    </entry>
-    <entry>
-        <key>fake_error_replace_code</key>
-        <value>TODO</value>
-    </entry>
-    <entry>
-        <key>fake_error_banner_show</key>
-        <value>true</value>
-    </entry>
-    <entry>
-        <key>fake_error_banner_replace_code</key>
-        <value>TODO</value>
-    </entry>
-    <entry>
         <key>recommended_apps_block_replace_code</key>
         <value>ca-app-pub-5134887793845046/1733172853</value>
     </entry>
@@ -55,6 +39,10 @@
     <entry>
         <key>pin_change_confirm_banner_show</key>
         <value>true</value>
+    </entry>
+    <entry>
+        <key>fake_error_replace_code</key>
+        <value>TODO</value>
     </entry>
     <entry>
         <key>applock_autoload_replace_code</key>
@@ -209,6 +197,10 @@
         <value>true</value>
     </entry>
     <entry>
+        <key>fake_error_banner_replace_code</key>
+        <value>TODO</value>
+    </entry>
+    <entry>
         <key>pin_change_confirm_banner_replace_code</key>
         <value>ca-app-pub-5134887793845046/5074222882</value>
     </entry>
@@ -229,6 +221,10 @@
         <value>TODO</value>
     </entry>
     <entry>
+        <key>fake_error_show</key>
+        <value>true</value>
+    </entry>
+    <entry>
         <key>password_error_vibration_show</key>
         <value>true</value>
     </entry>
@@ -239,5 +235,17 @@
     <entry>
         <key>disabling_optimization_banner_show</key>
         <value>true</value>
+    </entry>
+    <entry>
+        <key>fake_error_banner_show</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>after_security_question_show</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>after_security_question_replace_code</key>
+        <value>ca-app-pub-5134887793845046/1726674976</value>
     </entry>
 </defaults>
