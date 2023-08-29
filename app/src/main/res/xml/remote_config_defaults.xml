@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <defaults>
     <entry>
+        <key>after_unlock_applock_app_show</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>after_unlock_applock_app_replace_code</key>
+        <value>ca-app-pub-5134887793845046/9799879767</value>
+    </entry>
+    <entry>
         <key>recommended_apps_block_replace_code</key>
         <value>ca-app-pub-5134887793845046/1733172853</value>
     </entry>
@@ -117,6 +125,10 @@
         <value>ca-app-pub-5134887793845046/3457318063</value>
     </entry>
     <entry>
+        <key>after_security_question_show</key>
+        <value>true</value>
+    </entry>
+    <entry>
         <key>delete_security_replace_code</key>
         <value>TODO</value>
     </entry>
@@ -171,6 +183,10 @@
     <entry>
         <key>hide_icon_replace_code</key>
         <value>TODO</value>
+    </entry>
+    <entry>
+        <key>after_security_question_replace_code</key>
+        <value>ca-app-pub-5134887793845046/1726674976</value>
     </entry>
     <entry>
         <key>delete_security_banner_replace_code</key>
@@ -239,13 +255,5 @@
     <entry>
         <key>fake_error_banner_show</key>
         <value>true</value>
-    </entry>
-    <entry>
-        <key>after_security_question_show</key>
-        <value>true</value>
-    </entry>
-    <entry>
-        <key>after_security_question_replace_code</key>
-        <value>ca-app-pub-5134887793845046/1726674976</value>
     </entry>
 </defaults>

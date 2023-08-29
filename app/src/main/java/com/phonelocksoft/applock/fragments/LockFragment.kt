@@ -130,6 +130,7 @@ class LockFragment : Fragment() {
             } else {
                 localDatabase.updateLastLockTime()
                 findFragmentNavigator().navigate(AppListFragment(), true)
+                adsManager.showInterstitial("after_unlock_applock_app", requireActivity())
             }
         } catch (e: Exception) {
             e.printStackTrace()
