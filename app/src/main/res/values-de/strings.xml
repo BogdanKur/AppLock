@@ -104,7 +104,7 @@
 	<string name="language_name">Deutsch</string>
 	<string name="app_language">App-Sprache</string>
 	<string name="language_changed">Sprache geändert</string>
-    <string name="frequency_changed">"Frequenz geändert "</string>
+    <string name="frequency_changed">Frequenz geändert</string>
     <string name="lock_type">Sperrtyp</string>
 	<string name="lock_type_pin">PIN-Sperre</string>
 	<string name="lock_type_key">Mustersperre</string>

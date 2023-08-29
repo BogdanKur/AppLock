@@ -1,19 +1,21 @@
 package com.phonelocksoft.applock.fragments.init
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.text.method.LinkMovementMethod
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
-import androidx.navigation.fragment.findNavController
+import androidx.fragment.app.Fragment
 import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
-import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentPolicyBinding
 import com.phonelocksoft.applock.db.LocalDatabase
@@ -29,6 +31,12 @@ class PolicyFragment : Fragment() {
     @Inject
     lateinit var localDatabase: LocalDatabase
 
+    private val pushPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+            findFragmentNavigator().navigate(CreatePasswordFragment(), true)
+            localDatabase.setInitCompleted()
+        }
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -39,7 +47,8 @@ class PolicyFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        requireActivity().window.statusBarColor = ContextCompat.getColor(requireContext(), R.color.white)
+        requireActivity().window.statusBarColor =
+            ContextCompat.getColor(requireContext(), R.color.white)
 
         binding.root.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
@@ -89,8 +98,16 @@ class PolicyFragment : Fragment() {
             }.start()
 
         binding.startBtn.setOnClickListener {
-            findFragmentNavigator().navigate(CreatePasswordFragment(), true)
-            localDatabase.setInitCompleted()
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && ContextCompat.checkSelfPermission(
+                    requireContext(),
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                pushPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                findFragmentNavigator().navigate(CreatePasswordFragment(), true)
+                localDatabase.setInitCompleted()
+            }
         }
 
         Firebase.analytics.logEvent("vtoroy_ekran_posle_ustanovki", null)

@@ -174,4 +174,5 @@
     <string name="invisible_lines">Invisible lines</string>
     <string name="random_keyboard">Random keyboard</string>
     <string name="random_keyboard_desc">The numbers on the PIN code keypad will change randomly each time you try to enter. This approach improves the security of using the application.</string>
+    <string name="foreground_service_desc">Protecting your personal data and applications.</string>
 </resources>

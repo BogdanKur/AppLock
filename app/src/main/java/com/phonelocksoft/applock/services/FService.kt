@@ -2,6 +2,7 @@ package com.phonelocksoft.applock.services
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.usage.UsageStatsManager
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -156,12 +157,20 @@ class FService : LifecycleService() {
     }
 
     private fun start() {
+        val startIntent = Intent(this, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        val pi = PendingIntent.getActivity(this, 0, startIntent, PendingIntent.FLAG_IMMUTABLE)
+
         val notification = notificationBuilder.setOngoing(true)
             .setContentTitle(getString(R.string.app_name))
+            .setContentText(getString(R.string.foreground_service_desc))
             .setShowWhen(false)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setOnlyAlertOnce(true)
             .setSmallIcon(R.drawable.ic_shield_active)
+            .setContentIntent(pi)
+            .setOngoing(true)
             .build()
         startForeground(NOTIFICATION_ID, notification)
 
