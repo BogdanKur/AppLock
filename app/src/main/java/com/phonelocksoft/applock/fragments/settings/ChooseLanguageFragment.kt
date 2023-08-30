@@ -1,6 +1,7 @@
 package com.phonelocksoft.applock.fragments.settings
 
 import android.app.Activity
+import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -88,6 +89,7 @@ class ChooseLanguageFragment : Fragment() {
             localDatabase.setLanguage(language)
             (requireActivity() as MainActivity).showNotification(getString(R.string.language_changed), true)
             findFragmentNavigator().navigate(SettingsFragment(), true)
+            requireContext().sendBroadcast(Intent(ACTION_LANGUAGE_CHANGED))
         }
 
         val currentLanguage = localDatabase.getLanguage()
@@ -208,5 +210,7 @@ class ChooseLanguageFragment : Fragment() {
             config.setLocale(locale)
             resources.updateConfiguration(config, resources.displayMetrics)
         }
+
+        const val ACTION_LANGUAGE_CHANGED = "ACTION_LANGUAGE_CHANGED"
     }
 }

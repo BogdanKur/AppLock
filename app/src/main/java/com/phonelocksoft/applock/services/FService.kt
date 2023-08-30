@@ -33,6 +33,7 @@ import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.db.queryHomePkgName
+import com.phonelocksoft.applock.fragments.settings.ChooseLanguageFragment
 import com.phonelocksoft.applock.model.LockFrequency
 import com.phonelocksoft.applock.receivers.PackageInstalledReceiver
 import com.phonelocksoft.applock.utils.ServiceConfig
@@ -45,6 +46,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
+import java.util.Random
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -98,6 +100,13 @@ class FService : LifecycleService() {
         }
     }
 
+    private val languageChangedReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            inflateView()
+            showNotification()
+        }
+    }
+
     private val packageInstalledReceiver = PackageInstalledReceiver()
 
     override fun onCreate() {
@@ -120,6 +129,7 @@ class FService : LifecycleService() {
             .getSystemService(WINDOW_SERVICE) as WindowManager
         displayManager = getSystemService(DISPLAY_SERVICE) as DisplayManager
         registerReceiver(closeViewReceiver, IntentFilter(LockActivity.ACTION_CLOSE_VIEW))
+        registerReceiver(languageChangedReceiver, IntentFilter(ChooseLanguageFragment.ACTION_LANGUAGE_CHANGED))
         homeName = queryHomePkgName()
 
         val brand = Build.BRAND.lowercase()
@@ -156,15 +166,14 @@ class FService : LifecycleService() {
         return START_STICKY
     }
 
-    private fun start() {
+    private fun showNotification() {
         val startIntent = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
         val pi = PendingIntent.getActivity(this, 0, startIntent, PendingIntent.FLAG_IMMUTABLE)
 
         val notification = notificationBuilder.setOngoing(true)
-            .setContentTitle(getString(R.string.app_name))
-            .setContentText(getString(R.string.foreground_service_desc))
+            .setContentTitle(getString(R.string.foreground_service_desc))
             .setShowWhen(false)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setOnlyAlertOnce(true)
@@ -173,7 +182,10 @@ class FService : LifecycleService() {
             .setOngoing(true)
             .build()
         startForeground(NOTIFICATION_ID, notification)
+    }
 
+    private fun start() {
+        showNotification()
         acquireCPUWakeLock()
 
         job?.cancel()
@@ -458,6 +470,7 @@ class FService : LifecycleService() {
         closeView()
         unregisterReceiver(closeViewReceiver)
         unregisterReceiver(packageInstalledReceiver)
+        unregisterReceiver(languageChangedReceiver)
     }
 
     private fun closeView() {
