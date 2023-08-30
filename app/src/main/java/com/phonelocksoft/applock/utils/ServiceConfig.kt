@@ -2,6 +2,7 @@ package com.phonelocksoft.applock.utils
 
 import android.content.Context
 import androidx.lifecycle.MutableLiveData
+import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -12,6 +13,8 @@ class ServiceConfig @Inject constructor() {
     var allowedAll = false
     val onMainActivityStarted = MutableLiveData<Unit>()
     val isLockViewShown = MutableLiveData(false)
+
+    var mainView: LayoutLockBinding? = null
 
     var checkPermissionBody: (Context) -> Boolean = { false }
     var needWaitPermission = false

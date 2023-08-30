@@ -79,7 +79,6 @@ class FService : LifecycleService() {
     private var homeChanged = false
     private var wasLocked = false
 
-    private lateinit var mainView: LayoutLockBinding
     private var viewLanguage: String = ""
     private var currentViewId = 0
 
@@ -354,7 +353,7 @@ class FService : LifecycleService() {
             resources.displayMetrics
         )
 
-        mainView = LayoutLockBinding.inflate(
+        config.mainView = LayoutLockBinding.inflate(
             LayoutInflater.from(
                 ContextThemeWrapper(
                     this,
@@ -395,7 +394,7 @@ class FService : LifecycleService() {
         if (localDatabase.getLanguage() != viewLanguage) {
             inflateView()
         }
-        val binding = mainView
+        val binding = config.mainView!!
         Log.d(TAG, "showView: inflated")
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {

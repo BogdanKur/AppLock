@@ -14,12 +14,15 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
+import com.phonelocksoft.applock.App
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.AppLockActivity
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentLockBinding
+import com.phonelocksoft.applock.databinding.FragmentLockEmptyBinding
+import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
 import com.phonelocksoft.applock.fragments.main.AppListFragment
@@ -35,6 +38,7 @@ import javax.inject.Inject
 class LockFragment : Fragment() {
     private val TAG = "LockFragment"
     private lateinit var binding: FragmentLockBinding
+    private lateinit var bindingEmpty: FragmentLockEmptyBinding
 
     @Inject
     lateinit var localDatabase: LocalDatabase
@@ -54,8 +58,27 @@ class LockFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentLockBinding.inflate(inflater, container, false)
-        return binding.root
+        return if (requireActivity() !is AppLockActivity) {
+            binding = FragmentLockBinding.inflate(inflater, container, false)
+            binding.root
+        } else {
+            bindingEmpty = FragmentLockEmptyBinding.inflate(inflater, container, false)
+
+            val view = config.mainView!!
+            try {
+                (view.root.parent as ViewGroup).removeView(view.root)
+            } catch (e: Exception) {
+            }
+            bindingEmpty.root.addView(
+                view.root,
+                ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                )
+            )
+
+            bindingEmpty.root
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -63,12 +86,22 @@ class LockFragment : Fragment() {
         requireActivity().window.statusBarColor =
             ContextCompat.getColor(requireContext(), R.color.white)
 
-        binding.root.doOnApplyWindowInsets { view, insets, rect ->
-            view.updatePadding(
-                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
-                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
-            )
-            insets
+        if (requireActivity() !is AppLockActivity) {
+            binding.root.doOnApplyWindowInsets { view, insets, rect ->
+                view.updatePadding(
+                    top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
+                    bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+                )
+                insets
+            }
+        } else {
+            bindingEmpty.root.doOnApplyWindowInsets { view, insets, rect ->
+                view.updatePadding(
+                    top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
+                    bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+                )
+                insets
+            }
         }
     }
 
@@ -88,8 +121,14 @@ class LockFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        val lockLayout = if (requireActivity() !is AppLockActivity) {
+            binding.lockLayout
+        } else {
+            LayoutLockBinding.bind(bindingEmpty.root.getChildAt(0))
+        }
+
         lockView = LockView(
-            binding.lockLayout,
+            lockLayout,
             localDatabase,
             viewLifecycleOwner.lifecycleScope,
             model.lockedPackage,
