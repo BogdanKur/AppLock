@@ -104,7 +104,7 @@
 	<string name="language_name">Català</string>
 	<string name="app_language">Idioma de l\'aplicació</string>
 	<string name="language_changed">Idioma canviat</string>
-    <string name="frequency_changed">S'ha canviat la freqüència</string>
+    <string name="frequency_changed">S\'ha canviat la freqüència</string>
     <string name="lock_type">Tipus de bloqueig</string>
 	<string name="lock_type_pin">Bloqueig PIN</string>
 	<string name="lock_type_key">Bloqueig de patró</string>
@@ -125,7 +125,7 @@
 	<string name="block_frequency">Freqüència de bloqueig</string>
 	<string name="block_frequency_desc">"El temps després del qual les aplicacions seran bloquejades de nou després de desbloquejar "</string>
 	<string name="frequency_screen_desc">"Establiu el temps després del qual les aplicacions seran bloquejades de nou després de desbloquejar "</string>
-	<string name="auto_lock">Després de sortir de l'aplicació</string>
+	<string name="auto_lock">Després de sortir de l\'aplicació</string>
 	<string name="after_screen_lock">Després de bloquejar la pantalla</string>
 	<string name="seconds_30">30 segons</string>
 	<string name="minute_1">1 minut</string>
