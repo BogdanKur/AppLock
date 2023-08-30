@@ -77,6 +77,7 @@ class FService : LifecycleService() {
     private var needShowLockView = false
     private var homeLastTimeUsed = 0L
     private var homeChanged = false
+    private var wasLocked = false
 
     private lateinit var mainView: LayoutLockBinding
     private var viewLanguage: String = ""
@@ -192,6 +193,12 @@ class FService : LifecycleService() {
         job = CoroutineScope(Dispatchers.IO).launch {
             while (true) {
                 val screenOn = isScreenOn()
+                if (!screenOn) {
+                    wasLocked = true
+                    if (config.allowedApps.isNotEmpty()) {
+                        config.allowedApps = emptyList()
+                    }
+                }
                 if (screenOn) {
                     processLock()
                 }
@@ -208,7 +215,7 @@ class FService : LifecycleService() {
         try {
             val topPackages = topPackageNameObservable()
 
-            if (topPackages == prevPackages && !homeChanged) {
+            if (topPackages == prevPackages && !homeChanged && !wasLocked) {
                 return
             }
             prevPackages = topPackages
@@ -265,6 +272,7 @@ class FService : LifecycleService() {
                 startActivity()
             }
             homeChanged = false
+            wasLocked = false
         } catch (e: Exception) {
             e.printStackTrace()
         }
