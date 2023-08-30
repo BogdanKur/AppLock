@@ -66,7 +66,7 @@
 	<string name="find_and_give_permission">Troba AppLock a la llista\ni concedeix permís</string>
 	<string name="give_admin_permission">Activa AppLock com a aplicació administradora</string>
 	<string name="give_data_access_permission">Permet a AppLock l\'accés a les dades</string>
-	<string name="ok">D\'acord</string>
+	<string name="ok">Ok</string>
 	<string name="scroll_and_enable">Desplaça\'t fins a "AppLock" i activa.</string>
 	<string name="app_lock_not_active">Atenció!\nAppLock no està activat!</string>
 	<string name="activate">Activa</string>
@@ -94,7 +94,7 @@
 	<string name="get_pro_version">Obtén la versió PRO</string>
 	<string name="rate_us">Valora\'ns</string>
 	<string name="share">Comparteix</string>
-	<string name="faq">Preguntes freqüents</string>
+	<string name="faq">FAQ</string>
 	<string name="write_us">Escriu-nos</string>
 	<string name="privacy_policy">Política de privacitat</string>
 	<string name="user_agreement">Acord d\'usuari</string>

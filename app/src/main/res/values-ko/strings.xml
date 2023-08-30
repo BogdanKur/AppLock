@@ -66,7 +66,7 @@
 	<string name="find_and_give_permission">목록에서 AppLock을 찾아\n권한을 부여하세요</string>
 	<string name="give_admin_permission">관리자 앱으로 AppLock을 활성화하세요</string>
 	<string name="give_data_access_permission">AppLock에 데이터 액세스를 허용하세요</string>
-	<string name="ok">확인</string>
+	<string name="ok">Ok</string>
 	<string name="scroll_and_enable">"AppLock"으로 스크롤하고 활성화하세요.</string>
 	<string name="app_lock_not_active">주의!\nAppLock이 활성화되지 않았습니다!</string>
 	<string name="activate">활성화</string>

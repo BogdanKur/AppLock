@@ -66,7 +66,7 @@
 	<string name="find_and_give_permission">सूची में AppLock को खोजें\nऔर अनुमति दें</string>
 	<string name="give_admin_permission">AppLock को व्यवस्थापक ऐप के रूप में सक्रिय करें</string>
 	<string name="give_data_access_permission">AppLock को डेटा तक पहुंच दें</string>
-	<string name="ok">ठीक है</string>
+	<string name="ok">Ok</string>
 	<string name="scroll_and_enable">"AppLock" को स्क्रॉल करें और सक्षम करें।</string>
 	<string name="app_lock_not_active">ध्यान दें!\nAppLock सक्रिय नहीं है!</string>
 	<string name="activate">सक्रिय करें</string>
@@ -94,7 +94,7 @@
 	<string name="get_pro_version">PRO संस्करण प्राप्त करें</string>
 	<string name="rate_us">हमें रेट करें</string>
 	<string name="share">शेयर करें</string>
-	<string name="faq">सामान्य प्रश्न</string>
+	<string name="faq">FAQ</string>
 	<string name="write_us">हमें लिखें</string>
 	<string name="privacy_policy">गोपनीयता नीति</string>
 	<string name="user_agreement">उपयोगकर्ता समझौता</string>

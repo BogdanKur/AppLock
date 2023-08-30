@@ -66,7 +66,7 @@
 	<string name="find_and_give_permission">Pronađite AppLock na listi\ni dajte dozvolu</string>
 	<string name="give_admin_permission">Aktivirajte AppLock kao administrativnu aplikaciju</string>
 	<string name="give_data_access_permission">Dopustite AppLock pristup podacima</string>
-	<string name="ok">U redu</string>
+	<string name="ok">Ok</string>
 	<string name="scroll_and_enable">Pomaknite se do "AppLock" i omogućite.</string>
 	<string name="app_lock_not_active">Pozor!\nAppLock nije aktiviran!</string>
 	<string name="activate">Aktiviraj</string>
@@ -94,7 +94,7 @@
 	<string name="get_pro_version">Nabavite PRO verziju</string>
 	<string name="rate_us">Ocijenite nas</string>
 	<string name="share">Podijeli</string>
-	<string name="faq">Često postavljena pitanja</string>
+	<string name="faq">FAQ</string>
 	<string name="write_us">Pišite nam</string>
 	<string name="privacy_policy">Politika privatnosti</string>
 	<string name="user_agreement">Korisnički sporazum</string>

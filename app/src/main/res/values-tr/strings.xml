@@ -66,7 +66,7 @@
 	<string name="find_and_give_permission">Listede AppLock\'u bulun\nve izin verin</string>
 	<string name="give_admin_permission">AppLock\'u bir yönetici uygulaması olarak etkinleştirin</string>
 	<string name="give_data_access_permission">AppLock\'un verilere erişmesine izin verin</string>
-	<string name="ok">Tamam</string>
+	<string name="ok">Ok</string>
 	<string name="scroll_and_enable">"AppLock" a gidin ve etkinleştirin.</string>
 	<string name="app_lock_not_active">Dikkat!\nAppLock aktif değil!</string>
 	<string name="activate">Etkinleştir</string>
@@ -94,7 +94,7 @@
 	<string name="get_pro_version">PRO versiyonunu alın</string>
 	<string name="rate_us">Bizi değerlendirin</string>
 	<string name="share">Paylaş</string>
-	<string name="faq">SSS</string>
+	<string name="faq">FAQ</string>
 	<string name="write_us">Bize yazın</string>
 	<string name="privacy_policy">Gizlilik politikası</string>
 	<string name="user_agreement">Kullanıcı sözleşmesi</string>
