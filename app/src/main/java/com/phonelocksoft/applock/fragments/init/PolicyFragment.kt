@@ -19,6 +19,7 @@ import com.google.firebase.ktx.Firebase
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentPolicyBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
 import dagger.hilt.android.AndroidEntryPoint
@@ -30,6 +31,9 @@ class PolicyFragment : Fragment() {
 
     @Inject
     lateinit var localDatabase: LocalDatabase
+
+    @Inject
+    lateinit var serviceConfig: ServiceConfig
 
     private val pushPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {
@@ -103,6 +107,7 @@ class PolicyFragment : Fragment() {
                     Manifest.permission.POST_NOTIFICATIONS
                 ) != PackageManager.PERMISSION_GRANTED
             ) {
+                serviceConfig.allowedAll = true
                 pushPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
             } else {
                 findFragmentNavigator().navigate(CreatePasswordFragment(), true)
