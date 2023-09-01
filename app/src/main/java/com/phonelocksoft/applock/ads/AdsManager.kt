@@ -31,6 +31,7 @@ class AdsManager @Inject constructor(
     private val TAG = "AdsManager"
     private val interstitialAds = hashMapOf<String, InterstitialAd?>()
     private var lastInterstitialTime = 0L
+    private var lastAfterUnlockInterstitialTime = 0L
     private var isInit = false
     val bannerAds = hashMapOf<String, AdView?>()
 
@@ -103,7 +104,9 @@ class AdsManager @Inject constructor(
         val needShow =
             Firebase.remoteConfig.getBoolean("show_all_ads") && Firebase.remoteConfig.getBoolean("${key}_show")
         val timeout = Firebase.remoteConfig.getLong("fullscreen_ads_timeout")
+        val afterUnlockTimeout = Firebase.remoteConfig.getLong("after_unlock_applock_app_timeout")
         return needShow && interstitialAds[key] != null && System.currentTimeMillis() >= lastInterstitialTime + timeout * 1000
+                && (key != "after_unlock_applock_app" || System.currentTimeMillis() >= lastAfterUnlockInterstitialTime + afterUnlockTimeout * 1000)
     }
 
     fun showInterstitial(key: String, activity: Activity) {
@@ -135,6 +138,9 @@ class AdsManager @Inject constructor(
                     }
                 }
             lastInterstitialTime = System.currentTimeMillis()
+            if (key == "after_unlock_applock_app") {
+                lastAfterUnlockInterstitialTime = System.currentTimeMillis()
+            }
             serviceConfig.allowedAll = true
             interstitialAds[key]!!.show(activity)
         }

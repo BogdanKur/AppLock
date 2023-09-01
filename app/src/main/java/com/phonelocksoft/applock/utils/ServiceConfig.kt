@@ -14,8 +14,6 @@ class ServiceConfig @Inject constructor() {
     val onMainActivityStarted = MutableLiveData<Unit>()
     val isLockViewShown = MutableLiveData(false)
 
-    var mainView: LayoutLockBinding? = null
-
     var checkPermissionBody: (Context) -> Boolean = { false }
     var needWaitPermission = false
     var permissionScreenMain = true

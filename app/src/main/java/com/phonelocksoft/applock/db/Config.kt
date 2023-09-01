@@ -20,7 +20,7 @@ fun Context.queryHomePkgName(): String {
     } else resolveInfos[0].activityInfo.packageName
 }
 
-private fun Context.querySettingPkgName(): String {
+fun Context.querySettingPkgName(): String {
     val intent = Intent(Settings.ACTION_SETTINGS)
     val resolveInfos: List<ResolveInfo> =
         packageManager.queryIntentActivities(intent, PackageManager.MATCH_ALL)

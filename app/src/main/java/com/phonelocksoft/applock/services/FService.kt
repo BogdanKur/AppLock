@@ -14,6 +14,7 @@ import android.graphics.PixelFormat
 import android.hardware.display.DisplayManager
 import android.os.Build
 import android.os.PowerManager
+import android.util.DisplayMetrics
 import android.util.Log
 import android.view.Display
 import android.view.KeyEvent
@@ -33,6 +34,7 @@ import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.db.queryHomePkgName
+import com.phonelocksoft.applock.db.querySettingPkgName
 import com.phonelocksoft.applock.fragments.settings.ChooseLanguageFragment
 import com.phonelocksoft.applock.model.LockFrequency
 import com.phonelocksoft.applock.receivers.PackageInstalledReceiver
@@ -46,7 +48,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
-import java.util.Random
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -71,14 +72,17 @@ class FService : LifecycleService() {
 
     private val notificationBuilder = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
 
+    lateinit var mainView: LayoutLockBinding
     private var job: Job? = null
     private var lockView: LockView? = null
     private var contentAllowed: Boolean = true
     private var needShowLockView = false
+    private var isMiui = false
     private var homeLastTimeUsed = 0L
     private var homeChanged = false
     private var wasLocked = false
 
+    private var settingsPackage = ""
     private var viewLanguage: String = ""
     private var currentViewId = 0
 
@@ -129,14 +133,19 @@ class FService : LifecycleService() {
             .getSystemService(WINDOW_SERVICE) as WindowManager
         displayManager = getSystemService(DISPLAY_SERVICE) as DisplayManager
         registerReceiver(closeViewReceiver, IntentFilter(LockActivity.ACTION_CLOSE_VIEW))
-        registerReceiver(languageChangedReceiver, IntentFilter(ChooseLanguageFragment.ACTION_LANGUAGE_CHANGED))
+        registerReceiver(
+            languageChangedReceiver,
+            IntentFilter(ChooseLanguageFragment.ACTION_LANGUAGE_CHANGED)
+        )
+
         homeName = queryHomePkgName()
+        settingsPackage = querySettingPkgName()
 
         val brand = Build.BRAND.lowercase()
 
         CoroutineScope(Dispatchers.Default).launch {
-            needShowLockView = isMiui()
-            Log.d(TAG, "onCreate: isMiui - $needShowLockView")
+            isMiui = isMiui()
+            Log.d(TAG, "onCreate: isMiui - $isMiui")
         }
         //needShowLockView = brand != "google" && brand != "samsung"
 
@@ -248,6 +257,9 @@ class FService : LifecycleService() {
                     contentAllowed = true
                 }
             }
+            needShowLockView =
+                isMiui || settingsPackage !in config.pendingApps && settingsPackage !in config.allowedApps
+
             if (needShowLockView) {
                 if (!contentAllowed) {
                     if (lockView == null) {
@@ -353,7 +365,7 @@ class FService : LifecycleService() {
             resources.displayMetrics
         )
 
-        config.mainView = LayoutLockBinding.inflate(
+        mainView = LayoutLockBinding.inflate(
             LayoutInflater.from(
                 ContextThemeWrapper(
                     this,
@@ -369,13 +381,21 @@ class FService : LifecycleService() {
         Log.d(TAG, "showView")
         val flags = WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
-                WindowManager.LayoutParams.FLAG_LAYOUT_INSET_DECOR
+                WindowManager.LayoutParams.FLAG_LAYOUT_INSET_DECOR or WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS
+
+        val displayMetrics = DisplayMetrics()
+        wm.defaultDisplay.getMetrics(displayMetrics)
+
+        val height = displayMetrics.heightPixels
+        val navBarHeight = getNavigationBarHeight()
+        val statusBarHeight = getStatusBarHeight()
+        val hardcodedHeight = (height * 1.5).toInt()
 
         val params: WindowManager.LayoutParams
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             params = WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT,
-                WindowManager.LayoutParams.MATCH_PARENT,
+                hardcodedHeight,
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 flags,
                 PixelFormat.TRANSLUCENT
@@ -383,7 +403,7 @@ class FService : LifecycleService() {
         } else {
             params = WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT,
-                WindowManager.LayoutParams.MATCH_PARENT,
+                hardcodedHeight,
                 WindowManager.LayoutParams.TYPE_SYSTEM_ALERT,
                 flags,
                 PixelFormat.TRANSLUCENT
@@ -394,7 +414,7 @@ class FService : LifecycleService() {
         if (localDatabase.getLanguage() != viewLanguage) {
             inflateView()
         }
-        val binding = config.mainView!!
+        val binding = mainView
         Log.d(TAG, "showView: inflated")
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -427,11 +447,20 @@ class FService : LifecycleService() {
         binding.root.doOnPreDraw {
             val loc = IntArray(2)
             it.getLocationOnScreen(loc)
-            if (loc[1] == 0) {
-                binding.passwordLayout.updatePadding(top = getStatusBarHeight())
-                binding.alertLayout.updatePadding(top = getStatusBarHeight())
-                binding.forgotPasswordLayout.updatePadding(top = getStatusBarHeight())
-            }
+            val topPadding = getStatusBarHeight() - loc[1]
+            val bottomPadding = -loc[1]
+            binding.passwordLayout.updatePadding(
+                top = topPadding,
+                bottom = bottomPadding
+            )
+            binding.alertLayout.updatePadding(
+                top = topPadding,
+                bottom = bottomPadding
+            )
+            binding.forgotPasswordLayout.updatePadding(
+                top = topPadding,
+                bottom = bottomPadding
+            )
         }
         config.isLockViewShown.value = true
 

@@ -38,7 +38,6 @@ import javax.inject.Inject
 class LockFragment : Fragment() {
     private val TAG = "LockFragment"
     private lateinit var binding: FragmentLockBinding
-    private lateinit var bindingEmpty: FragmentLockEmptyBinding
 
     @Inject
     lateinit var localDatabase: LocalDatabase
@@ -58,27 +57,8 @@ class LockFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        return if (requireActivity() !is AppLockActivity) {
-            binding = FragmentLockBinding.inflate(inflater, container, false)
-            binding.root
-        } else {
-            bindingEmpty = FragmentLockEmptyBinding.inflate(inflater, container, false)
-
-            val view = config.mainView!!
-            try {
-                (view.root.parent as ViewGroup).removeView(view.root)
-            } catch (e: Exception) {
-            }
-            bindingEmpty.root.addView(
-                view.root,
-                ViewGroup.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT
-                )
-            )
-
-            bindingEmpty.root
-        }
+        binding = FragmentLockBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -86,22 +66,12 @@ class LockFragment : Fragment() {
         requireActivity().window.statusBarColor =
             ContextCompat.getColor(requireContext(), R.color.white)
 
-        if (requireActivity() !is AppLockActivity) {
-            binding.root.doOnApplyWindowInsets { view, insets, rect ->
-                view.updatePadding(
-                    top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
-                    bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
-                )
-                insets
-            }
-        } else {
-            bindingEmpty.root.doOnApplyWindowInsets { view, insets, rect ->
-                view.updatePadding(
-                    top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
-                    bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
-                )
-                insets
-            }
+        binding.root.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
+                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            )
+            insets
         }
     }
 
@@ -121,14 +91,8 @@ class LockFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        val lockLayout = if (requireActivity() !is AppLockActivity) {
-            binding.lockLayout
-        } else {
-            LayoutLockBinding.bind(bindingEmpty.root.getChildAt(0))
-        }
-
         lockView = LockView(
-            lockLayout,
+            binding.lockLayout,
             localDatabase,
             viewLifecycleOwner.lifecycleScope,
             model.lockedPackage,
@@ -193,9 +157,5 @@ class LockFragment : Fragment() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
-    }
-
-    companion object {
-
     }
 }

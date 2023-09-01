@@ -47,4 +47,17 @@
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
     </style>
+
+    <style name="Theme.AppCompat.TranslucentFull" parent="@style/Theme.MaterialComponents.NoActionBar">
+        <item name="android:excludeFromRecents">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="windowFixedHeightMajor">100.0%</item>
+        <item name="windowFixedHeightMinor">100.0%</item>
+        <item name="windowFixedWidthMajor">100.0%</item>
+        <item name="windowFixedWidthMinor">100.0%</item>
+    </style>
 </resources>
