@@ -60,24 +60,28 @@ class AdsManager @Inject constructor(
         }
 
         val adRequest: AdRequest = AdRequest.Builder().build()
-        InterstitialAd.load(context, id, adRequest, object : InterstitialAdLoadCallback() {
-            override fun onAdLoaded(p0: InterstitialAd) {
-                super.onAdLoaded(p0)
-                interstitialAds[key] = p0
-                Log.d(TAG, "onAdLoaded: $key")
-            }
-
-            override fun onAdFailedToLoad(p0: LoadAdError) {
-                super.onAdFailedToLoad(p0)
-                Log.d(TAG, "onAdFailedToLoad: $key $p0")
-                interstitialAds[key] = null
-
-                CoroutineScope(Dispatchers.Main).launch {
-                    delay(10000L)
-                    loadInterstitial(key)
+        try {
+            InterstitialAd.load(context, id, adRequest, object : InterstitialAdLoadCallback() {
+                override fun onAdLoaded(p0: InterstitialAd) {
+                    super.onAdLoaded(p0)
+                    interstitialAds[key] = p0
+                    Log.d(TAG, "onAdLoaded: $key")
                 }
-            }
-        })
+
+                override fun onAdFailedToLoad(p0: LoadAdError) {
+                    super.onAdFailedToLoad(p0)
+                    Log.d(TAG, "onAdFailedToLoad: $key $p0")
+                    interstitialAds[key] = null
+
+                    CoroutineScope(Dispatchers.Main).launch {
+                        delay(10000L)
+                        loadInterstitial(key)
+                    }
+                }
+            })
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     fun loadBanner(key: String, adSize: AdSize) {

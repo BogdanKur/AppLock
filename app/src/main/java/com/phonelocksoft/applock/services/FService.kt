@@ -115,20 +115,6 @@ class FService : LifecycleService() {
 
     override fun onCreate() {
         super.onCreate()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-
-            val channel = NotificationChannel(
-                NOTIFICATION_CHANNEL_ID,
-                "User-specific notifications",
-                NotificationManager.IMPORTANCE_DEFAULT
-            ).apply {
-                description = "Make sound"
-            }
-            channel.setShowBadge(false)
-            notificationManager.createNotificationChannel(channel)
-        }
-
         wm = applicationContext
             .getSystemService(WINDOW_SERVICE) as WindowManager
         displayManager = getSystemService(DISPLAY_SERVICE) as DisplayManager

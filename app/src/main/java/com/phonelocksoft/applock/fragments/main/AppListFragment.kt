@@ -268,10 +268,12 @@ class AppListFragment : Fragment() {
                 binding.content.closeDrawer(GravityCompat.START)
             }
             rateLayout.setOnClickListener {
-                RatingFragment().show(
-                    requireActivity().supportFragmentManager,
-                    RatingFragment::class.java.name
-                )
+                if (!requireActivity().isFinishing) {
+                    RatingFragment().show(
+                        requireActivity().supportFragmentManager,
+                        RatingFragment::class.java.name
+                    )
+                }
             }
             shareLayout.setOnClickListener {
                 serviceConfig.allowedAll = true

@@ -499,7 +499,7 @@ class SettingsFragment : Fragment() {
                 val manager =
                     context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                 val channel = manager.getNotificationChannel(channelId)
-                return channel.importance != NotificationManager.IMPORTANCE_NONE
+                return channel?.importance != NotificationManager.IMPORTANCE_NONE
             }
             false
         } else {

@@ -38,13 +38,18 @@ class NewAppInstalledActivity : AppCompatActivity() {
         binding.root.alpha = 0f
         setContentView(binding.root)
 
-        packageData = Gson().fromJson(
-            intent.getStringExtra(PACKAGE_DATA)!!,
-            object : TypeToken<List<Pair<String, String>>>() {}.type
-        ) as List<Pair<String, String>>
-        nowIndex = 0
+        try {
+            packageData = Gson().fromJson(
+                intent.getStringExtra(PACKAGE_DATA)!!,
+                object : TypeToken<List<Pair<String, String>>>() {}.type
+            ) as List<Pair<String, String>>
 
-        handlePackage()
+            nowIndex = 0
+            handlePackage()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            finish()
+        }
     }
 
     override fun onResume() {
@@ -59,61 +64,66 @@ class NewAppInstalledActivity : AppCompatActivity() {
     }
 
     private fun handlePackage() {
-        if (nowIndex > packageData.lastIndex) {
-            finish()
-            return
-        }
-
-        val packageName = packageData[nowIndex].first
-
         try {
-            val drawable =
-                packageManager.getApplicationIcon(packageName)
-            val bitmap = AppListAdapter.drawableToBitmap(drawable)
-            binding.appLogo.setImageBitmap(bitmap)
+            if (nowIndex > packageData.lastIndex) {
+                finish()
+                return
+            }
+
+            val packageName = packageData[nowIndex].first
+
+            try {
+                val drawable =
+                    packageManager.getApplicationIcon(packageName)
+                val bitmap = AppListAdapter.drawableToBitmap(drawable)
+                binding.appLogo.setImageBitmap(bitmap)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                nowIndex++
+                handlePackage()
+                return
+            }
+
+            val appName = packageData[nowIndex].second
+            val heading = getString(R.string.do_you_want_to_block)
+
+            val font = ResourcesCompat.getFont(this, R.font.regular)
+            val font2 = ResourcesCompat.getFont(this, R.font.medium)
+
+            val ss = SpannableStringBuilder("${heading} \"${appName}\"?")
+            ss.setSpan(
+                CustomTypefaceSpan("", font),
+                0,
+                heading.length + 2,
+                Spanned.SPAN_EXCLUSIVE_INCLUSIVE
+            )
+            ss.setSpan(
+                CustomTypefaceSpan("", font2),
+                heading.length + 2,
+                heading.length + 2 + appName.length,
+                Spanned.SPAN_EXCLUSIVE_INCLUSIVE
+            )
+            ss.setSpan(
+                CustomTypefaceSpan("", font),
+                heading.length + 2 + appName.length,
+                heading.length + 2 + appName.length + 2,
+                Spanned.SPAN_EXCLUSIVE_INCLUSIVE
+            )
+            binding.blockTitle.text = ss
+
+            binding.cancelTextAlert.setOnClickListener {
+                nowIndex++
+                handlePackage()
+            }
+            binding.yesTextAlert.setOnClickListener {
+                val apps = localDatabase.getLockedApps().toMutableSet()
+                apps.add(packageName)
+                localDatabase.setLockedApps(apps.toList())
+                nowIndex++
+                handlePackage()
+            }
         } catch (e: Exception) {
-            e.printStackTrace()
-            nowIndex++
-            handlePackage()
-        }
-
-        val appName = packageData[nowIndex].second
-        val heading = getString(R.string.do_you_want_to_block)
-
-        val font = ResourcesCompat.getFont(this, R.font.regular)
-        val font2 = ResourcesCompat.getFont(this, R.font.medium)
-
-        val ss = SpannableStringBuilder("${heading} \"${appName}\"?")
-        ss.setSpan(
-            CustomTypefaceSpan("", font),
-            0,
-            heading.length + 2,
-            Spanned.SPAN_EXCLUSIVE_INCLUSIVE
-        )
-        ss.setSpan(
-            CustomTypefaceSpan("", font2),
-            heading.length + 2,
-            heading.length + 2 + appName.length,
-            Spanned.SPAN_EXCLUSIVE_INCLUSIVE
-        )
-        ss.setSpan(
-            CustomTypefaceSpan("", font),
-            heading.length + 2 + appName.length,
-            heading.length + 2 + appName.length + 2,
-            Spanned.SPAN_EXCLUSIVE_INCLUSIVE
-        )
-        binding.blockTitle.text = ss
-
-        binding.cancelTextAlert.setOnClickListener {
-            nowIndex++
-            handlePackage()
-        }
-        binding.yesTextAlert.setOnClickListener {
-            val apps = localDatabase.getLockedApps().toMutableSet()
-            apps.add(packageName)
-            localDatabase.setLockedApps(apps.toList())
-            nowIndex++
-            handlePackage()
+            finish()
         }
     }
 

@@ -164,10 +164,12 @@ class MainActivity : AppCompatActivity() {
 
                 if (currentSessionTime >= sessionTime && System.currentTimeMillis() >= lastShowTime + time && !model.ratingWasShown) {
                     try {
-                        RatingFragment().show(
-                            supportFragmentManager,
-                            RatingFragment::class.java.name
-                        )
+                        if (!isFinishing) {
+                            RatingFragment().show(
+                                supportFragmentManager,
+                                RatingFragment::class.java.name
+                            )
+                        }
                     } catch (e: Exception) {
                         e.printStackTrace()
                     }
