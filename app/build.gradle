@@ -16,8 +16,8 @@ android {
         applicationId "com.phonelocksoft.applock"
         minSdk 23
         targetSdk 33
-        versionCode 22
-        versionName "1.1.3"
+        versionCode 23
+        versionName "1.1.4"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -182,7 +182,7 @@ class AdsManager @Inject constructor(
         loadBanner("main_page_banner", AdSize.MEDIUM_RECTANGLE)
         loadBanner("delete_security_banner", AdSize.MEDIUM_RECTANGLE)
         loadBanner("hide_icon_banner", AdSize.MEDIUM_RECTANGLE)
-        loadBanner("menu_banner", AdSize.BANNER)
+        loadBanner("menu_banner", AdSize.LEADERBOARD)
     }
 
     fun init() {
