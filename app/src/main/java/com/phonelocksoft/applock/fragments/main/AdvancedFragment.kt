@@ -12,7 +12,10 @@ import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentAdvancedBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.ActivatedFragment
+import com.phonelocksoft.applock.fragments.IntrudersFragment
 import com.phonelocksoft.applock.fragments.settings.FakeErrorFragment
+import com.phonelocksoft.applock.fragments.settings.IntruderErrorsCountFragment
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
 import com.phonelocksoft.applock.utils.setupBottomNavigation
@@ -69,6 +72,24 @@ class AdvancedFragment : Fragment() {
         binding.fakeErrorCard.setOnClickListener {
             findFragmentNavigator().navigate(FakeErrorFragment(), slideAnim = true)
         }
+
+        binding.retriesText.text = localDatabase.getIntruderErrorsCount().toString()
+        binding.selfieSwitch.isChecked = localDatabase.getIntruderSelfieEnabled()
+        binding.selfieSwitch.setOnCheckedChangeListener { buttonView, isChecked ->
+            if (isChecked) {
+                adsManager.currentBannerKey = "banner_ads_activation_intruder"
+                adsManager.currentInterstitialKey = "ads_activation_intruder"
+                findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
+            }
+            localDatabase.setIntruderSelfieEnabled(isChecked)
+        }
+
+        binding.setRetriesBtn.setOnClickListener {
+            findFragmentNavigator().navigate(IntruderErrorsCountFragment(), slideAnim = true)
+        }
+        binding.seeIntrudersBtn.setOnClickListener {
+            findFragmentNavigator().navigate(IntrudersFragment(), slideAnim = true)
+        }
     }
 
     override fun onHiddenChanged(hidden: Boolean) {
@@ -79,6 +100,8 @@ class AdvancedFragment : Fragment() {
             adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
 
             binding.fakeErrorSwitch.isChecked = localDatabase.getFakeErrorEnabled()
+            binding.retriesText.text = localDatabase.getIntruderErrorsCount().toString()
+            binding.selfieSwitch.isChecked = localDatabase.getIntruderSelfieEnabled()
         }
     }
 }

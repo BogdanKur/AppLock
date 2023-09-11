@@ -203,4 +203,16 @@ class LocalDatabase @Inject constructor(
     }
 
     fun getRandomKeyboardEnabled() = prefs.getBoolean("randomKeyboardEnabled", false)
+
+    fun setIntruderSelfieEnabled(f: Boolean) {
+        prefs.edit { putBoolean("intruderSelfie", f) }
+    }
+
+    fun getIntruderSelfieEnabled() = prefs.getBoolean("intruderSelfie", false)
+
+    fun setIntruderErrorsCount(count: Int) {
+        prefs.edit { putInt("intruderErrorsCount", count) }
+    }
+
+    fun getIntruderErrorsCount() = prefs.getInt("intruderErrorsCount", 3)
 }

@@ -175,4 +175,18 @@
     <string name="random_keyboard">Random keyboard</string>
     <string name="random_keyboard_desc">The numbers on the PIN code keypad will change randomly each time you try to enter. This approach improves the security of using the application.</string>
     <string name="foreground_service_desc">Protecting your personal data and applications.</string>
+    <string name="selfie_of_the_intruder">Selfie of the intruder</string>
+    <string name="selfie_desc">AppLock will take photos of intruders who have tried to unlock applications several times and entered the wrong password.\n\nRecommended for maximum safety</string>
+    <string name="incorrect_code">Incorrect code</string>
+    <string name="number_of_failed_attempts">Number of failed attempts</string>
+    <string name="number_of_attempts">Number of attempts</string>
+    <string name="view_intruders">View intruders</string>
+    <string name="intruder_errors_count_desc">Set the number of unsuccessful detections after which to take a photo of the intruder</string>
+    <string name="one_attempt">1 attempt</string>
+    <string name="two_attempts">2 attempts</string>
+    <string name="three_attempts">3 attempts</string>
+    <string name="four_attempts">4 attempts</string>
+    <string name="five_attempts">5 attempts</string>
+    <string name="intruders">Intruders</string>
+    <string name="no_intruders_were_found">No intruders were found.</string>
 </resources>
