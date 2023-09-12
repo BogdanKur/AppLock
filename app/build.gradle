@@ -92,4 +92,5 @@ dependencies {
     implementation "com.airbnb.android:lottie:$lottieVersion"
 
     implementation 'com.google.android.gms:play-services-ads:22.2.0'
+    implementation 'jp.wasabeef:blurry:4.0.1'
 }

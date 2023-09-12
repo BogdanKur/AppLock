@@ -23,6 +23,7 @@ import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.ActivityMainBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.*
+import com.phonelocksoft.applock.fragments.dialog.RatingFragment
 import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
 import com.phonelocksoft.applock.fragments.init.CreateQuestionFragment
 import com.phonelocksoft.applock.fragments.init.InitFragment

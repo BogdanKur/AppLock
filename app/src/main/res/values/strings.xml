@@ -189,4 +189,8 @@
     <string name="five_attempts">5 attempts</string>
     <string name="intruders">Intruders</string>
     <string name="no_intruders_were_found">No intruders were found.</string>
+    <string name="intruders_label">Intruders:</string>
+    <string name="last_login_attempt">last login attempt</string>
+    <string name="see">SEE</string>
+    <string name="close">Close</string>
 </resources>

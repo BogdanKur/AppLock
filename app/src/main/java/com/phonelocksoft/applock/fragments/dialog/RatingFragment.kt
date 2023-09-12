@@ -1,4 +1,4 @@
-package com.phonelocksoft.applock.fragments
+package com.phonelocksoft.applock.fragments.dialog
 
 import android.content.ActivityNotFoundException
 import android.content.Intent

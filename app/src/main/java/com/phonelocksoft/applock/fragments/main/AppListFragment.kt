@@ -1,6 +1,7 @@
 package com.phonelocksoft.applock.fragments.main
 
 import android.Manifest
+import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -16,6 +17,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.animation.addListener
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.GravityCompat
@@ -34,14 +36,14 @@ import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
-import com.phonelocksoft.applock.activities.overlay.NewAppInstalledActivity
 import com.phonelocksoft.applock.activities.overlay.PermissionHintActivity
 import com.phonelocksoft.applock.activities.overlay.XiaomiOverlayHintActivity
 import com.phonelocksoft.applock.adapters.AppTypeAdapter
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
 import com.phonelocksoft.applock.db.LocalDatabase
-import com.phonelocksoft.applock.fragments.RatingFragment
+import com.phonelocksoft.applock.fragments.dialog.IntrudersBottomSheetFragment
+import com.phonelocksoft.applock.fragments.dialog.RatingFragment
 import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.utils.AutoStartHelper
 import com.phonelocksoft.applock.utils.ServiceConfig
@@ -53,8 +55,6 @@ import com.phonelocksoft.applock.utils.openUrl
 import com.phonelocksoft.applock.utils.setupBottomNavigation
 import com.phonelocksoft.applock.utils.showAds
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -106,6 +106,7 @@ class AppListFragment : Fragment() {
         if (!hidden) {
             requireActivity().window.statusBarColor = Color.TRANSPARENT
             adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
+            updateIntruders(false)
         }
     }
 
@@ -241,6 +242,7 @@ class AppListFragment : Fragment() {
         }
 
         setupNavDrawer()
+        updateIntruders(true)
     }
 
     private fun processPushPermission() {
@@ -514,4 +516,64 @@ class AppListFragment : Fragment() {
     }
 
     private fun isPermission5Enabled() = permissionPrefs.getBoolean("autoStartSet", false)
+
+    private fun updateIntruders(firstStart: Boolean) {
+        val intruders = localDatabase.getIntruders()
+        binding.icMask.clearAnimation()
+        binding.icMask2.clearAnimation()
+
+        if (intruders.isEmpty()) {
+            binding.icMask.isVisible = true
+            binding.icMask2.isVisible = false
+            binding.icMask.setImageResource(R.drawable.ic_mask)
+        } else {
+            binding.icMask.isVisible = true
+            binding.icMask2.isVisible = true
+            binding.icMask.setImageResource(R.drawable.ic_mask_with_dot)
+            binding.icMask2.setImageResource(R.drawable.ic_mask_with_no_dot)
+            startMastToDotAnim()
+        }
+
+        if (firstStart && intruders.isNotEmpty()) {
+            IntrudersBottomSheetFragment().show(
+                requireActivity().supportFragmentManager,
+                IntrudersBottomSheetFragment::class.java.name
+            )
+        }
+    }
+
+    private val maskAnimationDuration = 1000L
+    private fun startMastToDotAnim() {
+        binding.icMask.alpha = 0f
+        binding.icMask2.alpha = 1f
+
+        val animator = ValueAnimator.ofFloat(0f, 1f)
+            .setDuration(maskAnimationDuration)
+
+        animator.addUpdateListener {
+            binding.icMask.alpha = it.animatedValue as Float
+            binding.icMask2.alpha = 1 - it.animatedValue as Float
+        }
+        animator.addListener(onEnd = {
+            startMastWithNoDotAnim()
+        })
+        animator.start()
+    }
+
+    private fun startMastWithNoDotAnim() {
+        binding.icMask.alpha = 1f
+        binding.icMask2.alpha = 0f
+
+        val animator = ValueAnimator.ofFloat(1f, 0f)
+            .setDuration(maskAnimationDuration)
+
+        animator.addUpdateListener {
+            binding.icMask.alpha = it.animatedValue as Float
+            binding.icMask2.alpha = 1 - it.animatedValue as Float
+        }
+        animator.addListener(onEnd = {
+            startMastToDotAnim()
+        })
+        animator.start()
+    }
 }

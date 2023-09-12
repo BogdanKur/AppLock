@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.core.content.edit
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.phonelocksoft.applock.model.Intruder
 import com.phonelocksoft.applock.model.LockFrequency
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.model.RatingStatus
@@ -215,4 +216,21 @@ class LocalDatabase @Inject constructor(
     }
 
     fun getIntruderErrorsCount() = prefs.getInt("intruderErrorsCount", 3)
+
+    fun getIntruders(): List<Intruder> {
+        return try {
+            Gson().fromJson(
+                prefs.getString("intruders", "")!!,
+                object : TypeToken<List<Intruder>>() {}.type
+            )
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    fun setIntruders(list: List<Intruder>) {
+        prefs.edit {
+            putString("intruders", Gson().toJson(list))
+        }
+    }
 }
