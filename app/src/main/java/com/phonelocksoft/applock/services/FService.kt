@@ -457,6 +457,7 @@ class FService : LifecycleService() {
             config.pendingApps.firstOrNull() ?: packageName,
             null,
             adsManager,
+            this,
             {
                 config.unlock()
                 config.isLockViewShown.value = false

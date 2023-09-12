@@ -1,13 +1,16 @@
 package com.phonelocksoft.applock.fragments.main
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.fragment.app.Fragment
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentAdvancedBinding
@@ -16,6 +19,7 @@ import com.phonelocksoft.applock.fragments.ActivatedFragment
 import com.phonelocksoft.applock.fragments.IntrudersFragment
 import com.phonelocksoft.applock.fragments.settings.FakeErrorFragment
 import com.phonelocksoft.applock.fragments.settings.IntruderErrorsCountFragment
+import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
 import com.phonelocksoft.applock.utils.setupBottomNavigation
@@ -32,6 +36,20 @@ class AdvancedFragment : Fragment() {
 
     @Inject
     lateinit var localDatabase: LocalDatabase
+
+    @Inject
+    lateinit var serviceConfig: ServiceConfig
+
+    private val cameraLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+            if (it) {
+                binding.selfieSwitch.isChecked = true
+                adsManager.currentBannerKey = "banner_ads_activation_intruder"
+                adsManager.currentInterstitialKey = "ads_activation_intruder"
+                findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
+                localDatabase.setIntruderSelfieEnabled(true)
+            }
+        }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -75,13 +93,29 @@ class AdvancedFragment : Fragment() {
 
         binding.retriesText.text = localDatabase.getIntruderErrorsCount().toString()
         binding.selfieSwitch.isChecked = localDatabase.getIntruderSelfieEnabled()
-        binding.selfieSwitch.setOnCheckedChangeListener { buttonView, isChecked ->
-            if (isChecked) {
-                adsManager.currentBannerKey = "banner_ads_activation_intruder"
-                adsManager.currentInterstitialKey = "ads_activation_intruder"
-                findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
+
+        binding.selfieSwitch.setOnClickListener {
+            if (ContextCompat.checkSelfPermission(
+                    requireContext(),
+                    Manifest.permission.CAMERA
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                binding.selfieSwitch.isChecked = false
+                serviceConfig.allowedAll = true
+                try {
+                    cameraLauncher.launch(Manifest.permission.CAMERA)
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            } else {
+                val isChecked = binding.selfieSwitch.isChecked
+                if (isChecked) {
+                    adsManager.currentBannerKey = "banner_ads_activation_intruder"
+                    adsManager.currentInterstitialKey = "ads_activation_intruder"
+                    findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
+                }
+                localDatabase.setIntruderSelfieEnabled(isChecked)
             }
-            localDatabase.setIntruderSelfieEnabled(isChecked)
         }
 
         binding.setRetriesBtn.setOnClickListener {

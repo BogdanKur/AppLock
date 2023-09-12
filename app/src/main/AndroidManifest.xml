@@ -213,6 +213,7 @@
         </receiver>
 
         <service
+            android:foregroundServiceType="camera"
             android:name=".services.FService"
             android:stopWithTask="false" />
 

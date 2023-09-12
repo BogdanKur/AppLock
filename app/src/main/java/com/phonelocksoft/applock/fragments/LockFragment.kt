@@ -98,6 +98,7 @@ class LockFragment : Fragment() {
             model.lockedPackage,
             requireActivity(),
             adsManager,
+            requireActivity(),
             {
                 onUnlock()
             },

@@ -1,6 +1,9 @@
 package com.phonelocksoft.applock.views
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.util.Log
 import android.view.View
@@ -11,6 +14,11 @@ import android.view.animation.Animation.AnimationListener
 import android.view.animation.AnimationUtils
 import android.view.animation.DecelerateInterpolator
 import android.widget.ImageView
+import androidx.camera.core.CameraProvider
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.ImageCapture
+import androidx.camera.core.ImageCaptureException
+import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.content.ContextCompat
 import androidx.core.hardware.fingerprint.FingerprintManagerCompat
@@ -18,6 +26,8 @@ import androidx.core.os.CancellationSignal
 import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.itsxtt.patternlock.PatternLockView
@@ -38,6 +48,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.io.File
+import java.io.FileOutputStream
+import java.text.SimpleDateFormat
+import java.util.Locale
+import java.util.UUID
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
 
 class LockView(
     val binding: LayoutLockBinding,
@@ -46,11 +63,15 @@ class LockView(
     private val packageName: String,
     private val activity: FragmentActivity?,
     private val adsManager: AdsManager,
+    private val lifecycleOwner: LifecycleOwner,
     private val onUnlock: () -> Unit,
     private val onPasswordReset: () -> Unit,
     private val onBackPressStateChanged: (Boolean) -> Unit = {}
 ) {
     private val TAG = "LockView"
+
+    private var imageCapture: ImageCapture? = null
+    private lateinit var cameraExecutor: ExecutorService
 
     private val context = binding.root.context
     private var currentInput = ""
@@ -58,6 +79,8 @@ class LockView(
     private var isShown = false
 
     private var cancellationSignal: CancellationSignal? = null
+    private var currentIntruderUuid = ""
+    private var cameraProvider: ProcessCameraProvider? = null
 
     private val dots: List<ImageView> = listOf(
         binding.circle1,
@@ -125,10 +148,12 @@ class LockView(
     fun close() {
         isShown = false
         stopBackgroundScan()
+        stopCamera()
     }
 
     fun init() {
         Log.d(TAG, "init")
+        currentIntruderUuid = UUID.randomUUID().toString()
         isShown = true
 
         initPasswordLayout()
@@ -171,6 +196,14 @@ class LockView(
         binding.closePromptText.setOnClickListener {
             TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
             binding.promptLayout.isVisible = false
+        }
+
+        if (localDatabase.getIntruderSelfieEnabled() && ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
+            startCamera()
         }
     }
 
@@ -238,7 +271,8 @@ class LockView(
     private fun onFail() {
         failsCount++
         if (failsCount == 3) {
-            activity?.window?.statusBarColor = ContextCompat.getColor(context, R.color.forgot_password_dim)
+            activity?.window?.statusBarColor =
+                ContextCompat.getColor(context, R.color.forgot_password_dim)
             TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
 
             binding.alertLayout.isVisible = true
@@ -250,6 +284,14 @@ class LockView(
                 binding.alertLayout.isVisible = false
                 initResetLayout()
             }
+        }
+
+        if (localDatabase.getIntruderSelfieEnabled() && ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED && failsCount >= localDatabase.getIntruderErrorsCount()
+        ) {
+            takePhoto()
         }
     }
 
@@ -266,6 +308,7 @@ class LockView(
                         override fun onAnimationEnd(animation: Animation?) {
                             binding.forgotPasswordLayout.isVisible = false
                         }
+
                         override fun onAnimationRepeat(animation: Animation?) {}
                     })
                 }
@@ -588,5 +631,71 @@ class LockView(
             binding.text8.text = "8"
             binding.text9.text = "9"
         }
+    }
+
+    private fun startCamera() {
+        cameraExecutor = Executors.newSingleThreadExecutor()
+
+        val cameraProviderFuture = ProcessCameraProvider.getInstance(context)
+        cameraProviderFuture.addListener({
+            cameraProvider = cameraProviderFuture.get()
+            val cameraSelector = CameraSelector.DEFAULT_FRONT_CAMERA
+            imageCapture = ImageCapture.Builder()
+                .build()
+            try {
+                cameraProvider?.unbindAll()
+                cameraProvider?.bindToLifecycle(
+                    lifecycleOwner, cameraSelector, imageCapture
+                )
+            } catch (exc: Exception) {
+                Log.e(TAG, "Use case binding failed", exc)
+            }
+        }, ContextCompat.getMainExecutor(context))
+    }
+
+    private fun stopCamera() {
+        cameraProvider?.unbindAll()
+        cameraProvider = null
+    }
+
+    private fun takePhoto() {
+        try {
+            // Get a stable reference of the modifiable image capture use case
+            val imageCapture = imageCapture ?: return
+
+            // Create time stamped name and MediaStore entry.
+            val name = SimpleDateFormat(
+                "yyyy-MM-dd-HH-mm-ss-SSS.jpeg",
+                Locale.US
+            ).format(System.currentTimeMillis())
+            val file = File(context.filesDir, name)
+            val stream = FileOutputStream(file)
+
+            val outputOptions = ImageCapture.OutputFileOptions
+                .Builder(stream)
+                .build()
+
+            imageCapture.takePicture(
+                outputOptions,
+                ContextCompat.getMainExecutor(context),
+                object : ImageCapture.OnImageSavedCallback {
+                    override fun onError(exc: ImageCaptureException) {
+                        Log.e(TAG, "Photo capture failed: ${exc.message}", exc)
+                    }
+
+                    override fun
+                            onImageSaved(output: ImageCapture.OutputFileResults) {
+                        Log.d(TAG, "onImageSaved: ")
+                        saveIntruder(output.savedUri!!)
+                    }
+                }
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    private fun saveIntruder(imageUri: Uri) {
+
     }
 }
