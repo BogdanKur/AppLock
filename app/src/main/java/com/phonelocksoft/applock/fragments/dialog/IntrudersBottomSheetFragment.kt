@@ -1,11 +1,13 @@
 package com.phonelocksoft.applock.fragments.dialog
 
-import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.MultiTransformation
+import com.bumptech.glide.request.RequestOptions
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentBottomSheetIntrudersBinding
@@ -13,7 +15,10 @@ import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.IntrudersFragment
 import com.phonelocksoft.applock.utils.findFragmentNavigator
 import dagger.hilt.android.AndroidEntryPoint
-import java.io.File
+import jp.wasabeef.glide.transformations.BlurTransformation
+import jp.wasabeef.glide.transformations.CropSquareTransformation
+import jp.wasabeef.glide.transformations.RoundedCornersTransformation
+import jp.wasabeef.glide.transformations.gpu.PixelationFilterTransformation
 import java.text.SimpleDateFormat
 import java.util.Locale
 import javax.inject.Inject
@@ -55,35 +60,38 @@ class IntrudersBottomSheetFragment : BottomSheetDialogFragment() {
         binding.title.text = "${getString(R.string.intruders)} ${intruders.size}"
         val lastAttemptTime = intruders.maxOf { it.timestamp }
         val formatted =
-            SimpleDateFormat("dd LLLL yyyy HH:mm:ss", Locale.getDefault()).format(lastAttemptTime)
+            SimpleDateFormat("dd MMMM yyyy HH:mm:ss", Locale.getDefault()).format(lastAttemptTime)
         binding.lastAttemptText.text = formatted
 
-        val images = intruders.map { BitmapFactory.decodeFile(File(it.image).absolutePath) }
-        binding.image2.isVisible = images.size >= 2
-        binding.image3.isVisible = images.size >= 3
-        binding.image4.isVisible = images.size >= 4
-        binding.image5.isVisible = images.size >= 5
-        binding.image6.isVisible = images.size >= 6
+        binding.image2.isVisible = intruders.size >= 2
+        binding.image3.isVisible = intruders.size >= 3
+        binding.image4.isVisible = intruders.size >= 4
+        binding.image5.isVisible = intruders.size >= 5
+        binding.image6.isVisible = intruders.size >= 6
 
-        when(images.size) {
+        when (intruders.size) {
             1 -> {
                 binding.image1.alpha = 1f
             }
+
             2 -> {
                 binding.image1.alpha = 1f
                 binding.image2.alpha = 1f
             }
+
             3 -> {
                 binding.image1.alpha = 0.5f
                 binding.image2.alpha = 1f
                 binding.image3.alpha = 0.5f
             }
+
             4 -> {
                 binding.image1.alpha = 0.5f
                 binding.image2.alpha = 1f
                 binding.image3.alpha = 1f
                 binding.image4.alpha = 0.5f
             }
+
             5 -> {
                 binding.image1.alpha = 0.2f
                 binding.image2.alpha = 0.5f
@@ -91,7 +99,8 @@ class IntrudersBottomSheetFragment : BottomSheetDialogFragment() {
                 binding.image4.alpha = 0.5f
                 binding.image5.alpha = 0.2f
             }
-            6 -> {
+
+            else -> {
                 binding.image1.alpha = 0.2f
                 binding.image2.alpha = 0.5f
                 binding.image3.alpha = 1f
@@ -99,6 +108,31 @@ class IntrudersBottomSheetFragment : BottomSheetDialogFragment() {
                 binding.image5.alpha = 0.5f
                 binding.image6.alpha = 0.2f
             }
+        }
+
+        val viewList = listOf(
+            binding.image1,
+            binding.image2,
+            binding.image3,
+            binding.image4,
+            binding.image5,
+            binding.image6,
+        )
+
+        for (i in 0 until minOf(intruders.size, 6)) {
+            val imageView = viewList[i]
+            val multi = MultiTransformation(
+                CropSquareTransformation(),
+                PixelationFilterTransformation(),
+                RoundedCornersTransformation(
+                    (10 * resources.displayMetrics.density).toInt(),
+                    0,
+                    RoundedCornersTransformation.CornerType.ALL
+                )
+            )
+            Glide.with(imageView).load(intruders[i].image)
+                .apply(RequestOptions.bitmapTransform(multi))
+                .into(imageView)
         }
     }
 }

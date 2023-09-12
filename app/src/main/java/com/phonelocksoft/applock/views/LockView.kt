@@ -2,8 +2,11 @@ package com.phonelocksoft.applock.views
 
 import android.Manifest
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
-import android.net.Uri
+import android.content.pm.PackageManager.NameNotFoundException
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.os.Build
 import android.util.Log
 import android.view.View
@@ -14,7 +17,6 @@ import android.view.animation.Animation.AnimationListener
 import android.view.animation.AnimationUtils
 import android.view.animation.DecelerateInterpolator
 import android.widget.ImageView
-import androidx.camera.core.CameraProvider
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
@@ -27,7 +29,6 @@ import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.LifecycleRegistry
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.itsxtt.patternlock.PatternLockView
@@ -38,6 +39,7 @@ import com.phonelocksoft.applock.adapters.AppListAdapter
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.model.Intruder
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.utils.ONE_TIME_ERROR_LONG
 import com.phonelocksoft.applock.utils.ONE_TIME_VIBRATION_LONG
@@ -50,11 +52,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
-import java.text.SimpleDateFormat
-import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+
 
 class LockView(
     val binding: LayoutLockBinding,
@@ -663,12 +664,7 @@ class LockView(
             // Get a stable reference of the modifiable image capture use case
             val imageCapture = imageCapture ?: return
 
-            // Create time stamped name and MediaStore entry.
-            val name = SimpleDateFormat(
-                "yyyy-MM-dd-HH-mm-ss-SSS.jpeg",
-                Locale.US
-            ).format(System.currentTimeMillis())
-            val file = File(context.filesDir, name)
+            val file = File(context.filesDir, "photo_${currentIntruderUuid}.jpeg")
             val stream = FileOutputStream(file)
 
             val outputOptions = ImageCapture.OutputFileOptions
@@ -686,7 +682,7 @@ class LockView(
                     override fun
                             onImageSaved(output: ImageCapture.OutputFileResults) {
                         Log.d(TAG, "onImageSaved: ")
-                        saveIntruder(output.savedUri!!)
+                        saveIntruder(file)
                     }
                 }
             )
@@ -695,7 +691,40 @@ class LockView(
         }
     }
 
-    private fun saveIntruder(imageUri: Uri) {
+    private fun saveIntruder(imageFile: File) {
+        Log.d(TAG, "saveIntruder: ${imageFile.absolutePath}")
 
+        val pm = context.packageManager
+        val ai: ApplicationInfo? = try {
+            pm.getApplicationInfo(packageName, 0)
+        } catch (e: NameNotFoundException) {
+            null
+        }
+        val applicationName =
+            (if (ai != null) pm.getApplicationLabel(ai) else context.getString(R.string.app_name)) as String
+
+        val bitmap = try {
+            val drawable =
+                context.packageManager.getApplicationIcon(packageName)
+            AppListAdapter.drawableToBitmap(drawable)
+        } catch (e: Exception) {
+            BitmapFactory.decodeResource(context.resources, R.drawable.logo)
+        }
+
+        val bitmapFile = File(context.filesDir, "appIcon_${currentIntruderUuid}.png")
+        bitmap.compress(Bitmap.CompressFormat.PNG, 100, FileOutputStream(bitmapFile))
+
+        val intruder = Intruder(
+            uuid = currentIntruderUuid,
+            image = imageFile.absolutePath,
+            appIcon = bitmapFile.absolutePath,
+            appName = applicationName,
+            timestamp = System.currentTimeMillis(),
+            count = failsCount
+        )
+
+        localDatabase.setIntruders(
+            localDatabase.getIntruders()
+                .filter { it.uuid != currentIntruderUuid } + listOf(intruder))
     }
 }
