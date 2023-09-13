@@ -2,6 +2,8 @@ package com.phonelocksoft.applock.fragments
 
 import android.graphics.Color
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,7 +15,7 @@ import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import androidx.recyclerview.widget.DefaultItemAnimator
+import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
@@ -33,8 +35,6 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class IntrudersFragment : Fragment() {
     private lateinit var binding: FragmentIntrudersBinding
-
-    private val model: MainViewModel by activityViewModels()
 
     @Inject
     lateinit var localDatabase: LocalDatabase
@@ -57,8 +57,10 @@ class IntrudersFragment : Fragment() {
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
         if (!hidden) {
-            val intrudersUuids = localDatabase.getIntruders().map { it.uuid }
-            currentList = currentList.filter { it.uuid in intrudersUuids }
+            currentList = localDatabase.getIntruders().sortedBy { it.timestamp }.map {
+                it.expanded = false
+                it
+            }
             intruderAdapter.submitList(currentList)
 
             binding.noIntrudersLayout.isVisible = currentList.isEmpty()
@@ -85,20 +87,7 @@ class IntrudersFragment : Fragment() {
             findFragmentNavigator().popBackStack()
         }
 
-        intruderAdapter = IntruderAdapter({
-            adsManager.showInterstitial("ads_for_show_intruder", requireActivity())
-            openIntruder(it, true)
-        }, {
-            if (!isExpandMode) {
-                expand()
-            }
-        }, {
-            updateSelectBtn()
-        }, {
-            openIntruder(it, false)
-        })
-        binding.intrudersRecycler.adapter = intruderAdapter
-        binding.intrudersRecycler.itemAnimator = null
+        updateAdapter()
 
         binding.actionText.text =
             if (isExpandMode) getString(R.string.cancel) else getString(R.string.choice)
@@ -133,11 +122,20 @@ class IntrudersFragment : Fragment() {
 
                 localDatabase.setIntruders(
                     localDatabase.getIntruders().filter { it.uuid !in removeUuids })
-                minimize()
 
-                binding.noIntrudersLayout.isVisible = currentList.isEmpty()
-                binding.listLayout.isVisible = currentList.isNotEmpty()
-                binding.actionText.isVisible = currentList.isNotEmpty()
+                if (!binding.noIntrudersLayout.isVisible && localDatabase.getIntruders()
+                        .isEmpty()
+                ) {
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        binding.intrudersRecycler.isVisible = false
+                        TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
+                        binding.noIntrudersLayout.isVisible = true
+                        binding.listLayout.isVisible = false
+                        binding.actionText.isVisible = false
+                    }, ChangeBoundsTransition.duration)
+                } else {
+                    minimize()
+                }
             }
         }
 
@@ -147,7 +145,7 @@ class IntrudersFragment : Fragment() {
         binding.listLayout.isVisible = currentList.isNotEmpty()
         binding.actionText.isVisible = currentList.isNotEmpty()
 
-        model.wasIntrudersShown = true
+        localDatabase.setIntruderGalleryEnabled(false)
     }
 
     private fun updateSelectBtn() {
@@ -215,5 +213,22 @@ class IntrudersFragment : Fragment() {
         binding.selectAllBtn.isVisible = false
         binding.removeBtn.isVisible = false
         intruderAdapter.submitList(currentList)
+    }
+
+    private fun updateAdapter() {
+        intruderAdapter = IntruderAdapter({
+            adsManager.showInterstitial("ads_for_show_intruder", requireActivity())
+            openIntruder(it, true)
+        }, {
+            if (!isExpandMode) {
+                expand()
+            }
+        }, {
+            updateSelectBtn()
+        }, {
+            openIntruder(it, false)
+        })
+        binding.intrudersRecycler.adapter = intruderAdapter
+        binding.intrudersRecycler.itemAnimator = null
     }
 }

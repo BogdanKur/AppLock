@@ -717,12 +717,14 @@ class LockView(
             appIcon = bitmapFile.absolutePath,
             appName = applicationName,
             timestamp = System.currentTimeMillis(),
-            count = failsCount
+            count = failsCount,
+            unlocked = false
         )
 
         localDatabase.setIntruders(
             localDatabase.getIntruders()
                 .filter { it.uuid != currentIntruderUuid } + listOf(intruder))
         localDatabase.setIntruderDialogEnabled(true)
+        localDatabase.setIntruderGalleryEnabled(true)
     }
 }

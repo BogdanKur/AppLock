@@ -1,5 +1,6 @@
 package com.phonelocksoft.applock.fragments.dialog
 
+import android.content.DialogInterface
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -136,5 +137,10 @@ class IntrudersBottomSheetFragment : BottomSheetDialogFragment() {
                 .apply(RequestOptions.bitmapTransform(multi))
                 .into(imageView)
         }
+    }
+
+    override fun onDismiss(dialog: DialogInterface) {
+        super.onDismiss(dialog)
+        localDatabase.setIntruderDialogEnabled(false)
     }
 }

@@ -70,7 +70,7 @@ class IntruderDetailsFragment : Fragment() {
         }
 
         val density = resources.displayMetrics.density
-        val multi = if (!requireArguments().getBoolean(INTRUDER_UNLOCKED)) {
+        val multi = if (!requireArguments().getBoolean(INTRUDER_UNLOCKED) && !intruder.unlocked) {
             MultiTransformation(
                 CropSquareTransformation(),
                 PixelationFilterTransformation(20.0f),
@@ -134,8 +134,28 @@ class IntruderDetailsFragment : Fragment() {
             Glide.with(binding.image).load(intruder.image)
                 .apply(RequestOptions.bitmapTransform(multiClear))
                 .into(binding.image)
+            unlockIntruder()
         }
-        binding.seeBtn.isVisible = !requireArguments().getBoolean(INTRUDER_UNLOCKED)
+        binding.seeBtn.isVisible = !requireArguments().getBoolean(INTRUDER_UNLOCKED) && !intruder.unlocked
+
+        if (requireArguments().getBoolean(INTRUDER_UNLOCKED)) {
+            unlockIntruder()
+        }
+    }
+
+    private fun unlockIntruder() {
+        val currentUuid = requireArguments().getString(
+            INTRUDER_UUID
+        )
+        val intruder = localDatabase.getIntruders().first {
+            it.uuid == currentUuid
+        }
+        localDatabase.setIntruders(
+            localDatabase.getIntruders().filter { it.uuid != currentUuid } + listOf(
+                intruder.copy(
+                    unlocked = true
+                )
+            ))
     }
 
     companion object {

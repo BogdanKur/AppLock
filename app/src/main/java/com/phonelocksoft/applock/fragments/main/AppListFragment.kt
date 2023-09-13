@@ -549,7 +549,7 @@ class AppListFragment : Fragment() {
         binding.icMask.alpha = 1f
         binding.icMask2.alpha = 1f
 
-        if (intruders.isEmpty() || model.wasIntrudersShown) {
+        if (intruders.isEmpty() || !localDatabase.getIntruderGalleryEnabled()) {
             binding.icMask.isVisible = true
             binding.icMask2.isVisible = false
             binding.icMask.setImageResource(R.drawable.ic_mask)

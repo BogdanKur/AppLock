@@ -239,4 +239,10 @@ class LocalDatabase @Inject constructor(
     }
 
     fun getIntruderDialogEnabled() = prefs.getBoolean("intruderDialog", false)
+
+    fun setIntruderGalleryEnabled(f: Boolean) {
+        prefs.edit { putBoolean("intruderGallery", f) }
+    }
+
+    fun getIntruderGalleryEnabled() = prefs.getBoolean("intruderGallery", false)
 }

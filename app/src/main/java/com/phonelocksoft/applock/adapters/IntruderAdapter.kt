@@ -31,7 +31,9 @@ class IntruderAdapter(
 ) : ListAdapter<Intruder, IntruderAdapter.ViewHolder>(IntruderDiffCallback) {
     private val TAG = "IntruderAdapter"
 
-    class ViewHolder(val binding: ItemIntruderBinding) : RecyclerView.ViewHolder(binding.root)
+    class ViewHolder(val binding: ItemIntruderBinding) : RecyclerView.ViewHolder(binding.root) {
+        var unlocked: Boolean = false
+    }
 
     object IntruderDiffCallback : DiffUtil.ItemCallback<Intruder>() {
         override fun areItemsTheSame(oldItem: Intruder, newItem: Intruder): Boolean {
@@ -59,16 +61,27 @@ class IntruderAdapter(
 
             val density = root.context.resources.displayMetrics.density
 
-            if (timeText.text.toString().isEmpty()) {
-                val multi = MultiTransformation(
-                    CropSquareTransformation(),
-                    PixelationFilterTransformation(),
-                    RoundedCornersTransformation(
-                        (10 * density).toInt(),
-                        0,
-                        RoundedCornersTransformation.CornerType.ALL
+            if (timeText.text.toString().isEmpty() || holder.unlocked != item.unlocked) {
+                val multi = if (!item.unlocked) {
+                    MultiTransformation(
+                        CropSquareTransformation(),
+                        PixelationFilterTransformation(),
+                        RoundedCornersTransformation(
+                            (10 * density).toInt(),
+                            0,
+                            RoundedCornersTransformation.CornerType.ALL
+                        )
                     )
-                )
+                } else {
+                    MultiTransformation(
+                        CropSquareTransformation(),
+                        RoundedCornersTransformation(
+                            (10 * density).toInt(),
+                            0,
+                            RoundedCornersTransformation.CornerType.ALL
+                        )
+                    )
+                }
                 Glide.with(image).load(item.image)
                     .apply(RequestOptions.bitmapTransform(multi))
                     .into(image)
@@ -125,8 +138,10 @@ class IntruderAdapter(
                 }
                 selectCircle.setOnClickListener(null)
                 openBtn.isVisible = true
-                adHint.isVisible = true
+                adHint.isVisible = !item.unlocked
             }
+
+            holder.unlocked = item.unlocked
         }
     }
 }
