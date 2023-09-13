@@ -121,6 +121,7 @@ class IntrudersBottomSheetFragment : BottomSheetDialogFragment() {
 
         for (i in 0 until minOf(intruders.size, 6)) {
             val imageView = viewList[i]
+
             val multi = MultiTransformation(
                 CropSquareTransformation(),
                 PixelationFilterTransformation(),

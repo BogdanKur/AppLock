@@ -7,4 +7,7 @@ data class Intruder(
     val appName: String,
     val timestamp: Long,
     val count: Int
-)
+) {
+    var expanded = false
+    var selected = false
+}

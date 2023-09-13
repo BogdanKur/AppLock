@@ -193,4 +193,9 @@
     <string name="last_login_attempt">last login attempt</string>
     <string name="see">SEE</string>
     <string name="close">Close</string>
+    <string name="choice">Choice</string>
+    <string name="select_all">Select all</string>
+    <string name="delete">Delete</string>
+    <string name="open">Open</string>
+    <string name="attempts">Attempts:</string>
 </resources>

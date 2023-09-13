@@ -42,6 +42,7 @@ import com.phonelocksoft.applock.adapters.AppTypeAdapter
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.IntrudersFragment
 import com.phonelocksoft.applock.fragments.dialog.IntrudersBottomSheetFragment
 import com.phonelocksoft.applock.fragments.dialog.RatingFragment
 import com.phonelocksoft.applock.services.ServiceManager
@@ -243,6 +244,12 @@ class AppListFragment : Fragment() {
 
         setupNavDrawer()
         updateIntruders(true)
+        binding.icMask.setOnClickListener {
+            findFragmentNavigator().navigate(IntrudersFragment(), slideAnim = true)
+        }
+        binding.icMask2.setOnClickListener {
+            findFragmentNavigator().navigate(IntrudersFragment(), slideAnim = true)
+        }
     }
 
     private fun processPushPermission() {
@@ -522,6 +529,12 @@ class AppListFragment : Fragment() {
         binding.icMask.clearAnimation()
         binding.icMask2.clearAnimation()
 
+        toDotAnimator?.removeAllListeners()
+        toDotAnimator?.cancel()
+
+        notToDotAnimator?.removeAllListeners()
+        notToDotAnimator?.cancel()
+
         if (intruders.isEmpty()) {
             binding.icMask.isVisible = true
             binding.icMask2.isVisible = false
@@ -543,37 +556,39 @@ class AppListFragment : Fragment() {
     }
 
     private val maskAnimationDuration = 1000L
+    private var toDotAnimator: ValueAnimator? = null
     private fun startMastToDotAnim() {
         binding.icMask.alpha = 0f
         binding.icMask2.alpha = 1f
 
-        val animator = ValueAnimator.ofFloat(0f, 1f)
+        toDotAnimator = ValueAnimator.ofFloat(0f, 1f)
             .setDuration(maskAnimationDuration)
 
-        animator.addUpdateListener {
+        toDotAnimator?.addUpdateListener {
             binding.icMask.alpha = it.animatedValue as Float
             binding.icMask2.alpha = 1 - it.animatedValue as Float
         }
-        animator.addListener(onEnd = {
+        toDotAnimator?.addListener(onEnd = {
             startMastWithNoDotAnim()
         })
-        animator.start()
+        toDotAnimator?.start()
     }
 
+    private var notToDotAnimator: ValueAnimator? = null
     private fun startMastWithNoDotAnim() {
         binding.icMask.alpha = 1f
         binding.icMask2.alpha = 0f
 
-        val animator = ValueAnimator.ofFloat(1f, 0f)
+        notToDotAnimator = ValueAnimator.ofFloat(1f, 0f)
             .setDuration(maskAnimationDuration)
 
-        animator.addUpdateListener {
+        notToDotAnimator?.addUpdateListener {
             binding.icMask.alpha = it.animatedValue as Float
             binding.icMask2.alpha = 1 - it.animatedValue as Float
         }
-        animator.addListener(onEnd = {
+        notToDotAnimator?.addListener(onEnd = {
             startMastToDotAnim()
         })
-        animator.start()
+        notToDotAnimator?.start()
     }
 }
