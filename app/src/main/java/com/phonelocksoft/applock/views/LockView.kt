@@ -723,5 +723,6 @@ class LockView(
         localDatabase.setIntruders(
             localDatabase.getIntruders()
                 .filter { it.uuid != currentIntruderUuid } + listOf(intruder))
+        localDatabase.setIntruderDialogEnabled(true)
     }
 }

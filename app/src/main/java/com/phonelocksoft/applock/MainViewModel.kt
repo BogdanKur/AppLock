@@ -19,6 +19,7 @@ class MainViewModel @Inject constructor() : ViewModel() {
     val packagesList = MutableLiveData<List<Pair<String, String>>>()
     var lockedPackage = ""
     var ratingWasShown = false
+    var wasIntrudersShown = false
 
     fun loadApps(context: Context) {
         viewModelScope.launch {

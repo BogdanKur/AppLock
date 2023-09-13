@@ -546,7 +546,10 @@ class AppListFragment : Fragment() {
         notToDotAnimator?.removeAllListeners()
         notToDotAnimator?.cancel()
 
-        if (intruders.isEmpty()) {
+        binding.icMask.alpha = 1f
+        binding.icMask2.alpha = 1f
+
+        if (intruders.isEmpty() || model.wasIntrudersShown) {
             binding.icMask.isVisible = true
             binding.icMask2.isVisible = false
             binding.icMask.setImageResource(R.drawable.ic_mask)
@@ -558,7 +561,7 @@ class AppListFragment : Fragment() {
             startMastToDotAnim()
         }
 
-        if (firstStart && intruders.isNotEmpty()) {
+        if (firstStart && intruders.isNotEmpty() && localDatabase.getIntruderDialogEnabled()) {
             IntrudersBottomSheetFragment().show(
                 requireActivity().supportFragmentManager,
                 IntrudersBottomSheetFragment::class.java.name

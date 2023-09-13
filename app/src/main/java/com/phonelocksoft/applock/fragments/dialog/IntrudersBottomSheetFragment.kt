@@ -15,7 +15,6 @@ import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.IntrudersFragment
 import com.phonelocksoft.applock.utils.findFragmentNavigator
 import dagger.hilt.android.AndroidEntryPoint
-import jp.wasabeef.glide.transformations.BlurTransformation
 import jp.wasabeef.glide.transformations.CropSquareTransformation
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation
 import jp.wasabeef.glide.transformations.gpu.PixelationFilterTransformation
@@ -43,10 +42,12 @@ class IntrudersBottomSheetFragment : BottomSheetDialogFragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.closeText.setOnClickListener {
+            localDatabase.setIntruderDialogEnabled(false)
             dismiss()
         }
 
         binding.seeBtn.setOnClickListener {
+            localDatabase.setIntruderDialogEnabled(false)
             dismiss()
             findFragmentNavigator().navigate(IntrudersFragment(), slideAnim = true)
         }

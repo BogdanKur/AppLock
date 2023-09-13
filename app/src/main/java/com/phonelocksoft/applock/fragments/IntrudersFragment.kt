@@ -12,8 +12,10 @@ import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.transition.TransitionManager
+import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.IntruderAdapter
 import com.phonelocksoft.applock.ads.AdsManager
@@ -31,6 +33,8 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class IntrudersFragment : Fragment() {
     private lateinit var binding: FragmentIntrudersBinding
+
+    private val model: MainViewModel by activityViewModels()
 
     @Inject
     lateinit var localDatabase: LocalDatabase
@@ -143,7 +147,7 @@ class IntrudersFragment : Fragment() {
         binding.listLayout.isVisible = currentList.isNotEmpty()
         binding.actionText.isVisible = currentList.isNotEmpty()
 
-        DefaultItemAnimator()
+        model.wasIntrudersShown = true
     }
 
     private fun updateSelectBtn() {

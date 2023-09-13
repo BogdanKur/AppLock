@@ -233,4 +233,10 @@ class LocalDatabase @Inject constructor(
             putString("intruders", Gson().toJson(list))
         }
     }
+
+    fun setIntruderDialogEnabled(f: Boolean) {
+        prefs.edit { putBoolean("intruderDialog", f) }
+    }
+
+    fun getIntruderDialogEnabled() = prefs.getBoolean("intruderDialog", false)
 }

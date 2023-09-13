@@ -12,6 +12,7 @@ import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnPreDraw
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import com.phonelocksoft.applock.R
@@ -164,10 +165,12 @@ class AdvancedFragment : Fragment() {
     }
 
     private fun checkScrolling() {
-        val intruderScrollNeed = arguments?.getBoolean(SCROLL_TO_INTRUDER) == true
-        if (intruderScrollNeed) {
-            requireArguments().putBoolean(SCROLL_TO_INTRUDER, false)
-            binding.scrollView.scrollTo(0, binding.selfieCard.y.toInt())
+        binding.root.doOnPreDraw {
+            val intruderScrollNeed = arguments?.getBoolean(SCROLL_TO_INTRUDER) == true
+            if (intruderScrollNeed) {
+                requireArguments().putBoolean(SCROLL_TO_INTRUDER, false)
+                binding.scrollView.scrollTo(0, binding.selfieCard.y.toInt())
+            }
         }
     }
 
