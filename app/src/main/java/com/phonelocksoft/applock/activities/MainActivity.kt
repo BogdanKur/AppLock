@@ -74,7 +74,7 @@ class MainActivity : AppCompatActivity() {
         fragmentNavigator = FragmentNavigator(this, R.id.nav_host_fragment)
         ChooseLanguageFragment.setLocale(this, localDatabase.getLanguage())
         initRemoteConfig()
-        adsManager.init()
+        adsManager.init(this)
 
         WindowCompat.setDecorFitsSystemWindows(
             window,

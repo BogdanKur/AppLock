@@ -64,11 +64,12 @@ fun Fragment.setupBottomNavigation(binding: LayoutBottomNavigationBinding) {
 fun Fragment.findFragmentNavigator() = (requireActivity() as MainActivity).fragmentNavigator
 
 fun LayoutBottomNavigationBinding.showAds(adsManager: AdsManager) {
-    adsManager.bannerAds["menu_banner"]?.let {
+    adsManager.getBannerAds("menu_banner")?.let {
         it.parent?.let { parent ->
             (parent as ViewGroup).removeView(it)
         }
         it.id = View.generateViewId()
+        bannerContainer.removeAllViews()
         bannerContainer.addView(
             it
         )

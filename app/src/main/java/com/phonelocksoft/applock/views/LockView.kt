@@ -223,7 +223,7 @@ class LockView(
 
     private fun initAds() {
         adsManager.addInitializeListener {
-            adsManager.bannerAds["main_page_banner"]?.let {
+            adsManager.getBannerAds("main_page_banner")?.let {
                 it.parent?.let { parent ->
                     (parent as ViewGroup).removeView(it)
                 }
@@ -231,6 +231,7 @@ class LockView(
                 it.id = View.generateViewId()
 
                 val set = ConstraintSet()
+                binding.bannerContainer.removeAllViews()
                 binding.bannerContainer.addView(
                     it
                 )

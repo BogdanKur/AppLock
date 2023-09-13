@@ -2,7 +2,11 @@ package com.phonelocksoft.applock.ads
 
 import android.app.Activity
 import android.content.Context
+import android.util.DisplayMetrics
 import android.util.Log
+import android.view.Display
+import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.FragmentActivity
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
@@ -23,6 +27,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.collections.set
 
+
 @Singleton
 class AdsManager @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -33,6 +38,11 @@ class AdsManager @Inject constructor(
     private var lastInterstitialTime = 0L
     private var lastAfterUnlockInterstitialTime = 0L
     private var isInit = false
+
+    private var fullWidthBannerSize = AdSize.BANNER
+
+    private val adRequests = mutableListOf<String>()
+
     val bannerAds = hashMapOf<String, AdView?>()
 
     var currentInterstitialKey = ""
@@ -49,29 +59,34 @@ class AdsManager @Inject constructor(
     }
 
     fun loadInterstitial(key: String) {
-        interstitialAds[key] = null
-        val id =
-            if (TEST_MODE) TEST_INTERSTITIAL_ID else Firebase.remoteConfig.getString("${key}_replace_code")
+        val id = getInterstitialId(key)
+
         val needShow =
             Firebase.remoteConfig.getBoolean("show_all_ads") && Firebase.remoteConfig.getBoolean("${key}_show")
 
-        if (!needShow) {
+        if (!needShow || id in adRequests) {
             return
         }
+
+        Log.d(TAG, "loadInterstitial: $id")
+
+        interstitialAds[id] = null
 
         val adRequest: AdRequest = AdRequest.Builder().build()
         try {
             InterstitialAd.load(context, id, adRequest, object : InterstitialAdLoadCallback() {
                 override fun onAdLoaded(p0: InterstitialAd) {
                     super.onAdLoaded(p0)
-                    interstitialAds[key] = p0
-                    Log.d(TAG, "onAdLoaded: $key")
+                    interstitialAds[id] = p0
+                    adRequests.remove(id)
+                    Log.d(TAG, "onAdLoaded: $id")
                 }
 
                 override fun onAdFailedToLoad(p0: LoadAdError) {
                     super.onAdFailedToLoad(p0)
-                    Log.d(TAG, "onAdFailedToLoad: $key $p0")
-                    interstitialAds[key] = null
+                    Log.d(TAG, "onAdFailedToLoad: $id $p0")
+                    interstitialAds[id] = null
+                    adRequests.remove(id)
 
                     CoroutineScope(Dispatchers.Main).launch {
                         delay(10000L)
@@ -79,29 +94,45 @@ class AdsManager @Inject constructor(
                     }
                 }
             })
+            adRequests.add(id)
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    fun loadBanner(key: String, adSize: AdSize) {
-        bannerAds[key] = null
-        val id =
-            if (TEST_MODE) TEST_BANNER_ID else Firebase.remoteConfig.getString("${key}_replace_code")
+    fun loadBanner(key: String, adSize: AdSize, reload: Boolean = false) {
+        val id = getBannerId(key)
+
         val needShow =
             Firebase.remoteConfig.getBoolean("show_all_ads") && Firebase.remoteConfig.getBoolean("${key}_show")
 
-        if (!needShow) {
+        if (!needShow || bannerAds[id] != null && !reload) {
             return
         }
+
+        Log.d(TAG, "loadBanner: $id")
 
         val adView = AdView(context)
         adView.adUnitId = id
         adView.setAdSize(adSize)
         val adRequest: AdRequest = AdRequest.Builder().build()
         adView.loadAd(adRequest)
+        bannerAds[id] = adView
+    }
 
-        bannerAds[key] = adView
+    private fun getInterstitialId(key: String): String {
+        return if (TEST_MODE) TEST_INTERSTITIAL_ID else Firebase.remoteConfig.getString("${key}_replace_code")
+    }
+
+    private fun getBannerId(key: String): String {
+        return if (TEST_MODE) TEST_BANNER_ID else Firebase.remoteConfig.getString("${key}_replace_code")
+    }
+
+    fun getBannerAds(key: String): AdView? {
+        val id = getBannerId(key)
+        val adView = bannerAds[id]
+        reloadBanner(key)
+        return adView
     }
 
     fun hasInterstitial(key: String): Boolean {
@@ -109,13 +140,15 @@ class AdsManager @Inject constructor(
             Firebase.remoteConfig.getBoolean("show_all_ads") && Firebase.remoteConfig.getBoolean("${key}_show")
         val timeout = Firebase.remoteConfig.getLong("fullscreen_ads_timeout")
         val afterUnlockTimeout = Firebase.remoteConfig.getLong("after_unlock_applock_app_timeout")
-        return needShow && interstitialAds[key] != null && System.currentTimeMillis() >= lastInterstitialTime + timeout * 1000
+        val id = getInterstitialId(key)
+        return needShow && interstitialAds[id] != null && System.currentTimeMillis() >= lastInterstitialTime + timeout * 1000
                 && (key != "after_unlock_applock_app" || System.currentTimeMillis() >= lastAfterUnlockInterstitialTime + afterUnlockTimeout * 1000)
     }
 
     fun showInterstitial(key: String, activity: Activity) {
         if (hasInterstitial(key)) {
-            interstitialAds[key]!!.fullScreenContentCallback =
+            val id = getInterstitialId(key)
+            interstitialAds[id]!!.fullScreenContentCallback =
                 object : FullScreenContentCallback() {
                     override fun onAdClicked() {
                         Log.d(TAG, "Ad was clicked.")
@@ -123,13 +156,13 @@ class AdsManager @Inject constructor(
 
                     override fun onAdDismissedFullScreenContent() {
                         Log.d(TAG, "Ad dismissed fullscreen content.")
-                        interstitialAds[key] = null
+                        interstitialAds[id] = null
                         loadInterstitial(key)
                     }
 
                     override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                         Log.e(TAG, "Ad failed to show fullscreen content.")
-                        interstitialAds[key] = null
+                        interstitialAds[id] = null
                         loadInterstitial(key)
                     }
 
@@ -146,7 +179,7 @@ class AdsManager @Inject constructor(
                 lastAfterUnlockInterstitialTime = System.currentTimeMillis()
             }
             serviceConfig.allowedAll = true
-            interstitialAds[key]!!.show(activity)
+            interstitialAds[id]!!.show(activity)
         }
     }
 
@@ -167,10 +200,14 @@ class AdsManager @Inject constructor(
         loadInterstitial("hide_icon")
         loadInterstitial("after_security_question")
         loadInterstitial("after_unlock_applock_app")
+        loadInterstitial("ads_for_show_intruder")
+        loadInterstitial("ads_activation_intruder")
     }
 
-    fun loadAllBanners() {
+    fun loadAllBanners(activity: AppCompatActivity) {
         Log.d(TAG, "loadAllBanners: ")
+        fullWidthBannerSize = activity.getBannerAdSize()
+
         loadBanner("auto_block_apps_banner", AdSize.MEDIUM_RECTANGLE)
         loadBanner("password_vibration_banner", AdSize.MEDIUM_RECTANGLE)
         loadBanner("password_error_vibration_banner", AdSize.MEDIUM_RECTANGLE)
@@ -182,18 +219,39 @@ class AdsManager @Inject constructor(
         loadBanner("main_page_banner", AdSize.MEDIUM_RECTANGLE)
         loadBanner("delete_security_banner", AdSize.MEDIUM_RECTANGLE)
         loadBanner("hide_icon_banner", AdSize.MEDIUM_RECTANGLE)
-        loadBanner("menu_banner", AdSize.LEADERBOARD)
+        loadBanner("banner_ads_activation_intruder", AdSize.MEDIUM_RECTANGLE)
+        loadBanner("menu_banner", fullWidthBannerSize)
     }
 
-    fun init() {
+    fun reloadBanner(key: String) {
+        val size = when (key) {
+            "menu_banner" -> fullWidthBannerSize
+            else -> AdSize.MEDIUM_RECTANGLE
+        }
+        loadBanner(key, size, true)
+    }
+
+    fun init(activity: AppCompatActivity) {
         Log.d(TAG, "init: ")
         if (!isInit) {
             Firebase.remoteConfig.fetchAndActivate().addOnCompleteListener {
                 loadAllInterstitials()
-                loadAllBanners()
+                loadAllBanners(activity)
                 isInit = true
                 initializeListener()
             }
+        }
+    }
+
+    companion object {
+        fun Activity.getBannerAdSize(): AdSize {
+            val display: Display = windowManager.defaultDisplay
+            val outMetrics = DisplayMetrics()
+            display.getMetrics(outMetrics)
+            val widthPixels = outMetrics.widthPixels.toFloat()
+            val density = outMetrics.density
+            val adWidth = (widthPixels / density).toInt()
+            return AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, adWidth)
         }
     }
 }

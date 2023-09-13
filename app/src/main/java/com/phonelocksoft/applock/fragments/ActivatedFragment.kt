@@ -56,7 +56,7 @@ class ActivatedFragment : Fragment() {
             findFragmentNavigator().popBackStack()
         }
 
-        adsManager.bannerAds[adsManager.currentBannerKey]?.let {
+        adsManager.getBannerAds(adsManager.currentBannerKey)?.let {
             it.parent?.let { parent ->
                 (parent as ViewGroup).removeView(it)
             }
