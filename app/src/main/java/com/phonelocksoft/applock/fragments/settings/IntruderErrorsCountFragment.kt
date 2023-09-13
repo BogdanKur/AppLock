@@ -84,7 +84,7 @@ class IntruderErrorsCountFragment : Fragment() {
         binding.saveBtn.setOnClickListener {
             localDatabase.setIntruderErrorsCount(count)
             (requireActivity() as MainActivity).showNotification(
-                getString(R.string.frequency_changed),
+                getString(R.string.number_of_attempts_changed),
                 true
             )
             findFragmentNavigator().navigate(AdvancedFragment(), true)

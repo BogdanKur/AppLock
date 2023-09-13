@@ -7,7 +7,6 @@ import android.content.pm.PackageManager
 import android.content.pm.PackageManager.NameNotFoundException
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.drawable.Drawable
 import android.os.Build
 import android.util.Log
 import android.view.View
@@ -32,11 +31,6 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.LifecycleOwner
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
-import com.bumptech.glide.Glide
-import com.bumptech.glide.load.MultiTransformation
-import com.bumptech.glide.request.RequestOptions
-import com.bumptech.glide.request.target.CustomTarget
-import com.bumptech.glide.request.transition.Transition
 import com.itsxtt.patternlock.PatternLockView
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.AppLockActivity
@@ -52,9 +46,6 @@ import com.phonelocksoft.applock.utils.ONE_TIME_VIBRATION_LONG
 import com.phonelocksoft.applock.utils.isFingerprintAvailable
 import com.phonelocksoft.applock.utils.setupBackText
 import com.phonelocksoft.applock.utils.vibrate
-import jp.wasabeef.glide.transformations.CropSquareTransformation
-import jp.wasabeef.glide.transformations.RoundedCornersTransformation
-import jp.wasabeef.glide.transformations.gpu.PixelationFilterTransformation
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -64,7 +55,6 @@ import java.io.FileOutputStream
 import java.util.UUID
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
-import kotlin.coroutines.suspendCoroutine
 
 
 class LockView(
@@ -208,14 +198,6 @@ class LockView(
             TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
             binding.promptLayout.isVisible = false
         }
-
-        if (localDatabase.getIntruderSelfieEnabled() && ContextCompat.checkSelfPermission(
-                context,
-                Manifest.permission.CAMERA
-            ) == PackageManager.PERMISSION_GRANTED
-        ) {
-            startCamera()
-        }
     }
 
     private fun initFakeError() {
@@ -300,9 +282,13 @@ class LockView(
         if (localDatabase.getIntruderSelfieEnabled() && ContextCompat.checkSelfPermission(
                 context,
                 Manifest.permission.CAMERA
-            ) == PackageManager.PERMISSION_GRANTED && failsCount >= localDatabase.getIntruderErrorsCount()
+            ) == PackageManager.PERMISSION_GRANTED
         ) {
-            takePhoto()
+            if (failsCount == localDatabase.getIntruderErrorsCount()) {
+                startCamera()
+            } else if (failsCount > localDatabase.getIntruderErrorsCount()) {
+                takePhoto()
+            }
         }
     }
 
@@ -658,6 +644,7 @@ class LockView(
                 cameraProvider?.bindToLifecycle(
                     lifecycleOwner, cameraSelector, imageCapture
                 )
+                takePhoto()
             } catch (exc: Exception) {
                 Log.e(TAG, "Use case binding failed", exc)
             }
