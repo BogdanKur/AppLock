@@ -198,4 +198,9 @@
     <string name="delete">Delete</string>
     <string name="open">Open</string>
     <string name="attempts">Attempts:</string>
+    <string name="intruder">Intruder</string>
+    <string name="app_name_label">App name</string>
+    <string name="date">Date</string>
+    <string name="time">Time</string>
+    <string name="see_photo">See photo</string>
 </resources>

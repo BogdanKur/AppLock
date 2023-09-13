@@ -1,5 +1,6 @@
 package com.phonelocksoft.applock.fragments
 
+import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -91,10 +92,12 @@ class IntrudersFragment : Fragment() {
         }
 
         binding.removeBtn.setOnClickListener {
-            val removeUuids = currentList.filter { it.selected }.map { it.uuid }
-            localDatabase.setIntruders(
-                localDatabase.getIntruders().filter { it.uuid !in removeUuids })
-            minimize()
+            if (currentList.any { it.selected }) {
+                val removeUuids = currentList.filter { it.selected }.map { it.uuid }
+                localDatabase.setIntruders(
+                    localDatabase.getIntruders().filter { it.uuid !in removeUuids })
+                minimize()
+            }
         }
 
         minimize()
@@ -105,6 +108,12 @@ class IntrudersFragment : Fragment() {
 
     private fun updateSelectBtn() {
         binding.selectAllCircle.setImageResource(if (currentList.all { it.selected }) R.drawable.ic_language_selected else R.drawable.ic_circle_border)
+
+        val selectedAny = currentList.any { it.selected }
+        val colorRemove = Color.parseColor("#EF6161")
+        val colorNoRemove = Color.parseColor("#FFBCBC")
+        binding.removeText.setTextColor(if (selectedAny) colorRemove else colorNoRemove)
+        binding.removeIcon.setColorFilter(if (selectedAny) colorRemove else colorNoRemove)
     }
 
     private fun openIntruder(intruder: Intruder) {
@@ -130,6 +139,7 @@ class IntrudersFragment : Fragment() {
         }
         binding.selectAllBtn.isVisible = true
         binding.removeBtn.isVisible = true
+
         intruderAdapter.submitList(currentList)
 
         binding.selectAllCircle.setOnClickListener {
@@ -143,6 +153,7 @@ class IntrudersFragment : Fragment() {
             intruderAdapter.submitList(currentList)
             updateSelectBtn()
         }
+        updateSelectBtn()
     }
 
     private fun minimize() {
