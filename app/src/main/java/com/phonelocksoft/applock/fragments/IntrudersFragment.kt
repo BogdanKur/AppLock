@@ -10,11 +10,15 @@ import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
+import androidx.transition.AutoTransition
+import androidx.transition.TransitionManager
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.IntruderAdapter
+import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentIntrudersBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.Intruder
+import com.phonelocksoft.applock.utils.ChangeBoundsTransition
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
 import com.phonelocksoft.applock.utils.setupBackText
@@ -28,6 +32,9 @@ class IntrudersFragment : Fragment() {
     @Inject
     lateinit var localDatabase: LocalDatabase
     private lateinit var intruderAdapter: IntruderAdapter
+
+    @Inject
+    lateinit var adsManager: AdsManager
 
     private var isExpandMode = false
     private var currentList = listOf<Intruder>()
@@ -46,6 +53,10 @@ class IntrudersFragment : Fragment() {
             val intrudersUuids = localDatabase.getIntruders().map { it.uuid }
             currentList = currentList.filter { it.uuid in intrudersUuids }
             intruderAdapter.submitList(currentList)
+
+            binding.noIntrudersLayout.isVisible = currentList.isEmpty()
+            binding.listLayout.isVisible = currentList.isNotEmpty()
+            binding.actionText.isVisible = currentList.isNotEmpty()
         }
     }
 
@@ -68,13 +79,16 @@ class IntrudersFragment : Fragment() {
         }
 
         intruderAdapter = IntruderAdapter({
-            openIntruder(it)
+            adsManager.showInterstitial("ads_for_show_intruder", requireActivity())
+            openIntruder(it, true)
         }, {
             if (!isExpandMode) {
                 expand()
             }
         }, {
             updateSelectBtn()
+        }, {
+            openIntruder(it, false)
         })
         binding.intrudersRecycler.adapter = intruderAdapter
         binding.intrudersRecycler.itemAnimator = null
@@ -97,6 +111,10 @@ class IntrudersFragment : Fragment() {
                 localDatabase.setIntruders(
                     localDatabase.getIntruders().filter { it.uuid !in removeUuids })
                 minimize()
+
+                binding.noIntrudersLayout.isVisible = currentList.isEmpty()
+                binding.listLayout.isVisible = currentList.isNotEmpty()
+                binding.actionText.isVisible = currentList.isNotEmpty()
             }
         }
 
@@ -104,6 +122,7 @@ class IntrudersFragment : Fragment() {
 
         binding.noIntrudersLayout.isVisible = currentList.isEmpty()
         binding.listLayout.isVisible = currentList.isNotEmpty()
+        binding.actionText.isVisible = currentList.isNotEmpty()
     }
 
     private fun updateSelectBtn() {
@@ -116,11 +135,12 @@ class IntrudersFragment : Fragment() {
         binding.removeIcon.setColorFilter(if (selectedAny) colorRemove else colorNoRemove)
     }
 
-    private fun openIntruder(intruder: Intruder) {
+    private fun openIntruder(intruder: Intruder, unlocked: Boolean) {
         findFragmentNavigator().navigate(
             IntruderDetailsFragment().apply {
                 arguments = Bundle().apply {
                     putString(IntruderDetailsFragment.INTRUDER_UUID, intruder.uuid)
+                    putBoolean(IntruderDetailsFragment.INTRUDER_UNLOCKED, unlocked)
                 }
             }, slideAnim = true
         )
@@ -131,7 +151,7 @@ class IntrudersFragment : Fragment() {
         binding.actionText.text =
             if (isExpandMode) getString(R.string.cancel) else getString(R.string.choice)
 
-        //TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
+        TransitionManager.beginDelayedTransition(binding.root, ChangeBoundsTransition())
 
         currentList = localDatabase.getIntruders().sortedBy { it.timestamp }.map {
             it.expanded = true
@@ -161,7 +181,7 @@ class IntrudersFragment : Fragment() {
         binding.actionText.text =
             if (isExpandMode) getString(R.string.cancel) else getString(R.string.choice)
 
-        //TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
+        TransitionManager.beginDelayedTransition(binding.root, ChangeBoundsTransition())
 
         currentList = localDatabase.getIntruders().sortedBy { it.timestamp }.map {
             it.expanded = false

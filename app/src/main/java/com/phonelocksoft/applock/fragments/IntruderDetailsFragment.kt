@@ -70,15 +70,26 @@ class IntruderDetailsFragment : Fragment() {
         }
 
         val density = resources.displayMetrics.density
-        val multi = MultiTransformation(
-            CropSquareTransformation(),
-            PixelationFilterTransformation(20.0f),
-            RoundedCornersTransformation(
-                (15 * density).toInt(),
-                0,
-                RoundedCornersTransformation.CornerType.ALL
+        val multi = if (!requireArguments().getBoolean(INTRUDER_UNLOCKED)) {
+            MultiTransformation(
+                CropSquareTransformation(),
+                PixelationFilterTransformation(20.0f),
+                RoundedCornersTransformation(
+                    (15 * density).toInt(),
+                    0,
+                    RoundedCornersTransformation.CornerType.ALL
+                )
             )
-        )
+        } else {
+            MultiTransformation(
+                CropSquareTransformation(),
+                RoundedCornersTransformation(
+                    (15 * density).toInt(),
+                    0,
+                    RoundedCornersTransformation.CornerType.ALL
+                )
+            )
+        }
         Glide.with(binding.image).load(intruder.image)
             .apply(RequestOptions.bitmapTransform(multi))
             .into(binding.image)
@@ -124,9 +135,11 @@ class IntruderDetailsFragment : Fragment() {
                 .apply(RequestOptions.bitmapTransform(multiClear))
                 .into(binding.image)
         }
+        binding.seeBtn.isVisible = !requireArguments().getBoolean(INTRUDER_UNLOCKED)
     }
 
     companion object {
         const val INTRUDER_UUID = "INTRUDER_UUID"
+        const val INTRUDER_UNLOCKED = "INTRUDER_UNLOCKED"
     }
 }

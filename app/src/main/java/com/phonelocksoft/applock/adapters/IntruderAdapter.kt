@@ -9,7 +9,6 @@ import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.MultiTransformation
@@ -17,6 +16,7 @@ import com.bumptech.glide.request.RequestOptions
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.ItemIntruderBinding
 import com.phonelocksoft.applock.model.Intruder
+import com.phonelocksoft.applock.utils.ChangeBoundsTransition
 import jp.wasabeef.glide.transformations.CropSquareTransformation
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation
 import jp.wasabeef.glide.transformations.gpu.PixelationFilterTransformation
@@ -24,11 +24,13 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 
 class IntruderAdapter(
-    private val onClick: (Intruder) -> Unit,
+    private val onShowClick: (Intruder) -> Unit,
     private val onLongClick: () -> Unit,
-    private val onSelect: () -> Unit
+    private val onSelect: () -> Unit,
+    private val onCardClick: (Intruder) -> Unit
 ) : ListAdapter<Intruder, IntruderAdapter.ViewHolder>(IntruderDiffCallback) {
     private val TAG = "IntruderAdapter"
+
     class ViewHolder(val binding: ItemIntruderBinding) : RecyclerView.ViewHolder(binding.root)
 
     object IntruderDiffCallback : DiffUtil.ItemCallback<Intruder>() {
@@ -53,7 +55,7 @@ class IntruderAdapter(
 
         val item = getItem(position)
         with(holder.binding) {
-//            TransitionManager.beginDelayedTransition(root, AutoTransition())
+            TransitionManager.beginDelayedTransition(root, ChangeBoundsTransition())
 
             val density = root.context.resources.displayMetrics.density
 
@@ -85,11 +87,20 @@ class IntruderAdapter(
 
             countText.text = "${root.context.getString(R.string.attempts)} ${item.count}"
             openBtn.setOnClickListener {
-                onClick(item)
+                onShowClick(item)
             }
             card.setOnLongClickListener {
                 onLongClick()
                 true
+            }
+            card.setOnClickListener {
+                if (item.expanded) {
+                    item.selected = !item.selected
+                    selectCircle.setImageResource(if (item.selected) R.drawable.ic_language_selected else R.drawable.ic_circle_border)
+                    onSelect()
+                } else {
+                    onCardClick(item)
+                }
             }
 
             if (item.expanded) {

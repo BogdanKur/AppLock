@@ -526,8 +526,6 @@ class AppListFragment : Fragment() {
 
     private fun updateIntruders(firstStart: Boolean) {
         val intruders = localDatabase.getIntruders()
-        binding.icMask.clearAnimation()
-        binding.icMask2.clearAnimation()
 
         toDotAnimator?.removeAllListeners()
         toDotAnimator?.cancel()
@@ -555,18 +553,16 @@ class AppListFragment : Fragment() {
         }
     }
 
-    private val maskAnimationDuration = 1000L
+    private val maskAnimationDuration = 500L
     private var toDotAnimator: ValueAnimator? = null
     private fun startMastToDotAnim() {
         binding.icMask.alpha = 0f
-        binding.icMask2.alpha = 1f
 
         toDotAnimator = ValueAnimator.ofFloat(0f, 1f)
             .setDuration(maskAnimationDuration)
 
         toDotAnimator?.addUpdateListener {
             binding.icMask.alpha = it.animatedValue as Float
-            binding.icMask2.alpha = 1 - it.animatedValue as Float
         }
         toDotAnimator?.addListener(onEnd = {
             startMastWithNoDotAnim()
@@ -577,14 +573,12 @@ class AppListFragment : Fragment() {
     private var notToDotAnimator: ValueAnimator? = null
     private fun startMastWithNoDotAnim() {
         binding.icMask.alpha = 1f
-        binding.icMask2.alpha = 0f
 
         notToDotAnimator = ValueAnimator.ofFloat(1f, 0f)
             .setDuration(maskAnimationDuration)
 
         notToDotAnimator?.addUpdateListener {
             binding.icMask.alpha = it.animatedValue as Float
-            binding.icMask2.alpha = 1 - it.animatedValue as Float
         }
         notToDotAnimator?.addListener(onEnd = {
             startMastToDotAnim()

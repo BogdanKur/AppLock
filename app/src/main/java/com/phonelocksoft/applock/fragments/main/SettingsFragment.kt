@@ -241,6 +241,7 @@ class SettingsFragment : Fragment() {
             requireActivity().window.statusBarColor =
                 ContextCompat.getColor(requireContext(), R.color.app_screen_bg)
             adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
+            updateLockLayout()
         }
     }
 
