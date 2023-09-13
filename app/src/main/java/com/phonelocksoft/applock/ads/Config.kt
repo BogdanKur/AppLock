@@ -1,5 +1,5 @@
 package com.phonelocksoft.applock.ads
 
-const val TEST_MODE = false
+const val TEST_MODE = true
 const val TEST_BANNER_ID = "ca-app-pub-3940256099942544/6300978111"
 const val TEST_INTERSTITIAL_ID = "ca-app-pub-3940256099942544/1033173712"

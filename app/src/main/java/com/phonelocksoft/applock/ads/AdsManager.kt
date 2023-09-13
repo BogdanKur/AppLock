@@ -6,7 +6,6 @@ import android.util.DisplayMetrics
 import android.util.Log
 import android.view.Display
 import androidx.appcompat.app.AppCompatActivity
-import androidx.fragment.app.FragmentActivity
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
@@ -43,7 +42,7 @@ class AdsManager @Inject constructor(
 
     private val adRequests = mutableListOf<String>()
 
-    val bannerAds = hashMapOf<String, AdView?>()
+    private val bannerAds = hashMapOf<String, AdView?>()
 
     var currentInterstitialKey = ""
     var currentBannerKey = ""
@@ -58,7 +57,7 @@ class AdsManager @Inject constructor(
         }
     }
 
-    fun loadInterstitial(key: String) {
+    private fun loadInterstitial(key: String) {
         val id = getInterstitialId(key)
 
         val needShow =
@@ -100,24 +99,30 @@ class AdsManager @Inject constructor(
         }
     }
 
-    fun loadBanner(key: String, adSize: AdSize, reload: Boolean = false) {
+    private fun buildBannerMapKey(id: String, adSize: AdSize): String {
+        return "${id}_${adSize.width}_${adSize.height}"
+    }
+
+    private fun loadBanner(key: String, adSize: AdSize, reload: Boolean = false) {
         val id = getBannerId(key)
 
         val needShow =
             Firebase.remoteConfig.getBoolean("show_all_ads") && Firebase.remoteConfig.getBoolean("${key}_show")
 
-        if (!needShow || bannerAds[id] != null && !reload) {
+        val mapKey = buildBannerMapKey(id, adSize)
+
+        if (!needShow || bannerAds[mapKey] != null && !reload) {
             return
         }
 
-        Log.d(TAG, "loadBanner: $id")
+        Log.d(TAG, "loadBanner: $mapKey")
 
         val adView = AdView(context)
         adView.adUnitId = id
         adView.setAdSize(adSize)
         val adRequest: AdRequest = AdRequest.Builder().build()
         adView.loadAd(adRequest)
-        bannerAds[id] = adView
+        bannerAds[mapKey] = adView
     }
 
     private fun getInterstitialId(key: String): String {
@@ -130,12 +135,13 @@ class AdsManager @Inject constructor(
 
     fun getBannerAds(key: String): AdView? {
         val id = getBannerId(key)
-        val adView = bannerAds[id]
+        val size = getAdSize(key)
+        val adView = bannerAds[buildBannerMapKey(id, size)]
         reloadBanner(key)
         return adView
     }
 
-    fun hasInterstitial(key: String): Boolean {
+    private fun hasInterstitial(key: String): Boolean {
         val needShow =
             Firebase.remoteConfig.getBoolean("show_all_ads") && Firebase.remoteConfig.getBoolean("${key}_show")
         val timeout = Firebase.remoteConfig.getLong("fullscreen_ads_timeout")
@@ -183,7 +189,7 @@ class AdsManager @Inject constructor(
         }
     }
 
-    fun loadAllInterstitials() {
+    private fun loadAllInterstitials() {
         Log.d(TAG, "loadAllInterstitials: ")
         loadInterstitial("recommended_apps_block")
         loadInterstitial("main_page_lock")
@@ -204,7 +210,7 @@ class AdsManager @Inject constructor(
         loadInterstitial("ads_activation_intruder")
     }
 
-    fun loadAllBanners(activity: AppCompatActivity) {
+    private fun loadAllBanners(activity: AppCompatActivity) {
         Log.d(TAG, "loadAllBanners: ")
         fullWidthBannerSize = activity.getBannerAdSize()
 
@@ -223,11 +229,16 @@ class AdsManager @Inject constructor(
         loadBanner("menu_banner", fullWidthBannerSize)
     }
 
-    fun reloadBanner(key: String) {
+    private fun getAdSize(key: String): AdSize {
         val size = when (key) {
             "menu_banner" -> fullWidthBannerSize
             else -> AdSize.MEDIUM_RECTANGLE
         }
+        return size
+    }
+
+    private fun reloadBanner(key: String) {
+        val size = getAdSize(key)
         loadBanner(key, size, true)
     }
 
