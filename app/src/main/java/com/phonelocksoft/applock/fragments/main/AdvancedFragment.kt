@@ -1,8 +1,11 @@
 package com.phonelocksoft.applock.fragments.main
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -48,12 +51,13 @@ class AdvancedFragment : Fragment() {
                 adsManager.currentInterstitialKey = "ads_activation_intruder"
                 findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
                 localDatabase.setIntruderSelfieEnabled(true)
+            } else {
+                startSettingsScreen()
             }
         }
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         binding = FragmentAdvancedBinding.inflate(inflater, container, false)
         return binding.root
@@ -61,12 +65,11 @@ class AdvancedFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        findFragmentNavigator().rootFragments =
-            listOf(
-                AppListFragment::class.java.name,
-                SettingsFragment::class.java.name,
-                AdvancedFragment::class.java.name
-            )
+        findFragmentNavigator().rootFragments = listOf(
+            AppListFragment::class.java.name,
+            SettingsFragment::class.java.name,
+            AdvancedFragment::class.java.name
+        )
         adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
 
         requireActivity().window.statusBarColor =
@@ -92,12 +95,10 @@ class AdvancedFragment : Fragment() {
         }
 
         binding.retriesText.text = localDatabase.getIntruderErrorsCount().toString()
-        binding.selfieSwitch.isChecked = localDatabase.getIntruderSelfieEnabled()
-
+        updateSelfieSwitch()
         binding.selfieSwitch.setOnClickListener {
             if (ContextCompat.checkSelfPermission(
-                    requireContext(),
-                    Manifest.permission.CAMERA
+                    requireContext(), Manifest.permission.CAMERA
                 ) != PackageManager.PERMISSION_GRANTED
             ) {
                 binding.selfieSwitch.isChecked = false
@@ -106,6 +107,7 @@ class AdvancedFragment : Fragment() {
                     cameraLauncher.launch(Manifest.permission.CAMERA)
                 } catch (e: Exception) {
                     e.printStackTrace()
+                    startSettingsScreen()
                 }
             } else {
                 val isChecked = binding.selfieSwitch.isChecked
@@ -124,6 +126,27 @@ class AdvancedFragment : Fragment() {
         binding.seeIntrudersBtn.setOnClickListener {
             findFragmentNavigator().navigate(IntrudersFragment(), slideAnim = true)
         }
+        checkScrolling()
+    }
+
+    private fun startSettingsScreen() {
+        serviceConfig.allowedAll = true
+        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+        val uri = Uri.fromParts("package", requireContext().packageName, null)
+        intent.data = uri
+        startActivity(intent)
+    }
+
+    private fun updateSelfieSwitch() {
+        binding.selfieSwitch.isChecked =
+            localDatabase.getIntruderSelfieEnabled() && ContextCompat.checkSelfPermission(
+                requireContext(), Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateSelfieSwitch()
     }
 
     override fun onHiddenChanged(hidden: Boolean) {
@@ -135,7 +158,20 @@ class AdvancedFragment : Fragment() {
 
             binding.fakeErrorSwitch.isChecked = localDatabase.getFakeErrorEnabled()
             binding.retriesText.text = localDatabase.getIntruderErrorsCount().toString()
-            binding.selfieSwitch.isChecked = localDatabase.getIntruderSelfieEnabled()
+            updateSelfieSwitch()
+            checkScrolling()
         }
+    }
+
+    private fun checkScrolling() {
+        val intruderScrollNeed = arguments?.getBoolean(SCROLL_TO_INTRUDER) == true
+        if (intruderScrollNeed) {
+            requireArguments().putBoolean(SCROLL_TO_INTRUDER, false)
+            binding.scrollView.scrollTo(0, binding.selfieCard.y.toInt())
+        }
+    }
+
+    companion object {
+        const val SCROLL_TO_INTRUDER = "SCROLL_TO_INTRUDER"
     }
 }

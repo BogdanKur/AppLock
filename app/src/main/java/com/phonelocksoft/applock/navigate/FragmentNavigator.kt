@@ -52,6 +52,9 @@ class FragmentNavigator(private val activity: AppCompatActivity, private val con
                 fragmentManager.findFragmentByTag(currentFragmentName)?.let {
                     hide(it)
                 }
+                arguments?.let {
+                    existFragment.arguments = it
+                }
                 show(existFragment)
                 addToBackStack(name)
                 setReorderingAllowed(true)

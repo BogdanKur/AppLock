@@ -14,6 +14,11 @@ class ChangeBoundsTransition : TransitionSet {
     }
     private fun init() {
         ordering = ORDERING_SEQUENTIAL
+        duration = ChangeBoundsTransition.duration
         addTransition(ChangeBounds())
+    }
+
+    companion object {
+        const val duration = 200L
     }
 }

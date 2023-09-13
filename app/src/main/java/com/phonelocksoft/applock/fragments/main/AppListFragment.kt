@@ -245,10 +245,23 @@ class AppListFragment : Fragment() {
         setupNavDrawer()
         updateIntruders(true)
         binding.icMask.setOnClickListener {
-            findFragmentNavigator().navigate(IntrudersFragment(), slideAnim = true)
+            openIntruderScreen()
         }
         binding.icMask2.setOnClickListener {
+            openIntruderScreen()
+        }
+    }
+
+    private fun openIntruderScreen() {
+        if (localDatabase.getIntruderSelfieEnabled() && ContextCompat.checkSelfPermission(
+                requireContext(), Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
             findFragmentNavigator().navigate(IntrudersFragment(), slideAnim = true)
+        } else {
+            findFragmentNavigator().navigate(AdvancedFragment(), arguments = Bundle().apply {
+                putBoolean(AdvancedFragment.SCROLL_TO_INTRUDER, true)
+            })
         }
     }
 

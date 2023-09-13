@@ -5,12 +5,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.Animation
+import android.view.animation.AnimationUtils
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
-import androidx.transition.AutoTransition
+import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.transition.TransitionManager
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.IntruderAdapter
@@ -24,6 +26,7 @@ import com.phonelocksoft.applock.utils.findFragmentNavigator
 import com.phonelocksoft.applock.utils.setupBackText
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+
 
 @AndroidEntryPoint
 class IntrudersFragment : Fragment() {
@@ -108,6 +111,22 @@ class IntrudersFragment : Fragment() {
         binding.removeBtn.setOnClickListener {
             if (currentList.any { it.selected }) {
                 val removeUuids = currentList.filter { it.selected }.map { it.uuid }
+
+                val removeIndexes =
+                    currentList.withIndex().filter { it.value.selected }.map { it.index }
+
+                val anim: Animation = AnimationUtils.loadAnimation(
+                    requireContext(),
+                    android.R.anim.slide_out_right
+                )
+                anim.duration = ChangeBoundsTransition.duration
+
+                for (i in removeIndexes) {
+                    val v =
+                        binding.intrudersRecycler.findViewHolderForAdapterPosition(i) ?: continue
+                    v.itemView.startAnimation(anim)
+                }
+
                 localDatabase.setIntruders(
                     localDatabase.getIntruders().filter { it.uuid !in removeUuids })
                 minimize()
@@ -123,6 +142,8 @@ class IntrudersFragment : Fragment() {
         binding.noIntrudersLayout.isVisible = currentList.isEmpty()
         binding.listLayout.isVisible = currentList.isNotEmpty()
         binding.actionText.isVisible = currentList.isNotEmpty()
+
+        DefaultItemAnimator()
     }
 
     private fun updateSelectBtn() {
