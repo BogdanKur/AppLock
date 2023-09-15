@@ -75,6 +75,7 @@ class MainActivity : AppCompatActivity() {
         ChooseLanguageFragment.setLocale(this, localDatabase.getLanguage())
         initRemoteConfig()
         adsManager.init(this)
+        Firebase.remoteConfig.fetchAndActivate()
 
         WindowCompat.setDecorFitsSystemWindows(
             window,

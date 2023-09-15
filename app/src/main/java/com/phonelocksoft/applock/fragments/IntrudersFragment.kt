@@ -217,8 +217,13 @@ class IntrudersFragment : Fragment() {
 
     private fun updateAdapter() {
         intruderAdapter = IntruderAdapter({
-            adsManager.showInterstitial("ads_for_show_intruder", requireActivity())
-            openIntruder(it, true)
+            if (adsManager.hasRewarded("ads_for_show_intruder")) {
+                adsManager.showRewarded("ads_for_show_intruder", requireActivity()) {
+                    openIntruder(it, true)
+                }
+            } else {
+                openIntruder(it, true)
+            }
         }, {
             if (!isExpandMode) {
                 expand()

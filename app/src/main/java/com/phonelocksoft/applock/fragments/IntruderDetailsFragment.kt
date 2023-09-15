@@ -121,26 +121,43 @@ class IntruderDetailsFragment : Fragment() {
         binding.timeText.text = time
 
         binding.seeBtn.setOnClickListener {
-            adsManager.showInterstitial("ads_for_show_intruder", requireActivity())
-            binding.seeBtn.isVisible = false
-            val multiClear = MultiTransformation(
-                CropSquareTransformation(),
-                RoundedCornersTransformation(
-                    (15 * density).toInt(),
-                    0,
-                    RoundedCornersTransformation.CornerType.ALL
-                )
-            )
-            Glide.with(binding.image).load(intruder.image)
-                .apply(RequestOptions.bitmapTransform(multiClear))
-                .into(binding.image)
-            unlockIntruder()
+            if (adsManager.hasRewarded("ads_for_show_intruder")) {
+                adsManager.showRewarded("ads_for_show_intruder", requireActivity()) {
+                    unlockImage()
+                }
+            } else {
+                unlockImage()
+            }
         }
         binding.seeBtn.isVisible = !requireArguments().getBoolean(INTRUDER_UNLOCKED) && !intruder.unlocked
 
         if (requireArguments().getBoolean(INTRUDER_UNLOCKED)) {
             unlockIntruder()
         }
+    }
+
+    private fun unlockImage() {
+        val density = resources.displayMetrics.density
+        val currentUuid = requireArguments().getString(
+            INTRUDER_UUID
+        )
+        val intruder = localDatabase.getIntruders().first {
+            it.uuid == currentUuid
+        }
+
+        binding.seeBtn.isVisible = false
+        val multiClear = MultiTransformation(
+            CropSquareTransformation(),
+            RoundedCornersTransformation(
+                (15 * density).toInt(),
+                0,
+                RoundedCornersTransformation.CornerType.ALL
+            )
+        )
+        Glide.with(binding.image).load(intruder.image)
+            .apply(RequestOptions.bitmapTransform(multiClear))
+            .into(binding.image)
+        unlockIntruder()
     }
 
     private fun unlockIntruder() {
