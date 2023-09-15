@@ -44,21 +44,9 @@
             android:id="@+id/ic_fingerprint"
             android:layout_width="47dp"
             android:layout_height="47dp"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="60dp"
             android:padding="5dp"
             android:src="@drawable/ic_fingerprint"
-            app:layout_constraintBottom_toTopOf="@id/scan_finger_text"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
-
-        <TextView
-            android:id="@+id/scan_finger_text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="60dp"
-            android:text="@string/scan_finger"
-            android:textColor="@color/scan_finger_color"
-            android:textSize="15sp"
             app:layout_constraintBottom_toTopOf="@id/bottom_layout"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />

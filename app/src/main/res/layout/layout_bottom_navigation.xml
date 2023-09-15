@@ -15,7 +15,15 @@
             android:id="@+id/banner_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintBottom_toTopOf="@id/buttons_layout" />
+            app:layout_constraintBottom_toTopOf="@id/banner_bottom_divider" />
+
+        <ImageView
+            android:visibility="gone"
+            android:src="@color/app_screen_bg"
+            android:id="@+id/banner_bottom_divider"
+            app:layout_constraintBottom_toTopOf="@id/buttons_layout"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/buttons_layout"

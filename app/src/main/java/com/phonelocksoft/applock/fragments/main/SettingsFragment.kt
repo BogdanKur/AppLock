@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -406,6 +407,7 @@ class SettingsFragment : Fragment() {
     private fun updateAdminHintAnim() {
         if (isPermissionAdminEnabled()) {
             binding.adminHint.clearAnimation()
+            binding.adminHint.setTextColor(ContextCompat.getColor(requireContext(), R.color.light_green))
         } else {
             binding.adminHint.startAnimation(
                 AnimationUtils.loadAnimation(
@@ -413,12 +415,14 @@ class SettingsFragment : Fragment() {
                     R.anim.alpha_anim
                 )
             )
+            binding.adminHint.setTextColor(Color.parseColor("#EF6161"))
         }
     }
 
     private fun updateAutoStartHintAnim() {
         if (isPermission5Enabled()) {
             binding.autoStartHint.clearAnimation()
+            binding.autoStartHint.setTextColor(ContextCompat.getColor(requireContext(), R.color.light_green))
         } else {
             binding.autoStartHint.startAnimation(
                 AnimationUtils.loadAnimation(
@@ -426,12 +430,14 @@ class SettingsFragment : Fragment() {
                     R.anim.alpha_anim
                 )
             )
+            binding.autoStartHint.setTextColor(Color.parseColor("#EF6161"))
         }
     }
 
     private fun updateOptimizationHintAnim() {
         if (isPermission4Enabled()) {
             binding.disableOptimizationHint.clearAnimation()
+            binding.disableOptimizationHint.setTextColor(ContextCompat.getColor(requireContext(), R.color.light_green))
         } else {
             binding.disableOptimizationHint.startAnimation(
                 AnimationUtils.loadAnimation(
@@ -439,6 +445,7 @@ class SettingsFragment : Fragment() {
                     R.anim.alpha_anim
                 )
             )
+            binding.disableOptimizationHint.setTextColor(Color.parseColor("#EF6161"))
         }
     }
 

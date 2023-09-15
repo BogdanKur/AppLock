@@ -604,7 +604,7 @@
                             android:layout_marginTop="6dp"
                             android:fontFamily="@font/semi_bold"
                             android:text="@string/recommended"
-                            android:textColor="@color/light_green"
+                            android:textColor="#EF6161"
                             android:textSize="13sp"
                             app:layout_constraintStart_toStartOf="@id/disable_optimization_title"
                             app:layout_constraintTop_toBottomOf="@id/disable_optimization_title" />
@@ -663,7 +663,7 @@
                             android:layout_marginTop="6dp"
                             android:fontFamily="@font/semi_bold"
                             android:text="@string/recommended"
-                            android:textColor="@color/light_green"
+                            android:textColor="#EF6161"
                             android:textSize="13sp"
                             app:layout_constraintStart_toStartOf="@id/auto_start_title"
                             app:layout_constraintTop_toBottomOf="@id/auto_start_title" />
@@ -722,7 +722,7 @@
                             android:layout_marginTop="6dp"
                             android:fontFamily="@font/semi_bold"
                             android:text="@string/recommended"
-                            android:textColor="@color/light_green"
+                            android:textColor="#EF6161"
                             android:textSize="13sp"
                             app:layout_constraintStart_toStartOf="@id/admin_title"
                             app:layout_constraintTop_toBottomOf="@id/admin_title" />

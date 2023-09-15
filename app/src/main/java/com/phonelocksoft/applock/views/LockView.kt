@@ -25,6 +25,7 @@ import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.content.ContextCompat
 import androidx.core.hardware.fingerprint.FingerprintManagerCompat
 import androidx.core.os.CancellationSignal
+import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.FragmentActivity
@@ -47,6 +48,7 @@ import com.phonelocksoft.applock.utils.isFingerprintAvailable
 import com.phonelocksoft.applock.utils.setupBackText
 import com.phonelocksoft.applock.utils.vibrate
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -150,6 +152,7 @@ class LockView(
         isShown = false
         stopBackgroundScan()
         stopCamera()
+        initAds()
     }
 
     fun init() {
@@ -159,8 +162,14 @@ class LockView(
 
         initPasswordLayout()
         startBackgroundScan()
-        initAds()
         initFakeError()
+
+        if (binding.bannerContainer.childCount == 0) {
+            CoroutineScope(Dispatchers.Main).launch {
+                delay(200L)
+                initAds()
+            }
+        }
 
         val listener = ViewTreeObserver.OnPreDrawListener {
             setupBackText(binding.backText, binding.headerTitle)
@@ -183,13 +192,11 @@ class LockView(
             binding.appLogo.setImageResource(R.drawable.logo)
         }
 
-        binding.scanFingerText.isVisible =
-            localDatabase.isUseBiometric() && context.isFingerprintAvailable()
-        binding.icFingerprint.isVisible =
+        binding.icFingerprint?.isVisible =
             localDatabase.isUseBiometric() && context.isFingerprintAvailable()
         binding.promptLayout.isVisible = false
 
-        binding.icFingerprint.setOnClickListener {
+        binding.icFingerprint?.setOnClickListener {
             TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
             binding.promptLayout.isVisible = true
         }
@@ -221,7 +228,7 @@ class LockView(
         }
     }
 
-    private fun initAds() {
+    fun initAds() {
         adsManager.addInitializeListener {
             adsManager.getBannerAds("main_page_banner")?.let {
                 it.parent?.let { parent ->

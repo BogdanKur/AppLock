@@ -28,6 +28,8 @@ import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.transition.AutoTransition
+import androidx.transition.TransitionManager
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.google.android.material.tabs.TabLayoutMediator
 import com.google.firebase.analytics.ktx.analytics
@@ -497,6 +499,8 @@ class AppListFragment : Fragment() {
 
                 Firebase.analytics.logEvent("Vydali_vse_prava", null)
                 Log.d("Analytics", "Log event: Vydali_vse_prava")
+
+                TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
 
                 binding.recommendAppsLockedLayout.isVisible = true
                 binding.recommendOkBtn.setOnClickListener {

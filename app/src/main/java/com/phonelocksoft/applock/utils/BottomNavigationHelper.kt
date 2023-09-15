@@ -64,7 +64,8 @@ fun Fragment.setupBottomNavigation(binding: LayoutBottomNavigationBinding) {
 fun Fragment.findFragmentNavigator() = (requireActivity() as MainActivity).fragmentNavigator
 
 fun LayoutBottomNavigationBinding.showAds(adsManager: AdsManager) {
-    adsManager.getBannerAds("menu_banner")?.let {
+    val adview = adsManager.getBannerAds("menu_banner")
+    adview?.let {
         it.parent?.let { parent ->
             (parent as ViewGroup).removeView(it)
         }
@@ -74,4 +75,5 @@ fun LayoutBottomNavigationBinding.showAds(adsManager: AdsManager) {
             it
         )
     }
+    bannerBottomDivider.isVisible = adview != null
 }
