@@ -447,6 +447,9 @@ class FService : LifecycleService() {
                 top = topPadding,
                 bottom = bottomPadding
             )
+            binding.promptContainer.updatePadding(
+                bottom = bottomPadding
+            )
         }
         config.isLockViewShown.value = true
 

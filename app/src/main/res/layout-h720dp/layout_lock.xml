@@ -658,6 +658,7 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:id="@+id/prompt_container"
             android:background="@drawable/prompt_bg"
             app:layout_constraintBottom_toBottomOf="parent">
 

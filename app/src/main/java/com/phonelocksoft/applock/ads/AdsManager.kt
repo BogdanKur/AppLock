@@ -39,6 +39,7 @@ class AdsManager @Inject constructor(
     private val rewardedAds = hashMapOf<String, RewardedInterstitialAd?>()
     private var lastInterstitialTime = 0L
     private var lastAfterUnlockInterstitialTime = 0L
+    private var lastMenuBannerReloadTime = 0L
     private var isInit = false
 
     private var fullWidthBannerSize = AdSize.BANNER
@@ -197,6 +198,15 @@ class AdsManager @Inject constructor(
         val id = getBannerId(key)
         val size = getAdSize(key)
         val adView = bannerAds[buildBannerMapKey(id, size)]
+
+        val timeout = Firebase.remoteConfig.getLong("banner_ads_reload_timeout")
+        if ((System.currentTimeMillis() - lastMenuBannerReloadTime) < timeout && key == "menu_banner") {
+            return adView
+        }
+        if (key == "menu_banner") {
+            lastMenuBannerReloadTime = System.currentTimeMillis()
+        }
+
         reloadBanner(key)
         return adView
     }

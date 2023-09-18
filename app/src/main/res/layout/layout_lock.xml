@@ -640,12 +640,13 @@
         android:layout_height="match_parent"
         android:background="#80000000"
         android:clickable="true"
+        android:visibility="gone"
         android:focusable="true"
-        android:focusableInTouchMode="true"
-        android:visibility="gone">
+        android:focusableInTouchMode="true">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
+            android:id="@+id/prompt_container"
             android:layout_height="wrap_content"
             android:background="@drawable/prompt_bg"
             app:layout_constraintBottom_toBottomOf="parent">

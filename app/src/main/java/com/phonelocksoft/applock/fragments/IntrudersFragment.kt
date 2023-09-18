@@ -1,6 +1,8 @@
 package com.phonelocksoft.applock.fragments
 
+import android.content.Context
 import android.graphics.Color
+import android.net.ConnectivityManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -14,10 +16,8 @@ import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
-import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.IntruderAdapter
 import com.phonelocksoft.applock.ads.AdsManager
@@ -217,9 +217,17 @@ class IntrudersFragment : Fragment() {
 
     private fun updateAdapter() {
         intruderAdapter = IntruderAdapter({
-            if (adsManager.hasRewarded("ads_for_show_intruder") && !it.unlocked) {
-                adsManager.showRewarded("ads_for_show_intruder", requireActivity()) {
-                    openIntruder(it, true)
+            if (!it.unlocked) {
+                if (isNetworkConnected()) {
+                    if (adsManager.hasRewarded("ads_for_show_intruder")) {
+                        adsManager.showRewarded("ads_for_show_intruder", requireActivity()) {
+                            openIntruder(it, true)
+                        }
+                    } else {
+                        openIntruder(it, true)
+                    }
+                } else {
+                    showNoInternetConnection()
                 }
             } else {
                 openIntruder(it, true)
@@ -235,5 +243,20 @@ class IntrudersFragment : Fragment() {
         })
         binding.intrudersRecycler.adapter = intruderAdapter
         binding.intrudersRecycler.itemAnimator = null
+    }
+
+    private fun isNetworkConnected(): Boolean {
+        val cm =
+            requireContext().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager?
+        return cm!!.activeNetworkInfo != null && cm.activeNetworkInfo!!.isConnected
+    }
+
+    private fun showNoInternetConnection() {
+        TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
+        binding.noInternetLayout.isVisible = true
+        binding.yesTextAlert.setOnClickListener {
+            TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
+            binding.noInternetLayout.isVisible = false
+        }
     }
 }
