@@ -1,5 +1,7 @@
 package com.phonelocksoft.applock.fragments
 
+import android.content.Context
+import android.net.ConnectivityManager
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,6 +11,8 @@ import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
+import androidx.transition.AutoTransition
+import androidx.transition.TransitionManager
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.MultiTransformation
 import com.bumptech.glide.request.RequestOptions
@@ -121,12 +125,16 @@ class IntruderDetailsFragment : Fragment() {
         binding.timeText.text = time
 
         binding.seeBtn.setOnClickListener {
-            if (adsManager.hasRewarded("ads_for_show_intruder")) {
-                adsManager.showRewarded("ads_for_show_intruder", requireActivity()) {
+            if (isNetworkConnected()) {
+                if (adsManager.hasRewarded("ads_for_show_intruder")) {
+                    adsManager.showRewarded("ads_for_show_intruder", requireActivity()) {
+                        unlockImage()
+                    }
+                } else {
                     unlockImage()
                 }
             } else {
-                unlockImage()
+                showNoInternetConnection()
             }
         }
         binding.seeBtn.isVisible = !requireArguments().getBoolean(INTRUDER_UNLOCKED) && !intruder.unlocked
@@ -173,6 +181,21 @@ class IntruderDetailsFragment : Fragment() {
                     unlocked = true
                 )
             ))
+    }
+
+    private fun isNetworkConnected(): Boolean {
+        val cm =
+            requireContext().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager?
+        return cm!!.activeNetworkInfo != null && cm.activeNetworkInfo!!.isConnected
+    }
+
+    private fun showNoInternetConnection() {
+        TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
+        binding.noInternetLayout.isVisible = true
+        binding.yesTextAlert.setOnClickListener {
+            TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
+            binding.noInternetLayout.isVisible = false
+        }
     }
 
     companion object {
