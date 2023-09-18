@@ -204,4 +204,5 @@
 	<string name="time">समय</string>
 	<string name="see_photo">फ़ोटो खोलें</string>
 	<string name="number_of_attempts_changed">प्रयासों की संख्या बदल दी गई</string>
+	<string name="internet_required_for_rewards">इनाम पाने के लिए इंटरनेट कनेक्शन की आवश्यकता है।</string>
 </resources>

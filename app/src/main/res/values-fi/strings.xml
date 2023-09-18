@@ -204,4 +204,5 @@
 	<string name="time">Aika</string>
 	<string name="see_photo">Avaa kuva</string>
 	<string name="number_of_attempts_changed">Yritysten määrä muutettu</string>
+    <string name="internet_required_for_rewards">Palkkion saamiseksi tarvitaan internet-yhteys</string>
 </resources>

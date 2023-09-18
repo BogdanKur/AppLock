@@ -204,4 +204,5 @@
 	<string name="time">Vrijeme</string>
 	<string name="see_photo">Otvori fotografiju</string>
 	<string name="number_of_attempts_changed">Broj pokušaja je promijenjen</string>
+    <string name="internet_required_for_rewards">Da biste primili nagradu, potrebna je internetska veza</string>
 </resources>
