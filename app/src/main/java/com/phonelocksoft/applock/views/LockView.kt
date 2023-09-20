@@ -125,8 +125,8 @@ class LockView(
                         override fun onAuthenticationFailed() {
                             super.onAuthenticationFailed()
                             Log.d(TAG, "onAuthenticationFailed: ")
-                            stopBackgroundScan()
-                            startBackgroundScan()
+//                            stopBackgroundScan()
+//                            startBackgroundScan()
                         }
 
                         override fun onAuthenticationError(
@@ -135,10 +135,10 @@ class LockView(
                         ) {
                             Log.d(TAG, "onAuthenticationError: $errMsgId $errString")
                             super.onAuthenticationError(errMsgId, errString)
-                            if (errMsgId != 7) {
-                                stopBackgroundScan()
-                                startBackgroundScan()
-                            }
+//                            if (errMsgId != 7) {
+//                                stopBackgroundScan()
+//                                startBackgroundScan()
+//                            }
                         }
                     }, null
                 )
