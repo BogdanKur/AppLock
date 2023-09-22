@@ -79,7 +79,7 @@ class LockView(
     private val context = binding.root.context
     private var currentInput = ""
     private var failsCount = 0
-    private var isShown = false
+    var isShown = false
 
     private var cancellationSignal: CancellationSignal? = null
     private var currentIntruderUuid = ""
@@ -105,7 +105,7 @@ class LockView(
         }
     }
 
-    private fun startBackgroundScan() {
+    fun startBackgroundScan() {
         try {
             Log.d(TAG, "startBackgroundScan: ")
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric() && context.isFingerprintAvailable() && isShown) {
@@ -161,7 +161,11 @@ class LockView(
         isShown = true
 
         initPasswordLayout()
-        startBackgroundScan()
+
+        if (activity != null) {
+            startBackgroundScan()
+        }
+
         initFakeError()
 
         if (binding.bannerContainer.childCount == 0) {

@@ -111,6 +111,15 @@ class FService : LifecycleService() {
         }
     }
 
+    private val lockActivityCreatedReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (lockView?.isShown == true) {
+                Log.d(TAG, "onReceive: startScanFromReceiver")
+                lockView?.startBackgroundScan()
+            }
+        }
+    }
+
     private val packageInstalledReceiver = PackageInstalledReceiver()
 
     override fun onCreate() {
@@ -123,6 +132,7 @@ class FService : LifecycleService() {
             languageChangedReceiver,
             IntentFilter(ChooseLanguageFragment.ACTION_LANGUAGE_CHANGED)
         )
+        registerReceiver(lockActivityCreatedReceiver, IntentFilter(LockActivity.LOCK_ACTIVITY_CREATED))
 
         homeName = queryHomePkgName()
         settingsPackage = querySettingPkgName()
@@ -497,6 +507,7 @@ class FService : LifecycleService() {
         unregisterReceiver(closeViewReceiver)
         unregisterReceiver(packageInstalledReceiver)
         unregisterReceiver(languageChangedReceiver)
+        unregisterReceiver(lockActivityCreatedReceiver)
     }
 
     private fun closeView() {

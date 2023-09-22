@@ -5,14 +5,11 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import android.view.KeyEvent
 import androidx.activity.addCallback
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
-import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.ActivityLockBinding
 import com.phonelocksoft.applock.utils.ServiceConfig
 import dagger.hilt.android.AndroidEntryPoint
@@ -54,6 +51,7 @@ class LockActivity : AppCompatActivity() {
         registerReceiver(broadcastReceiver, IntentFilter(ACTION_CLOSE))
 
         currentViewId = intent.getIntExtra(LOCK_VIEW_ID, 0)
+        sendBroadcast(Intent(LOCK_ACTIVITY_CREATED))
     }
 
     @SuppressLint("MissingSuperCall")
@@ -93,5 +91,6 @@ class LockActivity : AppCompatActivity() {
         const val ACTION_CLOSE_VIEW = "ACTION_CLOSE_VIEW"
         const val ACTION_CLOSE = "ACTION_CLOSE"
         const val LOCK_VIEW_ID = "LOCK_VIEW_ID"
+        const val LOCK_ACTIVITY_CREATED = "LOCK_ACTIVITY_CREATED"
     }
 }
