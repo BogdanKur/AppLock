@@ -205,4 +205,8 @@
 	<string name="see_photo">사진 열기</string>
 	<string name="number_of_attempts_changed">시도 횟수가 변경되었습니다</string>
     <string name="internet_required_for_rewards">보상을 받으려면 인터넷 연결이 필요합니다</string>
+    <string name="not_recognized">인식되지 않음</string>
+    <string name="no_restrictions">제한 없음</string>
+	<string name="xiaomi_optimization_hint_desc">배터리 절약은 앱 활동을 제한하지 않습니다.</string>
+    <string name="choose">선택하십시오</string>
 </resources>

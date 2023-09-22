@@ -205,4 +205,8 @@
 	<string name="see_photo">Open foto</string>
 	<string name="number_of_attempts_changed">Aantal pogingen gewijzigd</string>
     <string name="internet_required_for_rewards">Om een beloning te ontvangen, is een internetverbinding vereist</string>
+	<string name="not_recognized">Niet herkend</string>
+	<string name="no_restrictions">Geen beperkingen</string>
+	<string name="xiaomi_optimization_hint_desc">Batterijbesparing beperkt de activiteit van de app niet</string>
+	<string name="choose">Kies</string>
 </resources>

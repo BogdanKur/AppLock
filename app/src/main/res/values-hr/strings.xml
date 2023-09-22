@@ -205,4 +205,8 @@
 	<string name="see_photo">Otvori fotografiju</string>
 	<string name="number_of_attempts_changed">Broj pokušaja je promijenjen</string>
     <string name="internet_required_for_rewards">Da biste primili nagradu, potrebna je internetska veza</string>
+    <string name="not_recognized">Nije prepoznato</string>
+    <string name="no_restrictions">Nema ograničenja</string>
+	<string name="xiaomi_optimization_hint_desc">Štednja baterije ne ograničava aktivnost aplikacija</string>
+    <string name="choose">Odaberite</string>
 </resources>

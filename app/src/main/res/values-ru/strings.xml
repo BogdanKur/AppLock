@@ -205,4 +205,8 @@
     <string name="see_photo">Открыть фото</string>
     <string name="number_of_attempts_changed">Количество попыток изменено</string>
     <string name="internet_required_for_rewards">Для получения вознаграждения необходимо подключение к интернету</string>
+    <string name="not_recognized">Не распознано</string>
+    <string name="no_restrictions">Нет ограничений</string>
+    <string name="xiaomi_optimization_hint_desc">Контроль активности не будет ограничивать работу приложений</string>
+    <string name="choose">Выберите</string>
 </resources>

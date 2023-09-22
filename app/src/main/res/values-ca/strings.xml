@@ -205,4 +205,8 @@
 	<string name="see_photo">Obre la foto</string>
 	<string name="number_of_attempts_changed">El nombre d\'intents ha canviat</string>
 	<string name="internet_required_for_rewards">Per rebre una recompensa, es requereix una connexió a internet</string>
+	<string name="not_recognized">No reconegut</string>
+	<string name="no_restrictions">Sense restriccions</string>
+	<string name="xiaomi_optimization_hint_desc">"El economitzador de bateria no restringeix l'activitat de les aplicacions "</string>
+	<string name="choose">Trieu</string>
 </resources>

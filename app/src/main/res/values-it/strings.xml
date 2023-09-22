@@ -205,4 +205,8 @@
     <string name="see_photo">Apri foto</string>
     <string name="number_of_attempts_changed">Numero di tentativi modificati</string>
     <string name="internet_required_for_rewards">Per ricevere una ricompensa, è necessaria una connessione internet</string>
+    <string name="not_recognized">Non riconosciuto</string>
+    <string name="no_restrictions">Nessuna restrizione</string>
+    <string name="xiaomi_optimization_hint_desc">Risparmio energetico non limita l\'attività dell\'applicazione</string>
+    <string name="choose">Scegli</string>
 </resources>

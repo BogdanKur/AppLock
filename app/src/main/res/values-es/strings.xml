@@ -205,4 +205,8 @@
 	<string name="see_photo">Abrir foto</string>
 	<string name="number_of_attempts_changed">Número de intentos cambiado</string>
     <string name="internet_required_for_rewards">Para recibir una recompensa, se requiere una conexión a internet</string>
+    <string name="not_recognized">No reconocido</string>
+    <string name="no_restrictions">Sin restricciones</string>
+	<string name="xiaomi_optimization_hint_desc">El economízador de batería no restringe la actividad de las aplicaciones</string>
+    <string name="choose">Elija</string>
 </resources>
