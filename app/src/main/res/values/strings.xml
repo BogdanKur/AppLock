@@ -205,4 +205,8 @@
     <string name="see_photo">See photo</string>
     <string name="number_of_attempts_changed">Number of attempts changed</string>
     <string name="internet_required_for_rewards">To receive a reward, an internet connection is required</string>
+    <string name="not_recognized">Not recognized</string>
+    <string name="no_restrictions">No restrictions</string>
+    <string name="xiaomi_optimization_hint_desc">There will be no activity control\nlimit applications</string>
+    <string name="choose">Choose</string>
 </resources>

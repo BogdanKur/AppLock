@@ -91,6 +91,19 @@ class FService : LifecycleService() {
         const val STOP_SERVICE = "STOP_SERVICE"
         const val NOTIFICATION_CHANNEL_ID = "CHANNEL ID"
         const val NOTIFICATION_ID = 1
+
+        fun isMiui(packageManager: PackageManager): Boolean {
+            val apps = packageManager.getInstalledPackages(PackageManager.GET_META_DATA)
+                .map {
+                    it.applicationInfo.packageName!!
+                }
+            for (packageName in apps) {
+                if (packageName.startsWith("com.miui.")) {
+                    return true
+                }
+            }
+            return false
+        }
     }
 
     private val closeViewReceiver = object : BroadcastReceiver() {
@@ -140,7 +153,7 @@ class FService : LifecycleService() {
         val brand = Build.BRAND.lowercase()
 
         CoroutineScope(Dispatchers.Default).launch {
-            isMiui = isMiui()
+            isMiui = isMiui(packageManager)
             Log.d(TAG, "onCreate: isMiui - $isMiui")
         }
         //needShowLockView = brand != "google" && brand != "samsung"
@@ -596,18 +609,5 @@ class FService : LifecycleService() {
                 it.release()
             }
         }
-    }
-
-    private fun isMiui(): Boolean {
-        val apps = packageManager.getInstalledPackages(PackageManager.GET_META_DATA)
-            .map {
-                it.applicationInfo.packageName!!
-            }
-        for (packageName in apps) {
-            if (packageName.startsWith("com.miui.")) {
-                return true
-            }
-        }
-        return false
     }
 }

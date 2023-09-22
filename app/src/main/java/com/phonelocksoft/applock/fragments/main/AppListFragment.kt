@@ -39,6 +39,7 @@ import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.activities.overlay.PermissionHintActivity
+import com.phonelocksoft.applock.activities.overlay.XiaomiOptimizationHintActivity
 import com.phonelocksoft.applock.activities.overlay.XiaomiOverlayHintActivity
 import com.phonelocksoft.applock.adapters.AppTypeAdapter
 import com.phonelocksoft.applock.ads.AdsManager
@@ -47,6 +48,7 @@ import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.IntrudersFragment
 import com.phonelocksoft.applock.fragments.dialog.IntrudersBottomSheetFragment
 import com.phonelocksoft.applock.fragments.dialog.RatingFragment
+import com.phonelocksoft.applock.services.FService
 import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.utils.AutoStartHelper
 import com.phonelocksoft.applock.utils.ServiceConfig
@@ -58,6 +60,8 @@ import com.phonelocksoft.applock.utils.openUrl
 import com.phonelocksoft.applock.utils.setupBottomNavigation
 import com.phonelocksoft.applock.utils.showAds
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -338,9 +342,12 @@ class AppListFragment : Fragment() {
         } else {
             serviceManager.stopService()
         }
-        binding.appInactiveCard.isVisible = !localDatabase.isAppActivated()
         binding.appSwitch.isChecked = localDatabase.isAppActivated()
-        binding.mainContent.isVisible = localDatabase.isAppActivated()
+        TransitionManager.beginDelayedTransition(binding.root, AutoTransition().apply {
+            duration = 200
+        })
+        binding.appInactiveCard.isVisible = !localDatabase.isAppActivated()
+//        binding.mainContent.isVisible = localDatabase.isAppActivated()
     }
 
     private fun updateList() {
@@ -358,6 +365,11 @@ class AppListFragment : Fragment() {
     private fun checkPermissions() {
         permissionPrefs =
             requireContext().getSharedPreferences("permissionPrefs", Context.MODE_PRIVATE)
+
+        var isMiui = false
+        CoroutineScope(Dispatchers.Default).launch {
+            isMiui = FService.isMiui(requireContext().packageManager)
+        }
 
         if (binding.permissionsLayout.isVisible && isPermissionOverlayEnabled(requireContext()) && !binding.alertWindowSwitch.isChecked) {
             Firebase.analytics.logEvent("ekran_posle_vydachi_prav_1", null)
@@ -452,6 +464,9 @@ class AppListFragment : Fragment() {
                     serviceConfig.allowedAll = true
                     serviceConfig.permissionScreenMain = true
                     startActivity(intent)
+                    if (isMiui) {
+                        XiaomiOptimizationHintActivity.showView(requireActivity() as MainActivity)
+                    }
                 } catch (e: Exception) {
                     checkPermissions()
                 }

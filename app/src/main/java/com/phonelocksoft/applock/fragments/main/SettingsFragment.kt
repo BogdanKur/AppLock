@@ -29,6 +29,7 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.MainActivity
+import com.phonelocksoft.applock.activities.overlay.XiaomiOptimizationHintActivity
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentSettingsBinding
 import com.phonelocksoft.applock.db.LocalDatabase
@@ -42,6 +43,9 @@ import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
 import com.phonelocksoft.applock.services.FService
 import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 
@@ -275,6 +279,11 @@ class SettingsFragment : Fragment() {
     }
 
     private fun checkPermissions() {
+        var isMiui = false
+        CoroutineScope(Dispatchers.Default).launch {
+            isMiui = FService.isMiui(requireContext().packageManager)
+        }
+
         val isHideSwitchActive = isNotificationsEnabled()
 
         if (isHideSwitchActive && !firstPermissionLaunch && !binding.hideNotificationSwitch.isChecked) {
@@ -391,6 +400,9 @@ class SettingsFragment : Fragment() {
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
                     allowIntent(intent)
                     startActivity(intent)
+                    if (isMiui) {
+                        XiaomiOptimizationHintActivity.showView(requireActivity() as MainActivity)
+                    }
                 } catch (e: Exception) {
                     e.printStackTrace()
                     checkPermissions()
@@ -407,7 +419,12 @@ class SettingsFragment : Fragment() {
     private fun updateAdminHintAnim() {
         if (isPermissionAdminEnabled()) {
             binding.adminHint.clearAnimation()
-            binding.adminHint.setTextColor(ContextCompat.getColor(requireContext(), R.color.light_green))
+            binding.adminHint.setTextColor(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.light_green
+                )
+            )
         } else {
             binding.adminHint.startAnimation(
                 AnimationUtils.loadAnimation(
@@ -422,7 +439,12 @@ class SettingsFragment : Fragment() {
     private fun updateAutoStartHintAnim() {
         if (isPermission5Enabled()) {
             binding.autoStartHint.clearAnimation()
-            binding.autoStartHint.setTextColor(ContextCompat.getColor(requireContext(), R.color.light_green))
+            binding.autoStartHint.setTextColor(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.light_green
+                )
+            )
         } else {
             binding.autoStartHint.startAnimation(
                 AnimationUtils.loadAnimation(
@@ -437,7 +459,12 @@ class SettingsFragment : Fragment() {
     private fun updateOptimizationHintAnim() {
         if (isPermission4Enabled()) {
             binding.disableOptimizationHint.clearAnimation()
-            binding.disableOptimizationHint.setTextColor(ContextCompat.getColor(requireContext(), R.color.light_green))
+            binding.disableOptimizationHint.setTextColor(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.light_green
+                )
+            )
         } else {
             binding.disableOptimizationHint.startAnimation(
                 AnimationUtils.loadAnimation(

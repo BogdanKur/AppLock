@@ -135,7 +135,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppLock"
         tools:targetApi="31">
-
         <activity
             android:name=".activities.AppLockActivity"
             android:allowTaskReparenting="true"
@@ -156,6 +155,10 @@
             android:theme="@style/LockTheme" />
         <activity
             android:name=".activities.overlay.PermissionHintActivity"
+            android:exported="false"
+            android:theme="@style/LockTheme" />
+        <activity
+            android:name=".activities.overlay.XiaomiOptimizationHintActivity"
             android:exported="false"
             android:theme="@style/LockTheme" />
         <activity

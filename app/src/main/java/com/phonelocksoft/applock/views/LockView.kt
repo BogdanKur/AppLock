@@ -8,6 +8,8 @@ import android.content.pm.PackageManager.NameNotFoundException
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
@@ -25,7 +27,6 @@ import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.content.ContextCompat
 import androidx.core.hardware.fingerprint.FingerprintManagerCompat
 import androidx.core.os.CancellationSignal
-import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.FragmentActivity
@@ -105,6 +106,53 @@ class LockView(
         }
     }
 
+    private fun setScanFingerText(text: String) {
+        Handler(Looper.getMainLooper()).post {
+            try {
+                binding.scanFingerText?.text = text
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+    }
+
+    private var fingerprintErrorJob: Job? = null
+    private fun markFingerprintError(text: String, permanent: Boolean = false) {
+        binding.icFingerprint?.setColorFilter(
+            ContextCompat.getColor(
+                context,
+                R.color.error_graphic_color
+            )
+        )
+        binding.scanFingerText?.setTextColor(
+            ContextCompat.getColor(
+                context,
+                R.color.error_graphic_color
+            )
+        )
+
+        setScanFingerText(text)
+
+        val shake = AnimationUtils.loadAnimation(context, R.anim.shake)
+        binding.icFingerprint?.clearAnimation()
+        binding.icFingerprint?.startAnimation(shake)
+
+        fingerprintErrorJob?.cancel()
+        if (!permanent) {
+            fingerprintErrorJob = lifecycleScope.launch {
+                delay(1000L)
+                binding.icFingerprint?.setColorFilter(ContextCompat.getColor(context, R.color.primary))
+                binding.scanFingerText?.setTextColor(
+                    ContextCompat.getColor(
+                        context,
+                        R.color.scan_finger_color
+                    )
+                )
+                binding.scanFingerText?.text = context.getString(R.string.scan_finger)
+            }
+        }
+    }
+
     fun startBackgroundScan() {
         try {
             Log.d(TAG, "startBackgroundScan: ")
@@ -125,8 +173,7 @@ class LockView(
                         override fun onAuthenticationFailed() {
                             super.onAuthenticationFailed()
                             Log.d(TAG, "onAuthenticationFailed: ")
-//                            stopBackgroundScan()
-//                            startBackgroundScan()
+                            markFingerprintError(context.getString(R.string.not_recognized))
                         }
 
                         override fun onAuthenticationError(
@@ -134,11 +181,17 @@ class LockView(
                             errString: CharSequence?
                         ) {
                             Log.d(TAG, "onAuthenticationError: $errMsgId $errString")
+                            markFingerprintError(errString?.toString() ?: "", permanent = true)
                             super.onAuthenticationError(errMsgId, errString)
-//                            if (errMsgId != 7) {
-//                                stopBackgroundScan()
-//                                startBackgroundScan()
-//                            }
+                        }
+
+                        override fun onAuthenticationHelp(
+                            helpMsgId: Int,
+                            helpString: CharSequence?
+                        ) {
+                            Log.d(TAG, "onAuthenticationHelp: $helpMsgId $helpString")
+                            markFingerprintError(helpString?.toString() ?: "")
+                            super.onAuthenticationHelp(helpMsgId, helpString)
                         }
                     }, null
                 )
@@ -198,7 +251,18 @@ class LockView(
 
         binding.icFingerprint?.isVisible =
             localDatabase.isUseBiometric() && context.isFingerprintAvailable()
+        binding.scanFingerText?.isVisible =
+            localDatabase.isUseBiometric() && context.isFingerprintAvailable()
         binding.promptLayout.isVisible = false
+
+        binding.scanFingerText?.setText(R.string.scan_finger)
+        binding.icFingerprint?.setColorFilter(ContextCompat.getColor(context, R.color.primary))
+        binding.scanFingerText?.setTextColor(
+            ContextCompat.getColor(
+                context,
+                R.color.scan_finger_color
+            )
+        )
 
         binding.icFingerprint?.setOnClickListener {
             TransitionManager.beginDelayedTransition(binding.root, AutoTransition())

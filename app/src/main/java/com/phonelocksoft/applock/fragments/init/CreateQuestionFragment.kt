@@ -77,7 +77,7 @@ class CreateQuestionFragment : Fragment() {
         }
 
         questions = requireContext().resources.getStringArray(R.array.control_questions).toList()
-        current = questions[0]
+        current = questions[questions.lastIndex]
         binding.questionTitle.text = current
 
         binding.questionLayout.setOnClickListener {
