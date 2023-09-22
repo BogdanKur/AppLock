@@ -130,17 +130,18 @@ class XiaomiOptimizationHintActivity : AppCompatActivity() {
                 binding.hintTitle.text = ss
 
                 binding.hintOkBtn.setOnClickListener {
-                    binding.root.animate()
-                        .alpha(0f)
-                        .setDuration(200L)
-                        .withEndAction {
-                            binding.root.alpha = 0f
-                            try {
-                                wm.removeView(binding.root)
-                            } catch (e: Exception) {
-                                e.printStackTrace()
-                            }
-                        }.start()
+                    wm.removeView(binding.root)
+//                    binding.root.animate()
+//                        .alpha(0f)
+//                        .setDuration(200L)
+//                        .withEndAction {
+//                            binding.root.alpha = 0f
+//                            try {
+//                                wm.removeView(binding.root)
+//                            } catch (e: Exception) {
+//                                e.printStackTrace()
+//                            }
+//                        }.start()
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
