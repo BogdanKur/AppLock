@@ -18,6 +18,7 @@ import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAd
 import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAdLoadCallback
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.ktx.remoteConfig
+import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.utils.ServiceConfig
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -32,6 +33,7 @@ import kotlin.collections.set
 @Singleton
 class AdsManager @Inject constructor(
     @ApplicationContext private val context: Context,
+    private val localDatabase: LocalDatabase,
     private val serviceConfig: ServiceConfig
 ) {
     private val TAG = "AdsManager"
@@ -307,7 +309,9 @@ class AdsManager @Inject constructor(
 
     private fun loadAllRewarded() {
         Log.d(TAG, "loadAllRewarded: ")
-        loadRewarded("ads_for_show_intruder")
+        if (localDatabase.getIntruders().isNotEmpty()) {
+            loadRewarded("ads_for_show_intruder")
+        }
     }
 
     private fun loadAllInterstitials() {
@@ -372,6 +376,8 @@ class AdsManager @Inject constructor(
                 isInit = true
                 initializeListener()
             }
+        } else {
+            loadAllRewarded()
         }
     }
 
