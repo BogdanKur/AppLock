@@ -10,6 +10,7 @@ import android.util.DisplayMetrics
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
+import androidx.core.view.doOnPreDraw
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.ActivityXiaomiOptimizationHintBinding
 import com.phonelocksoft.applock.views.CustomTypefaceSpan
@@ -89,6 +90,7 @@ class XiaomiOptimizationHintActivity : AppCompatActivity() {
                 }
                 val binding = ActivityXiaomiOptimizationHintBinding.inflate(activity.layoutInflater)
                 binding.root.requestFocus()
+                binding.root.alpha = 0f
 
                 try {
                     wm.addView(binding.root, params)
@@ -100,6 +102,16 @@ class XiaomiOptimizationHintActivity : AppCompatActivity() {
                         e.printStackTrace()
                     }
                     return
+                }
+
+                binding.root.doOnPreDraw {
+                    binding.root.translationY = 500f
+                    binding.root.alpha = 0f
+                    binding.root.animate()
+                        .translationY(0f)
+                        .alpha(1f)
+                        .setDuration(400L)
+                        .start()
                 }
 
                 val font = ResourcesCompat.getFont(activity, R.font.regular)

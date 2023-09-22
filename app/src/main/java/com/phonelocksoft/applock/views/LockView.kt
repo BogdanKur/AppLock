@@ -148,7 +148,7 @@ class LockView(
                         R.color.scan_finger_color
                     )
                 )
-                binding.scanFingerText?.text = context.getString(R.string.scan_finger)
+                binding.scanFingerText?.text = ""
             }
         }
     }
@@ -255,7 +255,7 @@ class LockView(
             localDatabase.isUseBiometric() && context.isFingerprintAvailable()
         binding.promptLayout.isVisible = false
 
-        binding.scanFingerText?.setText(R.string.scan_finger)
+        binding.scanFingerText?.text = ""
         binding.icFingerprint?.setColorFilter(ContextCompat.getColor(context, R.color.primary))
         binding.scanFingerText?.setTextColor(
             ContextCompat.getColor(
