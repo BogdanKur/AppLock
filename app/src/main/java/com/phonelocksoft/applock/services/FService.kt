@@ -1,7 +1,7 @@
 package com.phonelocksoft.applock.services
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
+import android.app.ActivityManager
+import android.app.KeyguardManager
 import android.app.PendingIntent
 import android.app.usage.UsageStatsManager
 import android.content.BroadcastReceiver
@@ -145,7 +145,10 @@ class FService : LifecycleService() {
             languageChangedReceiver,
             IntentFilter(ChooseLanguageFragment.ACTION_LANGUAGE_CHANGED)
         )
-        registerReceiver(lockActivityCreatedReceiver, IntentFilter(LockActivity.LOCK_ACTIVITY_CREATED))
+        registerReceiver(
+            lockActivityCreatedReceiver,
+            IntentFilter(LockActivity.LOCK_ACTIVITY_CREATED)
+        )
 
         homeName = queryHomePkgName()
         settingsPackage = querySettingPkgName()
@@ -206,10 +209,15 @@ class FService : LifecycleService() {
         showNotification()
         acquireCPUWakeLock()
 
+        val km =
+            getSystemService(KEYGUARD_SERVICE) as KeyguardManager
+
+        var prevKeyguardState = km.isDeviceLocked
         job?.cancel()
         job = CoroutineScope(Dispatchers.IO).launch {
             while (true) {
                 val screenOn = isScreenOn()
+                val nowKmState = km.isDeviceLocked
                 if (!screenOn) {
                     wasLocked = true
                     if (config.allowedApps.isNotEmpty()) {
@@ -222,6 +230,10 @@ class FService : LifecycleService() {
                 if (!screenOn && config.unlockedAppsInSession.isNotEmpty()) {
                     config.unlockedAppsInSession.clear()
                 }
+                if (!nowKmState && prevKeyguardState) {
+                    lockView?.startBackgroundScan()
+                }
+                prevKeyguardState = nowKmState
                 delay(100L)
             }
         }

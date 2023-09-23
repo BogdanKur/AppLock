@@ -101,6 +101,7 @@ class LockView(
         Log.d(TAG, "stopBackgroundScan: ")
         try {
             cancellationSignal?.cancel()
+            cancellationSignal = null
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -141,7 +142,12 @@ class LockView(
         if (!permanent) {
             fingerprintErrorJob = lifecycleScope.launch {
                 delay(1000L)
-                binding.icFingerprint?.setColorFilter(ContextCompat.getColor(context, R.color.primary))
+                binding.icFingerprint?.setColorFilter(
+                    ContextCompat.getColor(
+                        context,
+                        R.color.primary
+                    )
+                )
                 binding.scanFingerText?.setTextColor(
                     ContextCompat.getColor(
                         context,
@@ -156,7 +162,7 @@ class LockView(
     fun startBackgroundScan() {
         try {
             Log.d(TAG, "startBackgroundScan: ")
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric() && context.isFingerprintAvailable() && isShown) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric() && context.isFingerprintAvailable() && isShown && cancellationSignal == null) {
                 Log.d(TAG, "startBackgroundScan: SUCCESS")
                 cancellationSignal = CancellationSignal()
                 FingerprintManagerCompat.from(context).authenticate(
@@ -181,8 +187,11 @@ class LockView(
                             errString: CharSequence?
                         ) {
                             Log.d(TAG, "onAuthenticationError: $errMsgId $errString")
-                            markFingerprintError(errString?.toString() ?: "", permanent = true)
+                            if (errMsgId != 5) {
+                                markFingerprintError(errString?.toString() ?: "", permanent = true)
+                            }
                             super.onAuthenticationError(errMsgId, errString)
+                            cancellationSignal = null
                         }
 
                         override fun onAuthenticationHelp(
