@@ -202,7 +202,7 @@ class AdsManager @Inject constructor(
         val adView = bannerAds[buildBannerMapKey(id, size)]
 
         val timeout = Firebase.remoteConfig.getLong("banner_ads_reload_timeout")
-        if ((System.currentTimeMillis() - lastMenuBannerReloadTime) < timeout && key == "menu_banner") {
+        if ((System.currentTimeMillis() - lastMenuBannerReloadTime) < (timeout * 1000) && key == "menu_banner") {
             return adView
         }
         if (key == "menu_banner") {
