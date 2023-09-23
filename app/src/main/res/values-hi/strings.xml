@@ -205,4 +205,8 @@
 	<string name="see_photo">फ़ोटो खोलें</string>
 	<string name="number_of_attempts_changed">प्रयासों की संख्या बदल दी गई</string>
 	<string name="internet_required_for_rewards">इनाम पाने के लिए इंटरनेट कनेक्शन की आवश्यकता है।</string>
+    <string name="not_recognized">पहचाना नहीं गया</string>
+    <string name="no_restrictions">कोई प्रतिबंध नहीं</string>
+	<string name="xiaomi_optimization_hint_desc">बैटरी बचतकर्ता ऐप्प की गतिविधि को प्रतिबंधित नहीं करता है</string>
+    <string name="choose">चुनें</string>
 </resources>

@@ -205,4 +205,8 @@
 	<string name="see_photo">写真を開く</string>
 	<string name="number_of_attempts_changed">試行の数が変更されました</string>
     <string name="internet_required_for_rewards">報酬を受け取るには、インターネット接続が必要です。</string>
+	<string name="not_recognized">認識されません</string>
+	<string name="no_restrictions">制限なし</string>
+	<string name="xiaomi_optimization_hint_desc">バッテリーセーバーはアプリのアクティビティを制限しません</string>
+	<string name="choose">選択してください</string>
 </resources>

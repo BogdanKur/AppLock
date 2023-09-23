@@ -205,4 +205,8 @@
 	<string name="see_photo">Fotoğrafı aç</string>
 	<string name="number_of_attempts_changed">Deneme sayısı değişti</string>
     <string name="internet_required_for_rewards">Ödül almak için internet bağlantısı gereklidir</string>
+    <string name="not_recognized">Tanınmadı</string>
+    <string name="no_restrictions">Kısıtlama yok</string>
+	<string name="xiaomi_optimization_hint_desc">Pil tasarrufu uygulamaların etkinliklerini kısıtlamıyor</string>
+    <string name="choose">Seçin</string>
 </resources>

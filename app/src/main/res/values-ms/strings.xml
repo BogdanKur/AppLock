@@ -205,4 +205,8 @@
 	<string name="see_photo">Buka foto</string>
 	<string name="number_of_attempts_changed">Bilangan percubaan berubah</string>
     <string name="internet_required_for_rewards">Untuk menerima ganjaran, sambungan internet diperlukan</string>
+	<string name="not_recognized">Tidak dikenali</string>
+	<string name="no_restrictions">Tiada sekatan</string>
+	<string name="xiaomi_optimization_hint_desc">Penjimat bateri tidak akan menyekat aktiviti apl</string>
+	<string name="choose">Pilih</string>
 </resources>
