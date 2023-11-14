@@ -9,10 +9,8 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
 import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
-import com.phonelocksoft.applock.NavGraphDirections
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentInitBinding
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets

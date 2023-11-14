@@ -36,15 +36,19 @@ import com.phonelocksoft.applock.navigate.FragmentNavigator
 import com.phonelocksoft.applock.services.FService
 import com.phonelocksoft.applock.services.PermissionService
 import com.phonelocksoft.applock.services.ServiceManager
+import com.phonelocksoft.applock.subscription.SubManager
 import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
+import com.revenuecat.purchases.CustomerInfo
+import com.revenuecat.purchases.Purchases
+import com.revenuecat.purchases.interfaces.UpdatedCustomerInfoListener
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.*
 import javax.inject.Inject
 
 
 @AndroidEntryPoint
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), UpdatedCustomerInfoListener {
     private val TAG = "MainActivity"
     private lateinit var binding: ActivityMainBinding
 
@@ -59,6 +63,9 @@ class MainActivity : AppCompatActivity() {
 
     @Inject
     lateinit var adsManager: AdsManager
+
+    @Inject
+    lateinit var subManager: SubManager
 
     private val model: MainViewModel by viewModels()
 
@@ -103,6 +110,9 @@ class MainActivity : AppCompatActivity() {
 
         model.loadApps(this)
         handleIntent(intent)
+
+        Purchases.sharedInstance.updatedCustomerInfoListener = this
+        subManager.syncOfferings()
     }
 
     private fun initRemoteConfig() {
@@ -396,5 +406,9 @@ class MainActivity : AppCompatActivity() {
         const val LOCKED_PACKAGE = "LOCKED_PACKAGE"
         const val ACTION_RESET = "ACTION_RESET"
         const val ACTION_APP_LIST = "ACTION_APP_LIST"
+    }
+
+    override fun onReceived(customerInfo: CustomerInfo) {
+        subManager.updateCustomerInfo(customerInfo)
     }
 }

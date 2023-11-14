@@ -209,4 +209,21 @@
     <string name="no_restrictions">No restrictions</string>
     <string name="xiaomi_optimization_hint_desc">There will be no activity control\nlimit applications</string>
     <string name="choose">Choose</string>
+    <string name="connect_applock_pro">Подключите AppLock PRO</string>
+    <string name="connect_desc">Получите\nполный доступ!</string>
+    <string name="purchase_then">then</string>
+    <string name="purchase_description">Offer limited to one 3-day trial per user. After the first 3 days, your subscription will automatically renew unless canceled before the end of the 3-day trial period. The subscription can be managed from the PRO status section in the app\'s navigation drawer or canceled in the Play Store at any time. All prices include applicable local sales taxes. Payment will be debited from the Play Store account upon confirmation of purchase. Subscription will automatically renew unless auto-renewal is turned off at least 24 hours before the end of the current period and a renewal cost is determined. Subscriptions may be managed by the user and auto-renewal may be turned off by going to the user\'s Account Settings after purchase. If a user cancels a subscription purchased in-app on Google Play, Google\'s policy is that the user will not receive a refund for the current billing period, but will continue to receive subscription content for the remainder of the current billing period, regardless of the date of cancellation. Cancellation by a user of a subscription will take effect at the end of the current billing period.</string>
+    <string name="restore_purchase">Restoring a purchase</string>
+    <string name="no_advertising">No advertising</string>
+    <string name="selfie_of_intruder">Selfie of the intruder</string>
+    <string name="failure_message">Failure message</string>
+    <string name="no_ad_desc">Enjoy all the benefits without being distracted by advertising.</string>
+    <string name="intruder_desc">AppLock will take photos of intruders who tried to unlock applications.</string>
+    <string name="fake_error_purchase_desc">Deter offenders with a fake crash message.</string>
+    <string name="shuffle_keyboard_desc">Each time you enter your password, the keyboard will shuffle.</string>
+    <string name="invisible_lines_purchase_desc">Enter invisible lines of graphic code so that no one can see them.</string>
+    <string name="three_days_trial">days free</string>
+    <string name="seven_days_trial">days free</string>
+    <string name="month">month</string>
+    <string name="year">year</string>
 </resources>

@@ -42,4 +42,7 @@
     <color name="inactive_star_color">#DEDEDE</color>
     <color name="green">#6ABD63</color>
     <color name="forgot_password_dim">#3B3B3B</color>
+    <color name="inactive_purchase_border">#CC979797</color>
+    <color name="inactive_purchase_text">#989898</color>
+    <color name="save_discount_text">#EF6161</color>
 </resources>

@@ -18,7 +18,7 @@ class ServiceManager @Inject constructor(
 ) {
     private val TAG = "ServiceManager"
     private val alarmManager =
-        context.getSystemService(LifecycleService.ALARM_SERVICE) as AlarmManager
+        context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
     private val alarmInterval = 90000
     private var pendingIntent: PendingIntent? = null
     private val prefs = context.getSharedPreferences("prefs", Context.MODE_PRIVATE)

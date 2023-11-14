@@ -1,0 +1,92 @@
+package com.phonelocksoft.applock.subscription
+
+import android.content.Context
+import android.util.Log
+import androidx.core.content.edit
+import com.phonelocksoft.applock.model.PurchaseData
+import com.phonelocksoft.applock.model.PurchasePayTime
+import com.revenuecat.purchases.CustomerInfo
+import com.revenuecat.purchases.PackageType
+import com.revenuecat.purchases.Purchases
+import com.revenuecat.purchases.getCustomerInfoWith
+import com.revenuecat.purchases.getOfferingsWith
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class SubManager @Inject constructor(
+    @ApplicationContext private val context: Context
+) {
+    private val TAG = "SubManager"
+    private val prefs = context.getSharedPreferences("prefs", Context.MODE_PRIVATE)
+    fun hasProAccess(): Boolean = prefs.getBoolean("hasProAccess", false)
+
+    var monthOffering: PurchaseData? = null
+    var yearOffering: PurchaseData? = null
+    var lifetimeOffering: PurchaseData? = null
+
+    fun updateCustomerInfo(customerInfo: CustomerInfo) {
+        Log.d(TAG, "updateCustomerInfo: $customerInfo")
+        prefs.edit {
+            val proAccess = customerInfo.entitlements["pro_access"]?.isActive == true
+            Log.d(TAG, "updateProAccess: $proAccess")
+            putBoolean("hasProAccess", proAccess)
+        }
+    }
+
+    fun updateCustomerInfoManually() {
+        Purchases.sharedInstance.getCustomerInfoWith {
+            updateCustomerInfo(it)
+        }
+    }
+
+    fun syncOfferings() {
+        Purchases.sharedInstance.getOfferingsWith({ error ->
+            Log.d(TAG, "syncOfferings: $error")
+        }, {
+            try {
+                val monthPackage =
+                    it.current!!.availablePackages.first { it.packageType == PackageType.MONTHLY }
+                val monthPrice = monthPackage.product.price.amountMicros / 1000000.0
+                val monthPriceStr = monthPackage.product.price.formatted
+                val monthFreeDays =
+                    monthPackage.product.subscriptionOptions!!.first().freePhase!!.billingPeriod.value
+                monthOffering = PurchaseData(
+                    monthFreeDays,
+                    PurchasePayTime.MONTH,
+                    monthPrice,
+                    monthPriceStr,
+                    monthPackage
+                )
+
+                val yearPackage =
+                    it.current!!.availablePackages.first { it.packageType == PackageType.ANNUAL }
+                val yearPrice = yearPackage.product.price.amountMicros / 1000000.0
+                val yearPriceStr = yearPackage.product.price.formatted
+                val yearFreeDays =
+                    yearPackage.product.subscriptionOptions!!.first().freePhase!!.billingPeriod.value
+                yearOffering = PurchaseData(
+                    yearFreeDays,
+                    PurchasePayTime.MONTH,
+                    yearPrice,
+                    yearPriceStr,
+                    yearPackage
+                )
+
+                val lifeTimePackage =  it.current!!.availablePackages.first { it.packageType == PackageType.LIFETIME }
+                val lifeTimePrice = lifeTimePackage.product.price.amountMicros / 1000000.0
+                val lifeTimePriceStr = lifeTimePackage.product.price.formatted
+                lifetimeOffering = PurchaseData(
+                    0,
+                    PurchasePayTime.LIFETIME,
+                    lifeTimePrice,
+                    lifeTimePriceStr,
+                    lifeTimePackage
+                )
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        })
+    }
+}
