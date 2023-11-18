@@ -8,7 +8,6 @@ import android.graphics.Color
 import android.graphics.Rect
 import android.os.Bundle
 import android.text.SpannableStringBuilder
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -17,6 +16,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.text.underline
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnPreDraw
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
@@ -171,17 +171,31 @@ class PayWall1Fragment : Fragment() {
             syncCards()
         } else {
             findFragmentNavigator().popBackStack()
+            return
         }
 
         binding.scrollView.viewTreeObserver.addOnScrollChangedListener {
             updateContinueBtn()
         }
-        updateContinueBtn()
+        binding.root.doOnPreDraw {
+            updateContinueBtn()
+        }
 
         binding.restorePurchaseText.text = SpannableStringBuilder().underline {
             append(getString(R.string.restore_purchase))
         }
+        binding.restorePurchaseTextOverlay.text = SpannableStringBuilder().underline {
+            append(getString(R.string.restore_purchase))
+        }
         binding.restorePurchaseText.setOnClickListener {
+            Purchases.sharedInstance.restorePurchasesWith {
+                subManager.updateCustomerInfo(it)
+                if (subManager.hasProAccess()) {
+                    findFragmentNavigator().popBackStack()
+                }
+            }
+        }
+        binding.restorePurchaseTextOverlay.setOnClickListener {
             Purchases.sharedInstance.restorePurchasesWith {
                 subManager.updateCustomerInfo(it)
                 if (subManager.hasProAccess()) {
@@ -301,7 +315,8 @@ class PayWall1Fragment : Fragment() {
             )
 
         val savePercent = ((1 - monthPrice / subManager.monthOffering!!.price) * 100).toInt()
-        binding.saveText.text = getString(R.string.save).uppercase() + " ${savePercent}%"
+        //binding.saveText.text = getString(R.string.save).uppercase() + " ${savePercent}%"
+        binding.saveText.text = "SAVE ${savePercent}%"
         binding.saveText.setTextColor(
             if (isYearActive) ContextCompat.getColor(
                 requireContext(),

@@ -45,4 +45,12 @@
     <color name="inactive_purchase_border">#CC979797</color>
     <color name="inactive_purchase_text">#989898</color>
     <color name="save_discount_text">#EF6161</color>
+    <color name="pay_wall_2_inactive_border">#3325A2E0</color>
+    <color name="pay_wall_2_inactive_color">#1A25A2E0</color>
+    <color name="pay_wall_2_active_border">#4BC382</color>
+    <color name="pay_wall_2_active_color">#334BC382</color>
+    <color name="pay_wall_2_year_header_inactive">#9925A2E0</color>
+    <color name="pay_wall_2_year_header_active">#4BC382</color>
+    <color name="pay_wall_2_save_active_color">#EF6161</color>
+    <color name="pay_wall_2_save_inactive_color">#FFC700</color>
 </resources>

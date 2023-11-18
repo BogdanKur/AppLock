@@ -17,6 +17,7 @@ import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentInitBinding
 import com.phonelocksoft.applock.fragments.paywall.PayWall1Fragment
+import com.phonelocksoft.applock.fragments.paywall.PayWall2Fragment
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
 import dagger.hilt.android.AndroidEntryPoint
@@ -60,7 +61,8 @@ class InitFragment : Fragment() {
         binding.root.doOnPreDraw {
             val loc = IntArray(2)
             binding.startBtn.getLocationOnScreen(loc)
-            model.offerBtnBottomMargin = binding.root.height - (loc[1] + binding.startBtn.height) - bottomInset
+            model.offerBtnBottomMargin =
+                binding.root.height - (loc[1] + binding.startBtn.height) - bottomInset
             animate()
         }
     }

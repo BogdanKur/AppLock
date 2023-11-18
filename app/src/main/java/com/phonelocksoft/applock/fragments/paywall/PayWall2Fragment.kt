@@ -1,0 +1,274 @@
+package com.phonelocksoft.applock.fragments.paywall
+
+import android.annotation.SuppressLint
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.os.Bundle
+import android.text.SpannableStringBuilder
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat
+import androidx.core.text.underline
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnPreDraw
+import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import com.phonelocksoft.applock.MainViewModel
+import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.databinding.FragmentPayWall2Binding
+import com.phonelocksoft.applock.subscription.SubManager
+import com.phonelocksoft.applock.utils.ServiceConfig
+import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
+import com.phonelocksoft.applock.utils.findFragmentNavigator
+import com.revenuecat.purchases.PurchaseParams
+import com.revenuecat.purchases.Purchases
+import com.revenuecat.purchases.purchaseWith
+import com.revenuecat.purchases.restorePurchasesWith
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+
+@AndroidEntryPoint
+class PayWall2Fragment : Fragment() {
+    private val TAG = "PayWall2Fragment"
+    private lateinit var binding: FragmentPayWall2Binding
+
+    private val model: MainViewModel by activityViewModels()
+
+    @Inject
+    lateinit var subManager: SubManager
+
+    @Inject
+    lateinit var serviceConfig: ServiceConfig
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        binding = FragmentPayWall2Binding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    enum class SelectedMode {
+        MONTH,
+        YEAR,
+        LIFETIME
+    }
+
+    private var selectedMode = SelectedMode.YEAR
+
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        binding.root.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
+                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            )
+            insets
+        }
+        binding.icClose.setOnClickListener {
+            findFragmentNavigator().popBackStack()
+        }
+
+        binding.monthCard.setOnClickListener {
+            selectedMode = SelectedMode.MONTH
+            syncCards()
+        }
+        binding.yearCard.setOnClickListener {
+            selectedMode = SelectedMode.YEAR
+            syncCards()
+        }
+        binding.lifetimeCard.setOnClickListener {
+            selectedMode = SelectedMode.LIFETIME
+            syncCards()
+        }
+
+        if (subManager.monthOffering != null && subManager.yearOffering != null) {
+            syncCards()
+        } else {
+            findFragmentNavigator().popBackStack()
+            return
+        }
+
+        binding.scrollView.viewTreeObserver.addOnScrollChangedListener {
+            updateContinueBtn()
+        }
+        binding.root.doOnPreDraw {
+            updateContinueBtn()
+        }
+
+        binding.restorePurchaseText.text = SpannableStringBuilder().underline {
+            append(getString(R.string.restore_purchase))
+        }
+        binding.restorePurchaseTextOverlay.text = SpannableStringBuilder().underline {
+            append(getString(R.string.restore_purchase))
+        }
+        binding.restorePurchaseText.setOnClickListener {
+            Purchases.sharedInstance.restorePurchasesWith {
+                subManager.updateCustomerInfo(it)
+                if (subManager.hasProAccess()) {
+                    findFragmentNavigator().popBackStack()
+                }
+            }
+        }
+        binding.restorePurchaseTextOverlay.setOnClickListener {
+            Purchases.sharedInstance.restorePurchasesWith {
+                subManager.updateCustomerInfo(it)
+                if (subManager.hasProAccess()) {
+                    findFragmentNavigator().popBackStack()
+                }
+            }
+        }
+        binding.continueBtn.setOnClickListener {
+            purchase()
+        }
+        binding.continueBtnOverlay.setOnClickListener {
+            purchase()
+        }
+        binding.continueBtnOverlay.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            bottomMargin = model.offerBtnBottomMargin
+        }
+    }
+
+    private fun purchase() {
+        serviceConfig.allowedAll = true
+        Purchases.sharedInstance.purchaseWith(
+            PurchaseParams.Builder(
+                requireActivity(),
+                when (selectedMode) {
+                    SelectedMode.MONTH -> subManager.monthOffering!!.googlePackage
+                    SelectedMode.YEAR -> subManager.yearOffering!!.googlePackage
+                    SelectedMode.LIFETIME -> subManager.lifetimeOffering!!.googlePackage
+                }
+            ).build(),
+            onSuccess = { _, customerInfo ->
+                subManager.updateCustomerInfo(customerInfo)
+                if (subManager.hasProAccess()) {
+                    findFragmentNavigator().popBackStack()
+                }
+            }
+        )
+    }
+
+    private fun updateContinueBtn() {
+        val loc = IntArray(2)
+        binding.continueBtn.getLocationOnScreen(loc)
+
+        val loc2 = IntArray(2)
+        binding.continueBtnOverlay.getLocationOnScreen(loc2)
+
+        if (loc[1] > loc2[1]) {
+            binding.continueBtnOverlay.visibility = View.VISIBLE
+            binding.continueGradientOverlay.visibility = View.VISIBLE
+            binding.restorePurchaseTextOverlay.visibility = View.VISIBLE
+            binding.descriptionOverlay.visibility = View.VISIBLE
+            binding.backgroundOverlay.visibility = View.VISIBLE
+            binding.continueBtn.visibility = View.INVISIBLE
+        } else {
+            binding.continueBtnOverlay.visibility = View.INVISIBLE
+            binding.continueGradientOverlay.visibility = View.INVISIBLE
+            binding.restorePurchaseTextOverlay.visibility = View.INVISIBLE
+            binding.descriptionOverlay.visibility = View.INVISIBLE
+            binding.backgroundOverlay.visibility = View.INVISIBLE
+            binding.continueBtn.visibility = View.VISIBLE
+        }
+    }
+
+    private fun syncCards() {
+        val density = resources.displayMetrics.density
+        val activeWidth = 4.5 * density
+        val inactiveWidth = 1.5 * density
+
+        val inactivePurchaseBorder =
+            ContextCompat.getColor(requireContext(), R.color.pay_wall_2_inactive_border)
+        val activePurchaseBorder =
+            ContextCompat.getColor(requireContext(), R.color.pay_wall_2_active_border)
+
+        val inactivePurchaseColor =
+            ContextCompat.getColor(requireContext(), R.color.pay_wall_2_inactive_color)
+        val activePurchaseColor =
+            ContextCompat.getColor(requireContext(), R.color.pay_wall_2_active_color)
+
+        val inactiveSaveColor =
+            ContextCompat.getColor(requireContext(), R.color.pay_wall_2_save_inactive_color)
+        val activeSaveColor =
+            ContextCompat.getColor(requireContext(), R.color.pay_wall_2_save_active_color)
+
+        val inactiveSaveTextColor = Color.parseColor("#363636")
+        val activeSaveTextColor = Color.WHITE
+
+        binding.monthCard.strokeWidth =
+            (if (selectedMode == SelectedMode.MONTH) activeWidth else inactiveWidth).toInt()
+        binding.monthCard.strokeColor =
+            if (selectedMode == SelectedMode.MONTH) activePurchaseBorder else inactivePurchaseBorder
+        binding.monthCardBg.setImageDrawable(
+            ColorDrawable(if (selectedMode == SelectedMode.MONTH) activePurchaseColor else inactivePurchaseColor)
+        )
+        binding.monthPrice.text = subManager.monthOffering!!.priceString
+
+        binding.yearCard.strokeWidth =
+            (if (selectedMode == SelectedMode.YEAR) activeWidth else inactiveWidth).toInt()
+        binding.yearCard.strokeColor =
+            if (selectedMode == SelectedMode.YEAR) activePurchaseBorder else inactivePurchaseBorder
+        binding.yearCardBg.setImageDrawable(
+            ColorDrawable(if (selectedMode == SelectedMode.YEAR) activePurchaseColor else inactivePurchaseColor)
+        )
+        binding.yearHeaderImage.setImageResource(if (selectedMode == SelectedMode.YEAR) R.drawable.pay_wall_2_year_bg_active else R.drawable.pay_wall_2_year_bg_inactive)
+
+        binding.yearPrice.text = subManager.yearOffering!!.priceString
+
+        val monthPrice = subManager.yearOffering!!.price / 12
+        val savePercent = ((1 - monthPrice / subManager.monthOffering!!.price) * 100).toInt()
+        binding.yearSaveText.text = "SAVE ${savePercent}%"
+//        binding.yearSaveText.text = getString(R.string.save).uppercase() + " ${savePercent}%"
+
+        binding.yearSaveCard.setCardBackgroundColor(if (selectedMode == SelectedMode.YEAR) activeSaveColor else inactiveSaveColor)
+        binding.yearSaveText.setTextColor(if (selectedMode == SelectedMode.YEAR) activeSaveTextColor else inactiveSaveTextColor)
+
+
+        binding.lifetimeCard.strokeWidth =
+            (if (selectedMode == SelectedMode.LIFETIME) activeWidth else inactiveWidth).toInt()
+        binding.lifetimeCard.strokeColor =
+            if (selectedMode == SelectedMode.LIFETIME) activePurchaseBorder else inactivePurchaseBorder
+        binding.lifetimeCardBg.setImageDrawable(
+            ColorDrawable(if (selectedMode == SelectedMode.LIFETIME) activePurchaseColor else inactivePurchaseColor)
+        )
+
+        binding.lifetimePrice.text = subManager.lifetimeOffering!!.priceString
+
+        binding.lifetimeSaveCard.setCardBackgroundColor(if (selectedMode == SelectedMode.LIFETIME) activeSaveColor else inactiveSaveColor)
+        binding.lifetimeSaveText.setTextColor(if (selectedMode == SelectedMode.LIFETIME) activeSaveTextColor else inactiveSaveTextColor)
+
+        val desc = when (selectedMode) {
+            SelectedMode.MONTH -> {
+                "${subManager.monthOffering!!.freeDays} ${getDaysDesc(subManager.monthOffering!!.freeDays)}, ${
+                    getString(
+                        R.string.then
+                    )
+                } ${subManager.monthOffering!!.priceString} ${getString(R.string.per_month)}"
+            }
+
+            SelectedMode.YEAR -> {
+                "${subManager.yearOffering!!.freeDays} ${getDaysDesc(subManager.yearOffering!!.freeDays)}, ${
+                    getString(
+                        R.string.then
+                    )
+                } ${subManager.yearOffering!!.priceString} ${getString(R.string.per_year)}"
+            }
+
+            SelectedMode.LIFETIME -> {
+                "${getString(R.string.one_time_payment)} ${subManager.lifetimeOffering!!.priceString}."
+            }
+        } + "\n" + getString(R.string.cancel_anytime)
+        binding.subDesc.text = desc
+    }
+
+    private fun getDaysDesc(days: Int) = when (days) {
+        3 -> getString(R.string.three_days_trial)
+        else -> getString(R.string.seven_days_trial)
+    }
+}
