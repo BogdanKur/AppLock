@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".fragments.paywall.PayWall1Fragment">
+
+    <ScrollView
+        android:id="@+id/scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="20dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:src="@drawable/pay_wall_2_bg"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/ic_close"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="20dp"
+                android:padding="12dp"
+                android:src="@drawable/ic_paywall_close"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/crystal_icon"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_marginTop="10dp"
+                android:src="@drawable/ic_crystal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/ic_close" />
+
+            <TextView
+                android:id="@+id/connect_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:fontFamily="@font/semi_bold"
+                android:text="@string/upgrade_to_pro"
+                android:textAlignment="center"
+                android:textColor="#4BC382"
+                android:textSize="26sp"
+                app:layout_constraintTop_toBottomOf="@id/crystal_icon" />
+
+            <TextView
+                android:id="@+id/pro_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:layout_marginEnd="28dp"
+                android:fontFamily="@font/bold"
+                android:text="@string/pro"
+                android:textColor="#4BC382"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/connect_title" />
+
+            <TextView
+                android:id="@+id/basic_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="34dp"
+                android:fontFamily="@font/bold"
+                android:text="@string/basic"
+                android:textColor="#535353"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toStartOf="@id/pro_title"
+                app:layout_constraintTop_toTopOf="@id/pro_title" />
+
+            <ImageView
+                android:id="@+id/hor_line"
+                android:layout_width="match_parent"
+                android:layout_height="1.5dp"
+                android:layout_marginHorizontal="18dp"
+                android:layout_marginTop="13dp"
+                android:src="#33A4C2CD"
+                app:layout_constraintTop_toBottomOf="@id/pro_title" />
+
+            <ImageView
+                android:id="@+id/no_image_1"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="24dp"
+                android:src="@drawable/ic_pay_wall2_no_access"
+                app:layout_constraintEnd_toEndOf="@id/basic_title"
+                app:layout_constraintStart_toStartOf="@id/basic_title"
+                app:layout_constraintTop_toBottomOf="@id/hor_line" />
+
+            <ImageView
+                android:id="@+id/no_image_2"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="24dp"
+                android:src="@drawable/ic_pay_wall2_no_access"
+                app:layout_constraintEnd_toEndOf="@id/basic_title"
+                app:layout_constraintStart_toStartOf="@id/basic_title"
+                app:layout_constraintTop_toBottomOf="@id/no_image_1" />
+
+            <ImageView
+                android:id="@+id/no_image_3"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="24dp"
+                android:src="@drawable/ic_pay_wall2_no_access"
+                app:layout_constraintEnd_toEndOf="@id/basic_title"
+                app:layout_constraintStart_toStartOf="@id/basic_title"
+                app:layout_constraintTop_toBottomOf="@id/no_image_2" />
+
+            <ImageView
+                android:id="@+id/no_image_4"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="24dp"
+                android:src="@drawable/ic_pay_wall2_no_access"
+                app:layout_constraintEnd_toEndOf="@id/basic_title"
+                app:layout_constraintStart_toStartOf="@id/basic_title"
+                app:layout_constraintTop_toBottomOf="@id/no_image_3" />
+
+            <ImageView
+                android:id="@+id/no_image_5"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="24dp"
+                android:src="@drawable/ic_pay_wall2_no_access"
+                app:layout_constraintEnd_toEndOf="@id/basic_title"
+                app:layout_constraintStart_toStartOf="@id/basic_title"
+                app:layout_constraintTop_toBottomOf="@id/no_image_4" />
+
+            <ImageView
+                android:id="@+id/yes_image_1"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="24dp"
+                android:src="@drawable/ic_pay_wall2_has_access"
+                app:layout_constraintEnd_toEndOf="@id/pro_title"
+                app:layout_constraintStart_toStartOf="@id/pro_title"
+                app:layout_constraintTop_toBottomOf="@id/hor_line" />
+
+            <ImageView
+                android:id="@+id/yes_image_2"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="24dp"
+                android:src="@drawable/ic_pay_wall2_has_access"
+                app:layout_constraintEnd_toEndOf="@id/pro_title"
+                app:layout_constraintStart_toStartOf="@id/pro_title"
+                app:layout_constraintTop_toBottomOf="@id/yes_image_1" />
+
+            <ImageView
+                android:id="@+id/yes_image_3"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="24dp"
+                android:src="@drawable/ic_pay_wall2_has_access"
+                app:layout_constraintEnd_toEndOf="@id/pro_title"
+                app:layout_constraintStart_toStartOf="@id/pro_title"
+                app:layout_constraintTop_toBottomOf="@id/yes_image_2" />
+
+            <ImageView
+                android:id="@+id/yes_image_4"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="24dp"
+                android:src="@drawable/ic_pay_wall2_has_access"
+                app:layout_constraintEnd_toEndOf="@id/pro_title"
+                app:layout_constraintStart_toStartOf="@id/pro_title"
+                app:layout_constraintTop_toBottomOf="@id/yes_image_3" />
+
+            <ImageView
+                android:id="@+id/yes_image_5"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="24dp"
+                android:src="@drawable/ic_pay_wall2_has_access"
+                app:layout_constraintEnd_toEndOf="@id/pro_title"
+                app:layout_constraintStart_toStartOf="@id/pro_title"
+                app:layout_constraintTop_toBottomOf="@id/yes_image_4" />
+
+            <ImageView
+                android:id="@+id/access_image_1"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="26dp"
+                android:layout_marginTop="24dp"
+                android:padding="2dp"
+                android:src="@drawable/ic_paywall_no_ad"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/hor_line" />
+
+            <ImageView
+                android:id="@+id/access_image_2"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="24dp"
+                android:padding="2dp"
+                android:src="@drawable/ic_paywall_keyboard"
+                app:layout_constraintStart_toStartOf="@id/access_image_1"
+                app:layout_constraintEnd_toEndOf="@id/access_image_1"
+                app:layout_constraintTop_toBottomOf="@id/access_image_1" />
+
+            <ImageView
+                android:id="@+id/access_image_3"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="24dp"
+                android:padding="2dp"
+                android:src="@drawable/ic_paywall_intruder"
+                app:layout_constraintStart_toStartOf="@id/access_image_1"
+                app:layout_constraintEnd_toEndOf="@id/access_image_1"
+                app:layout_constraintTop_toBottomOf="@id/access_image_2" />
+
+            <ImageView
+                android:id="@+id/access_image_4"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="24dp"
+                android:padding="2dp"
+                android:src="@drawable/ic_paywall_message"
+                app:layout_constraintStart_toStartOf="@id/access_image_1"
+                app:layout_constraintEnd_toEndOf="@id/access_image_1"
+                app:layout_constraintTop_toBottomOf="@id/access_image_3" />
+
+            <ImageView
+                android:id="@+id/access_image_5"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="24dp"
+                android:padding="2dp"
+                android:src="@drawable/ic_paywall_invisible_lines"
+                app:layout_constraintStart_toStartOf="@id/access_image_1"
+                app:layout_constraintEnd_toEndOf="@id/access_image_1"
+                app:layout_constraintTop_toBottomOf="@id/access_image_4" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/continue_btn_overlay"
+        style="@style/button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="12dp"
+        android:text="@string/continue_text"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

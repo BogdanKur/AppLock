@@ -226,4 +226,7 @@
     <string name="seven_days_trial">days free</string>
     <string name="month">month</string>
     <string name="year">year</string>
+    <string name="upgrade_to_pro">Upgrade to PRO</string>
+    <string name="pro">PRO</string>
+    <string name="basic">BASIC</string>
 </resources>

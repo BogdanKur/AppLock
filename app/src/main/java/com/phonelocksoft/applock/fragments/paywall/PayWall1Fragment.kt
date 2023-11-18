@@ -3,25 +3,32 @@ package com.phonelocksoft.applock.fragments.paywall
 import android.animation.Animator
 import android.animation.TimeInterpolator
 import android.animation.ValueAnimator
+import android.annotation.SuppressLint
 import android.graphics.Color
 import android.graphics.Rect
 import android.os.Bundle
 import android.text.SpannableStringBuilder
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.text.underline
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
+import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.PayWall1Adapter
+import com.phonelocksoft.applock.adapters.PayWall1DescAdapter
 import com.phonelocksoft.applock.databinding.FragmentPayWall1Binding
 import com.phonelocksoft.applock.subscription.SubManager
 import com.phonelocksoft.applock.utils.ServiceConfig
@@ -42,6 +49,8 @@ class PayWall1Fragment : Fragment() {
     private val TAG = "PayWall1Fragment"
     private lateinit var binding: FragmentPayWall1Binding
 
+    private val model: MainViewModel by activityViewModels()
+
     @Inject
     lateinit var subManager: SubManager
 
@@ -57,7 +66,9 @@ class PayWall1Fragment : Fragment() {
     }
 
     private var isYearActive = true
+    private var prevPositionOffset = 0f
 
+    @SuppressLint("ClickableViewAccessibility")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.root.doOnApplyWindowInsets { view, insets, rect ->
@@ -72,12 +83,15 @@ class PayWall1Fragment : Fragment() {
         }
 
         binding.imagePager.adapter = PayWall1Adapter()
-        binding.imagePager.offscreenPageLimit = 1
+        binding.imagePager.offscreenPageLimit = 2
+
+        binding.descPager.adapter = PayWall1DescAdapter()
+        binding.descPager.offscreenPageLimit = 2
 
         val initPos = Int.MAX_VALUE / 2 - (Int.MAX_VALUE / 2) % 5
         binding.imagePager.setCurrentItem(initPos, false)
+        binding.descPager.setCurrentItem(initPos, false)
         updateDots(initPos % 5)
-        updatePaywallText(initPos % 5)
 
         val screenWidth = resources.displayMetrics.widthPixels
         val density = resources.displayMetrics.density
@@ -100,15 +114,48 @@ class PayWall1Fragment : Fragment() {
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
                 updateDots(position % 5)
-                updatePaywallText(position % 5)
+            }
+
+            override fun onPageScrolled(
+                position: Int,
+                positionOffset: Float,
+                positionOffsetPixels: Int
+            ) {
+                super.onPageScrolled(position, positionOffset, positionOffsetPixels)
+                if (positionOffset == 0f) {
+                    binding.descPager.endFakeDrag()
+                    binding.descPager.setCurrentItem(position, false)
+                    prevPositionOffset = 0f
+                } else {
+                    val posOffset = if (position != binding.descPager.currentItem) {
+                        (5 - 1) + positionOffset
+                    } else {
+                        positionOffset
+                    }
+                    binding.descPager.beginFakeDrag()
+                    val offset = (posOffset - prevPositionOffset) * binding.descPager.width
+                    binding.descPager.fakeDragBy(-offset)
+                    prevPositionOffset = posOffset
+                }
             }
         })
 
-        viewLifecycleOwner.lifecycleScope.launch {
+        val scrollJob = viewLifecycleOwner.lifecycleScope.launch {
             while (true) {
                 delay(1500L)
                 binding.imagePager.setCurrentItem(binding.imagePager.currentItem + 1, 500L)
             }
+        }
+
+        binding.descTouchHandler.setOnTouchListener { v, event ->
+            scrollJob.cancel()
+            val deltaX = ((97 + 14) * resources.displayMetrics.density).toInt()
+            event.setLocation(event.x - deltaX, event.y)
+            return@setOnTouchListener binding.imagePager.dispatchTouchEvent(event)
+        }
+        binding.imageTouchHandler.setOnTouchListener { v, event ->
+            scrollJob.cancel()
+            return@setOnTouchListener binding.imagePager.dispatchTouchEvent(event)
         }
 
         binding.monthCard.setOnClickListener {
@@ -148,6 +195,9 @@ class PayWall1Fragment : Fragment() {
         binding.continueBtnOverlay.setOnClickListener {
             purchase()
         }
+        binding.continueBtnOverlay.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            bottomMargin = model.offerBtnBottomMargin
+        }
     }
 
     private fun purchase() {
@@ -175,9 +225,17 @@ class PayWall1Fragment : Fragment() {
 
         if (loc[1] > loc2[1]) {
             binding.continueBtnOverlay.visibility = View.VISIBLE
+            binding.continueGradientOverlay.visibility = View.VISIBLE
+            binding.restorePurchaseTextOverlay.visibility = View.VISIBLE
+            binding.descriptionOverlay.visibility = View.VISIBLE
+            binding.backgroundOverlay.visibility = View.VISIBLE
             binding.continueBtn.visibility = View.INVISIBLE
         } else {
             binding.continueBtnOverlay.visibility = View.INVISIBLE
+            binding.continueGradientOverlay.visibility = View.INVISIBLE
+            binding.restorePurchaseTextOverlay.visibility = View.INVISIBLE
+            binding.descriptionOverlay.visibility = View.INVISIBLE
+            binding.backgroundOverlay.visibility = View.INVISIBLE
             binding.continueBtn.visibility = View.VISIBLE
         }
     }
@@ -255,26 +313,6 @@ class PayWall1Fragment : Fragment() {
         binding.yearDesc.setTextColor(if (isYearActive) activePurchaseText else inactivePurchaseText)
         binding.yearBottomText.setTextColor(if (isYearActive) activePurchaseText else inactivePurchaseText)
         binding.yearPrice.setTextColor(if (isYearActive) activePurchaseText else inactivePurchaseText)
-    }
-
-    private fun updatePaywallText(position: Int) {
-        val title = when (position) {
-            0 -> getString(R.string.no_advertising)
-            1 -> getString(R.string.selfie_of_intruder)
-            2 -> getString(R.string.failure_message)
-            3 -> getString(R.string.random_keyboard)
-            else -> getString(R.string.invisible_lines)
-        }
-        val desc = when (position) {
-            0 -> getString(R.string.no_ad_desc)
-            1 -> getString(R.string.intruder_desc)
-            2 -> getString(R.string.fake_error_purchase_desc)
-            3 -> getString(R.string.shuffle_keyboard_desc)
-            else -> getString(R.string.invisible_lines_purchase_desc)
-        }
-
-        binding.pagerTitle.text = title
-        binding.pagerDesc.text = desc
     }
 
     private fun updateDots(position: Int) {

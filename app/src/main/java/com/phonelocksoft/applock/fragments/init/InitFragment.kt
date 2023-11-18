@@ -7,12 +7,16 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnPreDraw
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
+import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentInitBinding
+import com.phonelocksoft.applock.fragments.paywall.PayWall1Fragment
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
 import dagger.hilt.android.AndroidEntryPoint
@@ -20,6 +24,9 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class InitFragment : Fragment() {
     private lateinit var binding: FragmentInitBinding
+
+    private val model: MainViewModel by activityViewModels()
+    private var bottomInset = 0
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -39,17 +46,23 @@ class InitFragment : Fragment() {
                 top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
                 bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
             )
+            bottomInset = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
             insets
         }
 
-        animate()
-
         binding.startBtn.setOnClickListener {
-            findFragmentNavigator().navigate(PolicyFragment(), true)
+            findFragmentNavigator().navigate(PayWall1Fragment(), true)
         }
 
         Firebase.analytics.logEvent("pervyy_ekran_posle_ustanovk", null)
         Log.d("Analytics", "Log event: pervyy_ekran_posle_ustanovk")
+
+        binding.root.doOnPreDraw {
+            val loc = IntArray(2)
+            binding.startBtn.getLocationOnScreen(loc)
+            model.offerBtnBottomMargin = binding.root.height - (loc[1] + binding.startBtn.height) - bottomInset
+            animate()
+        }
     }
 
     private fun animate() {
