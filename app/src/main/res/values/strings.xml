@@ -242,4 +242,7 @@
     <string name="you_are_using_the_standard_version">You are using the Standart version</string>
     <string name="standart_version_desc">You are currently using the free version of the AppLock app with ads. You can upgrade your account to PRO status and enjoy the app without ads and with many exclusive features.</string>
     <string name="go_to_pro">Go to PRO</string>
+    <string name="you_are_subscribed_to_pro">You are subscribed to PRO</string>
+    <string name="open_in_pro_version">OPEN IN PRO VERSION</string>
+    <string name="open_all_in_pro_version">OPEN ALL IN PRO VERSION</string>
 </resources>

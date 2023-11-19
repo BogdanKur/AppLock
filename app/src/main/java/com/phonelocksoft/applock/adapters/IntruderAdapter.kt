@@ -24,6 +24,7 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 
 class IntruderAdapter(
+    private val isPro: Boolean,
     private val onShowClick: (Intruder) -> Unit,
     private val onLongClick: () -> Unit,
     private val onSelect: () -> Unit,
@@ -138,7 +139,7 @@ class IntruderAdapter(
                 }
                 selectCircle.setOnClickListener(null)
                 openBtn.isVisible = true
-                adHint.isVisible = !item.unlocked
+                adHint.isVisible = !item.unlocked && !isPro
             }
 
             holder.unlocked = item.unlocked

@@ -116,18 +116,18 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/select_all_btn"
-            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
+            android:visibility="gone"
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
                 android:id="@+id/select_all_circle"
                 android:layout_width="43dp"
                 android:layout_height="43dp"
-                android:padding="10dp"
                 android:layout_marginStart="10dp"
+                android:padding="10dp"
                 android:src="@drawable/ic_circle_border"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -150,19 +150,19 @@
             android:id="@+id/intruders_recycler"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:paddingBottom="20dp"
             android:clipToPadding="false"
             android:orientation="vertical"
+            android:paddingBottom="20dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             app:layout_constraintBottom_toTopOf="@id/remove_btn"
             app:layout_constraintTop_toBottomOf="@id/select_all_btn" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/remove_btn"
-            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="75dp"
             android:background="?attr/selectableItemBackground"
+            android:visibility="invisible"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <ImageView
@@ -196,17 +196,28 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/unlock_in_pro_btn"
+            style="@style/button_caps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="12dp"
+            android:backgroundTint="#EF6161"
+            android:text="@string/open_all_in_pro_version"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/no_internet_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:visibility="gone"
         android:background="#88000000"
         android:clickable="true"
         android:focusable="true"
-        android:focusableInTouchMode="true">
+        android:focusableInTouchMode="true"
+        android:visibility="gone">
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"

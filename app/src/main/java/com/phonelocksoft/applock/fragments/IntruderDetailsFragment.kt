@@ -6,9 +6,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.transition.AutoTransition
@@ -19,6 +21,7 @@ import com.bumptech.glide.request.RequestOptions
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentIntruderDetailsBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.subscription.SubManager
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
 import com.phonelocksoft.applock.utils.setupBackText
@@ -40,6 +43,9 @@ class IntruderDetailsFragment : Fragment() {
     @Inject
     lateinit var adsManager: AdsManager
 
+    @Inject
+    lateinit var subManager: SubManager
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -48,24 +54,7 @@ class IntruderDetailsFragment : Fragment() {
         return binding.root
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        binding.backText.doOnPreDraw {
-            setupBackText(binding.backText, binding.headerTitle)
-        }
-
-        binding.root.doOnApplyWindowInsets { view, insets, rect ->
-            view.updatePadding(
-                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
-                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
-            )
-            insets
-        }
-
-        binding.backBtn.setOnClickListener {
-            findFragmentNavigator().popBackStack()
-        }
-
+    private fun initUi() {
         val currentUuid = requireArguments().getString(
             INTRUDER_UUID
         )
@@ -100,12 +89,6 @@ class IntruderDetailsFragment : Fragment() {
 
         Glide.with(binding.appIcon).load(intruder.appIcon).into(binding.appIcon)
 
-        binding.actionText.setOnClickListener {
-            localDatabase.setIntruders(
-                localDatabase.getIntruders().filter { it.uuid != currentUuid })
-            findFragmentNavigator().popBackStack()
-        }
-
         binding.appNameText.text = intruder.appName
         binding.countText.text = intruder.count.toString()
 
@@ -124,24 +107,74 @@ class IntruderDetailsFragment : Fragment() {
         binding.dateText.text = date
         binding.timeText.text = time
 
-        binding.seeBtn.setOnClickListener {
-            if (isNetworkConnected()) {
-                if (adsManager.hasRewarded("ads_for_show_intruder")) {
-                    adsManager.showRewarded("ads_for_show_intruder", requireActivity()) {
-                        unlockImage()
-                    }
-                } else {
-                    unlockImage()
-                }
+        binding.seeBtn.isVisible =
+            !requireArguments().getBoolean(INTRUDER_UNLOCKED) && !intruder.unlocked
+        binding.adHint.isVisible = !subManager.hasProAccess() && binding.seeBtn.isVisible
+
+        binding.unlockInProBtn.isVisible = !subManager.hasProAccess() && binding.seeBtn.isVisible
+        binding.seeBtn.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            bottomMargin = if (!subManager.hasProAccess()) {
+                0
             } else {
-                showNoInternetConnection()
+                (35 * resources.displayMetrics.density).toInt()
             }
         }
-        binding.seeBtn.isVisible = !requireArguments().getBoolean(INTRUDER_UNLOCKED) && !intruder.unlocked
 
         if (requireArguments().getBoolean(INTRUDER_UNLOCKED)) {
             unlockIntruder()
         }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        binding.backText.doOnPreDraw {
+            setupBackText(binding.backText, binding.headerTitle)
+        }
+
+        binding.root.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
+                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            )
+            insets
+        }
+
+        binding.backBtn.setOnClickListener {
+            findFragmentNavigator().popBackStack()
+        }
+
+        binding.unlockInProBtn.setOnClickListener {
+            subManager.showSubscriptionFragment(findFragmentNavigator(), false)
+        }
+
+        binding.seeBtn.setOnClickListener {
+            if (subManager.hasProAccess()) {
+                unlockImage()
+            } else {
+                if (isNetworkConnected()) {
+                    if (adsManager.hasRewarded("ads_for_show_intruder")) {
+                        adsManager.showRewarded("ads_for_show_intruder", requireActivity()) {
+                            unlockImage()
+                        }
+                    } else {
+                        unlockImage()
+                    }
+                } else {
+                    showNoInternetConnection()
+                }
+            }
+        }
+
+        val currentUuid = requireArguments().getString(
+            INTRUDER_UUID
+        )
+        binding.actionText.setOnClickListener {
+            localDatabase.setIntruders(
+                localDatabase.getIntruders().filter { it.uuid != currentUuid })
+            findFragmentNavigator().popBackStack()
+        }
+
+        initUi()
     }
 
     private fun unlockImage() {
@@ -154,6 +187,9 @@ class IntruderDetailsFragment : Fragment() {
         }
 
         binding.seeBtn.isVisible = false
+        binding.unlockInProBtn.isVisible = false
+        binding.adHint.isVisible = false
+
         val multiClear = MultiTransformation(
             CropSquareTransformation(),
             RoundedCornersTransformation(

@@ -8,11 +8,15 @@ import android.content.SharedPreferences
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Shader
+import android.graphics.Shader.TileMode
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.text.TextPaint
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -46,6 +50,7 @@ import com.phonelocksoft.applock.activities.overlay.XiaomiOverlayHintActivity
 import com.phonelocksoft.applock.adapters.AppTypeAdapter
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
+import com.phonelocksoft.applock.databinding.LayoutUseProVersionBinding
 import com.phonelocksoft.applock.databinding.LayoutUseStandartVersionBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.IntrudersFragment
@@ -271,9 +276,39 @@ class AppListFragment : Fragment() {
         binding.navigationView.standartQuestionIcon.setOnClickListener {
             showStandartVersionDialog()
         }
+        binding.navigationView.proQuestionIcon.setOnClickListener {
+            showProVersionDialog()
+        }
         binding.navigationView.proLayoutBtn.setOnClickListener {
             subManager.showSubscriptionFragment(findFragmentNavigator(), false)
         }
+    }
+
+    private fun showProVersionDialog() {
+        val view = LayoutUseProVersionBinding.inflate(layoutInflater)
+        val alert = MaterialAlertDialogBuilder(requireContext())
+            .setView(view.root)
+            .setCancelable(true)
+            .show()
+
+        alert.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        view.closeBtn.setOnClickListener {
+            alert.cancel()
+        }
+
+        val paint: TextPaint = view.title.paint
+        val width = paint.measureText(view.title.text.toString())
+
+        val textShader: Shader = LinearGradient(
+            0f,
+            0f,
+            width,
+            0f,
+            intArrayOf(Color.parseColor("#EF6161"), Color.parseColor("#FFC774")),
+            floatArrayOf(0f, 1f),
+            TileMode.CLAMP
+        )
+        view.title.paint.shader = textShader
     }
 
     private fun showStandartVersionDialog() {

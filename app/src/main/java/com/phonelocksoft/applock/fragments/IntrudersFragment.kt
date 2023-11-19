@@ -24,6 +24,7 @@ import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentIntrudersBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.model.Intruder
+import com.phonelocksoft.applock.subscription.SubManager
 import com.phonelocksoft.applock.utils.ChangeBoundsTransition
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
@@ -43,6 +44,9 @@ class IntrudersFragment : Fragment() {
     @Inject
     lateinit var adsManager: AdsManager
 
+    @Inject
+    lateinit var subManager: SubManager
+
     private var isExpandMode = false
     private var currentList = listOf<Intruder>()
 
@@ -57,16 +61,22 @@ class IntrudersFragment : Fragment() {
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
         if (!hidden) {
-            currentList = localDatabase.getIntruders().sortedBy { it.timestamp }.map {
-                it.expanded = false
-                it
-            }
-            intruderAdapter.submitList(currentList)
-
-            binding.noIntrudersLayout.isVisible = currentList.isEmpty()
-            binding.listLayout.isVisible = currentList.isNotEmpty()
-            binding.actionText.isVisible = currentList.isNotEmpty()
+            initUi()
         }
+    }
+
+    private fun initUi() {
+        updateAdapter()
+
+        binding.actionText.text =
+            if (isExpandMode) getString(R.string.cancel) else getString(R.string.choice)
+
+        minimize()
+        binding.noIntrudersLayout.isVisible = currentList.isEmpty()
+        binding.listLayout.isVisible = currentList.isNotEmpty()
+        binding.actionText.isVisible = currentList.isNotEmpty()
+        localDatabase.setIntruderGalleryEnabled(false)
+        binding.unlockInProBtn.isVisible = !subManager.hasProAccess()
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -74,7 +84,6 @@ class IntrudersFragment : Fragment() {
         binding.backText.doOnPreDraw {
             setupBackText(binding.backText, binding.headerTitle)
         }
-
         binding.root.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
                 top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
@@ -82,23 +91,11 @@ class IntrudersFragment : Fragment() {
             )
             insets
         }
-
         binding.backBtn.setOnClickListener {
             findFragmentNavigator().popBackStack()
         }
-
-        updateAdapter()
-
-        binding.actionText.text =
-            if (isExpandMode) getString(R.string.cancel) else getString(R.string.choice)
-        binding.actionText.setOnClickListener {
-            if (isExpandMode) {
-                minimize()
-            } else {
-                expand()
-            }
-            binding.actionText.text =
-                if (isExpandMode) getString(R.string.cancel) else getString(R.string.choice)
+        binding.unlockInProBtn.setOnClickListener {
+            subManager.showSubscriptionFragment(findFragmentNavigator(), false)
         }
 
         binding.removeBtn.setOnClickListener {
@@ -139,13 +136,17 @@ class IntrudersFragment : Fragment() {
             }
         }
 
-        minimize()
+        binding.actionText.setOnClickListener {
+            if (isExpandMode) {
+                minimize()
+            } else {
+                expand()
+            }
+            binding.actionText.text =
+                if (isExpandMode) getString(R.string.cancel) else getString(R.string.choice)
+        }
 
-        binding.noIntrudersLayout.isVisible = currentList.isEmpty()
-        binding.listLayout.isVisible = currentList.isNotEmpty()
-        binding.actionText.isVisible = currentList.isNotEmpty()
-
-        localDatabase.setIntruderGalleryEnabled(false)
+        initUi()
     }
 
     private fun updateSelectBtn() {
@@ -197,6 +198,7 @@ class IntrudersFragment : Fragment() {
             updateSelectBtn()
         }
         updateSelectBtn()
+        binding.unlockInProBtn.isVisible = false
     }
 
     private fun minimize() {
@@ -213,11 +215,12 @@ class IntrudersFragment : Fragment() {
         binding.selectAllBtn.isVisible = false
         binding.removeBtn.isVisible = false
         intruderAdapter.submitList(currentList)
+        binding.unlockInProBtn.isVisible = !subManager.hasProAccess()
     }
 
     private fun updateAdapter() {
-        intruderAdapter = IntruderAdapter({
-            if (!it.unlocked) {
+        intruderAdapter = IntruderAdapter(subManager.hasProAccess() ,{
+            if (!it.unlocked && !subManager.hasProAccess()) {
                 if (isNetworkConnected()) {
                     if (adsManager.hasRewarded("ads_for_show_intruder")) {
                         adsManager.showRewarded("ads_for_show_intruder", requireActivity()) {

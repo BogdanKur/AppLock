@@ -10,10 +10,13 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Shader
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.text.TextPaint
 import android.text.TextUtils
 import android.view.LayoutInflater
 import android.view.View
@@ -24,6 +27,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
@@ -41,6 +45,7 @@ import com.phonelocksoft.applock.fragments.settings.ChooseLanguageFragment
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.receivers.MyDeviceAdminReceiver
 import com.phonelocksoft.applock.services.FService
+import com.phonelocksoft.applock.subscription.SubManager
 import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -62,6 +67,9 @@ class SettingsFragment : Fragment() {
 
     @Inject
     lateinit var adsManager: AdsManager
+
+    @Inject
+    lateinit var subManager: SubManager
 
     private lateinit var permissionPrefs: SharedPreferences
     private lateinit var dpm: DevicePolicyManager
@@ -166,6 +174,19 @@ class SettingsFragment : Fragment() {
             }
             localDatabase.setPasswordErrorVibration(isChecked)
         }
+
+        binding.hideShowIconTitle.doOnPreDraw {
+            val textShader: Shader = LinearGradient(
+                0f,
+                0f,
+                binding.hideShowIconTitle.width.toFloat(),
+                0f,
+                intArrayOf(Color.parseColor("#EF6161"), Color.parseColor("#F1AC44")),
+                floatArrayOf(0f, 1f),
+                Shader.TileMode.CLAMP
+            )
+            binding.hideShowIconTitle.paint.shader = textShader
+        }
     }
 
     private fun updateLockLayout() {
@@ -223,21 +244,47 @@ class SettingsFragment : Fragment() {
 
         binding.passwordSettingsSwitch.setOnCheckedChangeListener { _, _ -> }
 
+        localDatabase.setInvisibleLinesEnabled(localDatabase.getInvisibleLinesEnabled() && subManager.hasProAccess())
+        localDatabase.setRandomKeyboardEnabled(localDatabase.getRandomKeyboardEnabled() && subManager.hasProAccess())
+
         if (lockType == LockType.KEY) {
             binding.passwordSettingsTitle.text = getString(R.string.invisible_lines)
             binding.passwordSettingsDesc.text = getString(R.string.invisible_lines_desc)
             binding.passwordSettingsSwitch.isChecked = localDatabase.getInvisibleLinesEnabled()
             binding.passwordSettingsSwitch.setOnCheckedChangeListener { buttonView, isChecked ->
-                localDatabase.setInvisibleLinesEnabled(isChecked)
+                if (!subManager.hasProAccess() && isChecked) {
+                    binding.passwordSettingsSwitch.isChecked = false
+                    subManager.showSubscriptionFragment(findFragmentNavigator(), false)
+                } else {
+                    localDatabase.setInvisibleLinesEnabled(isChecked)
+                }
             }
         } else {
             binding.passwordSettingsTitle.text = getString(R.string.random_keyboard)
             binding.passwordSettingsDesc.text = getString(R.string.random_keyboard_desc)
             binding.passwordSettingsSwitch.isChecked = localDatabase.getRandomKeyboardEnabled()
             binding.passwordSettingsSwitch.setOnCheckedChangeListener { buttonView, isChecked ->
-                localDatabase.setRandomKeyboardEnabled(isChecked)
+                if (!subManager.hasProAccess() && isChecked) {
+                    binding.passwordSettingsSwitch.isChecked = false
+                    subManager.showSubscriptionFragment(findFragmentNavigator(), false)
+                } else {
+                    localDatabase.setRandomKeyboardEnabled(isChecked)
+                }
             }
         }
+
+        val paint: TextPaint = binding.passwordSettingsTitle.paint
+        val width = paint.measureText(binding.passwordSettingsTitle.text.toString())
+        val textShader: Shader = LinearGradient(
+            0f,
+            0f,
+            width,
+            0f,
+            intArrayOf(Color.parseColor("#EF6161"), Color.parseColor("#F1AC44")),
+            floatArrayOf(0f, 1f),
+            Shader.TileMode.CLAMP
+        )
+        binding.passwordSettingsTitle.paint.shader = textShader
     }
 
     override fun onHiddenChanged(hidden: Boolean) {
@@ -298,16 +345,20 @@ class SettingsFragment : Fragment() {
             binding.hideNotificationSwitch.isChecked =
                 nowStatus
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && ContextCompat.checkSelfPermission(
-                    requireContext(),
-                    Manifest.permission.POST_NOTIFICATIONS
-                ) != PackageManager.PERMISSION_GRANTED
-            ) {
-                serviceConfig.allowedAll = true
-                serviceConfig.permissionScreenMain = false
-                pushPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            if (subManager.hasProAccess()) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && ContextCompat.checkSelfPermission(
+                        requireContext(),
+                        Manifest.permission.POST_NOTIFICATIONS
+                    ) != PackageManager.PERMISSION_GRANTED
+                ) {
+                    serviceConfig.allowedAll = true
+                    serviceConfig.permissionScreenMain = false
+                    pushPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else {
+                    startNotificationScreen(false)
+                }
             } else {
-                startNotificationScreen(false)
+                subManager.showSubscriptionFragment(findFragmentNavigator(), false)
             }
         }
 

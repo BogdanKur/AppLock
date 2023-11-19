@@ -230,24 +230,35 @@
                         app:layout_constraintTop_toBottomOf="@id/password_error_vibration_layout">
 
                         <androidx.constraintlayout.widget.ConstraintLayout
-                            app:layout_constraintTop_toTopOf="parent"
                             android:id="@+id/hide_notification_title_container"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            app:layout_constraintTop_toTopOf="parent">
 
                             <TextView
-                                android:layout_width="0dp"
+                                android:id="@+id/hide_show_icon_title"
+                                android:layout_width="wrap_content"
+                                app:layout_constrainedWidth="true"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="20dp"
-                                android:layout_marginEnd="20dp"
+                                android:layout_marginEnd="50dp"
                                 android:fontFamily="@font/regular"
                                 android:text="@string/status_bar_icon"
+                                app:layout_constraintHorizontal_bias="0"
                                 android:textColor="@color/black"
                                 android:textSize="15sp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toStartOf="@id/hide_notification_switch"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
+
+                            <ImageView
+                                android:layout_width="33dp"
+                                android:layout_height="33dp"
+                                android:src="@drawable/ic_crystal"
+                                app:layout_constraintBottom_toBottomOf="@id/hide_show_icon_title"
+                                app:layout_constraintStart_toEndOf="@id/hide_show_icon_title"
+                                app:layout_constraintTop_toTopOf="@id/hide_show_icon_title" />
 
                             <androidx.appcompat.widget.SwitchCompat
                                 android:id="@+id/hide_notification_switch"
@@ -424,6 +435,14 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
+                        <ImageView
+                            android:layout_width="33dp"
+                            android:layout_height="33dp"
+                            android:src="@drawable/ic_crystal"
+                            app:layout_constraintBottom_toBottomOf="@id/password_settings_title"
+                            app:layout_constraintStart_toEndOf="@id/password_settings_title"
+                            app:layout_constraintTop_toTopOf="@id/password_settings_title" />
+
                         <androidx.appcompat.widget.SwitchCompat
                             android:id="@+id/password_settings_switch"
                             android:layout_width="wrap_content"
@@ -577,10 +596,10 @@
                     android:paddingTop="20dp">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
-                        android:visibility="gone"
                         android:id="@+id/optimization_permission_layout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:visibility="gone"
                         app:layout_constraintBottom_toTopOf="@id/autostart_permission_layout">
 
                         <TextView
