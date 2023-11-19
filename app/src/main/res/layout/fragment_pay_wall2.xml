@@ -593,7 +593,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/continue_btn"
-                style="@style/button"
+                style="@style/button_caps"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
@@ -653,7 +653,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/continue_btn_overlay"
-        style="@style/button"
+        style="@style/button_caps"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"

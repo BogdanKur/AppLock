@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <defaults>
     <entry>
-        <key>banner_ads_reload_timeout</key>
-        <value>600</value>
+        <key>ad_after_n_lockout_notifications_replac_code</key>
+        <value>ca-app-pub-5134887793845046/8710952930</value>
+    </entry>
+    <entry>
+        <key>ad_after_n_lockout_notifications_show</key>
+        <value>true</value>
     </entry>
     <entry>
         <key>recommended_apps_block_replace_code</key>
@@ -10,7 +14,7 @@
     </entry>
     <entry>
         <key>fingerprint_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>ads_for_show_intruder_show</key>
@@ -18,7 +22,7 @@
     </entry>
     <entry>
         <key>password_error_vibration_banner_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>pattern_change_confirm_replace_code</key>
@@ -26,7 +30,7 @@
     </entry>
     <entry>
         <key>auto_block_apps_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>main_page_lock_replace_code</key>
@@ -37,16 +41,24 @@
         <value>300</value>
     </entry>
     <entry>
+        <key>pay_wall_3_default_card</key>
+        <value>2</value>
+    </entry>
+    <entry>
         <key>fingerprint_banner_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>password_vibration_show</key>
-        <value>true</value>
+        <value>false</value>
+    </entry>
+    <entry>
+        <key>pay_wall_2_default_card</key>
+        <value>3</value>
     </entry>
     <entry>
         <key>pin_change_confirm_banner_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>fake_error_replace_code</key>
@@ -70,15 +82,15 @@
     </entry>
     <entry>
         <key>hide_icon_banner_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>auto_block_apps_banner_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>delete_security_banner_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>ads_for_show_intruder_replace_code</key>
@@ -106,11 +118,15 @@
     </entry>
     <entry>
         <key>applock_autoload_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>first_time_show_rating</key>
         <value>300</value>
+    </entry>
+    <entry>
+        <key>ad_show_after_paywall_show</key>
+        <value>true</value>
     </entry>
     <entry>
         <key>session_time_show_rating</key>
@@ -122,7 +138,7 @@
     </entry>
     <entry>
         <key>password_vibration_banner_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>ads_activation_intruder_replace_code</key>
@@ -154,19 +170,19 @@
     </entry>
     <entry>
         <key>banner_ads_activation_intruder_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>applock_autoload_banner_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>pattern_change_confirm_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>pin_change_confirm_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>main_page_ads_trigger_count</key>
@@ -181,16 +197,24 @@
         <value>ca-app-pub-5134887793845046/5587791415</value>
     </entry>
     <entry>
+        <key>pay_wall_number</key>
+        <value>3</value>
+    </entry>
+    <entry>
         <key>show_all_ads</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>hide_icon_show</key>
+        <key>n_lockout_notifications_snow</key>
         <value>true</value>
     </entry>
     <entry>
+        <key>hide_icon_show</key>
+        <value>false</value>
+    </entry>
+    <entry>
         <key>delete_security_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>password_error_vibration_replace_code</key>
@@ -202,7 +226,7 @@
     </entry>
     <entry>
         <key>ads_activation_intruder_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>hide_icon_replace_code</key>
@@ -221,6 +245,10 @@
         <value>true</value>
     </entry>
     <entry>
+        <key>count_for_ad_after_n_lockout_notifications</key>
+        <value>7</value>
+    </entry>
+    <entry>
         <key>password_vibration_banner_replace_code</key>
         <value>ca-app-pub-5134887793845046/5587791415</value>
     </entry>
@@ -229,12 +257,16 @@
         <value>ca-app-pub-5134887793845046/9799879767</value>
     </entry>
     <entry>
+        <key>banner_ads_reload_timeout</key>
+        <value>60</value>
+    </entry>
+    <entry>
         <key>fingerprint_banner_replace_code</key>
         <value>ca-app-pub-5134887793845046/5587791415</value>
     </entry>
     <entry>
         <key>disabling_optimization_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>fake_error_banner_replace_code</key>
@@ -257,24 +289,32 @@
         <value>ca-app-pub-5134887793845046/9799879767</value>
     </entry>
     <entry>
+        <key>ad_show_after_paywall_replace_code</key>
+        <value>ca-app-pub-5134887793845046/9799879767</value>
+    </entry>
+    <entry>
         <key>hide_icon_banner_replace_code</key>
         <value>ca-app-pub-5134887793845046/5587791415</value>
     </entry>
     <entry>
+        <key>pay_wall_1_default_card</key>
+        <value>1</value>
+    </entry>
+    <entry>
         <key>fake_error_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>password_error_vibration_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>pattern_change_confirm_banner_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>disabling_optimization_banner_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>after_unlock_applock_app_timeout</key>
@@ -286,6 +326,6 @@
     </entry>
     <entry>
         <key>fake_error_banner_show</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
 </defaults>

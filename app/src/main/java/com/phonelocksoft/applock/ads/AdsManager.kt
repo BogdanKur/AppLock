@@ -19,6 +19,7 @@ import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAdLoa
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.subscription.SubManager
 import com.phonelocksoft.applock.utils.ServiceConfig
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -34,7 +35,8 @@ import kotlin.collections.set
 class AdsManager @Inject constructor(
     @ApplicationContext private val context: Context,
     private val localDatabase: LocalDatabase,
-    private val serviceConfig: ServiceConfig
+    private val serviceConfig: ServiceConfig,
+    private val subManager: SubManager
 ) {
     private val TAG = "AdsManager"
     private val interstitialAds = hashMapOf<String, InterstitialAd?>()
@@ -66,9 +68,7 @@ class AdsManager @Inject constructor(
     private fun loadRewarded(key: String) {
         val id = getRewardedId(key)
 
-        val needShow =
-            Firebase.remoteConfig.getBoolean("show_all_ads") && Firebase.remoteConfig.getBoolean("${key}_show")
-
+        val needShow = needShow(key)
         if (!needShow || id in adRequests) {
             return
         }
@@ -113,9 +113,7 @@ class AdsManager @Inject constructor(
     private fun loadInterstitial(key: String) {
         val id = getInterstitialId(key)
 
-        val needShow =
-            Firebase.remoteConfig.getBoolean("show_all_ads") && Firebase.remoteConfig.getBoolean("${key}_show")
-
+        val needShow = needShow(key)
         if (!needShow || id in adRequests) {
             return
         }
@@ -159,9 +157,7 @@ class AdsManager @Inject constructor(
     private fun loadBanner(key: String, adSize: AdSize, reload: Boolean = false) {
         val id = getBannerId(key)
 
-        val needShow =
-            Firebase.remoteConfig.getBoolean("show_all_ads") && Firebase.remoteConfig.getBoolean("${key}_show")
-
+        val needShow = needShow(key)
         val mapKey = buildBannerMapKey(id, adSize)
 
         if (!needShow || bannerAds[mapKey] != null && !reload) {
@@ -191,8 +187,7 @@ class AdsManager @Inject constructor(
     }
 
     fun getBannerAds(key: String): AdView? {
-        val needShow =
-            Firebase.remoteConfig.getBoolean("show_all_ads") && Firebase.remoteConfig.getBoolean("${key}_show")
+        val needShow = needShow(key)
         if (!needShow) {
             return null
         }
@@ -214,15 +209,19 @@ class AdsManager @Inject constructor(
     }
 
     fun hasRewarded(key: String): Boolean {
-        val needShow =
-            Firebase.remoteConfig.getBoolean("show_all_ads") && Firebase.remoteConfig.getBoolean("${key}_show")
+        val needShow = needShow(key)
         val id = getRewardedId(key)
         return needShow && rewardedAds[id] != null
     }
 
+    private fun needShow(key: String): Boolean {
+        return Firebase.remoteConfig.getBoolean("show_all_ads") && Firebase.remoteConfig.getBoolean(
+            "${key}_show"
+        ) && !subManager.hasProAccess()
+    }
+
     private fun hasInterstitial(key: String): Boolean {
-        val needShow =
-            Firebase.remoteConfig.getBoolean("show_all_ads") && Firebase.remoteConfig.getBoolean("${key}_show")
+        val needShow = needShow(key)
         val timeout = Firebase.remoteConfig.getLong("fullscreen_ads_timeout")
         val afterUnlockTimeout = Firebase.remoteConfig.getLong("after_unlock_applock_app_timeout")
         val id = getInterstitialId(key)
@@ -332,6 +331,7 @@ class AdsManager @Inject constructor(
         loadInterstitial("after_security_question")
         loadInterstitial("after_unlock_applock_app")
         loadInterstitial("ads_activation_intruder")
+        loadInterstitial("ad_show_after_paywall")
     }
 
     private fun loadAllBanners(activity: AppCompatActivity) {

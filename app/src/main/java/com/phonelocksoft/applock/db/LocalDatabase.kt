@@ -245,4 +245,11 @@ class LocalDatabase @Inject constructor(
     }
 
     fun getIntruderGalleryEnabled() = prefs.getBoolean("intruderGallery", false)
+
+    fun isThirdPaywallShown() = prefs.getBoolean("pay_wall_3_shown", false)
+    fun showPayWall3() {
+        prefs.edit {
+            putBoolean("pay_wall_3_shown", true)
+        }
+    }
 }

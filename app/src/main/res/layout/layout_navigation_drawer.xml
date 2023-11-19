@@ -12,9 +12,10 @@
         app:layout_constraintGuide_percent=".2375" />
 
     <ImageView
+        android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:src="@drawable/drawer_top_bg"
+        android:src="@drawable/drawer_top_regular_bg"
         app:layout_constraintBottom_toBottomOf="@id/hor_line"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -27,10 +28,10 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/arrow_container"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/ic_arrow_back"
@@ -53,6 +54,17 @@
         android:layout_marginStart="22dp"
         android:layout_marginBottom="15dp"
         android:src="@drawable/ic_free"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/hor_line"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageView
+        android:id="@+id/pro_version_icon"
+        android:layout_width="41dp"
+        android:layout_height="41dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginBottom="5dp"
+        android:src="@drawable/pro_version_image"
         app:layout_constraintBottom_toBottomOf="@id/hor_line"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -65,9 +77,22 @@
         android:text="@string/standart_version"
         android:textColor="@color/white"
         android:textSize="18sp"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@id/free_icon"
         app:layout_constraintStart_toEndOf="@id/free_icon"
         app:layout_constraintTop_toTopOf="@id/free_icon" />
+
+    <TextView
+        android:id="@+id/pro_version_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/semi_bold"
+        android:text="@string/pro_version"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        app:layout_constraintBottom_toBottomOf="@id/pro_version_icon"
+        app:layout_constraintStart_toEndOf="@id/pro_version_icon"
+        app:layout_constraintTop_toTopOf="@id/pro_version_icon" />
 
     <ImageView
         android:id="@+id/standart_question_icon"
@@ -75,21 +100,40 @@
         android:layout_height="30dp"
         android:padding="5dp"
         android:src="@drawable/ic_question_outline"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@id/standart_version_text"
         app:layout_constraintStart_toEndOf="@id/standart_version_text"
         app:layout_constraintTop_toTopOf="@id/standart_version_text"
         app:tint="@color/white" />
 
+    <ImageView
+        android:id="@+id/pro_question_icon"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:padding="5dp"
+        android:src="@drawable/ic_question_outline"
+        app:layout_constraintBottom_toBottomOf="@id/pro_version_text"
+        app:layout_constraintStart_toEndOf="@id/pro_version_text"
+        app:layout_constraintTop_toTopOf="@id/pro_version_text"
+        app:tint="@color/white" />
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/pro_layout"
-        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_marginStart="11dp"
         android:layout_marginTop="14dp"
         android:layout_marginEnd="17dp"
-        android:background="@drawable/pro_gradient"
+        android:background="@drawable/pro_btn_bg"
         app:layout_constraintTop_toBottomOf="@id/hor_line">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/pro_layout_btn"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cardBackgroundColor="#00000000"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp" />
 
         <ImageView
             android:id="@+id/pro_version_image"
@@ -133,11 +177,11 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/rate_layout"
-            android:clickable="true"
-            android:focusable="true"
-            android:background="?attr/selectableItemBackground"
             android:layout_width="match_parent"
-            android:layout_height="55dp">
+            android:layout_height="55dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
 
             <ImageView
                 android:layout_width="25dp"
@@ -164,11 +208,11 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/share_layout"
-            android:clickable="true"
-            android:focusable="true"
-            android:background="?attr/selectableItemBackground"
             android:layout_width="match_parent"
-            android:layout_height="55dp">
+            android:layout_height="55dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
 
             <ImageView
                 android:layout_width="25dp"
@@ -195,12 +239,12 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/faq_layout"
-            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:background="?attr/selectableItemBackground"
             android:clickable="true"
             android:focusable="true"
-            android:background="?attr/selectableItemBackground"
-            android:layout_width="match_parent"
-            android:layout_height="55dp">
+            android:visibility="gone">
 
             <ImageView
                 android:layout_width="25dp"
@@ -227,12 +271,12 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/write_us_layout"
-            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:background="?attr/selectableItemBackground"
             android:clickable="true"
             android:focusable="true"
-            android:background="?attr/selectableItemBackground"
-            android:layout_width="match_parent"
-            android:layout_height="55dp">
+            android:visibility="gone">
 
             <ImageView
                 android:layout_width="25dp"
@@ -259,11 +303,11 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/policy_layout"
-            android:clickable="true"
-            android:focusable="true"
-            android:background="?attr/selectableItemBackground"
             android:layout_width="match_parent"
-            android:layout_height="55dp">
+            android:layout_height="55dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
 
             <ImageView
                 android:layout_width="25dp"
@@ -290,11 +334,11 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/agreement_layout"
-            android:clickable="true"
-            android:focusable="true"
-            android:background="?attr/selectableItemBackground"
             android:layout_width="match_parent"
-            android:layout_height="55dp">
+            android:layout_height="55dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
 
             <ImageView
                 android:layout_width="25dp"
@@ -321,9 +365,9 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/release_notes_layout"
-            android:visibility="gone"
             android:layout_width="match_parent"
-            android:layout_height="55dp">
+            android:layout_height="55dp"
+            android:visibility="gone">
 
             <ImageView
                 android:layout_width="25dp"

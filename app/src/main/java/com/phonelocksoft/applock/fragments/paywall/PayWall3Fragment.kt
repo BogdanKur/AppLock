@@ -1,0 +1,176 @@
+package com.phonelocksoft.applock.fragments.paywall
+
+import android.annotation.SuppressLint
+import android.os.Bundle
+import android.text.SpannableStringBuilder
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.text.underline
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnPreDraw
+import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import com.google.firebase.ktx.Firebase
+import com.google.firebase.remoteconfig.ktx.remoteConfig
+import com.phonelocksoft.applock.MainViewModel
+import com.phonelocksoft.applock.R
+import com.phonelocksoft.applock.ads.AdsManager
+import com.phonelocksoft.applock.databinding.FragmentPayWall3Binding
+import com.phonelocksoft.applock.subscription.SubManager
+import com.phonelocksoft.applock.utils.ServiceConfig
+import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
+import com.phonelocksoft.applock.utils.findFragmentNavigator
+import com.revenuecat.purchases.Purchases
+import com.revenuecat.purchases.restorePurchasesWith
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+
+@AndroidEntryPoint
+class PayWall3Fragment : Fragment() {
+    private val TAG = "PayWall3Fragment"
+    private lateinit var binding: FragmentPayWall3Binding
+
+    private val model: MainViewModel by activityViewModels()
+
+    @Inject
+    lateinit var subManager: SubManager
+
+    @Inject
+    lateinit var serviceConfig: ServiceConfig
+
+    @Inject
+    lateinit var adsManager: AdsManager
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        binding = FragmentPayWall3Binding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    private var isYearActive = false
+
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        binding.root.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
+                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            )
+            insets
+        }
+        binding.icClose.setOnClickListener {
+            subManager.closeSubscriptionFragment(findFragmentNavigator())
+            adsManager.showInterstitial("ad_show_after_paywall", requireActivity())
+        }
+
+        isYearActive = Firebase.remoteConfig.getLong("pay_wall_3_default_card") == 2L
+
+        if (subManager.monthOffering != null && subManager.yearOffering != null) {
+            syncCards()
+        } else {
+            subManager.closeSubscriptionFragment(findFragmentNavigator())
+            return
+        }
+
+        binding.scrollView.viewTreeObserver.addOnScrollChangedListener {
+            updateContinueBtn()
+        }
+        binding.root.doOnPreDraw {
+            updateContinueBtn()
+        }
+
+        binding.restorePurchaseText.text = SpannableStringBuilder().underline {
+            append(getString(R.string.restore_purchase))
+        }
+        binding.restorePurchaseTextOverlay.text = SpannableStringBuilder().underline {
+            append(getString(R.string.restore_purchase))
+        }
+        binding.restorePurchaseText.setOnClickListener {
+            Purchases.sharedInstance.restorePurchasesWith {
+                subManager.updateCustomerInfo(it)
+                if (subManager.hasProAccess()) {
+                    subManager.closeSubscriptionFragment(findFragmentNavigator())
+                }
+            }
+        }
+        binding.restorePurchaseTextOverlay.setOnClickListener {
+            Purchases.sharedInstance.restorePurchasesWith {
+                subManager.updateCustomerInfo(it)
+                if (subManager.hasProAccess()) {
+                    subManager.closeSubscriptionFragment(findFragmentNavigator())
+                }
+            }
+        }
+        binding.continueBtn.setOnClickListener {
+            purchase()
+        }
+        binding.continueBtnOverlay.setOnClickListener {
+            purchase()
+        }
+        binding.continueBtnOverlay.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            bottomMargin = model.offerBtnBottomMargin
+        }
+    }
+
+    private fun purchase() {
+        findFragmentNavigator().popBackStack()
+        findFragmentNavigator().navigate(PayWall2Fragment())
+    }
+
+    private fun updateContinueBtn() {
+        val loc = IntArray(2)
+        binding.continueBtn.getLocationOnScreen(loc)
+
+        val loc2 = IntArray(2)
+        binding.continueBtnOverlay.getLocationOnScreen(loc2)
+
+        if (loc[1] > loc2[1]) {
+            binding.continueBtnOverlay.visibility = View.VISIBLE
+            binding.continueGradientOverlay.visibility = View.VISIBLE
+            binding.restorePurchaseTextOverlay.visibility = View.VISIBLE
+            binding.descriptionOverlay.visibility = View.VISIBLE
+            binding.backgroundOverlay.visibility = View.VISIBLE
+            binding.continueBtn.visibility = View.INVISIBLE
+        } else {
+            binding.continueBtnOverlay.visibility = View.INVISIBLE
+            binding.continueGradientOverlay.visibility = View.INVISIBLE
+            binding.restorePurchaseTextOverlay.visibility = View.INVISIBLE
+            binding.descriptionOverlay.visibility = View.INVISIBLE
+            binding.backgroundOverlay.visibility = View.INVISIBLE
+            binding.continueBtn.visibility = View.VISIBLE
+        }
+    }
+
+    private fun syncCards() {
+        val desc = when (isYearActive) {
+            false -> {
+                "${subManager.monthOffering!!.freeDays} ${getDaysDesc(subManager.monthOffering!!.freeDays)}, ${
+                    getString(
+                        R.string.then
+                    )
+                } ${subManager.monthOffering!!.priceString} ${getString(R.string.per_month)}"
+            }
+
+            true -> {
+                "${subManager.yearOffering!!.freeDays} ${getDaysDesc(subManager.yearOffering!!.freeDays)}, ${
+                    getString(
+                        R.string.then
+                    )
+                } ${subManager.yearOffering!!.priceString} ${getString(R.string.per_year)}"
+            }
+        } + "\n" + getString(R.string.cancel_anytime)
+        binding.subDesc.text = desc
+    }
+
+    private fun getDaysDesc(days: Int) = when (days) {
+        3 -> getString(R.string.three_days_trial)
+        else -> getString(R.string.seven_days_trial)
+    }
+}

@@ -23,6 +23,7 @@ import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentCreateQuestionBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.main.AppListFragment
+import com.phonelocksoft.applock.subscription.SubManager
 import com.phonelocksoft.applock.utils.*
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
@@ -41,6 +42,9 @@ class CreateQuestionFragment : Fragment() {
 
     @Inject
     lateinit var adsManager: AdsManager
+
+    @Inject
+    lateinit var subManager: SubManager
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -107,7 +111,7 @@ class CreateQuestionFragment : Fragment() {
                 getString(R.string.answer_saved),
                 true
             )
-            findFragmentNavigator().navigate(AppListFragment(), true)
+            subManager.showSubscriptionFragment(findFragmentNavigator(), true)
             adsManager.showInterstitial("after_security_question", requireActivity())
         }
         updateContinueBtn()

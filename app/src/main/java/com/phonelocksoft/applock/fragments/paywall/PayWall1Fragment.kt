@@ -25,10 +25,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
+import com.google.firebase.ktx.Firebase
+import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.PayWall1Adapter
 import com.phonelocksoft.applock.adapters.PayWall1DescAdapter
+import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentPayWall1Binding
 import com.phonelocksoft.applock.subscription.SubManager
 import com.phonelocksoft.applock.utils.ServiceConfig
@@ -57,6 +60,9 @@ class PayWall1Fragment : Fragment() {
     @Inject
     lateinit var serviceConfig: ServiceConfig
 
+    @Inject
+    lateinit var adsManager: AdsManager
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -79,8 +85,11 @@ class PayWall1Fragment : Fragment() {
             insets
         }
         binding.icClose.setOnClickListener {
-            findFragmentNavigator().popBackStack()
+            subManager.closeSubscriptionFragment(findFragmentNavigator())
+            adsManager.showInterstitial("ad_show_after_paywall", requireActivity())
         }
+
+        isYearActive = Firebase.remoteConfig.getLong("pay_wall_1_default_card") == 2L
 
         binding.imagePager.adapter = PayWall1Adapter()
         binding.imagePager.offscreenPageLimit = 2
@@ -170,7 +179,7 @@ class PayWall1Fragment : Fragment() {
         if (subManager.monthOffering != null && subManager.yearOffering != null) {
             syncCards()
         } else {
-            findFragmentNavigator().popBackStack()
+            subManager.closeSubscriptionFragment(findFragmentNavigator())
             return
         }
 
@@ -191,7 +200,7 @@ class PayWall1Fragment : Fragment() {
             Purchases.sharedInstance.restorePurchasesWith {
                 subManager.updateCustomerInfo(it)
                 if (subManager.hasProAccess()) {
-                    findFragmentNavigator().popBackStack()
+                    subManager.closeSubscriptionFragment(findFragmentNavigator())
                 }
             }
         }
@@ -199,7 +208,7 @@ class PayWall1Fragment : Fragment() {
             Purchases.sharedInstance.restorePurchasesWith {
                 subManager.updateCustomerInfo(it)
                 if (subManager.hasProAccess()) {
-                    findFragmentNavigator().popBackStack()
+                    subManager.closeSubscriptionFragment(findFragmentNavigator())
                 }
             }
         }
@@ -223,8 +232,9 @@ class PayWall1Fragment : Fragment() {
             ).build(),
             onSuccess = { _, customerInfo ->
                 subManager.updateCustomerInfo(customerInfo)
+                subManager.logPurchaseCreated()
                 if (subManager.hasProAccess()) {
-                    findFragmentNavigator().popBackStack()
+                    subManager.closeSubscriptionFragment(findFragmentNavigator())
                 }
             }
         )

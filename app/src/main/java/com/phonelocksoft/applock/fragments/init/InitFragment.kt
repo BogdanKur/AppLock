@@ -18,6 +18,7 @@ import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentInitBinding
 import com.phonelocksoft.applock.fragments.paywall.PayWall1Fragment
 import com.phonelocksoft.applock.fragments.paywall.PayWall2Fragment
+import com.phonelocksoft.applock.fragments.paywall.PayWall3Fragment
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
 import dagger.hilt.android.AndroidEntryPoint
@@ -52,7 +53,7 @@ class InitFragment : Fragment() {
         }
 
         binding.startBtn.setOnClickListener {
-            findFragmentNavigator().navigate(PayWall1Fragment(), true)
+            findFragmentNavigator().navigate(PolicyFragment(), true)
         }
 
         Firebase.analytics.logEvent("pervyy_ekran_posle_ustanovk", null)

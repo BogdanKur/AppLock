@@ -91,6 +91,7 @@
     <string name="biometric_desc">Authentication required. Touch the fingerprint scanner</string>
     <string name="input_password">Enter password</string>
     <string name="standart_version">Standard version</string>
+    <string name="pro_version">PRO version</string>
     <string name="get_pro_version">Get PRO version</string>
     <string name="rate_us">Rate us</string>
     <string name="share">Share</string>
@@ -207,7 +208,7 @@
     <string name="internet_required_for_rewards">To receive a reward, an internet connection is required</string>
     <string name="not_recognized">Not recognized</string>
     <string name="no_restrictions">No restrictions</string>
-    <string name="xiaomi_optimization_hint_desc">There will be no activity control\nlimit applications</string>
+    <string name="xiaomi_optimization_hint_desc">There will be no activity control limit applications</string>
     <string name="choose">Choose</string>
     <string name="connect_applock_pro">Подключите AppLock PRO</string>
     <string name="connect_desc">Получите\nполный доступ!</string>
@@ -238,4 +239,7 @@
     <string name="per_year">per year.</string>
     <string name="one_time_payment">One-time payment</string>
     <string name="cancel_anytime">Cancel anytime on Google Play.</string>
+    <string name="you_are_using_the_standard_version">You are using the Standart version</string>
+    <string name="standart_version_desc">You are currently using the free version of the AppLock app with ads. You can upgrade your account to PRO status and enjoy the app without ads and with many exclusive features.</string>
+    <string name="go_to_pro">Go to PRO</string>
 </resources>

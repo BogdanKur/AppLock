@@ -3,8 +3,17 @@ package com.phonelocksoft.applock.subscription
 import android.content.Context
 import android.util.Log
 import androidx.core.content.edit
+import com.google.firebase.analytics.ktx.analytics
+import com.google.firebase.ktx.Firebase
+import com.google.firebase.remoteconfig.ktx.remoteConfig
+import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.main.AppListFragment
+import com.phonelocksoft.applock.fragments.paywall.PayWall1Fragment
+import com.phonelocksoft.applock.fragments.paywall.PayWall2Fragment
+import com.phonelocksoft.applock.fragments.paywall.PayWall3Fragment
 import com.phonelocksoft.applock.model.PurchaseData
 import com.phonelocksoft.applock.model.PurchasePayTime
+import com.phonelocksoft.applock.navigate.FragmentNavigator
 import com.revenuecat.purchases.CustomerInfo
 import com.revenuecat.purchases.PackageType
 import com.revenuecat.purchases.Purchases
@@ -16,7 +25,8 @@ import javax.inject.Singleton
 
 @Singleton
 class SubManager @Inject constructor(
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val localDatabase: LocalDatabase
 ) {
     private val TAG = "SubManager"
     private val prefs = context.getSharedPreferences("prefs", Context.MODE_PRIVATE)
@@ -25,6 +35,7 @@ class SubManager @Inject constructor(
     var monthOffering: PurchaseData? = null
     var yearOffering: PurchaseData? = null
     var lifetimeOffering: PurchaseData? = null
+    var afterControlQuestion: Boolean = false
 
     fun updateCustomerInfo(customerInfo: CustomerInfo) {
         Log.d(TAG, "updateCustomerInfo: $customerInfo")
@@ -74,7 +85,8 @@ class SubManager @Inject constructor(
                     yearPackage
                 )
 
-                val lifeTimePackage =  it.current!!.availablePackages.first { it.packageType == PackageType.LIFETIME }
+                val lifeTimePackage =
+                    it.current!!.availablePackages.first { it.packageType == PackageType.LIFETIME }
                 val lifeTimePrice = lifeTimePackage.product.price.amountMicros / 1000000.0
                 val lifeTimePriceStr = lifeTimePackage.product.price.formatted
                 lifetimeOffering = PurchaseData(
@@ -88,5 +100,40 @@ class SubManager @Inject constructor(
                 e.printStackTrace()
             }
         })
+    }
+
+    fun showSubscriptionFragment(
+        fragmentNavigator: FragmentNavigator,
+        afterControlQuestion: Boolean = false
+    ) {
+        this.afterControlQuestion = afterControlQuestion
+        var fragmentNumber = Firebase.remoteConfig.getLong("pay_wall_number").toInt()
+        if (fragmentNumber == 3 && localDatabase.isThirdPaywallShown()) {
+            fragmentNumber = 2
+        }
+        val fragment = when (fragmentNumber) {
+            1 -> PayWall1Fragment()
+            2 -> PayWall2Fragment()
+            else -> PayWall3Fragment()
+        }
+        fragmentNavigator.navigate(fragment, afterControlQuestion)
+    }
+
+    fun closeSubscriptionFragment(fragmentNavigator: FragmentNavigator) {
+        if (afterControlQuestion) {
+            fragmentNavigator.navigate(AppListFragment(), true)
+        } else {
+            fragmentNavigator.popBackStack()
+        }
+    }
+
+    fun logPurchaseCreated() {
+        if (afterControlQuestion) {
+            Firebase.analytics.logEvent("purchased_after_control_question", null)
+            Log.d("Analytics", "Log event: purchased_after_control_question")
+        } else {
+            Firebase.analytics.logEvent("purchased_after_some_time", null)
+            Log.d("Analytics", "Log event: purchased_after_some_time")
+        }
     }
 }

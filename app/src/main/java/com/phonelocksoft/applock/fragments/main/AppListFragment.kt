@@ -8,6 +8,7 @@ import android.content.SharedPreferences
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -31,6 +32,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayoutMediator
 import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
@@ -44,12 +46,14 @@ import com.phonelocksoft.applock.activities.overlay.XiaomiOverlayHintActivity
 import com.phonelocksoft.applock.adapters.AppTypeAdapter
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentAppListBinding
+import com.phonelocksoft.applock.databinding.LayoutUseStandartVersionBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.IntrudersFragment
 import com.phonelocksoft.applock.fragments.dialog.IntrudersBottomSheetFragment
 import com.phonelocksoft.applock.fragments.dialog.RatingFragment
 import com.phonelocksoft.applock.services.FService
 import com.phonelocksoft.applock.services.ServiceManager
+import com.phonelocksoft.applock.subscription.SubManager
 import com.phonelocksoft.applock.utils.AutoStartHelper
 import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
@@ -96,6 +100,9 @@ class AppListFragment : Fragment() {
     @Inject
     lateinit var adsManager: AdsManager
 
+    @Inject
+    lateinit var subManager: SubManager
+
     private val model: MainViewModel by activityViewModels()
 
     private var lockClickCount = 0
@@ -114,6 +121,8 @@ class AppListFragment : Fragment() {
             requireActivity().window.statusBarColor = Color.TRANSPARENT
             adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
             updateIntruders(false)
+            binding.proIndicator.isVisible = subManager.hasProAccess()
+            syncNavigationDrawer()
         }
     }
 
@@ -127,6 +136,8 @@ class AppListFragment : Fragment() {
             )
         requireActivity().window.statusBarColor = Color.TRANSPARENT
         adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
+        binding.proIndicator.isVisible = subManager.hasProAccess()
+        syncNavigationDrawer()
 
         binding.drawerContent.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
@@ -256,6 +267,43 @@ class AppListFragment : Fragment() {
         binding.icMask2.setOnClickListener {
             openIntruderScreen()
         }
+
+        binding.navigationView.standartQuestionIcon.setOnClickListener {
+            showStandartVersionDialog()
+        }
+        binding.navigationView.proLayoutBtn.setOnClickListener {
+            subManager.showSubscriptionFragment(findFragmentNavigator(), false)
+        }
+    }
+
+    private fun showStandartVersionDialog() {
+        val view = LayoutUseStandartVersionBinding.inflate(layoutInflater)
+        val alert = MaterialAlertDialogBuilder(requireContext())
+            .setView(view.root)
+            .setCancelable(true)
+            .show()
+        alert.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        view.goToProBtn.setOnClickListener {
+            subManager.showSubscriptionFragment(findFragmentNavigator(), false)
+            alert.cancel()
+        }
+        view.closeBtn.setOnClickListener {
+            alert.cancel()
+        }
+    }
+
+    private fun syncNavigationDrawer() {
+        binding.navigationView.header.setImageResource(
+            if (subManager.hasProAccess()) R.drawable.drawer_top_pro_bg else R.drawable.drawer_top_regular_bg
+        )
+        binding.navigationView.proVersionIcon.isVisible = subManager.hasProAccess()
+        binding.navigationView.proVersionText.isVisible = subManager.hasProAccess()
+        binding.navigationView.proQuestionIcon.isVisible = subManager.hasProAccess()
+
+        binding.navigationView.proLayout.isVisible = !subManager.hasProAccess()
+        binding.navigationView.freeIcon.isVisible = !subManager.hasProAccess()
+        binding.navigationView.standartVersionText.isVisible = !subManager.hasProAccess()
+        binding.navigationView.standartQuestionIcon.isVisible = !subManager.hasProAccess()
     }
 
     private fun openIntruderScreen() {
