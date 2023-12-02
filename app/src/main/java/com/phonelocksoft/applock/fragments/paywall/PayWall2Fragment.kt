@@ -281,7 +281,7 @@ class PayWall2Fragment : Fragment() {
                     getString(
                         R.string.then
                     )
-                } ${subManager.monthOffering!!.priceString} ${getString(R.string.per_month)}"
+                } ${subManager.monthOffering!!.priceString} ${getString(R.string.per_month)}" + "\n" + getString(R.string.cancel_anytime)
             }
 
             SelectedMode.YEAR -> {
@@ -289,13 +289,13 @@ class PayWall2Fragment : Fragment() {
                     getString(
                         R.string.then
                     )
-                } ${subManager.yearOffering!!.priceString} ${getString(R.string.per_year)}"
+                } ${subManager.yearOffering!!.priceString} ${getString(R.string.per_year)}" + "\n" + getString(R.string.cancel_anytime)
             }
 
             SelectedMode.LIFETIME -> {
                 "${getString(R.string.one_time_payment)} ${subManager.lifetimeOffering!!.priceString}."
             }
-        } + "\n" + getString(R.string.cancel_anytime)
+        }
         binding.subDesc.text = desc
     }
 

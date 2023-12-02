@@ -175,17 +175,23 @@ class SettingsFragment : Fragment() {
             localDatabase.setPasswordErrorVibration(isChecked)
         }
 
-        binding.hideShowIconTitle.doOnPreDraw {
-            val textShader: Shader = LinearGradient(
-                0f,
-                0f,
-                binding.hideShowIconTitle.width.toFloat(),
-                0f,
-                intArrayOf(Color.parseColor("#EF6161"), Color.parseColor("#F1AC44")),
-                floatArrayOf(0f, 1f),
-                Shader.TileMode.CLAMP
-            )
-            binding.hideShowIconTitle.paint.shader = textShader
+        if (!subManager.hasProAccess()) {
+            binding.hideShowIconTitle.doOnPreDraw {
+                val textShader: Shader = LinearGradient(
+                    0f,
+                    0f,
+                    binding.hideShowIconTitle.width.toFloat(),
+                    0f,
+                    intArrayOf(Color.parseColor("#EF6161"), Color.parseColor("#F1AC44")),
+                    floatArrayOf(0f, 1f),
+                    Shader.TileMode.CLAMP
+                )
+                binding.hideShowIconTitle.paint.shader = textShader
+            }
+            binding.hideShowIconCrystal.isVisible = true
+        } else {
+            binding.hideShowIconTitle.paint.shader = null
+            binding.hideShowIconCrystal.isVisible = false
         }
     }
 
@@ -273,18 +279,24 @@ class SettingsFragment : Fragment() {
             }
         }
 
-        val paint: TextPaint = binding.passwordSettingsTitle.paint
-        val width = paint.measureText(binding.passwordSettingsTitle.text.toString())
-        val textShader: Shader = LinearGradient(
-            0f,
-            0f,
-            width,
-            0f,
-            intArrayOf(Color.parseColor("#EF6161"), Color.parseColor("#F1AC44")),
-            floatArrayOf(0f, 1f),
-            Shader.TileMode.CLAMP
-        )
-        binding.passwordSettingsTitle.paint.shader = textShader
+        if (!subManager.hasProAccess()) {
+            val paint: TextPaint = binding.passwordSettingsTitle.paint
+            val width = paint.measureText(binding.passwordSettingsTitle.text.toString())
+            val textShader: Shader = LinearGradient(
+                0f,
+                0f,
+                width,
+                0f,
+                intArrayOf(Color.parseColor("#EF6161"), Color.parseColor("#F1AC44")),
+                floatArrayOf(0f, 1f),
+                Shader.TileMode.CLAMP
+            )
+            binding.passwordSettingsTitle.paint.shader = textShader
+            binding.passwordSettingsCrystal.isVisible = true
+        } else {
+            binding.passwordSettingsTitle.paint.shader = null
+            binding.passwordSettingsCrystal.isVisible = false
+        }
     }
 
     override fun onHiddenChanged(hidden: Boolean) {

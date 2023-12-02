@@ -144,6 +144,11 @@ class AppListFragment : Fragment() {
         adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
         binding.proTextIndicator.isVisible = subManager.hasProAccess()
         binding.proCrystalIndicator.isVisible = !subManager.hasProAccess()
+
+        binding.proCrystalIndicator.setOnClickListener {
+            subManager.showSubscriptionFragment(findFragmentNavigator(), false)
+        }
+
         syncNavigationDrawer()
 
         binding.drawerContent.doOnApplyWindowInsets { view, insets, rect ->

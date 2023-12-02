@@ -253,6 +253,7 @@
                                 app:layout_constraintTop_toTopOf="parent" />
 
                             <ImageView
+                                android:id="@+id/hide_show_icon_crystal"
                                 android:layout_width="33dp"
                                 android:layout_height="33dp"
                                 android:src="@drawable/ic_crystal"
@@ -436,6 +437,7 @@
                             app:layout_constraintTop_toTopOf="parent" />
 
                         <ImageView
+                            android:id="@+id/password_settings_crystal"
                             android:layout_width="33dp"
                             android:layout_height="33dp"
                             android:src="@drawable/ic_crystal"

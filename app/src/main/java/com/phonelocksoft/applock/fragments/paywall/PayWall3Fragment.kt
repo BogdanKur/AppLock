@@ -24,7 +24,9 @@ import com.phonelocksoft.applock.subscription.SubManager
 import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
+import com.revenuecat.purchases.PurchaseParams
 import com.revenuecat.purchases.Purchases
+import com.revenuecat.purchases.purchaseWith
 import com.revenuecat.purchases.restorePurchasesWith
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -149,8 +151,23 @@ class PayWall3Fragment : Fragment() {
     }
 
     private fun purchase() {
-        findFragmentNavigator().popBackStack()
-        findFragmentNavigator().navigate(PayWall2Fragment())
+        serviceConfig.allowedAll = true
+        Purchases.sharedInstance.purchaseWith(
+            PurchaseParams.Builder(
+                requireActivity(),
+                when (isYearActive) {
+                    false -> subManager.monthOffering!!.googlePackage
+                    true -> subManager.yearOffering!!.googlePackage
+                }
+            ).build(),
+            onSuccess = { _, customerInfo ->
+                subManager.updateCustomerInfo(customerInfo)
+                subManager.logPurchaseCreated()
+                if (subManager.hasProAccess()) {
+                    subManager.closeSubscriptionFragment(findFragmentNavigator())
+                }
+            }
+        )
     }
 
     private fun updateContinueBtn() {
