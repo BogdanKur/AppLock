@@ -22,611 +22,620 @@
                 android:src="@drawable/pay_wall_2_bg"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <ImageView
-                android:id="@+id/ic_close"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="20dp"
-                android:padding="12dp"
-                android:src="@drawable/ic_paywall_close"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <ImageView
-                android:id="@+id/crystal_icon"
-                android:layout_width="64dp"
-                android:layout_height="64dp"
-                android:layout_marginTop="10dp"
-                android:src="@drawable/ic_crystal"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@id/ic_close" />
-
-            <TextView
-                android:id="@+id/connect_title"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/scroll_container"
+                app:layout_constraintTop_toTopOf="parent"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
-                android:fontFamily="@font/semi_bold"
-                android:text="@string/upgrade_to_pro"
-                android:textAlignment="center"
-                android:textColor="#4BC382"
-                android:textSize="26sp"
-                app:layout_constraintTop_toBottomOf="@id/crystal_icon" />
+                android:layout_height="wrap_content">
 
-            <TextView
-                android:id="@+id/pro_title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="26dp"
-                android:layout_marginEnd="28dp"
-                android:fontFamily="@font/bold"
-                android:text="@string/pro"
-                android:textColor="#4BC382"
-                android:textSize="12sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/connect_title" />
 
-            <TextView
-                android:id="@+id/basic_title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="34dp"
-                android:fontFamily="@font/bold"
-                android:text="@string/basic"
-                android:textColor="#535353"
-                android:textSize="12sp"
-                app:layout_constraintEnd_toStartOf="@id/pro_title"
-                app:layout_constraintTop_toTopOf="@id/pro_title" />
+                <ImageView
+                    android:id="@+id/ic_close"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="20dp"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_paywall_close"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-            <ImageView
-                android:id="@+id/hor_line"
-                android:layout_width="match_parent"
-                android:layout_height="1.5dp"
-                android:layout_marginHorizontal="18dp"
-                android:layout_marginTop="13dp"
-                android:src="#33A4C2CD"
-                app:layout_constraintTop_toBottomOf="@id/pro_title" />
+                <ImageView
+                    android:id="@+id/crystal_icon"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:layout_marginTop="10dp"
+                    android:src="@drawable/ic_crystal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/ic_close" />
 
-            <ImageView
-                android:id="@+id/no_image_1"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="24dp"
-                android:src="@drawable/ic_pay_wall2_no_access"
-                app:layout_constraintEnd_toEndOf="@id/basic_title"
-                app:layout_constraintStart_toStartOf="@id/basic_title"
-                app:layout_constraintTop_toBottomOf="@id/hor_line" />
-
-            <ImageView
-                android:id="@+id/no_image_2"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="24dp"
-                android:src="@drawable/ic_pay_wall2_no_access"
-                app:layout_constraintEnd_toEndOf="@id/basic_title"
-                app:layout_constraintStart_toStartOf="@id/basic_title"
-                app:layout_constraintTop_toBottomOf="@id/no_image_1" />
-
-            <ImageView
-                android:id="@+id/no_image_3"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="24dp"
-                android:src="@drawable/ic_pay_wall2_no_access"
-                app:layout_constraintEnd_toEndOf="@id/basic_title"
-                app:layout_constraintStart_toStartOf="@id/basic_title"
-                app:layout_constraintTop_toBottomOf="@id/no_image_2" />
-
-            <ImageView
-                android:id="@+id/no_image_4"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="24dp"
-                android:src="@drawable/ic_pay_wall2_no_access"
-                app:layout_constraintEnd_toEndOf="@id/basic_title"
-                app:layout_constraintStart_toStartOf="@id/basic_title"
-                app:layout_constraintTop_toBottomOf="@id/no_image_3" />
-
-            <ImageView
-                android:id="@+id/no_image_5"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="24dp"
-                android:src="@drawable/ic_pay_wall2_no_access"
-                app:layout_constraintEnd_toEndOf="@id/basic_title"
-                app:layout_constraintStart_toStartOf="@id/basic_title"
-                app:layout_constraintTop_toBottomOf="@id/no_image_4" />
-
-            <ImageView
-                android:id="@+id/yes_image_1"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="24dp"
-                android:src="@drawable/ic_pay_wall2_has_access"
-                app:layout_constraintEnd_toEndOf="@id/pro_title"
-                app:layout_constraintStart_toStartOf="@id/pro_title"
-                app:layout_constraintTop_toBottomOf="@id/hor_line" />
-
-            <ImageView
-                android:id="@+id/yes_image_2"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="24dp"
-                android:src="@drawable/ic_pay_wall2_has_access"
-                app:layout_constraintEnd_toEndOf="@id/pro_title"
-                app:layout_constraintStart_toStartOf="@id/pro_title"
-                app:layout_constraintTop_toBottomOf="@id/yes_image_1" />
-
-            <ImageView
-                android:id="@+id/yes_image_3"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="24dp"
-                android:src="@drawable/ic_pay_wall2_has_access"
-                app:layout_constraintEnd_toEndOf="@id/pro_title"
-                app:layout_constraintStart_toStartOf="@id/pro_title"
-                app:layout_constraintTop_toBottomOf="@id/yes_image_2" />
-
-            <ImageView
-                android:id="@+id/yes_image_4"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="24dp"
-                android:src="@drawable/ic_pay_wall2_has_access"
-                app:layout_constraintEnd_toEndOf="@id/pro_title"
-                app:layout_constraintStart_toStartOf="@id/pro_title"
-                app:layout_constraintTop_toBottomOf="@id/yes_image_3" />
-
-            <ImageView
-                android:id="@+id/yes_image_5"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="24dp"
-                android:src="@drawable/ic_pay_wall2_has_access"
-                app:layout_constraintEnd_toEndOf="@id/pro_title"
-                app:layout_constraintStart_toStartOf="@id/pro_title"
-                app:layout_constraintTop_toBottomOf="@id/yes_image_4" />
-
-            <ImageView
-                android:id="@+id/access_image_1"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginStart="26dp"
-                android:layout_marginTop="24dp"
-                android:padding="2dp"
-                android:src="@drawable/ic_paywall_no_ad"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/hor_line" />
-
-            <ImageView
-                android:id="@+id/access_image_2"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="24dp"
-                android:padding="2dp"
-                android:src="@drawable/ic_paywall_keyboard"
-                app:layout_constraintEnd_toEndOf="@id/access_image_1"
-                app:layout_constraintStart_toStartOf="@id/access_image_1"
-                app:layout_constraintTop_toBottomOf="@id/access_image_1" />
-
-            <ImageView
-                android:id="@+id/access_image_3"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="24dp"
-                android:padding="2dp"
-                android:src="@drawable/ic_paywall_intruder"
-                app:layout_constraintEnd_toEndOf="@id/access_image_1"
-                app:layout_constraintStart_toStartOf="@id/access_image_1"
-                app:layout_constraintTop_toBottomOf="@id/access_image_2" />
-
-            <ImageView
-                android:id="@+id/access_image_4"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="24dp"
-                android:padding="2dp"
-                android:src="@drawable/ic_paywall_message"
-                app:layout_constraintEnd_toEndOf="@id/access_image_1"
-                app:layout_constraintStart_toStartOf="@id/access_image_1"
-                app:layout_constraintTop_toBottomOf="@id/access_image_3" />
-
-            <ImageView
-                android:id="@+id/access_image_5"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginTop="24dp"
-                android:padding="2dp"
-                android:src="@drawable/ic_paywall_invisible_lines"
-                app:layout_constraintEnd_toEndOf="@id/access_image_1"
-                app:layout_constraintStart_toStartOf="@id/access_image_1"
-                app:layout_constraintTop_toBottomOf="@id/access_image_4" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:fontFamily="@font/medium"
-                android:text="@string/no_ad_version"
-                android:textColor="#535353"
-                android:textSize="16sp"
-                app:layout_constraintBottom_toBottomOf="@id/access_image_1"
-                app:layout_constraintEnd_toStartOf="@id/no_image_1"
-                app:layout_constraintStart_toEndOf="@id/access_image_1"
-                app:layout_constraintTop_toTopOf="@id/access_image_1" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:fontFamily="@font/medium"
-                android:text="@string/random_keyboard"
-                android:textColor="#535353"
-                android:textSize="16sp"
-                app:layout_constraintBottom_toBottomOf="@id/access_image_2"
-                app:layout_constraintEnd_toStartOf="@id/no_image_2"
-                app:layout_constraintStart_toEndOf="@id/access_image_2"
-                app:layout_constraintTop_toTopOf="@id/access_image_2" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:fontFamily="@font/medium"
-                android:text="@string/intruder_selfie"
-                android:textColor="#535353"
-                android:textSize="16sp"
-                app:layout_constraintBottom_toBottomOf="@id/access_image_3"
-                app:layout_constraintEnd_toStartOf="@id/no_image_3"
-                app:layout_constraintStart_toEndOf="@id/access_image_3"
-                app:layout_constraintTop_toTopOf="@id/access_image_3" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:fontFamily="@font/medium"
-                android:text="@string/fake_message"
-                android:textColor="#535353"
-                android:textSize="16sp"
-                app:layout_constraintBottom_toBottomOf="@id/access_image_4"
-                app:layout_constraintEnd_toStartOf="@id/no_image_4"
-                app:layout_constraintStart_toEndOf="@id/access_image_4"
-                app:layout_constraintTop_toTopOf="@id/access_image_4" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:fontFamily="@font/medium"
-                android:text="@string/invisible_lines"
-                android:textColor="#535353"
-                android:textSize="16sp"
-                app:layout_constraintBottom_toBottomOf="@id/access_image_5"
-                app:layout_constraintEnd_toStartOf="@id/no_image_5"
-                app:layout_constraintStart_toEndOf="@id/access_image_5"
-                app:layout_constraintTop_toTopOf="@id/access_image_5" />
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/month_card"
-                android:layout_width="0dp"
-                android:layout_height="165dp"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="60dp"
-                app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="11dp"
-                app:cardElevation="0dp"
-                app:layout_constraintEnd_toStartOf="@id/year_card"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/access_image_5"
-                app:strokeColor="#3325A2E0"
-                app:strokeWidth="1.5dp">
-
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <TextView
+                    android:id="@+id/connect_title"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="12dp"
+                    android:fontFamily="@font/semi_bold"
+                    android:text="@string/upgrade_to_pro"
+                    android:textAlignment="center"
+                    android:textColor="#4BC382"
+                    android:textSize="26sp"
+                    app:layout_constraintTop_toBottomOf="@id/crystal_icon" />
 
-                    <ImageView
-                        android:id="@+id/month_card_bg"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:src="@color/pay_wall_2_inactive_color" />
+                <TextView
+                    android:id="@+id/pro_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="26dp"
+                    android:layout_marginEnd="28dp"
+                    android:fontFamily="@font/bold"
+                    android:text="@string/pro"
+                    android:textColor="#4BC382"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/connect_title" />
 
-                    <TextView
-                        android:id="@+id/month_title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:fontFamily="@font/bold"
-                        android:text="1"
-                        android:textColor="#363636"
-                        android:textSize="27sp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                <TextView
+                    android:id="@+id/basic_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="34dp"
+                    android:fontFamily="@font/bold"
+                    android:text="@string/basic"
+                    android:textColor="#535353"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toStartOf="@id/pro_title"
+                    app:layout_constraintTop_toTopOf="@id/pro_title" />
 
-                    <TextView
-                        android:id="@+id/month_desc"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="-5dp"
-                        android:fontFamily="@font/medium"
-                        android:text="@string/month"
-                        android:textColor="#363636"
-                        android:textSize="16sp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/month_title" />
-
-                    <TextView
-                        android:id="@+id/month_price"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:fontFamily="@font/bold"
-                        android:text="3.99 $"
-                        android:textColor="@color/primary"
-                        android:textSize="20sp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/month_desc" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <ImageView
-                android:id="@+id/year_header_image"
-                android:layout_width="0dp"
-                android:layout_height="42dp"
-                android:layout_marginBottom="-14dp"
-                android:src="@drawable/pay_wall_2_year_bg_active"
-                app:layout_constraintBottom_toTopOf="@id/year_card"
-                app:layout_constraintEnd_toEndOf="@id/year_card"
-                app:layout_constraintStart_toStartOf="@id/year_card" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/bold"
-                android:text="@string/popular"
-                android:textAllCaps="true"
-                android:textColor="@color/white"
-                android:textSize="12sp"
-                app:layout_constraintBottom_toTopOf="@id/year_card"
-                app:layout_constraintEnd_toEndOf="@id/year_header_image"
-                app:layout_constraintStart_toStartOf="@id/year_header_image"
-                app:layout_constraintTop_toTopOf="@id/year_header_image" />
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/year_card"
-                android:layout_width="0dp"
-                android:layout_height="165dp"
-                android:layout_marginHorizontal="10dp"
-                app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="11dp"
-                app:cardElevation="0dp"
-                app:layout_constraintEnd_toStartOf="@id/lifetime_card"
-                app:layout_constraintStart_toEndOf="@id/month_card"
-                app:layout_constraintTop_toTopOf="@id/month_card"
-                app:strokeColor="#3325A2E0"
-                app:strokeWidth="1.5dp">
-
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <ImageView
+                    android:id="@+id/hor_line"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="1.5dp"
+                    android:layout_marginHorizontal="18dp"
+                    android:layout_marginTop="13dp"
+                    android:src="#33A4C2CD"
+                    app:layout_constraintTop_toBottomOf="@id/pro_title" />
 
-                    <ImageView
-                        android:id="@+id/year_card_bg"
+                <ImageView
+                    android:id="@+id/no_image_1"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="24dp"
+                    android:src="@drawable/ic_pay_wall2_no_access"
+                    app:layout_constraintEnd_toEndOf="@id/basic_title"
+                    app:layout_constraintStart_toStartOf="@id/basic_title"
+                    app:layout_constraintTop_toBottomOf="@id/hor_line" />
+
+                <ImageView
+                    android:id="@+id/no_image_2"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="24dp"
+                    android:src="@drawable/ic_pay_wall2_no_access"
+                    app:layout_constraintEnd_toEndOf="@id/basic_title"
+                    app:layout_constraintStart_toStartOf="@id/basic_title"
+                    app:layout_constraintTop_toBottomOf="@id/no_image_1" />
+
+                <ImageView
+                    android:id="@+id/no_image_3"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="24dp"
+                    android:src="@drawable/ic_pay_wall2_no_access"
+                    app:layout_constraintEnd_toEndOf="@id/basic_title"
+                    app:layout_constraintStart_toStartOf="@id/basic_title"
+                    app:layout_constraintTop_toBottomOf="@id/no_image_2" />
+
+                <ImageView
+                    android:id="@+id/no_image_4"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="24dp"
+                    android:src="@drawable/ic_pay_wall2_no_access"
+                    app:layout_constraintEnd_toEndOf="@id/basic_title"
+                    app:layout_constraintStart_toStartOf="@id/basic_title"
+                    app:layout_constraintTop_toBottomOf="@id/no_image_3" />
+
+                <ImageView
+                    android:id="@+id/no_image_5"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="24dp"
+                    android:src="@drawable/ic_pay_wall2_no_access"
+                    app:layout_constraintEnd_toEndOf="@id/basic_title"
+                    app:layout_constraintStart_toStartOf="@id/basic_title"
+                    app:layout_constraintTop_toBottomOf="@id/no_image_4" />
+
+                <ImageView
+                    android:id="@+id/yes_image_1"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="24dp"
+                    android:src="@drawable/ic_pay_wall2_has_access"
+                    app:layout_constraintEnd_toEndOf="@id/pro_title"
+                    app:layout_constraintStart_toStartOf="@id/pro_title"
+                    app:layout_constraintTop_toBottomOf="@id/hor_line" />
+
+                <ImageView
+                    android:id="@+id/yes_image_2"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="24dp"
+                    android:src="@drawable/ic_pay_wall2_has_access"
+                    app:layout_constraintEnd_toEndOf="@id/pro_title"
+                    app:layout_constraintStart_toStartOf="@id/pro_title"
+                    app:layout_constraintTop_toBottomOf="@id/yes_image_1" />
+
+                <ImageView
+                    android:id="@+id/yes_image_3"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="24dp"
+                    android:src="@drawable/ic_pay_wall2_has_access"
+                    app:layout_constraintEnd_toEndOf="@id/pro_title"
+                    app:layout_constraintStart_toStartOf="@id/pro_title"
+                    app:layout_constraintTop_toBottomOf="@id/yes_image_2" />
+
+                <ImageView
+                    android:id="@+id/yes_image_4"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="24dp"
+                    android:src="@drawable/ic_pay_wall2_has_access"
+                    app:layout_constraintEnd_toEndOf="@id/pro_title"
+                    app:layout_constraintStart_toStartOf="@id/pro_title"
+                    app:layout_constraintTop_toBottomOf="@id/yes_image_3" />
+
+                <ImageView
+                    android:id="@+id/yes_image_5"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="24dp"
+                    android:src="@drawable/ic_pay_wall2_has_access"
+                    app:layout_constraintEnd_toEndOf="@id/pro_title"
+                    app:layout_constraintStart_toStartOf="@id/pro_title"
+                    app:layout_constraintTop_toBottomOf="@id/yes_image_4" />
+
+                <ImageView
+                    android:id="@+id/access_image_1"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="26dp"
+                    android:layout_marginTop="24dp"
+                    android:padding="2dp"
+                    android:src="@drawable/ic_paywall_no_ad"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/hor_line" />
+
+                <ImageView
+                    android:id="@+id/access_image_2"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="24dp"
+                    android:padding="2dp"
+                    android:src="@drawable/ic_paywall_keyboard"
+                    app:layout_constraintEnd_toEndOf="@id/access_image_1"
+                    app:layout_constraintStart_toStartOf="@id/access_image_1"
+                    app:layout_constraintTop_toBottomOf="@id/access_image_1" />
+
+                <ImageView
+                    android:id="@+id/access_image_3"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="24dp"
+                    android:padding="2dp"
+                    android:src="@drawable/ic_paywall_intruder"
+                    app:layout_constraintEnd_toEndOf="@id/access_image_1"
+                    app:layout_constraintStart_toStartOf="@id/access_image_1"
+                    app:layout_constraintTop_toBottomOf="@id/access_image_2" />
+
+                <ImageView
+                    android:id="@+id/access_image_4"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="24dp"
+                    android:padding="2dp"
+                    android:src="@drawable/ic_paywall_message"
+                    app:layout_constraintEnd_toEndOf="@id/access_image_1"
+                    app:layout_constraintStart_toStartOf="@id/access_image_1"
+                    app:layout_constraintTop_toBottomOf="@id/access_image_3" />
+
+                <ImageView
+                    android:id="@+id/access_image_5"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="24dp"
+                    android:padding="2dp"
+                    android:src="@drawable/ic_paywall_invisible_lines"
+                    app:layout_constraintEnd_toEndOf="@id/access_image_1"
+                    app:layout_constraintStart_toStartOf="@id/access_image_1"
+                    app:layout_constraintTop_toBottomOf="@id/access_image_4" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:fontFamily="@font/medium"
+                    android:text="@string/no_ad_version"
+                    android:textColor="#535353"
+                    android:textSize="16sp"
+                    app:layout_constraintBottom_toBottomOf="@id/access_image_1"
+                    app:layout_constraintEnd_toStartOf="@id/no_image_1"
+                    app:layout_constraintStart_toEndOf="@id/access_image_1"
+                    app:layout_constraintTop_toTopOf="@id/access_image_1" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:fontFamily="@font/medium"
+                    android:text="@string/random_keyboard"
+                    android:textColor="#535353"
+                    android:textSize="16sp"
+                    app:layout_constraintBottom_toBottomOf="@id/access_image_2"
+                    app:layout_constraintEnd_toStartOf="@id/no_image_2"
+                    app:layout_constraintStart_toEndOf="@id/access_image_2"
+                    app:layout_constraintTop_toTopOf="@id/access_image_2" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:fontFamily="@font/medium"
+                    android:text="@string/intruder_selfie"
+                    android:textColor="#535353"
+                    android:textSize="16sp"
+                    app:layout_constraintBottom_toBottomOf="@id/access_image_3"
+                    app:layout_constraintEnd_toStartOf="@id/no_image_3"
+                    app:layout_constraintStart_toEndOf="@id/access_image_3"
+                    app:layout_constraintTop_toTopOf="@id/access_image_3" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:fontFamily="@font/medium"
+                    android:text="@string/fake_message"
+                    android:textColor="#535353"
+                    android:textSize="16sp"
+                    app:layout_constraintBottom_toBottomOf="@id/access_image_4"
+                    app:layout_constraintEnd_toStartOf="@id/no_image_4"
+                    app:layout_constraintStart_toEndOf="@id/access_image_4"
+                    app:layout_constraintTop_toTopOf="@id/access_image_4" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:fontFamily="@font/medium"
+                    android:text="@string/invisible_lines"
+                    android:textColor="#535353"
+                    android:textSize="16sp"
+                    app:layout_constraintBottom_toBottomOf="@id/access_image_5"
+                    app:layout_constraintEnd_toStartOf="@id/no_image_5"
+                    app:layout_constraintStart_toEndOf="@id/access_image_5"
+                    app:layout_constraintTop_toTopOf="@id/access_image_5" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/month_card"
+                    android:layout_width="0dp"
+                    android:layout_height="165dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="60dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="11dp"
+                    app:cardElevation="0dp"
+                    app:layout_constraintEnd_toStartOf="@id/year_card"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/access_image_5"
+                    app:strokeColor="#3325A2E0"
+                    app:strokeWidth="1.5dp">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:src="#1A25A2E0" />
+                        android:layout_height="match_parent">
 
-                    <TextView
-                        android:id="@+id/year_title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:fontFamily="@font/bold"
-                        android:text="1"
-                        android:textColor="#363636"
-                        android:textSize="27sp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:id="@+id/year_desc"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="-5dp"
-                        android:fontFamily="@font/medium"
-                        android:text="@string/year"
-                        android:textColor="#363636"
-                        android:textSize="16sp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/year_title" />
-
-                    <TextView
-                        android:id="@+id/year_price"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:fontFamily="@font/bold"
-                        android:text="3.99 $"
-                        android:textColor="@color/primary"
-                        android:textSize="20sp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/year_desc" />
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/year_save_card"
-                        android:layout_width="match_parent"
-                        android:layout_height="27dp"
-                        android:layout_marginHorizontal="10dp"
-                        android:layout_marginBottom="12dp"
-                        app:cardBackgroundColor="#EF6161"
-                        app:cardCornerRadius="11dp"
-                        app:layout_constraintBottom_toBottomOf="parent">
-
-                        <TextView
-                            android:id="@+id/year_save_text"
+                        <ImageView
+                            android:id="@+id/month_card_bg"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:fontFamily="@font/bold"
-                            android:gravity="center"
-                            android:text="SAVE 44%"
-                            android:textColor="@color/white"
-                            android:textSize="14sp" />
-
-                    </com.google.android.material.card.MaterialCardView>
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/lifetime_card"
-                android:layout_width="0dp"
-                android:layout_height="165dp"
-                android:layout_marginEnd="20dp"
-                app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="11dp"
-                app:cardElevation="0dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/year_card"
-                app:layout_constraintTop_toTopOf="@id/month_card"
-                app:strokeColor="#3325A2E0"
-                app:strokeWidth="1.5dp">
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-
-                    <ImageView
-                        android:id="@+id/lifetime_card_bg"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:src="#1A25A2E0" />
-
-                    <TextView
-                        android:id="@+id/lifetime_title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:fontFamily="@font/bold"
-                        android:text="∞"
-                        android:textColor="#363636"
-                        android:textSize="27sp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:id="@+id/lifetime_desc"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="-5dp"
-                        android:fontFamily="@font/medium"
-                        android:text="@string/lifetime"
-                        android:textColor="#363636"
-                        android:textSize="16sp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/lifetime_title" />
-
-                    <TextView
-                        android:id="@+id/lifetime_price"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:fontFamily="@font/bold"
-                        android:text="3.99 $"
-                        android:textColor="@color/primary"
-                        android:textSize="20sp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/lifetime_desc" />
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/lifetime_save_card"
-                        android:layout_width="match_parent"
-                        android:layout_height="27dp"
-                        android:layout_marginHorizontal="10dp"
-                        android:layout_marginBottom="12dp"
-                        app:cardBackgroundColor="#FFC700"
-                        app:cardCornerRadius="11dp"
-                        app:layout_constraintBottom_toBottomOf="parent">
+                            android:src="@color/pay_wall_2_inactive_color" />
 
                         <TextView
-                            android:id="@+id/lifetime_save_text"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:id="@+id/month_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
                             android:fontFamily="@font/bold"
-                            android:gravity="center"
-                            android:text="SAVE 80%"
+                            android:text="1"
                             android:textColor="#363636"
-                            android:textSize="14sp" />
+                            android:textSize="27sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
 
-                    </com.google.android.material.card.MaterialCardView>
+                        <TextView
+                            android:id="@+id/month_desc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="-5dp"
+                            android:fontFamily="@font/medium"
+                            android:text="@string/month"
+                            android:textColor="#363636"
+                            android:textSize="16sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/month_title" />
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                        <TextView
+                            android:id="@+id/month_price"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/bold"
+                            android:text="3.99 $"
+                            android:textColor="@color/primary"
+                            android:textSize="20sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/month_desc" />
 
-            </com.google.android.material.card.MaterialCardView>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <TextView
-                android:id="@+id/sub_desc"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="17dp"
-                android:fontFamily="@font/regular"
-                android:text="3 дня бесплатно, затем 24$ в год.\nОтмена в любое время в Google Play."
-                android:textAlignment="center"
-                android:textColor="#979797"
-                android:textSize="14sp"
-                app:layout_constraintTop_toBottomOf="@id/month_card" />
+                </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/continue_btn"
-                style="@style/button_caps"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="12dp"
-                android:text="@string/continue_text"
-                app:layout_constraintTop_toBottomOf="@id/sub_desc" />
+                <ImageView
+                    android:id="@+id/year_header_image"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginBottom="-14dp"
+                    android:src="@drawable/pay_wall_2_year_bg_active"
+                    app:layout_constraintBottom_toTopOf="@id/year_card"
+                    app:layout_constraintEnd_toEndOf="@id/year_card"
+                    app:layout_constraintStart_toStartOf="@id/year_card" />
 
-            <TextView
-                android:id="@+id/restore_purchase_text"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/bold"
-                android:paddingVertical="12dp"
-                android:text="@string/restore_purchase"
-                android:textAlignment="center"
-                android:textColor="#979797"
-                android:textSize="14sp"
-                app:layout_constraintTop_toBottomOf="@id/continue_btn" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/bold"
+                    android:text="@string/popular"
+                    android:textAllCaps="true"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    app:layout_constraintBottom_toTopOf="@id/year_card"
+                    app:layout_constraintEnd_toEndOf="@id/year_header_image"
+                    app:layout_constraintStart_toStartOf="@id/year_header_image"
+                    app:layout_constraintTop_toTopOf="@id/year_header_image" />
 
-            <TextView
-                android:id="@+id/description"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="#F3F3F3"
-                android:fontFamily="@font/regular"
-                android:paddingHorizontal="20dp"
-                android:paddingVertical="20dp"
-                android:text="@string/purchase_description"
-                android:textColor="#99787878"
-                android:textSize="13sp"
-                app:layout_constraintTop_toBottomOf="@id/restore_purchase_text" />
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/year_card"
+                    android:layout_width="0dp"
+                    android:layout_height="165dp"
+                    android:layout_marginHorizontal="10dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="11dp"
+                    app:cardElevation="0dp"
+                    app:layout_constraintEnd_toStartOf="@id/lifetime_card"
+                    app:layout_constraintStart_toEndOf="@id/month_card"
+                    app:layout_constraintTop_toTopOf="@id/month_card"
+                    app:strokeColor="#3325A2E0"
+                    app:strokeWidth="1.5dp">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <ImageView
+                            android:id="@+id/year_card_bg"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="#1A25A2E0" />
+
+                        <TextView
+                            android:id="@+id/year_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:fontFamily="@font/bold"
+                            android:text="1"
+                            android:textColor="#363636"
+                            android:textSize="27sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/year_desc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="-5dp"
+                            android:fontFamily="@font/medium"
+                            android:text="@string/year"
+                            android:textColor="#363636"
+                            android:textSize="16sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/year_title" />
+
+                        <TextView
+                            android:id="@+id/year_price"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/bold"
+                            android:text="3.99 $"
+                            android:textColor="@color/primary"
+                            android:textSize="20sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/year_desc" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/year_save_card"
+                            android:layout_width="match_parent"
+                            android:layout_height="27dp"
+                            android:layout_marginHorizontal="10dp"
+                            android:layout_marginBottom="12dp"
+                            app:cardBackgroundColor="#EF6161"
+                            app:cardCornerRadius="11dp"
+                            app:layout_constraintBottom_toBottomOf="parent">
+
+                            <TextView
+                                android:id="@+id/year_save_text"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:fontFamily="@font/bold"
+                                android:gravity="center"
+                                android:text="SAVE 44%"
+                                android:textColor="@color/white"
+                                android:textSize="14sp" />
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/lifetime_card"
+                    android:layout_width="0dp"
+                    android:layout_height="165dp"
+                    android:layout_marginEnd="20dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="11dp"
+                    app:cardElevation="0dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/year_card"
+                    app:layout_constraintTop_toTopOf="@id/month_card"
+                    app:strokeColor="#3325A2E0"
+                    app:strokeWidth="1.5dp">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <ImageView
+                            android:id="@+id/lifetime_card_bg"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="#1A25A2E0" />
+
+                        <TextView
+                            android:id="@+id/lifetime_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:fontFamily="@font/bold"
+                            android:text="∞"
+                            android:textColor="#363636"
+                            android:textSize="27sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/lifetime_desc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="-5dp"
+                            android:fontFamily="@font/medium"
+                            android:text="@string/lifetime"
+                            android:textColor="#363636"
+                            android:textSize="16sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/lifetime_title" />
+
+                        <TextView
+                            android:id="@+id/lifetime_price"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/bold"
+                            android:text="3.99 $"
+                            android:textColor="@color/primary"
+                            android:textSize="20sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/lifetime_desc" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/lifetime_save_card"
+                            android:layout_width="match_parent"
+                            android:layout_height="27dp"
+                            android:layout_marginHorizontal="10dp"
+                            android:layout_marginBottom="12dp"
+                            app:cardBackgroundColor="#FFC700"
+                            app:cardCornerRadius="11dp"
+                            app:layout_constraintBottom_toBottomOf="parent">
+
+                            <TextView
+                                android:id="@+id/lifetime_save_text"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:fontFamily="@font/bold"
+                                android:gravity="center"
+                                android:text="SAVE 80%"
+                                android:textColor="#363636"
+                                android:textSize="14sp" />
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/sub_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="17dp"
+                    android:fontFamily="@font/regular"
+                    android:text="3 дня бесплатно, затем 24$ в год.\nОтмена в любое время в Google Play."
+                    android:textAlignment="center"
+                    android:textColor="#979797"
+                    android:textSize="14sp"
+                    app:layout_constraintTop_toBottomOf="@id/month_card" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/continue_btn"
+                    style="@style/button_caps"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:text="@string/continue_text"
+                    app:layout_constraintTop_toBottomOf="@id/sub_desc" />
+
+                <TextView
+                    android:id="@+id/restore_purchase_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/bold"
+                    android:paddingVertical="12dp"
+                    android:text="@string/restore_purchase"
+                    android:textAlignment="center"
+                    android:textColor="#979797"
+                    android:textSize="14sp"
+                    app:layout_constraintTop_toBottomOf="@id/continue_btn" />
+
+                <TextView
+                    android:id="@+id/description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="#F3F3F3"
+                    android:fontFamily="@font/regular"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="20dp"
+                    android:text="@string/purchase_description"
+                    android:textColor="#99787878"
+                    android:textSize="13sp"
+                    app:layout_constraintTop_toBottomOf="@id/restore_purchase_text" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

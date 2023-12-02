@@ -20,6 +20,7 @@
     <string name="change_to_pin">Switch to PIN</string>
     <string name="reset">Reset</string>
     <string name="continue_text">Continue</string>
+    <string name="start_trial_period">Start trial period</string>
     <string name="figure_not_match">Shapes do not match</string>
     <string name="pin_not_match">PIN Lock do not match</string>
     <string name="connect_at_least_4_points">Connect at least 4 points</string>

@@ -27,9 +27,6 @@ import dagger.hilt.android.AndroidEntryPoint
 class InitFragment : Fragment() {
     private lateinit var binding: FragmentInitBinding
 
-    private val model: MainViewModel by activityViewModels()
-    private var bottomInset = 0
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -48,7 +45,6 @@ class InitFragment : Fragment() {
                 top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
                 bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
             )
-            bottomInset = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
             insets
         }
 
@@ -60,10 +56,6 @@ class InitFragment : Fragment() {
         Log.d("Analytics", "Log event: pervyy_ekran_posle_ustanovk")
 
         binding.root.doOnPreDraw {
-            val loc = IntArray(2)
-            binding.startBtn.getLocationOnScreen(loc)
-            model.offerBtnBottomMargin =
-                binding.root.height - (loc[1] + binding.startBtn.height) - bottomInset
             animate()
         }
     }

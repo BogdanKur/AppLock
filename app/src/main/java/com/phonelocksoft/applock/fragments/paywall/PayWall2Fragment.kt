@@ -23,6 +23,7 @@ import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentPayWall2Binding
+import com.phonelocksoft.applock.fragments.paywall.PayWall1Fragment.Companion.calculateOverlayBtnOffset
 import com.phonelocksoft.applock.subscription.SubManager
 import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
@@ -71,8 +72,13 @@ class PayWall2Fragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.root.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
-                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
                 bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            )
+            insets
+        }
+        binding.scrollContainer.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,                                 bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
             )
             insets
         }
@@ -110,9 +116,6 @@ class PayWall2Fragment : Fragment() {
         binding.scrollView.viewTreeObserver.addOnScrollChangedListener {
             updateContinueBtn()
         }
-        binding.root.doOnPreDraw {
-            updateContinueBtn()
-        }
 
         binding.restorePurchaseText.text = SpannableStringBuilder().underline {
             append(getString(R.string.restore_purchase))
@@ -142,9 +145,24 @@ class PayWall2Fragment : Fragment() {
         binding.continueBtnOverlay.setOnClickListener {
             purchase()
         }
-        binding.continueBtnOverlay.updateLayoutParams<ConstraintLayout.LayoutParams> {
-            bottomMargin = model.offerBtnBottomMargin
+
+        binding.root.doOnPreDraw {
+            binding.continueBtnOverlay.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                bottomMargin = calculateOverlayBtnOffset(binding.root)
+            }
+            binding.continueBtnOverlay.doOnPreDraw {
+                updateContinueBtn()
+            }
         }
+
+        binding.continueBtn.text =
+            if (Firebase.remoteConfig.getLong("pay_wall_button_text_type") == 1L) getString(R.string.continue_text) else getString(
+                R.string.start_trial_period
+            )
+        binding.continueBtnOverlay.text =
+            if (Firebase.remoteConfig.getLong("pay_wall_button_text_type") == 1L) getString(R.string.continue_text) else getString(
+                R.string.start_trial_period
+            )
     }
 
     private fun purchase() {

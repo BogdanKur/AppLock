@@ -47,6 +47,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.math.abs
 
+
 @AndroidEntryPoint
 class PayWall1Fragment : Fragment() {
     private val TAG = "PayWall1Fragment"
@@ -186,9 +187,6 @@ class PayWall1Fragment : Fragment() {
         binding.scrollView.viewTreeObserver.addOnScrollChangedListener {
             updateContinueBtn()
         }
-        binding.root.doOnPreDraw {
-            updateContinueBtn()
-        }
 
         binding.restorePurchaseText.text = SpannableStringBuilder().underline {
             append(getString(R.string.restore_purchase))
@@ -218,9 +216,24 @@ class PayWall1Fragment : Fragment() {
         binding.continueBtnOverlay.setOnClickListener {
             purchase()
         }
-        binding.continueBtnOverlay.updateLayoutParams<ConstraintLayout.LayoutParams> {
-            bottomMargin = model.offerBtnBottomMargin
+
+        binding.root.doOnPreDraw {
+            binding.continueBtnOverlay.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                bottomMargin = calculateOverlayBtnOffset(binding.root)
+            }
+            binding.continueBtnOverlay.doOnPreDraw {
+                updateContinueBtn()
+            }
         }
+
+        binding.continueBtn.text =
+            if (Firebase.remoteConfig.getLong("pay_wall_button_text_type") == 1L) getString(R.string.continue_text) else getString(
+                R.string.start_trial_period
+            )
+        binding.continueBtnOverlay.text =
+            if (Firebase.remoteConfig.getLong("pay_wall_button_text_type") == 1L) getString(R.string.continue_text) else getString(
+                R.string.start_trial_period
+            )
     }
 
     private fun purchase() {
@@ -412,5 +425,18 @@ class PayWall1Fragment : Fragment() {
         animator.interpolator = interpolator
         animator.duration = duration
         animator.start()
+    }
+
+    companion object {
+        fun Fragment.calculateOverlayBtnOffset(rootView: View): Int {
+            val displayMetrics = requireContext().resources.displayMetrics
+            val dpHeight = displayMetrics.heightPixels / displayMetrics.density
+            return if (dpHeight >= 720) {
+                val rootHeight = rootView.height - rootView.paddingTop - rootView.paddingBottom
+                (rootHeight * 0.08).toInt()
+            } else {
+                (20 * displayMetrics.density).toInt()
+            }
+        }
     }
 }

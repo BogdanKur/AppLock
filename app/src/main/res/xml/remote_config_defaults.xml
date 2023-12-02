@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <defaults>
     <entry>
-        <key>ad_after_n_lockout_notifications_replac_code</key>
-        <value>ca-app-pub-5134887793845046/8710952930</value>
-    </entry>
-    <entry>
-        <key>ad_after_n_lockout_notifications_show</key>
-        <value>true</value>
+        <key>pay_wall_button_text_type</key>
+        <value>1</value>
     </entry>
     <entry>
         <key>recommended_apps_block_replace_code</key>
@@ -139,6 +135,10 @@
     <entry>
         <key>password_vibration_banner_show</key>
         <value>false</value>
+    </entry>
+    <entry>
+        <key>ad_after_n_lockout_notifications_replac_code</key>
+        <value>ca-app-pub-5134887793845046/8710952930</value>
     </entry>
     <entry>
         <key>ads_activation_intruder_replace_code</key>
@@ -311,6 +311,10 @@
     <entry>
         <key>pattern_change_confirm_banner_show</key>
         <value>false</value>
+    </entry>
+    <entry>
+        <key>ad_after_n_lockout_notifications_show</key>
+        <value>true</value>
     </entry>
     <entry>
         <key>disabling_optimization_banner_show</key>

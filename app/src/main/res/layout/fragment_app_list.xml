@@ -69,7 +69,8 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:layout_width="match_parent"
+                    android:id="@+id/app_name"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins_medium"
                     android:text="@string/app_name"
@@ -77,10 +78,22 @@
                     android:textColor="@color/text_primary"
                     android:textSize="17sp"
                     app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <ImageView
-                    android:id="@+id/pro_indicator"
+                    android:id="@+id/pro_text_indicator"
+                    android:layout_width="30dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-7dp"
+                    android:layout_marginBottom="-8dp"
+                    android:src="@drawable/ic_pro_indicator"
+                    app:layout_constraintBottom_toTopOf="@id/app_name"
+                    app:layout_constraintStart_toEndOf="@id/app_name" />
+
+                <ImageView
+                    android:id="@+id/pro_crystal_indicator"
                     android:layout_width="60dp"
                     android:layout_height="60dp"
                     android:layout_marginEnd="9dp"

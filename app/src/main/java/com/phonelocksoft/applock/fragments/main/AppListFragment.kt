@@ -126,7 +126,8 @@ class AppListFragment : Fragment() {
             requireActivity().window.statusBarColor = Color.TRANSPARENT
             adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
             updateIntruders(false)
-            binding.proIndicator.isVisible = subManager.hasProAccess()
+            binding.proTextIndicator.isVisible = subManager.hasProAccess()
+            binding.proCrystalIndicator.isVisible = !subManager.hasProAccess()
             syncNavigationDrawer()
         }
     }
@@ -141,7 +142,8 @@ class AppListFragment : Fragment() {
             )
         requireActivity().window.statusBarColor = Color.TRANSPARENT
         adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
-        binding.proIndicator.isVisible = subManager.hasProAccess()
+        binding.proTextIndicator.isVisible = subManager.hasProAccess()
+        binding.proCrystalIndicator.isVisible = !subManager.hasProAccess()
         syncNavigationDrawer()
 
         binding.drawerContent.doOnApplyWindowInsets { view, insets, rect ->
