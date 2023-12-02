@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#898989"
+    android:clickable="true"
+    android:focusable="true"
+    android:focusableInTouchMode="true">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="25dp">
+
+            <ImageView
+                android:id="@+id/ic_crystal"
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:layout_marginTop="14dp"
+                android:src="@drawable/ic_crystal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <pl.droidsonroids.gif.GifImageView
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:layout_margin="2dp"
+                android:src="@drawable/sparkles"
+                app:layout_constraintEnd_toEndOf="@id/ic_crystal"
+                app:layout_constraintTop_toTopOf="@id/ic_crystal" />
+
+            <TextView
+                android:id="@+id/title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:fontFamily="@font/medium"
+                android:text="@string/locked_n_times"
+                android:textAlignment="center"
+                android:textColor="#1D1D1D"
+                android:textSize="18sp"
+                app:layout_constraintTop_toBottomOf="@id/ic_crystal" />
+
+            <TextView
+                android:id="@+id/description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="18dp"
+                android:fontFamily="@font/regular"
+                android:text="@string/standart_version_desc"
+                android:textAlignment="center"
+                android:textColor="#000000"
+                android:textSize="12sp"
+                app:layout_constraintTop_toBottomOf="@id/title" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/go_to_pro_btn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="25dp"
+                android:layout_marginTop="30dp"
+                android:backgroundTint="#EF6161"
+                android:fontFamily="@font/semi_bold"
+                android:paddingVertical="12dp"
+                android:stateListAnimator="@null"
+                android:text="@string/go_to_pro"
+                android:textAppearance="?attr/textAppearanceBody1"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                app:cornerRadius="12dp"
+                app:layout_constraintTop_toBottomOf="@id/description" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/continue_with_ads_btn"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="25dp"
+                android:fontFamily="@font/semi_bold"
+                android:paddingVertical="12dp"
+                android:stateListAnimator="@null"
+                android:text="@string/continue_with_ads"
+                android:textAppearance="?attr/textAppearanceBody1"
+                android:textColor="@color/primary"
+                android:textSize="13sp"
+                app:cornerRadius="12dp"
+                app:layout_constraintTop_toBottomOf="@id/go_to_pro_btn"
+                app:strokeColor="@color/primary"
+                app:strokeWidth="2dp" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/ad_hint"
+                android:layout_width="29dp"
+                android:layout_height="19dp"
+                android:layout_marginTop="6dp"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="9.5dp"
+                app:cardElevation="0dp"
+                app:layout_constraintEnd_toEndOf="@id/continue_with_ads_btn"
+                app:layout_constraintTop_toTopOf="@id/continue_with_ads_btn">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:fontFamily="@font/regular"
+                    android:gravity="center"
+                    android:text="Ad"
+                    android:textColor="@color/white"
+                    android:textSize="11sp" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

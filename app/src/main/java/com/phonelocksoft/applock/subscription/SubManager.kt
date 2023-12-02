@@ -25,8 +25,7 @@ import javax.inject.Singleton
 
 @Singleton
 class SubManager @Inject constructor(
-    @ApplicationContext private val context: Context,
-    private val localDatabase: LocalDatabase
+    @ApplicationContext private val context: Context
 ) {
     private val TAG = "SubManager"
     private val prefs = context.getSharedPreferences("prefs", Context.MODE_PRIVATE)

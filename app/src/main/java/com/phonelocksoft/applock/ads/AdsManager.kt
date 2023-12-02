@@ -229,7 +229,12 @@ class AdsManager @Inject constructor(
                 && (key != "after_unlock_applock_app" || System.currentTimeMillis() >= lastAfterUnlockInterstitialTime + afterUnlockTimeout * 1000)
     }
 
-    fun showRewarded(key: String, activity: Activity, onReward: () -> Unit) {
+    fun showRewarded(
+        key: String,
+        activity: Activity,
+        needReload: Boolean = true,
+        onReward: () -> Unit
+    ) {
         if (hasRewarded(key)) {
             val id = getRewardedId(key)
             rewardedAds[id]!!.fullScreenContentCallback =
@@ -241,13 +246,17 @@ class AdsManager @Inject constructor(
                     override fun onAdDismissedFullScreenContent() {
                         Log.d(TAG, "Ad dismissed fullscreen content.")
                         rewardedAds[id] = null
-                        loadRewarded(key)
+                        if (needReload) {
+                            loadRewarded(key)
+                        }
                     }
 
                     override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                         Log.e(TAG, "Ad failed to show fullscreen content.")
                         rewardedAds[id] = null
-                        loadRewarded(key)
+                        if (needReload) {
+                            loadRewarded(key)
+                        }
                     }
 
                     override fun onAdImpression() {
@@ -304,6 +313,11 @@ class AdsManager @Inject constructor(
             serviceConfig.allowedAll = true
             interstitialAds[id]!!.show(activity)
         }
+    }
+
+    private fun loadLockedNTimes() {
+        Log.d(TAG, "loadLockedNTimes: ")
+        loadRewarded("ad_after_n_lockout_notifications")
     }
 
     private fun loadAllRewarded() {

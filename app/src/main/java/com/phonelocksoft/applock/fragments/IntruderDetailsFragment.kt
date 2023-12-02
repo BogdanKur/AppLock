@@ -160,7 +160,7 @@ class IntruderDetailsFragment : Fragment() {
             } else {
                 if (isNetworkConnected()) {
                     if (adsManager.hasRewarded("ads_for_show_intruder")) {
-                        adsManager.showRewarded("ads_for_show_intruder", requireActivity()) {
+                        adsManager.showRewarded("ads_for_show_intruder", requireActivity(), true) {
                             unlockImage()
                         }
                     } else {
