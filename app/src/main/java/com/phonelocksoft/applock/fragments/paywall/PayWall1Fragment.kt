@@ -53,8 +53,6 @@ class PayWall1Fragment : Fragment() {
     private val TAG = "PayWall1Fragment"
     private lateinit var binding: FragmentPayWall1Binding
 
-    private val model: MainViewModel by activityViewModels()
-
     @Inject
     lateinit var subManager: SubManager
 

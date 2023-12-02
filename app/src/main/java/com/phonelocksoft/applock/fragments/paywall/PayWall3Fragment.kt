@@ -14,10 +14,8 @@ import androidx.core.view.doOnPreDraw
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.ktx.remoteConfig
-import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentPayWall3Binding
@@ -35,8 +33,6 @@ import javax.inject.Inject
 class PayWall3Fragment : Fragment() {
     private val TAG = "PayWall3Fragment"
     private lateinit var binding: FragmentPayWall3Binding
-
-    private val model: MainViewModel by activityViewModels()
 
     @Inject
     lateinit var subManager: SubManager
@@ -64,7 +60,6 @@ class PayWall3Fragment : Fragment() {
 
         binding.root.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
-                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
                 bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
             )
             insets
@@ -122,6 +117,7 @@ class PayWall3Fragment : Fragment() {
             }
             binding.continueBtnOverlay.doOnPreDraw {
                 updateContinueBtn()
+                initScroll()
             }
         }
 
@@ -133,6 +129,23 @@ class PayWall3Fragment : Fragment() {
             if (Firebase.remoteConfig.getLong("pay_wall_button_text_type") == 1L) getString(R.string.continue_text) else getString(
                 R.string.start_trial_period
             )
+    }
+
+    private fun initScroll() {
+        val loc = IntArray(2)
+        binding.continueBtn.getLocationOnScreen(loc)
+
+        val loc2 = IntArray(2)
+        binding.continueBtnOverlay.getLocationOnScreen(loc2)
+
+        binding.scrollView.scrollBy(0, loc[1] - loc2[1])
+
+        binding.scrollContainer.doOnApplyWindowInsets { view, insets, rect ->
+            view.updatePadding(
+                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top + loc[1] - loc2[1]
+            )
+            insets
+        }
     }
 
     private fun purchase() {

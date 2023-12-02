@@ -23,17 +23,24 @@
                 android:src="@drawable/play_wall_3_header"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <ImageView
-                android:id="@+id/ic_close"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="20dp"
-                android:padding="12dp"
-                android:src="@drawable/ic_paywall_close"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:id="@+id/scroll_container"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_height="wrap_content">
 
+                <ImageView
+                    android:id="@+id/ic_close"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="20dp"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_paywall_close"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <ImageView
                 android:id="@+id/crystal_icon"

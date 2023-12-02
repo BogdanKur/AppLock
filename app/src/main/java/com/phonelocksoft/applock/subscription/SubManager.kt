@@ -108,7 +108,7 @@ class SubManager @Inject constructor(
     ) {
         this.afterControlQuestion = afterControlQuestion
         var fragmentNumber = Firebase.remoteConfig.getLong("pay_wall_number").toInt()
-        if (fragmentNumber == 3 && localDatabase.isThirdPaywallShown()) {
+        if (!afterControlQuestion && fragmentNumber == 3) {
             fragmentNumber = 2
         }
         val fragment = when (fragmentNumber) {
