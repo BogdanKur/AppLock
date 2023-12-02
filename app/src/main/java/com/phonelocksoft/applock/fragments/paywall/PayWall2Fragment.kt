@@ -70,6 +70,8 @@ class PayWall2Fragment : Fragment() {
     @SuppressLint("ClickableViewAccessibility")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        requireActivity().window.statusBarColor = Color.TRANSPARENT
+
         binding.root.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
                 bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
