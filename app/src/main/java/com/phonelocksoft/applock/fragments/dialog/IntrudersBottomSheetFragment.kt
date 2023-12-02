@@ -14,6 +14,7 @@ import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.FragmentBottomSheetIntrudersBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.IntrudersFragment
+import com.phonelocksoft.applock.subscription.SubManager
 import com.phonelocksoft.applock.utils.findFragmentNavigator
 import dagger.hilt.android.AndroidEntryPoint
 import jp.wasabeef.glide.transformations.CropSquareTransformation
@@ -29,6 +30,9 @@ class IntrudersBottomSheetFragment : BottomSheetDialogFragment() {
 
     @Inject
     lateinit var localDatabase: LocalDatabase
+
+    @Inject
+    lateinit var subManager: SubManager
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -124,15 +128,27 @@ class IntrudersBottomSheetFragment : BottomSheetDialogFragment() {
         for (i in 0 until minOf(intruders.size, 6)) {
             val imageView = viewList[i]
 
-            val multi = MultiTransformation(
-                CropSquareTransformation(),
-                PixelationFilterTransformation(),
-                RoundedCornersTransformation(
-                    (10 * resources.displayMetrics.density).toInt(),
-                    0,
-                    RoundedCornersTransformation.CornerType.ALL
+            val multi = if (!subManager.hasProAccess()) {
+                MultiTransformation(
+                    CropSquareTransformation(),
+                    PixelationFilterTransformation(),
+                    RoundedCornersTransformation(
+                        (10 * resources.displayMetrics.density).toInt(),
+                        0,
+                        RoundedCornersTransformation.CornerType.ALL
+                    )
                 )
-            )
+            } else {
+                MultiTransformation(
+                    CropSquareTransformation(),
+                    RoundedCornersTransformation(
+                        (10 * resources.displayMetrics.density).toInt(),
+                        0,
+                        RoundedCornersTransformation.CornerType.ALL
+                    )
+                )
+            }
+
             Glide.with(imageView).load(intruders[i].image)
                 .apply(RequestOptions.bitmapTransform(multi))
                 .into(imageView)

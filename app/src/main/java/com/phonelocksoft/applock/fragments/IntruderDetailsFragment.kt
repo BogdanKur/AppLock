@@ -46,6 +46,13 @@ class IntruderDetailsFragment : Fragment() {
     @Inject
     lateinit var subManager: SubManager
 
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (!hidden) {
+            initUi()
+        }
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?

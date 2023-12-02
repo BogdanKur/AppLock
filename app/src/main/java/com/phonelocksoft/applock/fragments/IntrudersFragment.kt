@@ -177,6 +177,7 @@ class IntrudersFragment : Fragment() {
 
         TransitionManager.beginDelayedTransition(binding.root, ChangeBoundsTransition())
 
+        syncUnlockedStateForSub()
         currentList = localDatabase.getIntruders().sortedBy { it.timestamp }.map {
             it.expanded = true
             it
@@ -208,6 +209,7 @@ class IntrudersFragment : Fragment() {
 
         TransitionManager.beginDelayedTransition(binding.root, ChangeBoundsTransition())
 
+        syncUnlockedStateForSub()
         currentList = localDatabase.getIntruders().sortedBy { it.timestamp }.map {
             it.expanded = false
             it
@@ -216,6 +218,16 @@ class IntrudersFragment : Fragment() {
         binding.removeBtn.isVisible = false
         intruderAdapter.submitList(currentList)
         binding.unlockInProBtn.isVisible = !subManager.hasProAccess()
+    }
+
+    private fun syncUnlockedStateForSub() {
+        if (subManager.hasProAccess()) {
+            localDatabase.setIntruders(localDatabase.getIntruders().map {
+                it.copy(
+                    unlocked = true
+                )
+            })
+        }
     }
 
     private fun updateAdapter() {

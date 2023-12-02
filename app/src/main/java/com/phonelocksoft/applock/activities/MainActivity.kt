@@ -113,6 +113,7 @@ class MainActivity : AppCompatActivity(), UpdatedCustomerInfoListener {
 
         Purchases.sharedInstance.updatedCustomerInfoListener = this
         subManager.syncOfferings()
+        subManager.updateCustomerInfoManually()
     }
 
     private fun initRemoteConfig() {
