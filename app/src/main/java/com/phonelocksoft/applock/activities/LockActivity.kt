@@ -10,6 +10,7 @@ import android.util.Log
 import android.view.KeyEvent
 import androidx.activity.addCallback
 import androidx.appcompat.app.AppCompatActivity
+import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.ActivityLockBinding
 import com.phonelocksoft.applock.utils.ServiceConfig
 import dagger.hilt.android.AndroidEntryPoint
@@ -23,9 +24,24 @@ class LockActivity : AppCompatActivity() {
     @Inject
     lateinit var serviceConfig: ServiceConfig
 
+    @Inject
+    lateinit var adsManager: AdsManager
+
     private val broadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             performBack()
+        }
+    }
+
+    private val showInterstitialReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            adsManager.showInterstitial(
+                "ad_after_n_lockout_notifications",
+                this@LockActivity,
+                false,
+                lockAfter = true
+            )
+            finish()
         }
     }
 
@@ -49,6 +65,7 @@ class LockActivity : AppCompatActivity() {
         }
 
         registerReceiver(broadcastReceiver, IntentFilter(ACTION_CLOSE))
+        registerReceiver(showInterstitialReceiver, IntentFilter(ACTION_SHOW_INTERSTITIAL))
 
         currentViewId = intent.getIntExtra(LOCK_VIEW_ID, 0)
         sendBroadcast(Intent(LOCK_ACTIVITY_CREATED))
@@ -92,5 +109,6 @@ class LockActivity : AppCompatActivity() {
         const val ACTION_CLOSE = "ACTION_CLOSE"
         const val LOCK_VIEW_ID = "LOCK_VIEW_ID"
         const val LOCK_ACTIVITY_CREATED = "LOCK_ACTIVITY_CREATED"
+        const val ACTION_SHOW_INTERSTITIAL = "ACTION_SHOW_INTERSTITIAL"
     }
 }

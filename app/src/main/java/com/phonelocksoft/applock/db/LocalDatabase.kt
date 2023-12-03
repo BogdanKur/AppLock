@@ -245,4 +245,20 @@ class LocalDatabase @Inject constructor(
     }
 
     fun getIntruderGalleryEnabled() = prefs.getBoolean("intruderGallery", false)
+
+    fun getLockedTimesCount(): Long = prefs.getLong("lockedTimesCount", 0L)
+    fun getLockedTimesLastCount(): Long = prefs.getLong("lockedTimesLastCount", 0L)
+
+    fun increaseLockTimes() {
+        prefs.edit {
+            putLong("lockedTimesCount", getLockedTimesCount() + 1)
+            putLong("lockedTimesLastCount", getLockedTimesLastCount() + 1)
+        }
+    }
+
+    fun dropLockTimes() {
+        prefs.edit {
+            putLong("lockedTimesLastCount", -1L)
+        }
+    }
 }

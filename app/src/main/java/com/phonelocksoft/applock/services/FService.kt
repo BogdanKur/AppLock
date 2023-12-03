@@ -1,6 +1,5 @@
 package com.phonelocksoft.applock.services
 
-import android.app.ActivityManager
 import android.app.KeyguardManager
 import android.app.PendingIntent
 import android.app.usage.UsageStatsManager
@@ -505,6 +504,16 @@ class FService : LifecycleService() {
             {
                 startActivity(Intent(this, MainActivity::class.java).apply {
                     putExtra(MainActivity.ACTION_RESET, true)
+                    this.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION
+                })
+                config.isLockViewShown.value = false
+            },
+            onShowInterstitial = {
+                sendBroadcast(Intent(LockActivity.ACTION_SHOW_INTERSTITIAL))
+            },
+            onGetProAccess = {
+                startActivity(Intent(this, MainActivity::class.java).apply {
+                    putExtra(MainActivity.ACTION_SHOW_PAYWALL, true)
                     this.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION
                 })
                 config.isLockViewShown.value = false

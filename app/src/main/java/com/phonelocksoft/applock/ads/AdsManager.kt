@@ -36,7 +36,7 @@ class AdsManager @Inject constructor(
     @ApplicationContext private val context: Context,
     private val localDatabase: LocalDatabase,
     private val serviceConfig: ServiceConfig,
-    private val subManager: SubManager
+    val subManager: SubManager
 ) {
     private val TAG = "AdsManager"
     private val interstitialAds = hashMapOf<String, InterstitialAd?>()
@@ -214,18 +214,18 @@ class AdsManager @Inject constructor(
         return needShow && rewardedAds[id] != null
     }
 
-    private fun needShow(key: String): Boolean {
+    fun needShow(key: String): Boolean {
         return Firebase.remoteConfig.getBoolean("show_all_ads") && Firebase.remoteConfig.getBoolean(
             "${key}_show"
         ) && !subManager.hasProAccess()
     }
 
-    private fun hasInterstitial(key: String): Boolean {
+    fun hasInterstitial(key: String): Boolean {
         val needShow = needShow(key)
         val timeout = Firebase.remoteConfig.getLong("fullscreen_ads_timeout")
         val afterUnlockTimeout = Firebase.remoteConfig.getLong("after_unlock_applock_app_timeout")
         val id = getInterstitialId(key)
-        return needShow && interstitialAds[id] != null && System.currentTimeMillis() >= lastInterstitialTime + timeout * 1000
+        return needShow && interstitialAds[id] != null && (System.currentTimeMillis() >= lastInterstitialTime + timeout * 1000 || key == "ad_after_n_lockout_notifications")
                 && (key != "after_unlock_applock_app" || System.currentTimeMillis() >= lastAfterUnlockInterstitialTime + afterUnlockTimeout * 1000)
     }
 
@@ -277,7 +277,7 @@ class AdsManager @Inject constructor(
     }
 
 
-    fun showInterstitial(key: String, activity: Activity) {
+    fun showInterstitial(key: String, activity: Activity, needReload: Boolean = true, lockAfter: Boolean = false) {
         if (hasInterstitial(key)) {
             val id = getInterstitialId(key)
             interstitialAds[id]!!.fullScreenContentCallback =
@@ -288,14 +288,28 @@ class AdsManager @Inject constructor(
 
                     override fun onAdDismissedFullScreenContent() {
                         Log.d(TAG, "Ad dismissed fullscreen content.")
+
+                        if (lockAfter) {
+                            serviceConfig.allowedAll = false
+                        }
+
                         interstitialAds[id] = null
-                        loadInterstitial(key)
+                        if (needReload) {
+                            loadRewarded(key)
+                        }
                     }
 
                     override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                         Log.e(TAG, "Ad failed to show fullscreen content.")
+
+                        if (lockAfter) {
+                            serviceConfig.allowedAll = false
+                        }
+
                         interstitialAds[id] = null
-                        loadInterstitial(key)
+                        if (needReload) {
+                            loadRewarded(key)
+                        }
                     }
 
                     override fun onAdImpression() {
@@ -315,9 +329,9 @@ class AdsManager @Inject constructor(
         }
     }
 
-    private fun loadLockedNTimes() {
+    fun loadLockedNTimes() {
         Log.d(TAG, "loadLockedNTimes: ")
-        loadRewarded("ad_after_n_lockout_notifications")
+        loadInterstitial("ad_after_n_lockout_notifications")
     }
 
     private fun loadAllRewarded() {

@@ -1,8 +1,10 @@
 package com.phonelocksoft.applock.activities
 
 import android.annotation.SuppressLint
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -75,6 +77,12 @@ class MainActivity : AppCompatActivity(), UpdatedCustomerInfoListener {
 
     lateinit var fragmentNavigator: FragmentNavigator
 
+    private val finishReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            finish()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         model.lockedPackage = packageName
@@ -114,6 +122,13 @@ class MainActivity : AppCompatActivity(), UpdatedCustomerInfoListener {
         Purchases.sharedInstance.updatedCustomerInfoListener = this
         subManager.syncOfferings()
         subManager.updateCustomerInfoManually()
+
+        registerReceiver(finishReceiver, IntentFilter(ACTION_FINISH))
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        unregisterReceiver(finishReceiver)
     }
 
     private fun initRemoteConfig() {
@@ -260,7 +275,7 @@ class MainActivity : AppCompatActivity(), UpdatedCustomerInfoListener {
             ) && !serviceConfig.allowedAll && !intent.getBooleanExtra(
                 ACTION_APP_LIST,
                 false
-            )
+            ) && !intent.getBooleanExtra(ACTION_SHOW_PAYWALL, false)
         ) {
             startLockFragment()
             //processEnterLock()
@@ -319,6 +334,9 @@ class MainActivity : AppCompatActivity(), UpdatedCustomerInfoListener {
         } else if (intent.getBooleanExtra(ACTION_RESET, false)) {
             showNotification(getString(R.string.correct_answer))
             fragmentNavigator.navigate(CreatePasswordFragment(), true)
+        } else if (intent.getBooleanExtra(ACTION_SHOW_PAYWALL, false)) {
+            subManager.showSubscriptionFragment(fragmentNavigator, afterLockedNTimes = true)
+            adsManager.showInterstitial("ad_after_n_lockout_notifications", this, false)
         } else if (intent.getBooleanExtra(
                 ACTION_APP_LIST,
                 false
@@ -406,7 +424,9 @@ class MainActivity : AppCompatActivity(), UpdatedCustomerInfoListener {
         const val ACTION_LOCK = "ACTION_LOCK"
         const val LOCKED_PACKAGE = "LOCKED_PACKAGE"
         const val ACTION_RESET = "ACTION_RESET"
+        const val ACTION_SHOW_PAYWALL = "ACTION_SHOW_PAYWALL"
         const val ACTION_APP_LIST = "ACTION_APP_LIST"
+        const val ACTION_FINISH = "ACTION_FINISH"
     }
 
     override fun onReceived(customerInfo: CustomerInfo) {

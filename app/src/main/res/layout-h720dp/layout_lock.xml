@@ -52,13 +52,13 @@
             app:layout_constraintStart_toStartOf="parent" />
 
         <TextView
-            android:textAlignment="center"
-            android:layout_marginHorizontal="40dp"
             android:id="@+id/scan_finger_text"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="40dp"
             android:layout_marginBottom="35dp"
             android:text=""
+            android:textAlignment="center"
             android:textColor="@color/scan_finger_color"
             android:textSize="14sp"
             app:layout_constraintBottom_toTopOf="@id/bottom_layout"
@@ -670,9 +670,9 @@
         android:visibility="gone">
 
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/prompt_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/prompt_container"
             android:background="@drawable/prompt_bg"
             app:layout_constraintBottom_toBottomOf="parent">
 
@@ -1162,6 +1162,23 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
         </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/locked_n_times_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="true"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:visibility="gone">
+
+        <include
+            android:id="@+id/locked_n_times_layout"
+            layout="@layout/layout_locked_n_times"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

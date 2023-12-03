@@ -33,6 +33,8 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.LifecycleOwner
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
+import com.google.firebase.ktx.Firebase
+import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.itsxtt.patternlock.PatternLockView
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.AppLockActivity
@@ -70,7 +72,9 @@ class LockView(
     private val lifecycleOwner: LifecycleOwner,
     private val onUnlock: () -> Unit,
     private val onPasswordReset: () -> Unit,
-    private val onBackPressStateChanged: (Boolean) -> Unit = {}
+    private val onBackPressStateChanged: (Boolean) -> Unit = {},
+    private val onShowInterstitial: () -> Unit = {},
+    private val onGetProAccess: () -> Unit = {}
 ) {
     private val TAG = "LockView"
 
@@ -173,6 +177,7 @@ class LockView(
                         override fun onAuthenticationSucceeded(result: FingerprintManagerCompat.AuthenticationResult?) {
                             Log.d(TAG, "onAuthenticationSucceeded: ")
                             super.onAuthenticationSucceeded(result)
+                            trackLockTimes()
                             onUnlock()
                         }
 
@@ -223,6 +228,7 @@ class LockView(
         isShown = true
 
         initPasswordLayout()
+        handleLockedNTimesScreen()
 
         if (activity != null) {
             startBackgroundScan()
@@ -554,6 +560,7 @@ class LockView(
                     onFail()
                     return false
                 }
+                trackLockTimes()
                 onUnlock()
                 return true
             }
@@ -587,6 +594,7 @@ class LockView(
 
         updateDots()
         if (currentInput == localDatabase.getPinCode()) {
+            trackLockTimes()
             onUnlock()
         } else if (currentInput.length == 8) {
             showPinError(context.getString(R.string.wrong_password))
@@ -811,5 +819,52 @@ class LockView(
                 .filter { it.uuid != currentIntruderUuid } + listOf(intruder))
         localDatabase.setIntruderDialogEnabled(true)
         localDatabase.setIntruderGalleryEnabled(true)
+    }
+
+    private fun trackLockTimes() {
+        if (packageName != "com.phonelocksoft.applock") {
+            localDatabase.increaseLockTimes()
+        }
+    }
+
+    private fun handleLockedNTimesScreen() {
+        val lockPeriod = Firebase.remoteConfig.getLong("count_for_ad_after_n_lockout_notifications")
+        if (packageName != "com.phonelocksoft.applock"
+            && Firebase.remoteConfig.getBoolean("n_lockout_notifications_show")
+            && localDatabase.getLockedTimesLastCount() + 1 >= lockPeriod
+            && !adsManager.subManager.hasProAccess()
+        ) {
+            binding.lockedNTimesLayout.title.text = binding.root.context.getString(
+                R.string.locked_n_times,
+                localDatabase.getLockedTimesCount()
+            )
+
+            binding.lockedNTimesContainer.isVisible = true
+            binding.lockedNTimesLayout.card.translationY = 500f
+            binding.lockedNTimesLayout.card.animate()
+                .translationY(0f)
+                .setDuration(500L)
+                .start()
+            adsManager.loadLockedNTimes()
+
+            binding.lockedNTimesLayout.continueWithAdsBtn.setOnClickListener {
+                localDatabase.dropLockTimes()
+                TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
+                binding.lockedNTimesContainer.isVisible = false
+
+                if (adsManager.hasInterstitial("ad_after_n_lockout_notifications")) {
+                    onShowInterstitial()
+                }
+            }
+            binding.lockedNTimesLayout.goToProBtn.setOnClickListener {
+                localDatabase.dropLockTimes()
+                TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
+                binding.lockedNTimesContainer.isVisible = false
+
+                onGetProAccess()
+            }
+        } else {
+            binding.lockedNTimesContainer.isVisible = false
+        }
     }
 }

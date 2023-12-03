@@ -1,12 +1,13 @@
 package com.phonelocksoft.applock.subscription
 
 import android.content.Context
+import android.content.Intent
 import android.util.Log
 import androidx.core.content.edit
 import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.ktx.remoteConfig
-import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.fragments.main.AppListFragment
 import com.phonelocksoft.applock.fragments.paywall.PayWall1Fragment
 import com.phonelocksoft.applock.fragments.paywall.PayWall2Fragment
@@ -35,6 +36,7 @@ class SubManager @Inject constructor(
     var yearOffering: PurchaseData? = null
     var lifetimeOffering: PurchaseData? = null
     var afterControlQuestion: Boolean = false
+    var afterLockedNTimes: Boolean = false
 
     fun updateCustomerInfo(customerInfo: CustomerInfo) {
         Log.d(TAG, "updateCustomerInfo: $customerInfo")
@@ -103,9 +105,11 @@ class SubManager @Inject constructor(
 
     fun showSubscriptionFragment(
         fragmentNavigator: FragmentNavigator,
-        afterControlQuestion: Boolean = false
+        afterControlQuestion: Boolean = false,
+        afterLockedNTimes: Boolean = false
     ) {
         this.afterControlQuestion = afterControlQuestion
+        this.afterLockedNTimes = afterLockedNTimes
         var fragmentNumber = Firebase.remoteConfig.getLong("pay_wall_number").toInt()
         if (!afterControlQuestion && fragmentNumber == 3) {
             fragmentNumber = 2
@@ -115,12 +119,14 @@ class SubManager @Inject constructor(
             2 -> PayWall2Fragment()
             else -> PayWall3Fragment()
         }
-        fragmentNavigator.navigate(fragment, afterControlQuestion)
+        fragmentNavigator.navigate(fragment, afterControlQuestion || afterLockedNTimes)
     }
 
     fun closeSubscriptionFragment(fragmentNavigator: FragmentNavigator) {
         if (afterControlQuestion) {
             fragmentNavigator.navigate(AppListFragment(), true)
+        } else if (afterLockedNTimes) {
+            context.sendBroadcast(Intent(MainActivity.ACTION_FINISH))
         } else {
             fragmentNavigator.popBackStack()
         }

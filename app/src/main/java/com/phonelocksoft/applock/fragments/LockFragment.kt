@@ -14,15 +14,12 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
-import com.phonelocksoft.applock.App
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.activities.AppLockActivity
 import com.phonelocksoft.applock.activities.MainActivity
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentLockBinding
-import com.phonelocksoft.applock.databinding.FragmentLockEmptyBinding
-import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.init.CreatePasswordFragment
 import com.phonelocksoft.applock.fragments.main.AppListFragment
@@ -115,6 +112,22 @@ class LockFragment : Fragment() {
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
+            },
+            onShowInterstitial = {
+                adsManager.showInterstitial(
+                    "ad_after_n_lockout_notifications",
+                    requireActivity(),
+                    false,
+                    lockAfter = true
+                )
+            },
+            onGetProAccess = {
+                startActivity(Intent(requireContext(), MainActivity::class.java).apply {
+                    putExtra(MainActivity.ACTION_SHOW_PAYWALL, true)
+                    flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
+                })
+                requireActivity().overridePendingTransition(0, 0)
+                requireActivity().finish()
             }
         )
         lockView?.init()
