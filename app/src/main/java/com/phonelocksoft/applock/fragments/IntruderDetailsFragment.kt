@@ -158,7 +158,7 @@ class IntruderDetailsFragment : Fragment() {
             if (subManager.hasProAccess()) {
                 unlockImage()
             } else {
-                if (isNetworkConnected()) {
+                if (requireContext().isNetworkConnected()) {
                     if (adsManager.hasRewarded("ads_for_show_intruder")) {
                         adsManager.showRewarded("ads_for_show_intruder", requireActivity(), true) {
                             unlockImage()
@@ -226,12 +226,6 @@ class IntruderDetailsFragment : Fragment() {
             ))
     }
 
-    private fun isNetworkConnected(): Boolean {
-        val cm =
-            requireContext().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager?
-        return cm!!.activeNetworkInfo != null && cm.activeNetworkInfo!!.isConnected
-    }
-
     private fun showNoInternetConnection() {
         TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
         binding.noInternetLayout.isVisible = true
@@ -244,5 +238,11 @@ class IntruderDetailsFragment : Fragment() {
     companion object {
         const val INTRUDER_UUID = "INTRUDER_UUID"
         const val INTRUDER_UNLOCKED = "INTRUDER_UNLOCKED"
+
+        fun Context.isNetworkConnected(): Boolean {
+            val cm =
+                getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager?
+            return cm!!.activeNetworkInfo != null && cm.activeNetworkInfo!!.isConnected
+        }
     }
 }

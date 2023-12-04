@@ -43,6 +43,7 @@ import com.phonelocksoft.applock.adapters.AppListAdapter
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.LayoutLockBinding
 import com.phonelocksoft.applock.db.LocalDatabase
+import com.phonelocksoft.applock.fragments.IntruderDetailsFragment.Companion.isNetworkConnected
 import com.phonelocksoft.applock.model.Intruder
 import com.phonelocksoft.applock.model.LockType
 import com.phonelocksoft.applock.utils.ONE_TIME_ERROR_LONG
@@ -833,6 +834,7 @@ class LockView(
             && Firebase.remoteConfig.getBoolean("n_lockout_notifications_show")
             && localDatabase.getLockedTimesLastCount() + 1 >= lockPeriod
             && !adsManager.subManager.hasProAccess()
+            && binding.root.context.isNetworkConnected()
         ) {
             binding.lockedNTimesLayout.title.text = binding.root.context.getString(
                 R.string.locked_n_times,
