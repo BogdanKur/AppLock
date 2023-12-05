@@ -12,6 +12,7 @@ import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.hardware.display.DisplayManager
 import android.os.Build
+import android.os.Parcel
 import android.os.PowerManager
 import android.util.DisplayMetrics
 import android.util.Log
@@ -85,6 +86,8 @@ class FService : LifecycleService() {
     private var viewLanguage: String = ""
     private var currentViewId = 0
 
+    private val launchCount = hashMapOf<String, Int>()
+
     companion object {
         const val START_SERVICE = "START_SERVICE"
         const val STOP_SERVICE = "STOP_SERVICE"
@@ -139,15 +142,33 @@ class FService : LifecycleService() {
         wm = applicationContext
             .getSystemService(WINDOW_SERVICE) as WindowManager
         displayManager = getSystemService(DISPLAY_SERVICE) as DisplayManager
-        registerReceiver(closeViewReceiver, IntentFilter(LockActivity.ACTION_CLOSE_VIEW))
-        registerReceiver(
-            languageChangedReceiver,
-            IntentFilter(ChooseLanguageFragment.ACTION_LANGUAGE_CHANGED)
-        )
-        registerReceiver(
-            lockActivityCreatedReceiver,
-            IntentFilter(LockActivity.LOCK_ACTIVITY_CREATED)
-        )
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(
+                closeViewReceiver,
+                IntentFilter(LockActivity.ACTION_CLOSE_VIEW),
+                Context.RECEIVER_EXPORTED
+            )
+            registerReceiver(
+                languageChangedReceiver,
+                IntentFilter(ChooseLanguageFragment.ACTION_LANGUAGE_CHANGED),
+                Context.RECEIVER_EXPORTED
+            )
+            registerReceiver(
+                lockActivityCreatedReceiver,
+                IntentFilter(LockActivity.LOCK_ACTIVITY_CREATED), Context.RECEIVER_EXPORTED
+            )
+        } else {
+            registerReceiver(closeViewReceiver, IntentFilter(LockActivity.ACTION_CLOSE_VIEW))
+            registerReceiver(
+                languageChangedReceiver,
+                IntentFilter(ChooseLanguageFragment.ACTION_LANGUAGE_CHANGED)
+            )
+            registerReceiver(
+                lockActivityCreatedReceiver,
+                IntentFilter(LockActivity.LOCK_ACTIVITY_CREATED)
+            )
+        }
 
         homeName = queryHomePkgName()
         settingsPackage = querySettingPkgName()
@@ -172,7 +193,12 @@ class FService : LifecycleService() {
             addDataScheme("package")
         }
         intentFilter.priority = 999
-        registerReceiver(packageInstalledReceiver, intentFilter)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(packageInstalledReceiver, intentFilter, Context.RECEIVER_EXPORTED)
+        } else {
+            registerReceiver(packageInstalledReceiver, intentFilter)
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -568,10 +594,39 @@ class FService : LifecycleService() {
                 )
             if (stats != null) {
                 val sorted = stats.sortedByDescending { usageStats -> usageStats.lastTimeUsed }
+
                 for (usageStats in sorted) {
                     if (usageStats.lastTimeUsed >= lastTime) {
-                        topPackageNames.add(usageStats.packageName)
-                        lastTime = usageStats.lastTimeUsed
+
+                        var launchCountDifferent = true
+                        if (Build.VERSION.SDK_INT >= 34) {
+                            val parcel = Parcel.obtain()
+                            usageStats.writeToParcel(parcel, 0)
+                            parcel.setDataPosition(0)
+
+                            val mPackageName = parcel.readString()
+                            val mBeginTimeStamp = parcel.readLong()
+                            val mEndTimeStamp = parcel.readLong()
+                            val mLastTimeUsed = parcel.readLong()
+                            val mLastTimeVisible = parcel.readLong()
+                            val mLastTimeComponentUsed = parcel.readLong()
+                            val mLastTimeForegroundServiceUsed = parcel.readLong()
+                            val mTotalTimeInForeground = parcel.readLong()
+                            val mTotalTimeVisible = parcel.readLong()
+                            val mTotalTimeForegroundServiceUsed = parcel.readLong()
+                            val mLaunchCount = parcel.readInt()
+                            val mAppLaunchCount = parcel.readInt()
+                            val mLastEvent = parcel.readInt()
+
+                            val prevLaunchCount = launchCount[usageStats.packageName]
+                            launchCountDifferent =
+                                prevLaunchCount != mAppLaunchCount || usageStats.packageName in prevPackages
+                            launchCount[usageStats.packageName] = mAppLaunchCount
+                        }
+                        if (launchCountDifferent) {
+                            topPackageNames.add(usageStats.packageName)
+                            lastTime = usageStats.lastTimeUsed
+                        }
                     } else {
                         break
                     }

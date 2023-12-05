@@ -123,7 +123,11 @@ class MainActivity : AppCompatActivity(), UpdatedCustomerInfoListener {
         subManager.syncOfferings()
         subManager.updateCustomerInfoManually()
 
-        registerReceiver(finishReceiver, IntentFilter(ACTION_FINISH))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(finishReceiver, IntentFilter(ACTION_FINISH), Context.RECEIVER_EXPORTED)
+        } else {
+            registerReceiver(finishReceiver, IntentFilter(ACTION_FINISH))
+        }
     }
 
     override fun onDestroy() {

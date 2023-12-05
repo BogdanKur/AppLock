@@ -88,7 +88,7 @@ class ServiceManager @Inject constructor(
             alarmManager.setExactAndAllowWhileIdle(
                 AlarmManager.RTC_WAKEUP,
                 System.currentTimeMillis() + alarmInterval,
-                pendingIntent
+                pendingIntent!!
             )
         } catch (e: Exception) {
             e.printStackTrace()

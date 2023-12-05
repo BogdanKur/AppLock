@@ -5,17 +5,17 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import androidx.appcompat.app.AppCompatActivity
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.addCallback
 import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.navigation.findNavController
 import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.databinding.ActivityAppLockBinding
-import com.phonelocksoft.applock.databinding.ActivityLockBinding
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -61,7 +61,15 @@ class AppLockActivity : AppCompatActivity() {
             }
         }
 
-        registerReceiver(closeReceiver, IntentFilter(LockActivity.ACTION_CLOSE))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(
+                closeReceiver,
+                IntentFilter(LockActivity.ACTION_CLOSE),
+                Context.RECEIVER_EXPORTED
+            )
+        } else {
+            registerReceiver(closeReceiver, IntentFilter(LockActivity.ACTION_CLOSE))
+        }
     }
 
     override fun onDestroy() {

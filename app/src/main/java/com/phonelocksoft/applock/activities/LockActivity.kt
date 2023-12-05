@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.KeyEvent
@@ -63,9 +64,13 @@ class LockActivity : AppCompatActivity() {
                 finish()
             }
         }
-
-        registerReceiver(broadcastReceiver, IntentFilter(ACTION_CLOSE))
-        registerReceiver(showInterstitialReceiver, IntentFilter(ACTION_SHOW_INTERSTITIAL))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(broadcastReceiver, IntentFilter(ACTION_CLOSE), Context.RECEIVER_EXPORTED)
+            registerReceiver(showInterstitialReceiver, IntentFilter(ACTION_SHOW_INTERSTITIAL), Context.RECEIVER_EXPORTED)
+        } else {
+            registerReceiver(broadcastReceiver, IntentFilter(ACTION_CLOSE))
+            registerReceiver(showInterstitialReceiver, IntentFilter(ACTION_SHOW_INTERSTITIAL))
+        }
 
         currentViewId = intent.getIntExtra(LOCK_VIEW_ID, 0)
         sendBroadcast(Intent(LOCK_ACTIVITY_CREATED))
