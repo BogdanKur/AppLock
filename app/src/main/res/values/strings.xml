@@ -224,8 +224,8 @@
     <string name="fake_error_purchase_desc">Deter offenders with a fake crash message.</string>
     <string name="shuffle_keyboard_desc">Each time you enter your password, the keyboard will shuffle.</string>
     <string name="invisible_lines_purchase_desc">Enter invisible lines of graphic code so that no one can see them.</string>
-    <string name="three_days_trial">days free</string>
-    <string name="seven_days_trial">days free</string>
+    <string name="three_days_trial">3 days free</string>
+    <string name="seven_days_trial">7 days free</string>
     <string name="month">month</string>
     <string name="year">year</string>
     <string name="upgrade_to_pro">Upgrade to PRO</string>

@@ -308,7 +308,7 @@ class PayWall2Fragment : Fragment() {
 
         val desc = when (selectedMode) {
             SelectedMode.MONTH -> {
-                "${subManager.monthOffering!!.freeDays} ${getDaysDesc(subManager.monthOffering!!.freeDays)}, ${
+                "${getDaysDesc(subManager.monthOffering!!.freeDays)}, ${
                     getString(
                         R.string.then
                     )
@@ -316,7 +316,7 @@ class PayWall2Fragment : Fragment() {
             }
 
             SelectedMode.YEAR -> {
-                "${subManager.yearOffering!!.freeDays} ${getDaysDesc(subManager.yearOffering!!.freeDays)}, ${
+                "${getDaysDesc(subManager.yearOffering!!.freeDays)}, ${
                     getString(
                         R.string.then
                     )

@@ -201,7 +201,7 @@ class PayWall3Fragment : Fragment() {
     private fun syncCards() {
         val desc = when (isYearActive) {
             false -> {
-                "${subManager.monthOffering!!.freeDays} ${getDaysDesc(subManager.monthOffering!!.freeDays)}, ${
+                "${getDaysDesc(subManager.monthOffering!!.freeDays)}, ${
                     getString(
                         R.string.then
                     )
@@ -209,7 +209,7 @@ class PayWall3Fragment : Fragment() {
             }
 
             true -> {
-                "${subManager.yearOffering!!.freeDays} ${getDaysDesc(subManager.yearOffering!!.freeDays)}, ${
+                "${getDaysDesc(subManager.yearOffering!!.freeDays)}, ${
                     getString(
                         R.string.then
                     )
