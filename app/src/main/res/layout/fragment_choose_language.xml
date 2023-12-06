@@ -773,7 +773,6 @@
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
-
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="0.5dp"
@@ -802,6 +801,82 @@
 
                             <ImageView
                                 android:id="@+id/tr_box"
+                                android:layout_width="23dp"
+                                android:layout_height="23dp"
+                                android:layout_marginEnd="19dp"
+                                android:src="@drawable/ic_language_not_selected"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="0.5dp"
+                            android:layout_marginStart="20dp"
+                            android:src="#D2D2D2" />
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/vi_layout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingStart="20dp"
+                                android:paddingTop="12dp"
+                                android:paddingBottom="15dp"
+                                android:text="Tiếng Việt"
+                                android:textColor="@color/black"
+                                android:textSize="16sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <ImageView
+                                android:id="@+id/vi_box"
+                                android:layout_width="23dp"
+                                android:layout_height="23dp"
+                                android:layout_marginEnd="19dp"
+                                android:src="@drawable/ic_language_not_selected"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="0.5dp"
+                            android:layout_marginStart="20dp"
+                            android:src="#D2D2D2" />
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/th_layout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingStart="20dp"
+                                android:paddingTop="12dp"
+                                android:paddingBottom="15dp"
+                                android:text="แบบไทย"
+                                android:textColor="@color/black"
+                                android:textSize="16sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <ImageView
+                                android:id="@+id/th_box"
                                 android:layout_width="23dp"
                                 android:layout_height="23dp"
                                 android:layout_marginEnd="19dp"

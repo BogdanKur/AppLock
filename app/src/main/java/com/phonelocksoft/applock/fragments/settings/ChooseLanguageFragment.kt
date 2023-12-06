@@ -48,7 +48,9 @@ class ChooseLanguageFragment : Fragment() {
         Pair("pl", "Polski"),
         Pair("pt", "Português"),
         Pair("pt-rBR", "Português (Brasil)"),
-        Pair("tr", "Türkçe")
+        Pair("tr", "Türkçe"),
+        Pair("vi", "Tiếng Việt"),
+        Pair("th", "แบบไทย")
     )
     private val languageCodes = languages.map { it.first }
     private var language = ""
@@ -171,6 +173,14 @@ class ChooseLanguageFragment : Fragment() {
             language = "tr"
             updateLanguage()
         }
+        binding.viLayout.setOnClickListener {
+            language = "vi"
+            updateLanguage()
+        }
+        binding.thLayout.setOnClickListener {
+            language = "th"
+            updateLanguage()
+        }
         updateLanguage()
     }
 
@@ -194,6 +204,8 @@ class ChooseLanguageFragment : Fragment() {
         binding.ptBox.setImageResource(if (language == "pt") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
         binding.ptBrBox.setImageResource(if (language == "pt-rBR") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
         binding.trBox.setImageResource(if (language == "tr") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.viBox.setImageResource(if (language == "vi") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
+        binding.thBox.setImageResource(if (language == "th") R.drawable.ic_language_selected else R.drawable.ic_language_not_selected)
     }
 
     companion object {

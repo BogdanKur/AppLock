@@ -1,18 +1,18 @@
 package com.phonelocksoft.applock.fragments.settings
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.updatePadding
-import com.phonelocksoft.applock.R
+import androidx.fragment.app.Fragment
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentFakeErrorBinding
 import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.ActivatedFragment
+import com.phonelocksoft.applock.subscription.SubManager
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
 import com.phonelocksoft.applock.utils.setupBackText
@@ -25,6 +25,9 @@ class FakeErrorFragment : Fragment() {
 
     @Inject
     lateinit var adsManager: AdsManager
+
+    @Inject
+    lateinit var subManager: SubManager
 
     @Inject
     lateinit var localDatabase: LocalDatabase
@@ -56,9 +59,14 @@ class FakeErrorFragment : Fragment() {
         binding.fakeErrorSwitch.isChecked = localDatabase.getFakeErrorEnabled()
         binding.fakeErrorSwitch.setOnCheckedChangeListener { buttonView, isChecked ->
             if (isChecked) {
-                adsManager.currentBannerKey = "fake_error_banner"
-                adsManager.currentInterstitialKey = "fake_error"
-                findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
+                if (!subManager.hasProAccess()) {
+                    binding.fakeErrorSwitch.isChecked = false
+                    subManager.showSubscriptionFragment(findFragmentNavigator(), false)
+                } else {
+                    adsManager.currentBannerKey = "fake_error_banner"
+                    adsManager.currentInterstitialKey = "fake_error"
+                    findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
+                }
             }
             localDatabase.setFakeErrorEnabled(isChecked)
         }

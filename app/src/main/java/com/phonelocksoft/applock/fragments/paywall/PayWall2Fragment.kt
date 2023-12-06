@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.text.underline
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
+import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
@@ -249,7 +250,37 @@ class PayWall2Fragment : Fragment() {
         binding.yearCardBg.setImageDrawable(
             ColorDrawable(if (selectedMode == SelectedMode.YEAR) activePurchaseColor else inactivePurchaseColor)
         )
+
+        binding.monthHeaderImage.setImageResource(if (selectedMode == SelectedMode.MONTH) R.drawable.pay_wall_2_year_bg_active else R.drawable.pay_wall_2_year_bg_inactive)
         binding.yearHeaderImage.setImageResource(if (selectedMode == SelectedMode.YEAR) R.drawable.pay_wall_2_year_bg_active else R.drawable.pay_wall_2_year_bg_inactive)
+        binding.lifetimeHeaderImage.setImageResource(if (selectedMode == SelectedMode.LIFETIME) R.drawable.pay_wall_2_year_bg_active else R.drawable.pay_wall_2_year_bg_inactive)
+
+        when(Firebase.remoteConfig.getLong("pay_wall_2_default_card")) {
+            1L -> {
+                binding.monthHeaderImage.isVisible = true
+                binding.monthHeaderTitle.isVisible = true
+                binding.yearHeaderImage.isVisible = false
+                binding.yearHeaderTitle.isVisible = false
+                binding.lifetimeHeaderImage.isVisible = false
+                binding.lifetimeHeaderTitle.isVisible = false
+            }
+            2L -> {
+                binding.monthHeaderImage.isVisible = false
+                binding.monthHeaderTitle.isVisible = false
+                binding.yearHeaderImage.isVisible = true
+                binding.yearHeaderTitle.isVisible = true
+                binding.lifetimeHeaderImage.isVisible = false
+                binding.lifetimeHeaderTitle.isVisible = false
+            }
+            else -> {
+                binding.monthHeaderImage.isVisible = false
+                binding.monthHeaderTitle.isVisible = false
+                binding.yearHeaderImage.isVisible = false
+                binding.yearHeaderTitle.isVisible = false
+                binding.lifetimeHeaderImage.isVisible = true
+                binding.lifetimeHeaderTitle.isVisible = true
+            }
+        }
 
         binding.yearPrice.text = subManager.yearOffering!!.priceString
 

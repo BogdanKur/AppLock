@@ -166,6 +166,20 @@
                     android:layout_height="match_parent">
 
                     <TextView
+                        android:id="@+id/month_popular_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/primary"
+                        android:fontFamily="@font/semi_bold"
+                        android:paddingVertical="10dp"
+                        android:text="Most popular"
+                        android:textAlignment="center"
+                        android:textAllCaps="true"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
                         android:id="@+id/month_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -254,7 +268,7 @@
                     android:layout_height="match_parent">
 
                     <TextView
-                        android:id="@+id/most_popular_text"
+                        android:id="@+id/year_popular_text"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@color/primary"

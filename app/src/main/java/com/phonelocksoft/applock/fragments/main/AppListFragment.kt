@@ -21,6 +21,8 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.Animation
+import android.view.animation.AnimationUtils
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.animation.addListener
 import androidx.core.content.ContextCompat
@@ -289,6 +291,17 @@ class AppListFragment : Fragment() {
         binding.navigationView.proLayoutBtn.setOnClickListener {
             subManager.showSubscriptionFragment(findFragmentNavigator(), false)
         }
+
+        binding.proCrystalIndicator.clearAnimation()
+        binding.proCrystalIndicator.startAnimation(
+            AnimationUtils.loadAnimation(
+                requireContext(),
+                R.anim.crystall_anim
+            ).apply {
+                repeatCount = -1
+                repeatMode = Animation.REVERSE
+            }
+        )
     }
 
     private fun showProVersionDialog() {

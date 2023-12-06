@@ -24,9 +24,9 @@
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/scroll_container"
-                app:layout_constraintTop_toTopOf="parent"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="parent">
 
 
                 <ImageView
@@ -316,6 +316,30 @@
                     app:layout_constraintStart_toEndOf="@id/access_image_5"
                     app:layout_constraintTop_toTopOf="@id/access_image_5" />
 
+                <ImageView
+                    android:id="@+id/month_header_image"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginBottom="-14dp"
+                    android:src="@drawable/pay_wall_2_year_bg_active"
+                    app:layout_constraintBottom_toTopOf="@id/month_card"
+                    app:layout_constraintEnd_toEndOf="@id/month_card"
+                    app:layout_constraintStart_toStartOf="@id/month_card" />
+
+                <TextView
+                    android:id="@+id/month_header_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/bold"
+                    android:text="@string/popular"
+                    android:textAllCaps="true"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    app:layout_constraintBottom_toTopOf="@id/month_card"
+                    app:layout_constraintEnd_toEndOf="@id/month_header_image"
+                    app:layout_constraintStart_toStartOf="@id/month_header_image"
+                    app:layout_constraintTop_toTopOf="@id/month_header_image" />
+
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/month_card"
                     android:layout_width="0dp"
@@ -369,13 +393,20 @@
 
                         <TextView
                             android:id="@+id/month_price"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_width="0dp"
+                            android:layout_height="30dp"
+                            android:layout_marginHorizontal="5"
                             android:layout_marginTop="8dp"
                             android:fontFamily="@font/bold"
+                            android:gravity="center"
+                            android:lines="1"
                             android:text="3.99 $"
+                            android:textAlignment="center"
                             android:textColor="@color/primary"
                             android:textSize="20sp"
+                            app:autoSizeMaxTextSize="20sp"
+                            app:autoSizeMinTextSize="1sp"
+                            app:autoSizeTextType="uniform"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/month_desc" />
@@ -395,6 +426,7 @@
                     app:layout_constraintStart_toStartOf="@id/year_card" />
 
                 <TextView
+                    android:id="@+id/year_header_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/bold"
@@ -459,13 +491,20 @@
 
                         <TextView
                             android:id="@+id/year_price"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_width="0dp"
+                            android:layout_height="30dp"
+                            android:layout_marginHorizontal="5"
                             android:layout_marginTop="8dp"
                             android:fontFamily="@font/bold"
+                            android:gravity="center"
+                            android:lines="1"
                             android:text="3.99 $"
+                            android:textAlignment="center"
                             android:textColor="@color/primary"
                             android:textSize="20sp"
+                            app:autoSizeMaxTextSize="20sp"
+                            app:autoSizeMinTextSize="1sp"
+                            app:autoSizeTextType="uniform"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/year_desc" />
@@ -495,6 +534,30 @@
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                 </com.google.android.material.card.MaterialCardView>
+
+                <ImageView
+                    android:id="@+id/lifetime_header_image"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginBottom="-14dp"
+                    android:src="@drawable/pay_wall_2_year_bg_active"
+                    app:layout_constraintBottom_toTopOf="@id/lifetime_card"
+                    app:layout_constraintEnd_toEndOf="@id/lifetime_card"
+                    app:layout_constraintStart_toStartOf="@id/lifetime_card" />
+
+                <TextView
+                    android:id="@+id/lifetime_header_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/bold"
+                    android:text="@string/popular"
+                    android:textAllCaps="true"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    app:layout_constraintBottom_toTopOf="@id/lifetime_card"
+                    app:layout_constraintEnd_toEndOf="@id/lifetime_header_image"
+                    app:layout_constraintStart_toStartOf="@id/lifetime_header_image"
+                    app:layout_constraintTop_toTopOf="@id/lifetime_header_image" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/lifetime_card"
@@ -548,13 +611,20 @@
 
                         <TextView
                             android:id="@+id/lifetime_price"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_width="0dp"
+                            android:layout_height="30dp"
+                            android:layout_marginHorizontal="5"
                             android:layout_marginTop="8dp"
                             android:fontFamily="@font/bold"
+                            android:gravity="center"
+                            android:lines="1"
                             android:text="3.99 $"
+                            android:textAlignment="center"
                             android:textColor="@color/primary"
                             android:textSize="20sp"
+                            app:autoSizeMaxTextSize="20sp"
+                            app:autoSizeMinTextSize="1sp"
+                            app:autoSizeTextType="uniform"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/lifetime_desc" />

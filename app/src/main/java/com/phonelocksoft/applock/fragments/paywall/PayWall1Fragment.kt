@@ -17,17 +17,16 @@ import androidx.core.content.ContextCompat
 import androidx.core.text.underline
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
+import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.ktx.remoteConfig
-import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.adapters.PayWall1Adapter
 import com.phonelocksoft.applock.adapters.PayWall1DescAdapter
@@ -87,7 +86,11 @@ class PayWall1Fragment : Fragment() {
         }
         binding.icClose.setOnClickListener {
             subManager.closeSubscriptionFragment(findFragmentNavigator())
-            adsManager.showInterstitial("ad_show_after_paywall", requireActivity(), lockAfter = true)
+            adsManager.showInterstitial(
+                "ad_show_after_paywall",
+                requireActivity(),
+                lockAfter = true
+            )
         }
 
         isYearActive = Firebase.remoteConfig.getLong("pay_wall_1_default_card") == 2L
@@ -316,7 +319,17 @@ class PayWall1Fragment : Fragment() {
         binding.yearCard.strokeWidth = (if (isYearActive) activeWidth else inactiveWidth).toInt()
         binding.yearCard.strokeColor =
             if (isYearActive) activePurchaseBorder else inactivePurchaseBorder
-        binding.mostPopularText.setBackgroundColor(if (isYearActive) activePurchaseBorder else inactivePurchaseBorder)
+
+        binding.monthPopularText.setBackgroundColor(if (!isYearActive) activePurchaseBorder else inactivePurchaseBorder)
+        binding.yearPopularText.setBackgroundColor(if (isYearActive) activePurchaseBorder else inactivePurchaseBorder)
+
+        if (Firebase.remoteConfig.getLong("pay_wall_1_default_card") == 1L) {
+            binding.monthPopularText.isVisible = true
+            binding.yearPopularText.isVisible = false
+        } else {
+            binding.monthPopularText.isVisible = false
+            binding.yearPopularText.isVisible = true
+        }
 
         binding.yearTitle.text = subManager.yearOffering!!.freeDays.toString()
         binding.yearDesc.text = when (subManager.yearOffering!!.freeDays) {
