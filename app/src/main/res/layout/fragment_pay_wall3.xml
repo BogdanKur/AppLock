@@ -24,10 +24,10 @@
                 app:layout_constraintTop_toTopOf="parent" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
                 android:id="@+id/scroll_container"
-                app:layout_constraintTop_toTopOf="parent"
-                android:layout_height="wrap_content">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="parent">
 
                 <ImageView
                     android:id="@+id/ic_close"
@@ -222,7 +222,7 @@
                 android:fontFamily="@font/regular"
                 android:paddingHorizontal="20dp"
                 android:paddingVertical="20dp"
-                android:text="@string/purchase_description"
+                android:text="@string/three_days_purchase_description"
                 android:textColor="#99787878"
                 android:textSize="13sp"
                 app:layout_constraintTop_toBottomOf="@id/restore_purchase_text" />
@@ -282,7 +282,7 @@
         android:fontFamily="@font/regular"
         android:paddingHorizontal="20dp"
         android:paddingVertical="20dp"
-        android:text="@string/purchase_description"
+        android:text="@string/three_days_purchase_description"
         android:textColor="#99787878"
         android:textSize="13sp"
         android:visibility="invisible"

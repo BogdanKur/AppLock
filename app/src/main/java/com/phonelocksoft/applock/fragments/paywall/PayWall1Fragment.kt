@@ -364,6 +364,19 @@ class PayWall1Fragment : Fragment() {
         binding.yearDesc.setTextColor(if (isYearActive) activePurchaseText else inactivePurchaseText)
         binding.yearBottomText.setTextColor(if (isYearActive) activePurchaseText else inactivePurchaseText)
         binding.yearPrice.setTextColor(if (isYearActive) activePurchaseText else inactivePurchaseText)
+
+        binding.description.text =
+            if (!isYearActive && subManager.monthOffering!!.freeDays == 3 || isYearActive && subManager.yearOffering!!.freeDays == 3) {
+                getString(R.string.three_days_purchase_description)
+            } else {
+                getString(R.string.seven_days_purchase_description)
+            }
+        binding.descriptionOverlay.text =
+            if (!isYearActive && subManager.monthOffering!!.freeDays == 3 || isYearActive && subManager.yearOffering!!.freeDays == 3) {
+                getString(R.string.three_days_purchase_description)
+            } else {
+                getString(R.string.seven_days_purchase_description)
+            }
     }
 
     private fun updateDots(position: Int) {

@@ -17,10 +17,8 @@ import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.ktx.remoteConfig
-import com.phonelocksoft.applock.MainViewModel
 import com.phonelocksoft.applock.R
 import com.phonelocksoft.applock.ads.AdsManager
 import com.phonelocksoft.applock.databinding.FragmentPayWall2Binding
@@ -79,13 +77,18 @@ class PayWall2Fragment : Fragment() {
         }
         binding.scrollContainer.doOnApplyWindowInsets { view, insets, rect ->
             view.updatePadding(
-                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,                                 bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+                top = rect.top + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
+                bottom = rect.bottom + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
             )
             insets
         }
         binding.icClose.setOnClickListener {
             subManager.closeSubscriptionFragment(findFragmentNavigator())
-            adsManager.showInterstitial("ad_show_after_paywall", requireActivity(), lockAfter = true)
+            adsManager.showInterstitial(
+                "ad_show_after_paywall",
+                requireActivity(),
+                lockAfter = true
+            )
         }
 
         selectedMode = when (Firebase.remoteConfig.getLong("pay_wall_2_default_card")) {
@@ -255,7 +258,7 @@ class PayWall2Fragment : Fragment() {
         binding.yearHeaderImage.setImageResource(if (selectedMode == SelectedMode.YEAR) R.drawable.pay_wall_2_year_bg_active else R.drawable.pay_wall_2_year_bg_inactive)
         binding.lifetimeHeaderImage.setImageResource(if (selectedMode == SelectedMode.LIFETIME) R.drawable.pay_wall_2_year_bg_active else R.drawable.pay_wall_2_year_bg_inactive)
 
-        when(Firebase.remoteConfig.getLong("pay_wall_2_default_card")) {
+        when (Firebase.remoteConfig.getLong("pay_wall_2_default_card")) {
             1L -> {
                 binding.monthHeaderImage.isVisible = true
                 binding.monthHeaderTitle.isVisible = true
@@ -264,6 +267,7 @@ class PayWall2Fragment : Fragment() {
                 binding.lifetimeHeaderImage.isVisible = false
                 binding.lifetimeHeaderTitle.isVisible = false
             }
+
             2L -> {
                 binding.monthHeaderImage.isVisible = false
                 binding.monthHeaderTitle.isVisible = false
@@ -272,6 +276,7 @@ class PayWall2Fragment : Fragment() {
                 binding.lifetimeHeaderImage.isVisible = false
                 binding.lifetimeHeaderTitle.isVisible = false
             }
+
             else -> {
                 binding.monthHeaderImage.isVisible = false
                 binding.monthHeaderTitle.isVisible = false
@@ -312,7 +317,9 @@ class PayWall2Fragment : Fragment() {
                     getString(
                         R.string.then
                     )
-                } ${subManager.monthOffering!!.priceString} ${getString(R.string.per_month)}" + "\n" + getString(R.string.cancel_anytime)
+                } ${subManager.monthOffering!!.priceString} ${getString(R.string.per_month)}" + "\n" + getString(
+                    R.string.cancel_anytime
+                )
             }
 
             SelectedMode.YEAR -> {
@@ -320,7 +327,9 @@ class PayWall2Fragment : Fragment() {
                     getString(
                         R.string.then
                     )
-                } ${subManager.yearOffering!!.priceString} ${getString(R.string.per_year)}" + "\n" + getString(R.string.cancel_anytime)
+                } ${subManager.yearOffering!!.priceString} ${getString(R.string.per_year)}" + "\n" + getString(
+                    R.string.cancel_anytime
+                )
             }
 
             SelectedMode.LIFETIME -> {
@@ -328,6 +337,23 @@ class PayWall2Fragment : Fragment() {
             }
         }
         binding.subDesc.text = desc
+
+        binding.description.text =
+            if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 3 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 3) {
+                getString(R.string.three_days_purchase_description)
+            } else if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 7 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 7) {
+                getString(R.string.seven_days_purchase_description)
+            } else {
+                getString(R.string.lifetime_purchase_description)
+            }
+        binding.descriptionOverlay.text =
+            if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 3 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 3) {
+                getString(R.string.three_days_purchase_description)
+            } else if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 7 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 7) {
+                getString(R.string.seven_days_purchase_description)
+            } else {
+                getString(R.string.lifetime_purchase_description)
+            }
     }
 
     private fun getDaysDesc(days: Int) = when (days) {

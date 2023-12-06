@@ -217,6 +217,19 @@ class PayWall3Fragment : Fragment() {
             }
         } + "\n" + getString(R.string.cancel_anytime)
         binding.subDesc.text = desc
+
+        binding.description.text =
+            if (!isYearActive && subManager.monthOffering!!.freeDays == 3 || isYearActive && subManager.yearOffering!!.freeDays == 3) {
+                getString(R.string.three_days_purchase_description)
+            } else {
+                getString(R.string.seven_days_purchase_description)
+            }
+        binding.descriptionOverlay.text =
+            if (!isYearActive && subManager.monthOffering!!.freeDays == 3 || isYearActive && subManager.yearOffering!!.freeDays == 3) {
+                getString(R.string.three_days_purchase_description)
+            } else {
+                getString(R.string.seven_days_purchase_description)
+            }
     }
 
     private fun getDaysDesc(days: Int) = when (days) {

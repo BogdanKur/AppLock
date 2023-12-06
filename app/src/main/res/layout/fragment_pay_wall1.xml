@@ -393,11 +393,12 @@
                 app:layout_constraintTop_toBottomOf="@id/continue_btn" />
 
             <TextView
+                android:id="@+id/description"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:fontFamily="@font/regular"
-                android:text="@string/purchase_description"
+                android:text="@string/three_days_purchase_description"
                 android:textColor="#8E8E8E"
                 android:textSize="13sp"
                 app:layout_constraintTop_toBottomOf="@id/restore_purchase_text" />
@@ -454,7 +455,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
         android:fontFamily="@font/regular"
-        android:text="@string/purchase_description"
+        android:text="@string/three_days_purchase_description"
         android:textColor="#8E8E8E"
         android:textSize="13sp"
         android:visibility="invisible"
