@@ -58,6 +58,9 @@ import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.IntrudersFragment
 import com.phonelocksoft.applock.fragments.dialog.IntrudersBottomSheetFragment
 import com.phonelocksoft.applock.fragments.dialog.RatingFragment
+import com.phonelocksoft.applock.fragments.paywall.PayWall1Fragment
+import com.phonelocksoft.applock.fragments.paywall.PayWall2Fragment
+import com.phonelocksoft.applock.fragments.paywall.PayWall3Fragment
 import com.phonelocksoft.applock.services.FService
 import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.subscription.SubManager
@@ -302,6 +305,16 @@ class AppListFragment : Fragment() {
                 repeatMode = Animation.REVERSE
             }
         )
+
+        binding.navigationView.payWall1Btn.setOnClickListener {
+            findFragmentNavigator().navigate(PayWall1Fragment(), false)
+        }
+        binding.navigationView.payWall2Btn.setOnClickListener {
+            findFragmentNavigator().navigate(PayWall2Fragment(), false)
+        }
+        binding.navigationView.payWall3Btn.setOnClickListener {
+            findFragmentNavigator().navigate(PayWall3Fragment(), false)
+        }
     }
 
     private fun showProVersionDialog() {

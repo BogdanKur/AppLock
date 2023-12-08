@@ -242,7 +242,6 @@
     <string name="standart_version_desc">"В настоящее время вы используете бесплатную версию приложения AppLock с рекламой. Вы можете обновить свой аккаунт до статуса PRO и пользоваться приложением без рекламы и с множеством эксклюзивных функций."</string>
     <string name="go_to_pro">"Перейти на PRO"</string>
     <string name="you_are_subscribed_to_pro">Вы подписаны на PRO</string>
-    <string name="open_in_pro_version"></string>
     <string name="open_in_pro_version">"ОТКРЫТЬ В ВЕРСИИ PRO"</string>
     <string name="open_all_in_pro_version">"ОТКРЫТЬ ВСЁ В ВЕРСИИ PRO"</string>
     <string name="locked_n_times">"Мы уже защитили ваши приложения %1$d раз!"</string>

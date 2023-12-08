@@ -221,7 +221,7 @@
 	<string name="selfie_of_intruder">Selfie van de indringer</string>
 	<string name="failure_message">Nepbericht</string>
 	<string name="no_ad_desc">Geniet van alle voordelen zonder afleiding van advertenties.</string>
-	<string name="intruder_desc">AppLock zal foto's maken van indringers die proberen apps te ontgrendelen.</string>
+	<string name="intruder_desc">AppLock zal foto\'s maken van indringers die proberen apps te ontgrendelen.</string>
 	<string name="fake_error_purchase_desc">Weerhoud overtreders met een nep crashbericht.</string>
 	<string name="shuffle_keyboard_desc">Elke keer dat u uw wachtwoord invoert, wordt het toetsenbord geschud.</string>
 	<string name="invisible_lines_purchase_desc">Voer onzichtbare lijnen van grafische code in zodat niemand ze kan zien.</string>
