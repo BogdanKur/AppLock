@@ -234,7 +234,7 @@
 	<string name="basic">PERUS</string>
 	<string name="no_ad_version">Versio ilman mainoksia</string>
 	<string name="intruder_selfie">Tunkeilijan selfie</string>
-	<string name="lifetime">eliniän</string>
+	<string name="lifetime">lifetime</string>
 	<string name="popular">Suosittu</string>
 	<string name="then">sitten</string>
 	<string name="per_month">kuukaudessa.</string>

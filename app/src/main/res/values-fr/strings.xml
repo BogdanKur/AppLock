@@ -234,7 +234,7 @@
 	<string name="basic">BASIQUE</string>
 	<string name="no_ad_version">Version sans pub</string>
 	<string name="intruder_selfie">Selfie de l\'intrus</string>
-	<string name="lifetime">à vie</string>
+	<string name="lifetime">lifetime</string>
 	<string name="popular">Populaire</string>
 	<string name="then">puis</string>
 	<string name="per_month">par mois.</string>

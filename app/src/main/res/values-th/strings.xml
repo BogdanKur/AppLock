@@ -236,7 +236,7 @@
     <string name="basic">พื้นฐาน</string>
     <string name="no_ad_version">เวอร์ชันไม่มีโฆษณา</string>
     <string name="intruder_selfie">เซลฟี่ผู้บุกรุก</string>
-    <string name="lifetime">ตลอดชีพ</string>
+    <string name="lifetime">lifetime</string>
     <string name="popular">ยอดนิยม</string>
     <string name="then">แล้ว</string>
     <string name="per_month">ต่อเดือน</string>
