@@ -233,13 +233,18 @@
 
                     <TextView
                         android:id="@+id/month_price"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="0dp"
+                        android:layout_height="25dp"
+                        android:layout_marginHorizontal="5dp"
                         android:layout_marginBottom="18dp"
                         android:fontFamily="@font/semi_bold"
+                        android:gravity="center"
+                        android:lines="1"
                         android:text="$2.39/месяц."
+                        android:textAlignment="center"
                         android:textColor="@color/inactive_purchase_text"
-                        android:textSize="17sp"
+                        app:autoSizeMaxTextSize="17sp"
+                        app:autoSizeTextType="uniform"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent" />
@@ -353,14 +358,18 @@
                         app:layout_constraintStart_toStartOf="parent" />
 
                     <TextView
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMaxTextSize="17sp"
+                        android:layout_marginHorizontal="10dp"
+                        android:gravity="center"
                         android:id="@+id/year_price"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="0dp"
+                        android:layout_height="25dp"
+                        android:lines="1"
                         android:layout_marginBottom="18dp"
                         android:fontFamily="@font/semi_bold"
                         android:text="$2.39/месяц."
                         android:textColor="@color/black"
-                        android:textSize="17sp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent" />
@@ -418,11 +427,11 @@
         app:layout_constraintStart_toStartOf="@id/continue_btn_overlay" />
 
     <ImageView
-        android:visibility="invisible"
         android:id="@+id/background_overlay"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:src="@color/white"
+        android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="@id/description_overlay"
         app:layout_constraintTop_toBottomOf="@id/continue_gradient_overlay" />
 

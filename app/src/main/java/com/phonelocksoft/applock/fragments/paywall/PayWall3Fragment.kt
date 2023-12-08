@@ -11,6 +11,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.text.underline
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
+import androidx.core.view.marginStart
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
@@ -124,6 +125,18 @@ class PayWall3Fragment : Fragment() {
             binding.continueBtnOverlay.doOnPreDraw {
                 updateContinueBtn()
                 initScroll()
+            }
+            val width = listOf(
+                binding.text1,
+                binding.text2,
+                binding.text3,
+                binding.text4,
+                binding.text5,
+            ).maxOf { it.width } + binding.acceptIcon1.width + binding.text1.marginStart
+            val screenWidth = resources.displayMetrics.widthPixels
+            val percent = (screenWidth - width).toFloat() / screenWidth / 2f
+            binding.vertLine.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                guidePercent = percent
             }
         }
 

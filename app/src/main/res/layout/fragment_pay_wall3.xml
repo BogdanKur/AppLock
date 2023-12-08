@@ -118,6 +118,7 @@
                 app:layout_constraintTop_toBottomOf="@id/accept_icon_4" />
 
             <TextView
+                android:id="@+id/text_1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
@@ -130,6 +131,7 @@
                 app:layout_constraintTop_toTopOf="@id/accept_icon_1" />
 
             <TextView
+                android:id="@+id/text_2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
@@ -142,6 +144,7 @@
                 app:layout_constraintTop_toTopOf="@id/accept_icon_2" />
 
             <TextView
+                android:id="@+id/text_3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
@@ -154,6 +157,7 @@
                 app:layout_constraintTop_toTopOf="@id/accept_icon_3" />
 
             <TextView
+                android:id="@+id/text_4"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
@@ -166,6 +170,7 @@
                 app:layout_constraintTop_toTopOf="@id/accept_icon_4" />
 
             <TextView
+                android:id="@+id/text_5"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"

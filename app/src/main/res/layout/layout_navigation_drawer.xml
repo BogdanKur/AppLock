@@ -394,6 +394,7 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/pay_wall_1_btn"
+            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="55dp">
 
@@ -422,6 +423,7 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/pay_wall_2_btn"
+            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="55dp">
 
@@ -450,6 +452,7 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/pay_wall_3_btn"
+            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="55dp">
 
