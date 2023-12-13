@@ -86,6 +86,7 @@ class LockView(
     private var currentInput = ""
     private var failsCount = 0
     var isShown = false
+    private var needStartBackgroundScan = false
 
     private var cancellationSignal: CancellationSignal? = null
     private var currentIntruderUuid = ""
@@ -102,8 +103,9 @@ class LockView(
         binding.circle8,
     )
 
-    fun stopBackgroundScan() {
+    private fun stopBackgroundScan() {
         Log.d(TAG, "stopBackgroundScan: ")
+        needStartBackgroundScan = false
         try {
             cancellationSignal?.cancel()
             cancellationSignal = null
@@ -165,6 +167,11 @@ class LockView(
     }
 
     fun startBackgroundScan() {
+        if (binding.lockedNTimesContainer.isVisible) {
+            needStartBackgroundScan = true
+            return
+        }
+
         try {
             Log.d(TAG, "startBackgroundScan: ")
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && localDatabase.isUseBiometric() && context.isFingerprintAvailable() && isShown && cancellationSignal == null) {
@@ -854,6 +861,10 @@ class LockView(
                 TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
                 binding.lockedNTimesContainer.isVisible = false
 
+                if (needStartBackgroundScan) {
+                    startBackgroundScan()
+                }
+
                 if (adsManager.hasInterstitial("ad_after_n_lockout_notifications")) {
                     onShowInterstitial()
                 }
@@ -862,6 +873,10 @@ class LockView(
                 localDatabase.dropLockTimes()
                 TransitionManager.beginDelayedTransition(binding.root, AutoTransition())
                 binding.lockedNTimesContainer.isVisible = false
+
+                if (needStartBackgroundScan) {
+                    startBackgroundScan()
+                }
 
                 onGetProAccess()
             }

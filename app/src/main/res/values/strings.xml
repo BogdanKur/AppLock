@@ -250,4 +250,5 @@
     <string name="open_all_in_pro_version">OPEN ALL IN PRO VERSION</string>
     <string name="locked_n_times">We have protected your applications %1$d times already!</string>
     <string name="continue_with_ads">Continue with ads</string>
+    <string name="subscription_management">Subscription management</string>
 </resources>

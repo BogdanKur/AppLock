@@ -82,6 +82,7 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class AppListFragment : Fragment() {
+    private val TAG = "AppListFragment"
     private lateinit var binding: FragmentAppListBinding
     private lateinit var permissionPrefs: SharedPreferences
 
@@ -315,6 +316,10 @@ class AppListFragment : Fragment() {
         binding.navigationView.payWall3Btn.setOnClickListener {
             findFragmentNavigator().navigate(PayWall3Fragment(), false)
         }
+
+        binding.navigationView.subManagementText.setOnClickListener {
+            subManager.openSubscriptionManagementScreen()
+        }
     }
 
     private fun showProVersionDialog() {
@@ -367,6 +372,8 @@ class AppListFragment : Fragment() {
         binding.navigationView.proVersionIcon.isVisible = subManager.hasProAccess()
         binding.navigationView.proVersionText.isVisible = subManager.hasProAccess()
         binding.navigationView.proQuestionIcon.isVisible = subManager.hasProAccess()
+        binding.navigationView.subManagementText.isVisible = subManager.hasProAccess()
+        binding.navigationView.subManagementArrow.isVisible = subManager.hasProAccess()
 
         binding.navigationView.proLayout.isVisible = !subManager.hasProAccess()
         binding.navigationView.freeIcon.isVisible = !subManager.hasProAccess()
@@ -580,7 +587,7 @@ class AppListFragment : Fragment() {
                     serviceConfig.allowedAll = true
                     serviceConfig.permissionScreenMain = true
                     startActivity(intent)
-                    if (isMiui) {
+                    if (isMiui && FService.isMiuiHiddenActivityExists(requireContext().packageManager)) {
                         XiaomiOptimizationHintActivity.showView(requireActivity() as MainActivity)
                     }
                 } catch (e: Exception) {

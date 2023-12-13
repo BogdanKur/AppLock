@@ -4,10 +4,12 @@ import android.app.KeyguardManager
 import android.app.PendingIntent
 import android.app.usage.UsageStatsManager
 import android.content.BroadcastReceiver
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.content.pm.ResolveInfo
 import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.hardware.display.DisplayManager
@@ -105,6 +107,21 @@ class FService : LifecycleService() {
                 }
             }
             return false
+        }
+
+        fun isMiuiHiddenActivityExists(packageManager: PackageManager): Boolean {
+            val intent = Intent()
+            intent.setComponent(
+                ComponentName(
+                    "com.miui.powerkeeper",
+                    "com.miui.powerkeeper.ui.HiddenAppsConfigActivity"
+                )
+            )
+            val list: List<ResolveInfo> = packageManager.queryIntentActivities(
+                intent,
+                PackageManager.MATCH_DEFAULT_ONLY
+            )
+            return list.isNotEmpty()
         }
     }
 

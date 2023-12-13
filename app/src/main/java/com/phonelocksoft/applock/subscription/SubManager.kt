@@ -2,6 +2,7 @@ package com.phonelocksoft.applock.subscription
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.util.Log
 import androidx.core.content.edit
 import com.google.firebase.analytics.ktx.analytics
@@ -15,6 +16,7 @@ import com.phonelocksoft.applock.fragments.paywall.PayWall3Fragment
 import com.phonelocksoft.applock.model.PurchaseData
 import com.phonelocksoft.applock.model.PurchasePayTime
 import com.phonelocksoft.applock.navigate.FragmentNavigator
+import com.phonelocksoft.applock.utils.ServiceConfig
 import com.revenuecat.purchases.CustomerInfo
 import com.revenuecat.purchases.PackageType
 import com.revenuecat.purchases.Purchases
@@ -26,7 +28,8 @@ import javax.inject.Singleton
 
 @Singleton
 class SubManager @Inject constructor(
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val serviceConfig: ServiceConfig
 ) {
     private val TAG = "SubManager"
     private val prefs = context.getSharedPreferences("prefs", Context.MODE_PRIVATE)
@@ -35,6 +38,7 @@ class SubManager @Inject constructor(
     var monthOffering: PurchaseData? = null
     var yearOffering: PurchaseData? = null
     var lifetimeOffering: PurchaseData? = null
+
     var afterControlQuestion: Boolean = false
     var afterLockedNTimes: Boolean = false
 
@@ -139,6 +143,16 @@ class SubManager @Inject constructor(
         } else {
             Firebase.analytics.logEvent("purchased_after_some_time", null)
             Log.d("Analytics", "Log event: purchased_after_some_time")
+        }
+    }
+
+    fun openSubscriptionManagementScreen() {
+        Purchases.sharedInstance.getCustomerInfoWith {
+//            val url =
+//                "https://play.google.com/store/account/subscriptions?sku=${it.allPurchasedProductIds.firstOrNull() ?: ""}&package=com.phonelocksoft.applock"
+            val intent = Intent(Intent.ACTION_VIEW, it.managementURL)
+            serviceConfig.allowedAll = true
+            context.startActivity(intent)
         }
     }
 }

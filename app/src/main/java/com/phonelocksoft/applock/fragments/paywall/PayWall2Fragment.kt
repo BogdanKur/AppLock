@@ -84,11 +84,20 @@ class PayWall2Fragment : Fragment() {
         }
         binding.icClose.setOnClickListener {
             subManager.closeSubscriptionFragment(findFragmentNavigator())
-            adsManager.showInterstitial(
-                "ad_show_after_paywall",
-                requireActivity(),
-                lockAfter = true
-            )
+            if (subManager.afterLockedNTimes) {
+                adsManager.showInterstitial(
+                    "ad_after_n_lockout_notifications",
+                    requireActivity(),
+                    false,
+                    lockAfter = true
+                )
+            } else {
+                adsManager.showInterstitial(
+                    "ad_show_after_paywall",
+                    requireActivity(),
+                    lockAfter = true
+                )
+            }
         }
 
         selectedMode = when (Firebase.remoteConfig.getLong("pay_wall_2_default_card")) {

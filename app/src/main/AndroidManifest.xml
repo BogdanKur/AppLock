@@ -86,6 +86,7 @@
         <package android:name="com.amazon.venezia" />
         <package android:name="com.sec.android.app.samsungapps" />
         <package android:name="com.huawei.appmarket" />
+        <package android:name="com.miui.powerkeeper"/>
 
         <intent>
             <action android:name="com.applovin.am.intent.action.APPHUB_SERVICE" />

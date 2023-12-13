@@ -58,14 +58,39 @@
         app:layout_constraintBottom_toBottomOf="@id/hor_line"
         app:layout_constraintStart_toStartOf="parent" />
 
+    <TextView
+        android:id="@+id/sub_management_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/regular"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="20dp"
+        android:text="@string/subscription_management"
+        android:textColor="@color/white"
+        android:textSize="13sp"
+        app:layout_constraintBottom_toTopOf="@id/hor_line"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageView
+        android:id="@+id/sub_management_arrow"
+        android:layout_width="10dp"
+        android:layout_height="10dp"
+        android:layout_marginStart="-15dp"
+        android:layout_marginTop="5dp"
+        android:rotation="180"
+        android:src="@drawable/ic_arrow_back"
+        app:layout_constraintStart_toEndOf="@id/sub_management_text"
+        app:layout_constraintTop_toTopOf="@id/sub_management_text"
+        app:tint="@color/white" />
+
     <ImageView
         android:id="@+id/pro_version_icon"
         android:layout_width="41dp"
         android:layout_height="41dp"
         android:layout_marginStart="14dp"
-        android:layout_marginBottom="5dp"
         android:src="@drawable/pro_version_image"
-        app:layout_constraintBottom_toBottomOf="@id/hor_line"
+        app:layout_constraintBottom_toTopOf="@id/sub_management_text"
         app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
@@ -394,9 +419,9 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/pay_wall_1_btn"
-            android:visibility="gone"
             android:layout_width="match_parent"
-            android:layout_height="55dp">
+            android:layout_height="55dp"
+            android:visibility="gone">
 
             <ImageView
                 android:layout_width="25dp"
@@ -423,9 +448,9 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/pay_wall_2_btn"
-            android:visibility="gone"
             android:layout_width="match_parent"
-            android:layout_height="55dp">
+            android:layout_height="55dp"
+            android:visibility="gone">
 
             <ImageView
                 android:layout_width="25dp"
@@ -452,9 +477,9 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/pay_wall_3_btn"
-            android:visibility="gone"
             android:layout_width="match_parent"
-            android:layout_height="55dp">
+            android:layout_height="55dp"
+            android:visibility="gone">
 
             <ImageView
                 android:layout_width="25dp"

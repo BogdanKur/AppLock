@@ -340,7 +340,6 @@ class MainActivity : AppCompatActivity(), UpdatedCustomerInfoListener {
             fragmentNavigator.navigate(CreatePasswordFragment(), true)
         } else if (intent.getBooleanExtra(ACTION_SHOW_PAYWALL, false)) {
             subManager.showSubscriptionFragment(fragmentNavigator, afterLockedNTimes = true)
-            adsManager.showInterstitial("ad_after_n_lockout_notifications", this, false)
         } else if (intent.getBooleanExtra(
                 ACTION_APP_LIST,
                 false
