@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.text.SpannableStringBuilder
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -17,6 +18,7 @@ import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
+import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.phonelocksoft.applock.R
@@ -194,6 +196,30 @@ class PayWall2Fragment : Fragment() {
                 subManager.logPurchaseCreated()
                 if (subManager.hasProAccess()) {
                     subManager.closeSubscriptionFragment(findFragmentNavigator())
+                }
+
+                Firebase.analytics.logEvent("made_any_subscription", null)
+                Log.d("Analytics", "Log event: made_any_subscription")
+
+                when (selectedMode) {
+                    SelectedMode.YEAR -> {
+                        Firebase.analytics.logEvent("made_1_year_subscription", null)
+                        Log.d("Analytics", "Log event: made_1_year_subscription")
+
+                        Firebase.analytics.logEvent("made_1_year_subscription_paywall_2", null)
+                        Log.d("Analytics", "Log event: made_1_year_subscription_paywall_2")
+                    }
+                    SelectedMode.MONTH -> {
+                        Firebase.analytics.logEvent("made_1_month_subscription", null)
+                        Log.d("Analytics", "Log event: made_1_month_subscription")
+
+                        Firebase.analytics.logEvent("made_1_month_subscription_paywall_2", null)
+                        Log.d("Analytics", "Log event: made_1_month_subscription_paywall_2")
+                    }
+                    else -> {
+                        Firebase.analytics.logEvent("made_lifetime_paywall_2", null)
+                        Log.d("Analytics", "Log event: made_lifetime_paywall_2")
+                    }
                 }
             }
         )

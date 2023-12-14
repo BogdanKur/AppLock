@@ -261,4 +261,11 @@ class LocalDatabase @Inject constructor(
             putLong("lockedTimesLastCount", -1L)
         }
     }
+
+    fun isDebitEventTracked(): Boolean = prefs.getBoolean("isDebitEventTracked", false)
+    fun setDebitEventTracked() {
+        prefs.edit {
+            putBoolean("isDebitEventTracked", true)
+        }
+    }
 }

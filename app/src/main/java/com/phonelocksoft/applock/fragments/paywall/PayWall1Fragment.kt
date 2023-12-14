@@ -8,6 +8,7 @@ import android.graphics.Color
 import android.graphics.Rect
 import android.os.Bundle
 import android.text.SpannableStringBuilder
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -25,6 +26,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
+import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.phonelocksoft.applock.R
@@ -260,6 +262,23 @@ class PayWall1Fragment : Fragment() {
                 subManager.logPurchaseCreated()
                 if (subManager.hasProAccess()) {
                     subManager.closeSubscriptionFragment(findFragmentNavigator())
+                }
+
+                Firebase.analytics.logEvent("made_any_subscription", null)
+                Log.d("Analytics", "Log event: made_any_subscription")
+
+                if (isYearActive) {
+                    Firebase.analytics.logEvent("made_1_year_subscription", null)
+                    Log.d("Analytics", "Log event: made_1_year_subscription")
+
+                    Firebase.analytics.logEvent("made_1_year_subscription_paywall_1", null)
+                    Log.d("Analytics", "Log event: made_1_year_subscription_paywall_1")
+                } else {
+                    Firebase.analytics.logEvent("made_1_month_subscription", null)
+                    Log.d("Analytics", "Log event: made_1_month_subscription")
+
+                    Firebase.analytics.logEvent("made_1_month_subscription_paywall_1", null)
+                    Log.d("Analytics", "Log event: made_1_month_subscription_paywall_1")
                 }
             }
         )

@@ -2,13 +2,13 @@ package com.phonelocksoft.applock.subscription
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.util.Log
 import androidx.core.content.edit
 import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.phonelocksoft.applock.activities.MainActivity
+import com.phonelocksoft.applock.db.LocalDatabase
 import com.phonelocksoft.applock.fragments.main.AppListFragment
 import com.phonelocksoft.applock.fragments.paywall.PayWall1Fragment
 import com.phonelocksoft.applock.fragments.paywall.PayWall2Fragment
@@ -19,6 +19,7 @@ import com.phonelocksoft.applock.navigate.FragmentNavigator
 import com.phonelocksoft.applock.utils.ServiceConfig
 import com.revenuecat.purchases.CustomerInfo
 import com.revenuecat.purchases.PackageType
+import com.revenuecat.purchases.PeriodType
 import com.revenuecat.purchases.Purchases
 import com.revenuecat.purchases.getCustomerInfoWith
 import com.revenuecat.purchases.getOfferingsWith
@@ -29,7 +30,8 @@ import javax.inject.Singleton
 @Singleton
 class SubManager @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val serviceConfig: ServiceConfig
+    private val serviceConfig: ServiceConfig,
+    private val localDatabase: LocalDatabase
 ) {
     private val TAG = "SubManager"
     private val prefs = context.getSharedPreferences("prefs", Context.MODE_PRIVATE)
@@ -48,6 +50,26 @@ class SubManager @Inject constructor(
             val proAccess = customerInfo.entitlements["pro_access"]?.isActive == true
             Log.d(TAG, "updateProAccess: $proAccess")
             putBoolean("hasProAccess", proAccess)
+        }
+
+        val proAccess = customerInfo.entitlements["pro_access"]
+        if (proAccess?.isActive == true && proAccess.periodType == PeriodType.NORMAL) {
+            if (!localDatabase.isDebitEventTracked()) {
+                Firebase.analytics.logEvent("debit_any_subscription", null)
+                Log.d("Analytics", "Log event: debit_any_subscription")
+
+                val expDate = proAccess.expirationDate
+                if (expDate == null) {
+
+                } else if (expDate.time - proAccess.latestPurchaseDate.time > 2 * 31 * 24 * 60 * 60 * 1000L) {
+                    Firebase.analytics.logEvent("debit_1_year_subscription", null)
+                    Log.d("Analytics", "Log event: debit_1_year_subscription")
+                } else {
+                    Firebase.analytics.logEvent("debit_1_month_subscription", null)
+                    Log.d("Analytics", "Log event: debit_1_month_subscription")
+                }
+            }
+            localDatabase.setDebitEventTracked()
         }
     }
 
