@@ -337,12 +337,16 @@ class PayWall2Fragment : Fragment() {
             }
         }
         binding.subDesc.text = desc
+        binding.subDesc.isVisible =
+            subManager.monthOffering!!.freeDays != 0 && subManager.yearOffering!!.freeDays != 0
 
         binding.description.text =
             if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 3 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 3) {
                 getString(R.string.three_days_purchase_description)
             } else if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 7 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 7) {
                 getString(R.string.seven_days_purchase_description)
+            } else if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 0 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 0) {
+                getString(R.string.zero_days_purchase_description)
             } else {
                 getString(R.string.lifetime_purchase_description)
             }
@@ -351,6 +355,8 @@ class PayWall2Fragment : Fragment() {
                 getString(R.string.three_days_purchase_description)
             } else if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 7 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 7) {
                 getString(R.string.seven_days_purchase_description)
+            } else if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 0 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 0) {
+                getString(R.string.zero_days_purchase_description)
             } else {
                 getString(R.string.lifetime_purchase_description)
             }
