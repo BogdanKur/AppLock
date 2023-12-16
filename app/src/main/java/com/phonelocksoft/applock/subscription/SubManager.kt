@@ -89,7 +89,8 @@ class SubManager @Inject constructor(
                 val monthPrice = monthPackage.product.price.amountMicros / 1000000.0
                 val monthPriceStr = monthPackage.product.price.formatted
                 val monthFreeDays =
-                    monthPackage.product.subscriptionOptions!!.first().freePhase!!.billingPeriod.value
+                    monthPackage.product.subscriptionOptions!!.first().freePhase?.billingPeriod?.value
+                        ?: 0
                 monthOffering = PurchaseData(
                     monthFreeDays,
                     PurchasePayTime.MONTH,
@@ -103,7 +104,8 @@ class SubManager @Inject constructor(
                 val yearPrice = yearPackage.product.price.amountMicros / 1000000.0
                 val yearPriceStr = yearPackage.product.price.formatted
                 val yearFreeDays =
-                    yearPackage.product.subscriptionOptions!!.first().freePhase!!.billingPeriod.value
+                    yearPackage.product.subscriptionOptions!!.first().freePhase?.billingPeriod?.value
+                        ?: 0
                 yearOffering = PurchaseData(
                     yearFreeDays,
                     PurchasePayTime.MONTH,
@@ -137,9 +139,15 @@ class SubManager @Inject constructor(
         this.afterControlQuestion = afterControlQuestion
         this.afterLockedNTimes = afterLockedNTimes
         var fragmentNumber = Firebase.remoteConfig.getLong("pay_wall_number").toInt()
+
         if (!afterControlQuestion && fragmentNumber == 3) {
             fragmentNumber = 2
         }
+
+        if (monthOffering?.freeDays == 0 || yearOffering?.freeDays == 0) {
+            fragmentNumber = 2
+        }
+
         val fragment = when (fragmentNumber) {
             1 -> PayWall1Fragment()
             2 -> PayWall2Fragment()

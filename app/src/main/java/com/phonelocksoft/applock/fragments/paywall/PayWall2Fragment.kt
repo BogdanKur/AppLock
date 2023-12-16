@@ -346,38 +346,61 @@ class PayWall2Fragment : Fragment() {
         binding.lifetimeSaveCard.setCardBackgroundColor(if (selectedMode == SelectedMode.LIFETIME) activeSaveColor else inactiveSaveColor)
         binding.lifetimeSaveText.setTextColor(if (selectedMode == SelectedMode.LIFETIME) activeSaveTextColor else inactiveSaveTextColor)
 
-        val desc = when (selectedMode) {
-            SelectedMode.MONTH -> {
-                "${getDaysDesc(subManager.monthOffering!!.freeDays)}, ${
-                    getString(
-                        R.string.then
+        if (subManager.monthOffering!!.freeDays != 0 && subManager.yearOffering!!.freeDays != 0) {
+            val desc = when (selectedMode) {
+                SelectedMode.MONTH -> {
+                    "${getDaysDesc(subManager.monthOffering!!.freeDays)}, ${
+                        getString(
+                            R.string.then
+                        )
+                    } ${subManager.monthOffering!!.priceString} ${getString(R.string.per_month)}" + "\n" + getString(
+                        R.string.cancel_anytime
                     )
-                } ${subManager.monthOffering!!.priceString} ${getString(R.string.per_month)}" + "\n" + getString(
-                    R.string.cancel_anytime
-                )
-            }
+                }
 
-            SelectedMode.YEAR -> {
-                "${getDaysDesc(subManager.yearOffering!!.freeDays)}, ${
-                    getString(
-                        R.string.then
+                SelectedMode.YEAR -> {
+                    "${getDaysDesc(subManager.yearOffering!!.freeDays)}, ${
+                        getString(
+                            R.string.then
+                        )
+                    } ${subManager.yearOffering!!.priceString} ${getString(R.string.per_year)}" + "\n" + getString(
+                        R.string.cancel_anytime
                     )
-                } ${subManager.yearOffering!!.priceString} ${getString(R.string.per_year)}" + "\n" + getString(
-                    R.string.cancel_anytime
-                )
-            }
+                }
 
-            SelectedMode.LIFETIME -> {
-                "${getString(R.string.one_time_payment)} ${subManager.lifetimeOffering!!.priceString}."
+                SelectedMode.LIFETIME -> {
+                    "${getString(R.string.one_time_payment)} ${subManager.lifetimeOffering!!.priceString}."
+                }
             }
+            binding.subDesc.text = desc
+        } else {
+            val desc = when (selectedMode) {
+                SelectedMode.MONTH -> {
+                    "${subManager.monthOffering!!.priceString} ${getString(R.string.per_month)}" + "\n" + getString(
+                        R.string.cancel_anytime
+                    )
+                }
+
+                SelectedMode.YEAR -> {
+                    "${subManager.yearOffering!!.priceString} ${getString(R.string.per_year)}" + "\n" + getString(
+                        R.string.cancel_anytime
+                    )
+                }
+
+                SelectedMode.LIFETIME -> {
+                    "${getString(R.string.one_time_payment)} ${subManager.lifetimeOffering!!.priceString}."
+                }
+            }
+            binding.subDesc.text = desc
         }
-        binding.subDesc.text = desc
 
         binding.description.text =
             if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 3 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 3) {
                 getString(R.string.three_days_purchase_description)
             } else if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 7 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 7) {
                 getString(R.string.seven_days_purchase_description)
+            } else if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 0 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 0) {
+                getString(R.string.zero_days_purchase_description)
             } else {
                 getString(R.string.lifetime_purchase_description)
             }
@@ -386,6 +409,8 @@ class PayWall2Fragment : Fragment() {
                 getString(R.string.three_days_purchase_description)
             } else if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 7 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 7) {
                 getString(R.string.seven_days_purchase_description)
+            } else if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 0 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 0) {
+                getString(R.string.zero_days_purchase_description)
             } else {
                 getString(R.string.lifetime_purchase_description)
             }
