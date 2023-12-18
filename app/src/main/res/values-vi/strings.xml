@@ -253,4 +253,5 @@
     <string name="open_all_in_pro_version">MỞ TẤT CẢ TRONG PHIÊN BẢN PRO</string>
     <string name="locked_n_times">Chúng tôi đã bảo vệ ứng dụng của bạn %1$d lần rồi!</string>
     <string name="continue_with_ads">Tiếp tục với quảng cáo</string>
+    <string name="subscription_management">"Quản lý đăng ký"</string>
 </resources>
