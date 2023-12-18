@@ -252,4 +252,6 @@
 	<string name="open_all_in_pro_version">PRO 버전에서 모두 열기</string>
 	<string name="locked_n_times">이미 %1$d회 애플리케이션을 보호했습니다!</string>
 	<string name="continue_with_ads">광고와 함께 계속하기</string>
+    <string name="subscription_management">"구독 관리 "</string>
+    <string name="subscription_management">"구독 관리 "</string>
 </resources>

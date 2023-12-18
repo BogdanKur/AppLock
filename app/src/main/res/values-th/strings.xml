@@ -253,4 +253,5 @@
     <string name="open_all_in_pro_version">เปิดทั้งหมดในเวอร์ชัน PRO</string>
     <string name="locked_n_times">เราได้ป้องกันแอปพลิเคชันของคุณ %1$d ครั้งแล้ว!</string>
     <string name="continue_with_ads">ดำเนินการต่อด้วยโฆษณา</string>
+    <string name="subscription_management">"การจัดการการสมัครสมาชิก "</string>
 </resources>

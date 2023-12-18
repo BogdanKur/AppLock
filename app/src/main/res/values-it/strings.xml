@@ -252,4 +252,6 @@
     <string name="open_all_in_pro_version">APRI TUTTO NELLA VERSIONE PRO</string>
     <string name="locked_n_times">Abbiamo già protetto le tue applicazioni %1$d volte!</string>
     <string name="continue_with_ads">Continua con le pubblicità</string>
+    <string name="subscription_management">"Gestione delle sottoscrizioni "</string>
+    <string name="subscription_management">"Gestione dell'abbonamento "</string>
 </resources>

@@ -252,4 +252,6 @@
 	<string name="open_all_in_pro_version">OPEN ALLES IN PRO VERSIE</string>
 	<string name="locked_n_times">We hebben uw apps al %1$d keer beschermd!</string>
 	<string name="continue_with_ads">Doorgaan met advertenties</string>
+    <string name="subscription_management">"Beheer van abonnement "</string>
+    <string name="subscription_management">"Abonnementbeheer "</string>
 </resources>

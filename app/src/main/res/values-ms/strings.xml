@@ -252,4 +252,6 @@
 	<string name="open_all_in_pro_version">BUKA SEMUA DALAM VERSI PRO</string>
 	<string name="locked_n_times">Kami telah melindungi aplikasi anda %1$d kali sudah!</string>
 	<string name="continue_with_ads">Teruskan dengan iklan</string>
+    <string name="subscription_management">"Pengurusan langganan "</string>
+    <string name="subscription_management">"Pengurusan langganan "</string>
 </resources>

@@ -252,4 +252,6 @@
 	<string name="open_all_in_pro_version">सभी को प्रो संस्करण में खोलें</string>
 	<string name="locked_n_times">हमने अभी तक आपके एप्लिकेशन को %1$d बार सुरक्षित किया है!</string>
 	<string name="continue_with_ads">विज्ञापन के साथ जारी रखें</string>
+    <string name="subscription_management">"सदस्यता प्रबंधन "</string>
+    <string name="subscription_management">"सदस्यता प्रबंधन "</string>
 </resources>

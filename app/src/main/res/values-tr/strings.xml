@@ -252,4 +252,5 @@
 	<string name="open_all_in_pro_version">PRO SÜRÜMÜNDE TÜMÜNÜ AÇ</string>
 	<string name="locked_n_times">Uygulamalarınızı zaten %1$d kez koruduk!</string>
 	<string name="continue_with_ads">Reklamlarla devam et</string>
+    <string name="subscription_management">"Abonelik yönetimi "</string>
 </resources>
