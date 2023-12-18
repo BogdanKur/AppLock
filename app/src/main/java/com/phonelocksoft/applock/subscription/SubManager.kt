@@ -3,6 +3,7 @@ package com.phonelocksoft.applock.subscription
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.edit
 import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
@@ -176,13 +177,13 @@ class SubManager @Inject constructor(
         }
     }
 
-    fun openSubscriptionManagementScreen() {
+    fun openSubscriptionManagementScreen(activityContext: Context) {
         Purchases.sharedInstance.getCustomerInfoWith {
 //            val url =
 //                "https://play.google.com/store/account/subscriptions?sku=${it.allPurchasedProductIds.firstOrNull() ?: ""}&package=com.phonelocksoft.applock"
             val intent = Intent(Intent.ACTION_VIEW, it.managementURL)
             serviceConfig.allowedAll = true
-            context.startActivity(intent)
+            activityContext.startActivity(intent)
         }
     }
 }

@@ -132,8 +132,15 @@ class AppListFragment : Fragment() {
             requireActivity().window.statusBarColor = Color.TRANSPARENT
             adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
             updateIntruders(false)
-            binding.proTextIndicator.isVisible = subManager.hasProAccess()
-            binding.proCrystalIndicator.isVisible = !subManager.hasProAccess()
+
+            binding.proCrystalIndicator.clearAnimation()
+            val hasProAccess = subManager.hasProAccess()
+            binding.proTextIndicator.isVisible = hasProAccess
+            binding.proCrystalIndicator.isVisible = !hasProAccess
+            if (!subManager.hasProAccess()) {
+                startProCrystalIndicatorAnim()
+            }
+
             syncNavigationDrawer()
         }
     }
@@ -148,8 +155,14 @@ class AppListFragment : Fragment() {
             )
         requireActivity().window.statusBarColor = Color.TRANSPARENT
         adsManager.addInitializeListener { binding.bottomNavigation.showAds(adsManager) }
-        binding.proTextIndicator.isVisible = subManager.hasProAccess()
-        binding.proCrystalIndicator.isVisible = !subManager.hasProAccess()
+
+        binding.proCrystalIndicator.clearAnimation()
+        val hasProAccess = subManager.hasProAccess()
+        binding.proTextIndicator.isVisible = hasProAccess
+        binding.proCrystalIndicator.isVisible = !hasProAccess
+        if (!subManager.hasProAccess()) {
+            startProCrystalIndicatorAnim()
+        }
 
         binding.proCrystalIndicator.setOnClickListener {
             subManager.showSubscriptionFragment(findFragmentNavigator(), false)
@@ -296,17 +309,6 @@ class AppListFragment : Fragment() {
             subManager.showSubscriptionFragment(findFragmentNavigator(), false)
         }
 
-        binding.proCrystalIndicator.clearAnimation()
-        binding.proCrystalIndicator.startAnimation(
-            AnimationUtils.loadAnimation(
-                requireContext(),
-                R.anim.crystall_anim
-            ).apply {
-                repeatCount = -1
-                repeatMode = Animation.REVERSE
-            }
-        )
-
         binding.navigationView.payWall1Btn.setOnClickListener {
             findFragmentNavigator().navigate(PayWall1Fragment(), false)
         }
@@ -318,8 +320,20 @@ class AppListFragment : Fragment() {
         }
 
         binding.navigationView.subManagementText.setOnClickListener {
-            subManager.openSubscriptionManagementScreen()
+            subManager.openSubscriptionManagementScreen(requireActivity())
         }
+    }
+
+    private fun startProCrystalIndicatorAnim() {
+        binding.proCrystalIndicator.startAnimation(
+            AnimationUtils.loadAnimation(
+                requireContext(),
+                R.anim.crystall_anim
+            ).apply {
+                repeatCount = -1
+                repeatMode = Animation.REVERSE
+            }
+        )
     }
 
     private fun showProVersionDialog() {
