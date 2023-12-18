@@ -171,11 +171,15 @@ class PayWall2Fragment : Fragment() {
         }
 
         binding.continueBtn.text =
-            if (Firebase.remoteConfig.getLong("pay_wall_button_text_type") == 1L) getString(R.string.continue_text) else getString(
+            if (Firebase.remoteConfig.getLong("pay_wall_button_text_type") == 1L || subManager.monthOffering!!.freeDays == 0 || subManager.yearOffering!!.freeDays == 0) getString(
+                R.string.continue_text
+            ) else getString(
                 R.string.start_trial_period
             )
         binding.continueBtnOverlay.text =
-            if (Firebase.remoteConfig.getLong("pay_wall_button_text_type") == 1L) getString(R.string.continue_text) else getString(
+            if (Firebase.remoteConfig.getLong("pay_wall_button_text_type") == 1L || subManager.monthOffering!!.freeDays == 0 || subManager.yearOffering!!.freeDays == 0) getString(
+                R.string.continue_text
+            ) else getString(
                 R.string.start_trial_period
             )
     }
@@ -209,6 +213,7 @@ class PayWall2Fragment : Fragment() {
                         Firebase.analytics.logEvent("made_1_year_subscription_paywall_2", null)
                         Log.d("Analytics", "Log event: made_1_year_subscription_paywall_2")
                     }
+
                     SelectedMode.MONTH -> {
                         Firebase.analytics.logEvent("made_1_month_subscription", null)
                         Log.d("Analytics", "Log event: made_1_month_subscription")
@@ -216,6 +221,7 @@ class PayWall2Fragment : Fragment() {
                         Firebase.analytics.logEvent("made_1_month_subscription_paywall_2", null)
                         Log.d("Analytics", "Log event: made_1_month_subscription_paywall_2")
                     }
+
                     else -> {
                         Firebase.analytics.logEvent("made_lifetime_paywall_2", null)
                         Log.d("Analytics", "Log event: made_lifetime_paywall_2")
