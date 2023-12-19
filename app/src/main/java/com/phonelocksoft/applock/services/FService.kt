@@ -216,6 +216,8 @@ class FService : LifecycleService() {
         } else {
             registerReceiver(packageInstalledReceiver, intentFilter)
         }
+
+        showNotification()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
