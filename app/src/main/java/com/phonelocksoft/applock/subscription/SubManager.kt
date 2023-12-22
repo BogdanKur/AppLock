@@ -3,7 +3,6 @@ package com.phonelocksoft.applock.subscription
 import android.content.Context
 import android.content.Intent
 import android.util.Log
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.edit
 import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
@@ -35,8 +34,10 @@ class SubManager @Inject constructor(
     private val localDatabase: LocalDatabase
 ) {
     private val TAG = "SubManager"
+
     private val prefs = context.getSharedPreferences("prefs", Context.MODE_PRIVATE)
     fun hasProAccess(): Boolean = prefs.getBoolean("hasProAccess", false)
+    fun hasSubscription(): Boolean = prefs.getBoolean("hasSubscription", false)
 
     var monthOffering: PurchaseData? = null
     var yearOffering: PurchaseData? = null
@@ -51,6 +52,7 @@ class SubManager @Inject constructor(
             val proAccess = customerInfo.entitlements["pro_access"]?.isActive == true
             Log.d(TAG, "updateProAccess: $proAccess")
             putBoolean("hasProAccess", proAccess)
+            putBoolean("hasSubscription", customerInfo.managementURL != null)
         }
 
         val proAccess = customerInfo.entitlements["pro_access"]

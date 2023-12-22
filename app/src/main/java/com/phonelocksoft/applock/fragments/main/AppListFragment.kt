@@ -24,12 +24,14 @@ import android.view.ViewGroup
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.animation.addListener
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.GravityCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
@@ -386,8 +388,22 @@ class AppListFragment : Fragment() {
         binding.navigationView.proVersionIcon.isVisible = subManager.hasProAccess()
         binding.navigationView.proVersionText.isVisible = subManager.hasProAccess()
         binding.navigationView.proQuestionIcon.isVisible = subManager.hasProAccess()
-        binding.navigationView.subManagementText.isVisible = subManager.hasProAccess()
-        binding.navigationView.subManagementArrow.isVisible = subManager.hasProAccess()
+        binding.navigationView.subManagementText.isVisible =
+            subManager.hasProAccess() && subManager.hasSubscription()
+        binding.navigationView.subManagementArrow.isVisible =
+            subManager.hasProAccess() && subManager.hasSubscription()
+
+        if (subManager.hasProAccess()) {
+            if (subManager.hasSubscription()) {
+                binding.navigationView.proVersionIcon.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                    bottomMargin = 0
+                }
+            } else {
+                binding.navigationView.proVersionIcon.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                    bottomMargin = (5 * resources.displayMetrics.density).toInt()
+                }
+            }
+        }
 
         binding.navigationView.proLayout.isVisible = !subManager.hasProAccess()
         binding.navigationView.freeIcon.isVisible = !subManager.hasProAccess()
