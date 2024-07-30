@@ -319,6 +319,7 @@
                 <ImageView
                     android:id="@+id/month_header_image"
                     android:layout_width="0dp"
+                    android:visibility="invisible"
                     android:layout_height="42dp"
                     android:layout_marginBottom="-14dp"
                     android:src="@drawable/pay_wall_2_year_bg_active"
@@ -327,6 +328,7 @@
                     app:layout_constraintStart_toStartOf="@id/month_card" />
 
                 <TextView
+                    android:visibility="invisible"
                     android:id="@+id/month_header_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -345,6 +347,7 @@
                     android:layout_width="0dp"
                     android:layout_height="165dp"
                     android:layout_marginStart="20dp"
+                    android:visibility="invisible"
                     android:layout_marginTop="60dp"
                     app:cardBackgroundColor="#FFFFFF"
                     app:cardCornerRadius="11dp"
@@ -536,6 +539,7 @@
                 </com.google.android.material.card.MaterialCardView>
 
                 <ImageView
+                    android:visibility="invisible"
                     android:id="@+id/lifetime_header_image"
                     android:layout_width="0dp"
                     android:layout_height="42dp"
@@ -546,6 +550,7 @@
                     app:layout_constraintStart_toStartOf="@id/lifetime_card" />
 
                 <TextView
+                    android:visibility="invisible"
                     android:id="@+id/lifetime_header_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -562,6 +567,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/lifetime_card"
                     android:layout_width="0dp"
+                    android:visibility="invisible"
                     android:layout_height="165dp"
                     android:layout_marginEnd="20dp"
                     app:cardBackgroundColor="#FFFFFF"

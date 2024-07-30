@@ -39,6 +39,7 @@ class SubManager @Inject constructor(
     fun hasProAccess(): Boolean = prefs.getBoolean("hasProAccess", false)
     fun hasSubscription(): Boolean = prefs.getBoolean("hasSubscription", false)
 
+    var weekOffering: PurchaseData? = null
     var monthOffering: PurchaseData? = null
     var yearOffering: PurchaseData? = null
     var lifetimeOffering: PurchaseData? = null
@@ -87,6 +88,21 @@ class SubManager @Inject constructor(
             Log.d(TAG, "syncOfferings: $error")
         }, {
             try {
+                val weekPackage =
+                    it.current!!.availablePackages.first { it.packageType == PackageType.MONTHLY }
+                val weekPrice = weekPackage.product.price.amountMicros / 1000000.0
+                val weekPriceStr = weekPackage.product.price.formatted
+                val weekFreeDays =
+                    weekPackage.product.subscriptionOptions!!.first().freePhase?.billingPeriod?.value
+                        ?: 0
+                weekOffering = PurchaseData(
+                    weekFreeDays,
+                    PurchasePayTime.MONTH,
+                    weekPrice,
+                    weekPriceStr,
+                    weekPackage
+                )
+
                 val monthPackage =
                     it.current!!.availablePackages.first { it.packageType == PackageType.MONTHLY }
                 val monthPrice = monthPackage.product.price.amountMicros / 1000000.0

@@ -56,7 +56,7 @@ class PayWall3Fragment : Fragment() {
         return binding.root
     }
 
-    private var isYearActive = false
+    private var selectedPeriod = 0
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -87,9 +87,9 @@ class PayWall3Fragment : Fragment() {
             }
         }
 
-        isYearActive = Firebase.remoteConfig.getLong("pay_wall_3_default_card") == 2L
+        selectedPeriod = Firebase.remoteConfig.getLong("pay_wall_3_default_card").toInt()
 
-        if (subManager.monthOffering != null && subManager.yearOffering != null) {
+        if (subManager.monthOffering != null && subManager.yearOffering != null && subManager.weekOffering != null) {
             syncCards()
         } else {
             subManager.closeSubscriptionFragment(findFragmentNavigator())
@@ -183,9 +183,10 @@ class PayWall3Fragment : Fragment() {
         Purchases.sharedInstance.purchaseWith(
             PurchaseParams.Builder(
                 requireActivity(),
-                when (isYearActive) {
-                    false -> subManager.monthOffering!!.googlePackage
-                    true -> subManager.yearOffering!!.googlePackage
+                when (selectedPeriod) {
+                    1 -> subManager.weekOffering!!.googlePackage
+                    2 -> subManager.monthOffering!!.googlePackage
+                    else -> subManager.yearOffering!!.googlePackage
                 }
             ).build(),
             onSuccess = { _, customerInfo ->
@@ -198,18 +199,28 @@ class PayWall3Fragment : Fragment() {
                 Firebase.analytics.logEvent("made_any_subscription", null)
                 Log.d("Analytics", "Log event: made_any_subscription")
 
-                if (isYearActive) {
-                    Firebase.analytics.logEvent("made_1_year_subscription", null)
-                    Log.d("Analytics", "Log event: made_1_year_subscription")
+                when (selectedPeriod) {
+                    1 -> {
+                        Firebase.analytics.logEvent("made_1_week_subscription", null)
+                        Log.d("Analytics", "Log event: made_1_week_subscription")
 
-                    Firebase.analytics.logEvent("made_1_year_subscription_paywall_3", null)
-                    Log.d("Analytics", "Log event: made_1_year_subscription_paywall_3")
-                } else {
-                    Firebase.analytics.logEvent("made_1_month_subscription", null)
-                    Log.d("Analytics", "Log event: made_1_month_subscription")
+                        Firebase.analytics.logEvent("made_1_week_subscription_paywall_3", null)
+                        Log.d("Analytics", "Log event: made_1_week_subscription_paywall_3")
+                    }
+                    2 -> {
+                        Firebase.analytics.logEvent("made_1_year_subscription", null)
+                        Log.d("Analytics", "Log event: made_1_year_subscription")
 
-                    Firebase.analytics.logEvent("made_1_month_subscription_paywall_3", null)
-                    Log.d("Analytics", "Log event: made_1_month_subscription_paywall_3")
+                        Firebase.analytics.logEvent("made_1_year_subscription_paywall_3", null)
+                        Log.d("Analytics", "Log event: made_1_year_subscription_paywall_3")
+                    }
+                    else -> {
+                        Firebase.analytics.logEvent("made_1_month_subscription", null)
+                        Log.d("Analytics", "Log event: made_1_month_subscription")
+
+                        Firebase.analytics.logEvent("made_1_month_subscription_paywall_3", null)
+                        Log.d("Analytics", "Log event: made_1_month_subscription_paywall_3")
+                    }
                 }
             }
         )
@@ -240,8 +251,15 @@ class PayWall3Fragment : Fragment() {
     }
 
     private fun syncCards() {
-        val desc = when (isYearActive) {
-            false -> {
+        val desc = when (selectedPeriod) {
+            1 -> {
+                "${getDaysDesc(subManager.weekOffering!!.freeDays)}, ${
+                    getString(
+                        R.string.then
+                    )
+                } ${subManager.weekOffering!!.priceString} ${getString(R.string.per_week)}"
+            }
+            2 -> {
                 "${getDaysDesc(subManager.monthOffering!!.freeDays)}, ${
                     getString(
                         R.string.then
@@ -249,7 +267,7 @@ class PayWall3Fragment : Fragment() {
                 } ${subManager.monthOffering!!.priceString} ${getString(R.string.per_month)}"
             }
 
-            true -> {
+            else -> {
                 "${getDaysDesc(subManager.yearOffering!!.freeDays)}, ${
                     getString(
                         R.string.then
@@ -259,14 +277,18 @@ class PayWall3Fragment : Fragment() {
         } + "\n" + getString(R.string.cancel_anytime)
         binding.subDesc.text = desc
 
+        val isThreeDaysTrial = selectedPeriod == 1 && subManager.weekOffering!!.freeDays == 3
+                || selectedPeriod == 2 && subManager.monthOffering!!.freeDays == 3
+                || selectedPeriod == 3 && subManager.yearOffering!!.freeDays == 3
+
         binding.description.text =
-            if (!isYearActive && subManager.monthOffering!!.freeDays == 3 || isYearActive && subManager.yearOffering!!.freeDays == 3) {
+            if (isThreeDaysTrial) {
                 getString(R.string.three_days_purchase_description)
             } else {
                 getString(R.string.seven_days_purchase_description)
             }
         binding.descriptionOverlay.text =
-            if (!isYearActive && subManager.monthOffering!!.freeDays == 3 || isYearActive && subManager.yearOffering!!.freeDays == 3) {
+            if (isThreeDaysTrial) {
                 getString(R.string.three_days_purchase_description)
             } else {
                 getString(R.string.seven_days_purchase_description)

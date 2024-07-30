@@ -58,13 +58,13 @@ class PayWall2Fragment : Fragment() {
         return binding.root
     }
 
-    enum class SelectedMode {
+    enum class SelectedSub {
+        WEEK,
         MONTH,
-        YEAR,
-        LIFETIME
+        YEAR
     }
 
-    private var selectedMode = SelectedMode.YEAR
+    private var selectedSub = SelectedSub.YEAR
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -102,26 +102,13 @@ class PayWall2Fragment : Fragment() {
             }
         }
 
-        selectedMode = when (Firebase.remoteConfig.getLong("pay_wall_2_default_card")) {
-            1L -> SelectedMode.MONTH
-            2L -> SelectedMode.YEAR
-            else -> SelectedMode.LIFETIME
+        selectedSub = when (Firebase.remoteConfig.getLong("pay_wall_2_default_card")) {
+            1L -> SelectedSub.WEEK
+            2L -> SelectedSub.MONTH
+            else -> SelectedSub.YEAR
         }
 
-        binding.monthCard.setOnClickListener {
-            selectedMode = SelectedMode.MONTH
-            syncCards()
-        }
-        binding.yearCard.setOnClickListener {
-            selectedMode = SelectedMode.YEAR
-            syncCards()
-        }
-        binding.lifetimeCard.setOnClickListener {
-            selectedMode = SelectedMode.LIFETIME
-            syncCards()
-        }
-
-        if (subManager.monthOffering != null && subManager.yearOffering != null) {
+        if (subManager.monthOffering != null && subManager.yearOffering != null && subManager.weekOffering != null) {
             syncCards()
         } else {
             subManager.closeSubscriptionFragment(findFragmentNavigator())
@@ -189,10 +176,10 @@ class PayWall2Fragment : Fragment() {
         Purchases.sharedInstance.purchaseWith(
             PurchaseParams.Builder(
                 requireActivity(),
-                when (selectedMode) {
-                    SelectedMode.MONTH -> subManager.monthOffering!!.googlePackage
-                    SelectedMode.YEAR -> subManager.yearOffering!!.googlePackage
-                    SelectedMode.LIFETIME -> subManager.lifetimeOffering!!.googlePackage
+                when (selectedSub) {
+                    SelectedSub.WEEK -> subManager.weekOffering!!.googlePackage
+                    SelectedSub.MONTH -> subManager.monthOffering!!.googlePackage
+                    SelectedSub.YEAR -> subManager.yearOffering!!.googlePackage
                 }
             ).build(),
             onSuccess = { _, customerInfo ->
@@ -205,8 +192,8 @@ class PayWall2Fragment : Fragment() {
                 Firebase.analytics.logEvent("made_any_subscription", null)
                 Log.d("Analytics", "Log event: made_any_subscription")
 
-                when (selectedMode) {
-                    SelectedMode.YEAR -> {
+                when (selectedSub) {
+                    SelectedSub.YEAR -> {
                         Firebase.analytics.logEvent("made_1_year_subscription", null)
                         Log.d("Analytics", "Log event: made_1_year_subscription")
 
@@ -214,12 +201,21 @@ class PayWall2Fragment : Fragment() {
                         Log.d("Analytics", "Log event: made_1_year_subscription_paywall_2")
                     }
 
-                    SelectedMode.MONTH -> {
+                    SelectedSub.MONTH -> {
                         Firebase.analytics.logEvent("made_1_month_subscription", null)
                         Log.d("Analytics", "Log event: made_1_month_subscription")
 
                         Firebase.analytics.logEvent("made_1_month_subscription_paywall_2", null)
                         Log.d("Analytics", "Log event: made_1_month_subscription_paywall_2")
+                    }
+
+
+                    SelectedSub.WEEK -> {
+                        Firebase.analytics.logEvent("made_1_week_subscription", null)
+                        Log.d("Analytics", "Log event: made_1_week_subscription")
+
+                        Firebase.analytics.logEvent("made_1_week_subscription_paywall_2", null)
+                        Log.d("Analytics", "Log event: made_1_week_subscription_paywall_2")
                     }
 
                     else -> {
@@ -258,103 +254,44 @@ class PayWall2Fragment : Fragment() {
     private fun syncCards() {
         val density = resources.displayMetrics.density
         val activeWidth = 4.5 * density
-        val inactiveWidth = 1.5 * density
 
-        val inactivePurchaseBorder =
-            ContextCompat.getColor(requireContext(), R.color.pay_wall_2_inactive_border)
         val activePurchaseBorder =
             ContextCompat.getColor(requireContext(), R.color.pay_wall_2_active_border)
-
-        val inactivePurchaseColor =
-            ContextCompat.getColor(requireContext(), R.color.pay_wall_2_inactive_color)
         val activePurchaseColor =
             ContextCompat.getColor(requireContext(), R.color.pay_wall_2_active_color)
-
-        val inactiveSaveColor =
-            ContextCompat.getColor(requireContext(), R.color.pay_wall_2_save_inactive_color)
         val activeSaveColor =
             ContextCompat.getColor(requireContext(), R.color.pay_wall_2_save_active_color)
-
-        val inactiveSaveTextColor = Color.parseColor("#363636")
         val activeSaveTextColor = Color.WHITE
 
-        binding.monthCard.strokeWidth =
-            (if (selectedMode == SelectedMode.MONTH) activeWidth else inactiveWidth).toInt()
-        binding.monthCard.strokeColor =
-            if (selectedMode == SelectedMode.MONTH) activePurchaseBorder else inactivePurchaseBorder
-        binding.monthCardBg.setImageDrawable(
-            ColorDrawable(if (selectedMode == SelectedMode.MONTH) activePurchaseColor else inactivePurchaseColor)
-        )
-        binding.monthPrice.text = subManager.monthOffering!!.priceString
-
-        binding.yearCard.strokeWidth =
-            (if (selectedMode == SelectedMode.YEAR) activeWidth else inactiveWidth).toInt()
-        binding.yearCard.strokeColor =
-            if (selectedMode == SelectedMode.YEAR) activePurchaseBorder else inactivePurchaseBorder
+        binding.yearCard.strokeWidth = activeWidth.toInt()
+        binding.yearCard.strokeColor = activePurchaseBorder
         binding.yearCardBg.setImageDrawable(
-            ColorDrawable(if (selectedMode == SelectedMode.YEAR) activePurchaseColor else inactivePurchaseColor)
+            ColorDrawable(activePurchaseColor)
         )
 
-        binding.monthHeaderImage.setImageResource(if (selectedMode == SelectedMode.MONTH) R.drawable.pay_wall_2_year_bg_active else R.drawable.pay_wall_2_year_bg_inactive)
-        binding.yearHeaderImage.setImageResource(if (selectedMode == SelectedMode.YEAR) R.drawable.pay_wall_2_year_bg_active else R.drawable.pay_wall_2_year_bg_inactive)
-        binding.lifetimeHeaderImage.setImageResource(if (selectedMode == SelectedMode.LIFETIME) R.drawable.pay_wall_2_year_bg_active else R.drawable.pay_wall_2_year_bg_inactive)
+        binding.yearHeaderImage.setImageResource(R.drawable.pay_wall_2_year_bg_active)
 
-        when (Firebase.remoteConfig.getLong("pay_wall_2_default_card")) {
-            1L -> {
-                binding.monthHeaderImage.isVisible = true
-                binding.monthHeaderTitle.isVisible = true
-                binding.yearHeaderImage.isVisible = false
-                binding.yearHeaderTitle.isVisible = false
-                binding.lifetimeHeaderImage.isVisible = false
-                binding.lifetimeHeaderTitle.isVisible = false
-            }
-
-            2L -> {
-                binding.monthHeaderImage.isVisible = false
-                binding.monthHeaderTitle.isVisible = false
-                binding.yearHeaderImage.isVisible = true
-                binding.yearHeaderTitle.isVisible = true
-                binding.lifetimeHeaderImage.isVisible = false
-                binding.lifetimeHeaderTitle.isVisible = false
-            }
-
-            else -> {
-                binding.monthHeaderImage.isVisible = false
-                binding.monthHeaderTitle.isVisible = false
-                binding.yearHeaderImage.isVisible = false
-                binding.yearHeaderTitle.isVisible = false
-                binding.lifetimeHeaderImage.isVisible = true
-                binding.lifetimeHeaderTitle.isVisible = true
-            }
+        val offering = when(selectedSub) {
+            SelectedSub.WEEK -> subManager.weekOffering!!
+            SelectedSub.MONTH -> subManager.monthOffering!!
+            else -> subManager.yearOffering!!
         }
 
-        binding.yearPrice.text = subManager.yearOffering!!.priceString
-
-        val monthPrice = subManager.yearOffering!!.price / 12
-        val savePercent = ((1 - monthPrice / subManager.monthOffering!!.price) * 100).toInt()
+        binding.yearPrice.text = offering.priceString
+        val savePercent = 35
         binding.yearSaveText.text = "SAVE ${savePercent}%"
-//        binding.yearSaveText.text = getString(R.string.save).uppercase() + " ${savePercent}%"
 
-        binding.yearSaveCard.setCardBackgroundColor(if (selectedMode == SelectedMode.YEAR) activeSaveColor else inactiveSaveColor)
-        binding.yearSaveText.setTextColor(if (selectedMode == SelectedMode.YEAR) activeSaveTextColor else inactiveSaveTextColor)
+        binding.yearSaveCard.setCardBackgroundColor(activeSaveColor)
+        binding.yearSaveText.setTextColor(activeSaveTextColor)
+        binding.yearDesc.text = when(selectedSub) {
+            SelectedSub.WEEK -> getString(R.string.week)
+            SelectedSub.MONTH -> getString(R.string.month)
+            else -> getString(R.string.year)
+        }
 
-
-        binding.lifetimeCard.strokeWidth =
-            (if (selectedMode == SelectedMode.LIFETIME) activeWidth else inactiveWidth).toInt()
-        binding.lifetimeCard.strokeColor =
-            if (selectedMode == SelectedMode.LIFETIME) activePurchaseBorder else inactivePurchaseBorder
-        binding.lifetimeCardBg.setImageDrawable(
-            ColorDrawable(if (selectedMode == SelectedMode.LIFETIME) activePurchaseColor else inactivePurchaseColor)
-        )
-
-        binding.lifetimePrice.text = subManager.lifetimeOffering!!.priceString
-
-        binding.lifetimeSaveCard.setCardBackgroundColor(if (selectedMode == SelectedMode.LIFETIME) activeSaveColor else inactiveSaveColor)
-        binding.lifetimeSaveText.setTextColor(if (selectedMode == SelectedMode.LIFETIME) activeSaveTextColor else inactiveSaveTextColor)
-
-        if (subManager.monthOffering!!.freeDays != 0 && subManager.yearOffering!!.freeDays != 0) {
-            val desc = when (selectedMode) {
-                SelectedMode.MONTH -> {
+        if (subManager.monthOffering!!.freeDays != 0 && subManager.yearOffering!!.freeDays != 0 && subManager.weekOffering!!.freeDays != 0) {
+            val desc = when (selectedSub) {
+                SelectedSub.MONTH -> {
                     "${getDaysDesc(subManager.monthOffering!!.freeDays)}, ${
                         getString(
                             R.string.then
@@ -364,7 +301,7 @@ class PayWall2Fragment : Fragment() {
                     )
                 }
 
-                SelectedMode.YEAR -> {
+                SelectedSub.YEAR -> {
                     "${getDaysDesc(subManager.yearOffering!!.freeDays)}, ${
                         getString(
                             R.string.then
@@ -374,48 +311,68 @@ class PayWall2Fragment : Fragment() {
                     )
                 }
 
-                SelectedMode.LIFETIME -> {
-                    "${getString(R.string.one_time_payment)} ${subManager.lifetimeOffering!!.priceString}."
+                SelectedSub.WEEK -> {
+                    "${getDaysDesc(subManager.weekOffering!!.freeDays)}, ${
+                        getString(
+                            R.string.then
+                        )
+                    } ${subManager.weekOffering!!.priceString} ${getString(R.string.per_week)}" + "\n" + getString(
+                        R.string.cancel_anytime
+                    )
                 }
             }
             binding.subDesc.text = desc
         } else {
-            val desc = when (selectedMode) {
-                SelectedMode.MONTH -> {
+            val desc = when (selectedSub) {
+                SelectedSub.MONTH -> {
                     "${subManager.monthOffering!!.priceString} ${getString(R.string.per_month)}" + "\n" + getString(
                         R.string.cancel_anytime
                     )
                 }
 
-                SelectedMode.YEAR -> {
+                SelectedSub.YEAR -> {
                     "${subManager.yearOffering!!.priceString} ${getString(R.string.per_year)}" + "\n" + getString(
                         R.string.cancel_anytime
                     )
                 }
 
-                SelectedMode.LIFETIME -> {
-                    "${getString(R.string.one_time_payment)} ${subManager.lifetimeOffering!!.priceString}."
+                SelectedSub.WEEK -> {
+                    "${subManager.weekOffering!!.priceString} ${getString(R.string.per_week)}" + "\n" + getString(
+                        R.string.cancel_anytime
+                    )
                 }
             }
             binding.subDesc.text = desc
         }
 
+        val isThreeDaysTrial = selectedSub == SelectedSub.WEEK && subManager.weekOffering!!.freeDays == 3
+                ||selectedSub == SelectedSub.MONTH && subManager.monthOffering!!.freeDays == 3
+                || selectedSub == SelectedSub.YEAR && subManager.yearOffering!!.freeDays == 3
+
+        val isSevenDaysTrial = selectedSub == SelectedSub.WEEK && subManager.weekOffering!!.freeDays == 7
+                ||selectedSub == SelectedSub.MONTH && subManager.monthOffering!!.freeDays == 7
+                || selectedSub == SelectedSub.YEAR && subManager.yearOffering!!.freeDays == 7
+
+        val isZeroDaysTrial = selectedSub == SelectedSub.WEEK && subManager.weekOffering!!.freeDays == 0
+                ||selectedSub == SelectedSub.MONTH && subManager.monthOffering!!.freeDays == 0
+                || selectedSub == SelectedSub.YEAR && subManager.yearOffering!!.freeDays == 0
+
         binding.description.text =
-            if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 3 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 3) {
+            if (isThreeDaysTrial) {
                 getString(R.string.three_days_purchase_description)
-            } else if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 7 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 7) {
+            } else if (isSevenDaysTrial) {
                 getString(R.string.seven_days_purchase_description)
-            } else if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 0 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 0) {
+            } else if (isZeroDaysTrial) {
                 getString(R.string.zero_days_purchase_description)
             } else {
                 getString(R.string.lifetime_purchase_description)
             }
         binding.descriptionOverlay.text =
-            if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 3 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 3) {
+            if (isThreeDaysTrial) {
                 getString(R.string.three_days_purchase_description)
-            } else if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 7 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 7) {
+            } else if (isSevenDaysTrial) {
                 getString(R.string.seven_days_purchase_description)
-            } else if (selectedMode == SelectedMode.MONTH && subManager.monthOffering!!.freeDays == 0 || selectedMode == SelectedMode.YEAR && subManager.yearOffering!!.freeDays == 0) {
+            } else if (isZeroDaysTrial) {
                 getString(R.string.zero_days_purchase_description)
             } else {
                 getString(R.string.lifetime_purchase_description)
