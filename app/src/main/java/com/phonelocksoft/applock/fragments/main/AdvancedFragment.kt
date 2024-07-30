@@ -23,6 +23,7 @@ import com.phonelocksoft.applock.fragments.ActivatedFragment
 import com.phonelocksoft.applock.fragments.IntrudersFragment
 import com.phonelocksoft.applock.fragments.settings.FakeErrorFragment
 import com.phonelocksoft.applock.fragments.settings.IntruderErrorsCountFragment
+import com.phonelocksoft.applock.services.ServiceManager
 import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.utils.doOnApplyWindowInsets
 import com.phonelocksoft.applock.utils.findFragmentNavigator
@@ -42,6 +43,9 @@ class AdvancedFragment : Fragment() {
     lateinit var localDatabase: LocalDatabase
 
     @Inject
+    lateinit var serviceManager: ServiceManager
+
+    @Inject
     lateinit var serviceConfig: ServiceConfig
 
     private val cameraLauncher =
@@ -52,6 +56,10 @@ class AdvancedFragment : Fragment() {
                 adsManager.currentInterstitialKey = "ads_activation_intruder"
                 findFragmentNavigator().navigate(ActivatedFragment(), slideAnim = true)
                 localDatabase.setIntruderSelfieEnabled(true)
+
+                if (localDatabase.isAppActivated()) {
+                    serviceManager.startService()
+                }
             } else {
                 startSettingsScreen()
             }

@@ -104,7 +104,7 @@ class LockActivity : AppCompatActivity() {
         return super.onKeyDown(keyCode, event)
     }
 
-    override fun dispatchKeyEvent(event: KeyEvent?): Boolean {
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         Log.d(TAG, "dispatchKeyEvent: $event")
         return super.dispatchKeyEvent(event)
     }

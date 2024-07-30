@@ -264,7 +264,7 @@ class PatternLockView : GridLayout {
         }
     }
 
-    override fun dispatchDraw(canvas: Canvas?) {
+    override fun dispatchDraw(canvas: Canvas) {
         super.dispatchDraw(canvas)
         if (isSecureMode) return
         canvas?.drawPath(linePath, linePaint)

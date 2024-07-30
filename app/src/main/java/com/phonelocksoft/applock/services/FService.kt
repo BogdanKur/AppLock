@@ -1,5 +1,6 @@
 package com.phonelocksoft.applock.services
 
+import android.Manifest
 import android.app.KeyguardManager
 import android.app.PendingIntent
 import android.app.usage.UsageStatsManager
@@ -10,6 +11,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
+import android.content.pm.ServiceInfo
 import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.hardware.display.DisplayManager
@@ -24,6 +26,8 @@ import android.view.LayoutInflater
 import android.view.WindowManager
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.updatePadding
 import androidx.lifecycle.LifecycleService
@@ -160,43 +164,32 @@ class FService : LifecycleService() {
             .getSystemService(WINDOW_SERVICE) as WindowManager
         displayManager = getSystemService(DISPLAY_SERVICE) as DisplayManager
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(
-                closeViewReceiver,
-                IntentFilter(LockActivity.ACTION_CLOSE_VIEW),
-                Context.RECEIVER_EXPORTED
-            )
-            registerReceiver(
-                languageChangedReceiver,
-                IntentFilter(ChooseLanguageFragment.ACTION_LANGUAGE_CHANGED),
-                Context.RECEIVER_EXPORTED
-            )
-            registerReceiver(
-                lockActivityCreatedReceiver,
-                IntentFilter(LockActivity.LOCK_ACTIVITY_CREATED), Context.RECEIVER_EXPORTED
-            )
-        } else {
-            registerReceiver(closeViewReceiver, IntentFilter(LockActivity.ACTION_CLOSE_VIEW))
-            registerReceiver(
-                languageChangedReceiver,
-                IntentFilter(ChooseLanguageFragment.ACTION_LANGUAGE_CHANGED)
-            )
-            registerReceiver(
-                lockActivityCreatedReceiver,
-                IntentFilter(LockActivity.LOCK_ACTIVITY_CREATED)
-            )
-        }
+        ContextCompat.registerReceiver(
+            this,
+            closeViewReceiver,
+            IntentFilter(LockActivity.ACTION_CLOSE_VIEW),
+            ContextCompat.RECEIVER_EXPORTED
+        )
+        ContextCompat.registerReceiver(
+            this,
+            languageChangedReceiver,
+            IntentFilter(ChooseLanguageFragment.ACTION_LANGUAGE_CHANGED),
+            ContextCompat.RECEIVER_EXPORTED
+        )
+        ContextCompat.registerReceiver(
+            this,
+            lockActivityCreatedReceiver,
+            IntentFilter(LockActivity.LOCK_ACTIVITY_CREATED),
+            ContextCompat.RECEIVER_EXPORTED
+        )
 
         homeName = queryHomePkgName()
         settingsPackage = querySettingPkgName()
-
-        val brand = Build.BRAND.lowercase()
 
         CoroutineScope(Dispatchers.Default).launch {
             isMiui = isMiui(packageManager)
             Log.d(TAG, "onCreate: isMiui - $isMiui")
         }
-        //needShowLockView = brand != "google" && brand != "samsung"
 
         inflateView()
 
@@ -211,11 +204,10 @@ class FService : LifecycleService() {
         }
         intentFilter.priority = 999
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(packageInstalledReceiver, intentFilter, Context.RECEIVER_EXPORTED)
-        } else {
-            registerReceiver(packageInstalledReceiver, intentFilter)
-        }
+        ContextCompat.registerReceiver(
+            this, packageInstalledReceiver, intentFilter,
+            ContextCompat.RECEIVER_EXPORTED
+        )
 
         showNotification()
     }
@@ -246,7 +238,19 @@ class FService : LifecycleService() {
             .setContentIntent(pi)
             .setOngoing(true)
             .build()
-        startForeground(NOTIFICATION_ID, notification)
+
+        val flags = if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
+        } else  {
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+        }
+
+        ServiceCompat.startForeground(
+            this,
+            NOTIFICATION_ID,
+            notification,
+            flags
+        )
     }
 
     private fun start() {

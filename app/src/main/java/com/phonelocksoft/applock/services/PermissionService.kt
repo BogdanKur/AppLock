@@ -49,13 +49,10 @@ class PermissionService : LifecycleService() {
 
     private var job: Job? = null
 
-    private val notificationBuilder = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
-
     companion object {
         const val START_SERVICE = "START_SERVICE"
         const val STOP_SERVICE = "STOP_SERVICE"
         const val NOTIFICATION_CHANNEL_ID = "PERMISSION_CHANNEL"
-        const val NOTIFICATION_ID = 2
     }
 
     override fun onCreate() {
@@ -93,15 +90,6 @@ class PermissionService : LifecycleService() {
             return
         }
 
-        val notification = notificationBuilder.setOngoing(true)
-            .setContentTitle(getString(R.string.app_name))
-            .setShowWhen(false)
-            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-            .setOnlyAlertOnce(true)
-            .setSmallIcon(R.drawable.ic_shield_active)
-            .build()
-        startForeground(NOTIFICATION_ID, notification)
-
         acquireCPUWakeLock()
 
         job?.cancel()
@@ -128,7 +116,6 @@ class PermissionService : LifecycleService() {
         releaseCPUWakeLock()
 
         try {
-            stopForeground(true)
             stopSelf()
         } catch (e: Exception) {
             Log.d(TAG, "Service stopped without being started: ${e.message}")

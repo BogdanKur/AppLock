@@ -219,13 +219,10 @@ class MainActivity : AppCompatActivity(), UpdatedCustomerInfoListener {
         serviceManager.startServiceIfNeeded()
     }
 
-    @SuppressLint("MissingSuperCall")
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         Log.d(TAG, "onNewIntent: ")
         super.onNewIntent(intent)
-        intent?.let {
-            handleIntent(it)
-        }
+        handleIntent(intent)
     }
 
     private fun handleIntent(intent: Intent) {
@@ -375,7 +372,6 @@ class MainActivity : AppCompatActivity(), UpdatedCustomerInfoListener {
     override fun onStop() {
         super.onStop()
         Log.d(TAG, "onStop: ")
-        showPermissionToast()
 
         CoroutineScope(Dispatchers.Default).launch {
             while (serviceConfig.needWaitPermission) {
@@ -390,20 +386,6 @@ class MainActivity : AppCompatActivity(), UpdatedCustomerInfoListener {
         }
     }
 
-    private fun showPermissionToast() {
-//        lifecycleScope.launch {
-//            while (needToast) {
-//                lastToast = Toast.makeText(
-//                    this@MainActivity,
-//                    toastMessage,
-//                    Toast.LENGTH_LONG
-//                )
-//                lastToast?.show()
-//                delay(3500L)
-//            }
-//        }
-    }
-
     fun showToastHint(message: String) {
         Toast.makeText(this, message, Toast.LENGTH_LONG).show()
         needToast = true
@@ -416,11 +398,7 @@ class MainActivity : AppCompatActivity(), UpdatedCustomerInfoListener {
 
         val intent = Intent(this, PermissionService::class.java)
         intent.action = PermissionService.START_SERVICE
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            startForegroundService(intent)
-        } else {
-            startService(intent)
-        }
+        startService(intent)
     }
 
     companion object {

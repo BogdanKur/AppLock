@@ -1,6 +1,7 @@
 package com.phonelocksoft.applock.views
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
@@ -166,6 +167,7 @@ class LockView(
         }
     }
 
+    @SuppressLint("RestrictedApi")
     fun startBackgroundScan() {
         if (binding.lockedNTimesContainer.isVisible) {
             needStartBackgroundScan = true
@@ -182,7 +184,7 @@ class LockView(
                     0,
                     cancellationSignal,
                     object : FingerprintManagerCompat.AuthenticationCallback() {
-                        override fun onAuthenticationSucceeded(result: FingerprintManagerCompat.AuthenticationResult?) {
+                        override fun onAuthenticationSucceeded(result: FingerprintManagerCompat.AuthenticationResult) {
                             Log.d(TAG, "onAuthenticationSucceeded: ")
                             super.onAuthenticationSucceeded(result)
                             trackLockTimes()
@@ -197,11 +199,11 @@ class LockView(
 
                         override fun onAuthenticationError(
                             errMsgId: Int,
-                            errString: CharSequence?
+                            errString: CharSequence
                         ) {
                             Log.d(TAG, "onAuthenticationError: $errMsgId $errString")
                             if (errMsgId != 5) {
-                                markFingerprintError(errString?.toString() ?: "", permanent = true)
+                                markFingerprintError(errString.toString(), permanent = true)
                             }
                             super.onAuthenticationError(errMsgId, errString)
                             cancellationSignal = null
@@ -209,10 +211,10 @@ class LockView(
 
                         override fun onAuthenticationHelp(
                             helpMsgId: Int,
-                            helpString: CharSequence?
+                            helpString: CharSequence
                         ) {
                             Log.d(TAG, "onAuthenticationHelp: $helpMsgId $helpString")
-                            markFingerprintError(helpString?.toString() ?: "")
+                            markFingerprintError(helpString.toString())
                             super.onAuthenticationHelp(helpMsgId, helpString)
                         }
                     }, null
