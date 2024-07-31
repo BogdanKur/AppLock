@@ -89,7 +89,7 @@ class SubManager @Inject constructor(
         }, {
             try {
                 val weekPackage =
-                    it.current!!.availablePackages.first { it.packageType == PackageType.MONTHLY }
+                    it.current!!.availablePackages.first { it.packageType == PackageType.WEEKLY }
                 val weekPrice = weekPackage.product.price.amountMicros / 1000000.0
                 val weekPriceStr = weekPackage.product.price.formatted
                 val weekFreeDays =
@@ -97,7 +97,7 @@ class SubManager @Inject constructor(
                         ?: 0
                 weekOffering = PurchaseData(
                     weekFreeDays,
-                    PurchasePayTime.MONTH,
+                    PurchasePayTime.WEEK,
                     weekPrice,
                     weekPriceStr,
                     weekPackage
@@ -127,7 +127,7 @@ class SubManager @Inject constructor(
                         ?: 0
                 yearOffering = PurchaseData(
                     yearFreeDays,
-                    PurchasePayTime.MONTH,
+                    PurchasePayTime.YEAR,
                     yearPrice,
                     yearPriceStr,
                     yearPackage
