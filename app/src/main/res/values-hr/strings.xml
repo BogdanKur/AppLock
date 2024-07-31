@@ -231,7 +231,8 @@
 	<string name="seven_days_trial">7 dana besplatno</string>
 	<string name="month">mjesec</string>
 	<string name="year">godina</string>
-	<string name="upgrade_to_pro">Nadogradite na PRO</string>
+    <string name="week">tjedno</string>
+    <string name="upgrade_to_pro">Nadogradite na PRO</string>
 	<string name="pro">PRO</string>
 	<string name="basic">OSNOVNO</string>
 	<string name="no_ad_version">Verzija bez oglasa</string>
@@ -240,6 +241,7 @@
 	<string name="popular">Popularno</string>
 	<string name="then">zatim</string>
 	<string name="per_month">po mjesecu.</string>
+	<string name="per_week">tjedno</string>
 	<string name="per_year">po godini.</string>
 	<string name="one_time_payment">Jednokratno plaćanje</string>
 	<string name="cancel_anytime">Otkažite bilo kada na Google Playu.</string>

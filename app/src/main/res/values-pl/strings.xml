@@ -231,7 +231,8 @@
 	<string name="seven_days_trial">7 dni za darmo</string>
 	<string name="month">miesiąc</string>
 	<string name="year">rok</string>
-	<string name="upgrade_to_pro">Uaktualnij do PRO</string>
+    <string name="week">na tydzień</string>
+    <string name="upgrade_to_pro">Uaktualnij do PRO</string>
 	<string name="pro">PRO</string>
 	<string name="basic">PODSTAWOWY</string>
 	<string name="no_ad_version">Wersja bez reklam</string>
@@ -240,6 +241,7 @@
 	<string name="popular">Popularne</string>
 	<string name="then">następnie</string>
 	<string name="per_month">miesięcznie.</string>
+	<string name="per_week">na tydzień</string>
 	<string name="per_year">rocznie.</string>
 	<string name="one_time_payment">Płatność jednorazowa</string>
 	<string name="cancel_anytime">Anuluj w dowolnym momencie w Sklepie Play.</string>

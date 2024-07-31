@@ -231,7 +231,8 @@
 	<string name="seven_days_trial">7日間無料</string>
 	<string name="month">月</string>
 	<string name="year">年</string>
-	<string name="upgrade_to_pro">PROにアップグレードする</string>
+    <string name="week">週に</string>
+    <string name="upgrade_to_pro">PROにアップグレードする</string>
 	<string name="pro">PRO</string>
 	<string name="basic">BASIC</string>
 	<string name="no_ad_version">広告なしバージョン</string>
@@ -240,6 +241,7 @@
 	<string name="popular">人気</string>
 	<string name="then">その後</string>
 	<string name="per_month">月額。</string>
+	<string name="per_week">週に</string>
 	<string name="per_year">年額。</string>
 	<string name="one_time_payment">一回払い</string>
 	<string name="cancel_anytime">Google Playでいつでもキャンセル可能。</string>

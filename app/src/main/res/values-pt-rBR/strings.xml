@@ -231,7 +231,8 @@
 	<string name="seven_days_trial">7 dias grátis</string>
 	<string name="month">mês</string>
 	<string name="year">ano</string>
-	<string name="upgrade_to_pro">Atualizar para PRO</string>
+    <string name="week">por semana</string>
+    <string name="upgrade_to_pro">Atualizar para PRO</string>
 	<string name="pro">PRO</string>
 	<string name="basic">BÁSICO</string>
 	<string name="no_ad_version">Versão sem publicidade</string>
@@ -240,6 +241,7 @@
 	<string name="popular">Popular</string>
 	<string name="then">então</string>
 	<string name="per_month">por mês.</string>
+	<string name="per_week">por semana</string>
 	<string name="per_year">por ano.</string>
 	<string name="one_time_payment">Pagamento único</string>
 	<string name="cancel_anytime">Cancelar a qualquer momento no Google Play.</string>

@@ -231,7 +231,8 @@
 	<string name="seven_days_trial">7일 무료</string>
 	<string name="month">월</string>
 	<string name="year">년</string>
-	<string name="upgrade_to_pro">PRO로 업그레이드</string>
+    <string name="week">주당</string>
+    <string name="upgrade_to_pro">PRO로 업그레이드</string>
 	<string name="pro">PRO</string>
 	<string name="basic">BASIC</string>
 	<string name="no_ad_version">광고 없는 버전</string>
@@ -240,6 +241,7 @@
 	<string name="popular">인기</string>
 	<string name="then">그 후에</string>
 	<string name="per_month">매월.</string>
+	<string name="per_week">주당</string>
 	<string name="per_year">매년.</string>
 	<string name="one_time_payment">일회성 결제</string>
 	<string name="cancel_anytime">Google Play에서 언제든지 취소 가능.</string>

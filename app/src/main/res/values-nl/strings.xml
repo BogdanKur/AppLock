@@ -231,7 +231,8 @@
 	<string name="seven_days_trial">7 dagen gratis</string>
 	<string name="month">maand</string>
 	<string name="year">jaar</string>
-	<string name="upgrade_to_pro">Upgrade naar PRO</string>
+    <string name="week">per week</string>
+    <string name="upgrade_to_pro">Upgrade naar PRO</string>
 	<string name="pro">PRO</string>
 	<string name="basic">BASIS</string>
 	<string name="no_ad_version">Versie zonder advertenties</string>
@@ -240,6 +241,7 @@
 	<string name="popular">Populair</string>
 	<string name="then">dan</string>
 	<string name="per_month">per maand.</string>
+	<string name="per_week">per week</string>
 	<string name="per_year">per jaar.</string>
 	<string name="one_time_payment">Eenmalige betaling</string>
 	<string name="cancel_anytime">Op elk moment annuleren op Google Play.</string>

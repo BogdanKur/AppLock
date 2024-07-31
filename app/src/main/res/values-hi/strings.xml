@@ -231,7 +231,8 @@
 	<string name="seven_days_trial">7 दिन मुफ़्त</string>
 	<string name="month">महीना</string>
 	<string name="year">वर्ष</string>
-	<string name="upgrade_to_pro">प्रो में अपग्रेड करें</string>
+    <string name="week">प्रति सप्ताह</string>
+    <string name="upgrade_to_pro">प्रो में अपग्रेड करें</string>
 	<string name="pro">प्रो</string>
 	<string name="basic">बेसिक</string>
 	<string name="no_ad_version">बिना विज्ञापन वाला संस्करण</string>
@@ -240,6 +241,7 @@
 	<string name="popular">लोकप्रिय</string>
 	<string name="then">फिर</string>
 	<string name="per_month">प्रति माह।</string>
+	<string name="per_week">प्रति सप्ताह</string>
 	<string name="per_year">प्रति वर्ष।</string>
 	<string name="one_time_payment">एक बार का भुगतान</string>
 	<string name="cancel_anytime">गूगल प्ले पर कभी भी रद्द करें।</string>

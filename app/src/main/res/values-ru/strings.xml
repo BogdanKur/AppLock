@@ -226,6 +226,7 @@
     <string name="seven_days_trial">"7 дней бесплатно "</string>
     <string name="month">месяц</string>
     <string name="year">год</string>
+    <string name="week">в неделю</string>
     <string name="upgrade_to_pro">"Обновить до PRO "</string>
     <string name="pro">PRO</string>
     <string name="basic">BASIC</string>
@@ -235,6 +236,7 @@
     <string name="popular">Popular</string>
     <string name="then">затем</string>
     <string name="per_month">"в месяц. "</string>
+    <string name="per_week">в неделю</string>
     <string name="per_year">"в год. "</string>
     <string name="one_time_payment">"Единовременный платеж "</string>
     <string name="cancel_anytime">"Отмена в любое время в Google Play. "</string>

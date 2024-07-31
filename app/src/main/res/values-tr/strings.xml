@@ -231,7 +231,8 @@
 	<string name="seven_days_trial">7 gün ücretsiz</string>
 	<string name="month">ay</string>
 	<string name="year">yıl</string>
-	<string name="upgrade_to_pro">PRO\'ya Yükseltin</string>
+    <string name="week">haftada</string>
+    <string name="upgrade_to_pro">PRO\'ya Yükseltin</string>
 	<string name="pro">PRO</string>
 	<string name="basic">BASIC</string>
 	<string name="no_ad_version">Reklamsız sürüm</string>
@@ -240,6 +241,7 @@
 	<string name="popular">Popüler</string>
 	<string name="then">sonra</string>
 	<string name="per_month">aylık.</string>
+	<string name="per_week">haftada</string>
 	<string name="per_year">yıllık.</string>
 	<string name="one_time_payment">Tek seferlik ödeme</string>
 	<string name="cancel_anytime">Google Play\'de istediğiniz zaman iptal edin.</string>

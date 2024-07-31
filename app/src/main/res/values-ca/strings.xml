@@ -231,6 +231,7 @@
 	<string name="seven_days_trial">7 dies gratuïts</string>
 	<string name="month">mes</string>
 	<string name="year">any</string>
+	<string name="week">per setmana</string>
 	<string name="upgrade_to_pro">Actualitzeu a PRO</string>
 	<string name="pro">PRO</string>
 	<string name="basic">BÀSICA</string>
@@ -240,6 +241,7 @@
 	<string name="popular">Popular</string>
 	<string name="then">llavors</string>
 	<string name="per_month">per mes.</string>
+	<string name="per_week">per setmana</string>
 	<string name="per_year">per any.</string>
 	<string name="one_time_payment">Pagament únic</string>
 	<string name="cancel_anytime">Cancel·leu en qualsevol moment al Google Play.</string>

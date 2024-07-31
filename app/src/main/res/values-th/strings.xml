@@ -232,6 +232,7 @@
     <string name="seven_days_trial">7 วันฟรี</string>
     <string name="month">เดือน</string>
     <string name="year">ปี</string>
+    <string name="week">ต่อสัปดาห์</string>
     <string name="upgrade_to_pro">อัปเกรดเป็น PRO</string>
     <string name="pro">PRO</string>
     <string name="basic">พื้นฐาน</string>
@@ -241,6 +242,7 @@
     <string name="popular">ยอดนิยม</string>
     <string name="then">แล้ว</string>
     <string name="per_month">ต่อเดือน</string>
+    <string name="per_week">ต่อสัปดาห์</string>
     <string name="per_year">ต่อปี</string>
     <string name="one_time_payment">การชำระเงินครั้งเดียว</string>
     <string name="cancel_anytime">ยกเลิกได้ทุกเมื่อบน Google Play</string>

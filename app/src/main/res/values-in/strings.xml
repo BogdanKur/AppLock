@@ -231,7 +231,8 @@
 	<string name="seven_days_trial">7 hari gratis</string>
 	<string name="month">bulan</string>
 	<string name="year">tahun</string>
-	<string name="upgrade_to_pro">Tingkatkan ke PRO</string>
+    <string name="week">per minggu</string>
+    <string name="upgrade_to_pro">Tingkatkan ke PRO</string>
 	<string name="pro">PRO</string>
 	<string name="basic">BASIC</string>
 	<string name="no_ad_version">Versi tanpa iklan</string>
@@ -240,6 +241,7 @@
 	<string name="popular">Populer</string>
 	<string name="then">kemudian</string>
 	<string name="per_month">per bulan.</string>
+	<string name="per_week">per minggu</string>
 	<string name="per_year">per tahun.</string>
 	<string name="one_time_payment">Pembayaran sekali</string>
 	<string name="cancel_anytime">Batalkan kapan saja di Google Play.</string>

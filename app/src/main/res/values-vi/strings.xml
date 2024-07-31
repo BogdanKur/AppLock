@@ -232,6 +232,7 @@
     <string name="seven_days_trial">7 ngày miễn phí</string>
     <string name="month">tháng</string>
     <string name="year">năm</string>
+    <string name="week">mỗi tuần</string>
     <string name="upgrade_to_pro">Nâng cấp lên PRO</string>
     <string name="pro">PRO</string>
     <string name="basic">CƠ BẢN</string>
@@ -241,6 +242,7 @@
     <string name="popular">Phổ biến</string>
     <string name="then">sau đó</string>
     <string name="per_month">mỗi tháng.</string>
+    <string name="per_week">mỗi tuần</string>
     <string name="per_year">mỗi năm.</string>
     <string name="one_time_payment">Thanh toán một lần</string>
     <string name="cancel_anytime">Hủy bất cứ lúc nào trên Google Play.</string>

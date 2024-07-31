@@ -231,7 +231,8 @@
 	<string name="seven_days_trial">7 päivää ilmaiseksi</string>
 	<string name="month">kuukausi</string>
 	<string name="year">vuosi</string>
-	<string name="upgrade_to_pro">Päivitä PRO:ksi</string>
+    <string name="week">viikossa</string>
+    <string name="upgrade_to_pro">Päivitä PRO:ksi</string>
 	<string name="pro">PRO</string>
 	<string name="basic">PERUS</string>
 	<string name="no_ad_version">Versio ilman mainoksia</string>
@@ -240,6 +241,7 @@
 	<string name="popular">Suosittu</string>
 	<string name="then">sitten</string>
 	<string name="per_month">kuukaudessa.</string>
+	<string name="per_week">viikossa</string>
 	<string name="per_year">vuodessa.</string>
 	<string name="one_time_payment">Kertamaksu</string>
 	<string name="cancel_anytime">Peruuta milloin tahansa Google Playssa.</string>
