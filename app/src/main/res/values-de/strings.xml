@@ -231,7 +231,7 @@
 	<string name="seven_days_trial">7 Tage kostenlos</string>
 	<string name="month">Monat</string>
 	<string name="year">Jahr</string>
-    <string name="week">pro Woche</string>
+    <string name="week">"Woche "</string>
     <string name="upgrade_to_pro">Auf PRO upgraden</string>
 	<string name="pro">PRO</string>
 	<string name="basic">BASIC</string>
