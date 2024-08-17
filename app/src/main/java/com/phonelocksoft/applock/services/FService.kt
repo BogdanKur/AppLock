@@ -3,6 +3,8 @@ package com.phonelocksoft.applock.services
 import android.Manifest
 import android.app.KeyguardManager
 import android.app.PendingIntent
+import android.app.usage.UsageEvents
+import android.app.usage.UsageStats
 import android.app.usage.UsageStatsManager
 import android.content.BroadcastReceiver
 import android.content.ComponentName
@@ -20,6 +22,7 @@ import android.os.Parcel
 import android.os.PowerManager
 import android.util.DisplayMetrics
 import android.util.Log
+import android.util.SparseIntArray
 import android.view.Display
 import android.view.KeyEvent
 import android.view.LayoutInflater
@@ -44,6 +47,7 @@ import com.phonelocksoft.applock.db.querySettingPkgName
 import com.phonelocksoft.applock.fragments.settings.ChooseLanguageFragment
 import com.phonelocksoft.applock.model.LockFrequency
 import com.phonelocksoft.applock.receivers.PackageInstalledReceiver
+import com.phonelocksoft.applock.utils.CompatUtils
 import com.phonelocksoft.applock.utils.ServiceConfig
 import com.phonelocksoft.applock.views.LockView
 import dagger.hilt.android.AndroidEntryPoint
@@ -92,7 +96,7 @@ class FService : LifecycleService() {
     private var viewLanguage: String = ""
     private var currentViewId = 0
 
-    private val launchCount = hashMapOf<String, Int>()
+    private var lastSwipeTime = 0L
 
     companion object {
         const val START_SERVICE = "START_SERVICE"
@@ -239,9 +243,13 @@ class FService : LifecycleService() {
             .setOngoing(true)
             .build()
 
-        val flags = if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+        val flags = if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
             ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
-        } else  {
+        } else {
             ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
         }
 
@@ -291,12 +299,16 @@ class FService : LifecycleService() {
     private suspend fun processLock() {
         try {
             val topPackages = topPackageNameObservable()
-
             if (topPackages == prevPackages && !homeChanged && !wasLocked) {
                 return
             }
             prevPackages = topPackages
             Log.d(TAG, "processLock: $topPackages")
+
+            if (homeName in topPackages
+                && CompatUtils.getNavigationBarInteractionMode(this) == CompatUtils.NAVIGATION_BAR_INTERACTION_MODE_GESTURE) {
+                lastSwipeTime = System.currentTimeMillis()
+            }
 
             if (homeName in topPackages && config.allowedAll) {
                 config.allowedAll = false
@@ -603,6 +615,47 @@ class FService : LifecycleService() {
         }
     }
 
+    private fun hasForegroundActivity(mActivities: SparseIntArray): Boolean {
+        val size: Int = mActivities.size()
+        for (i in 0 until size) {
+            if (mActivities.valueAt(i) == UsageEvents.Event.ACTIVITY_RESUMED) {
+                return true
+            }
+        }
+        return false
+    }
+
+    private fun hasForegroundActivityForUsageStats(usageStats: UsageStats): Boolean {
+        val parcel = Parcel.obtain()
+        usageStats.writeToParcel(parcel, 0)
+        parcel.setDataPosition(0)
+
+        val mPackageName = parcel.readString()
+        val mBeginTimeStamp = parcel.readLong()
+        val mEndTimeStamp = parcel.readLong()
+        val mLastTimeUsed = parcel.readLong()
+        val mLastTimeVisible = parcel.readLong()
+        val mLastTimeComponentUsed = parcel.readLong()
+        val mLastTimeForegroundServiceUsed = parcel.readLong()
+        val mTotalTimeInForeground = parcel.readLong()
+        val mTotalTimeVisible = parcel.readLong()
+        val mTotalTimeForegroundServiceUsed = parcel.readLong()
+        val mLaunchCount = parcel.readInt()
+        val mAppLaunchCount = parcel.readInt()
+        val mLastEvent = parcel.readInt()
+        parcel.readBundle()
+
+        val spareIntArray = SparseIntArray()
+        val size: Int = parcel.readInt()
+        for (i in 0 until size) {
+            val key: Int = parcel.readInt()
+            val value: Int = parcel.readInt()
+            spareIntArray.put(key, value)
+        }
+
+        return hasForegroundActivity(spareIntArray)
+    }
+
     private fun topPackageNameObservable(): List<String> {
         var topPackageNames = mutableListOf<String>()
         var lastTime = 0L
@@ -617,34 +670,36 @@ class FService : LifecycleService() {
                 )
             if (stats != null) {
                 val sorted = stats.sortedByDescending { usageStats -> usageStats.lastTimeUsed }
+                Log.d(
+                    TAG,
+                    "topPackageNameObservable: ${CompatUtils.getNavigationBarInteractionMode(this)}"
+                )
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && sorted.size >= 2 &&
+                    sorted.subList(0, 2)
+                        .any { it.packageName == packageName } && sorted[0].lastTimeUsed == sorted[1].lastTimeUsed
+                ) {
+                    // обработка смаха жестом на 14 андроид, ничего не делаем
+                    Log.d(TAG, "swipe sdk 14")
+                } else {
+
+                }
 
                 for (usageStats in sorted) {
                     if (usageStats.lastTimeUsed >= lastTime) {
 
                         var launchCountDifferent = true
-                        if (Build.VERSION.SDK_INT >= 34) {
-                            val parcel = Parcel.obtain()
-                            usageStats.writeToParcel(parcel, 0)
-                            parcel.setDataPosition(0)
-
-                            val mPackageName = parcel.readString()
-                            val mBeginTimeStamp = parcel.readLong()
-                            val mEndTimeStamp = parcel.readLong()
-                            val mLastTimeUsed = parcel.readLong()
-                            val mLastTimeVisible = parcel.readLong()
-                            val mLastTimeComponentUsed = parcel.readLong()
-                            val mLastTimeForegroundServiceUsed = parcel.readLong()
-                            val mTotalTimeInForeground = parcel.readLong()
-                            val mTotalTimeVisible = parcel.readLong()
-                            val mTotalTimeForegroundServiceUsed = parcel.readLong()
-                            val mLaunchCount = parcel.readInt()
-                            val mAppLaunchCount = parcel.readInt()
-                            val mLastEvent = parcel.readInt()
-
-                            val prevLaunchCount = launchCount[usageStats.packageName]
-                            launchCountDifferent =
-                                prevLaunchCount != mAppLaunchCount || usageStats.packageName in prevPackages
-                            launchCount[usageStats.packageName] = mAppLaunchCount
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && CompatUtils.getNavigationBarInteractionMode(
+                                this
+                            ) == CompatUtils.NAVIGATION_BAR_INTERACTION_MODE_GESTURE && usageStats.packageName != packageName && usageStats.packageName != homeName
+                        ) {
+                            val homeStats = sorted.firstOrNull { it.packageName == homeName }
+                            if (homeStats != null) {
+                                val homeStatsVisible = hasForegroundActivityForUsageStats(homeStats)
+                                Log.d(TAG, "topPackageNameObservable: HOME ${homeStatsVisible}")
+                                if (homeStatsVisible) {
+                                    launchCountDifferent = false
+                                }
+                            }
                         }
                         if (launchCountDifferent) {
                             topPackageNames.add(usageStats.packageName)
@@ -674,7 +729,7 @@ class FService : LifecycleService() {
         } catch (e: java.lang.Exception) {
             e.printStackTrace()
         }
-        //Log.d(TAG, "topPackageNameObservable: ${topPackageNames.joinToString(", ")}")
+        Log.d(TAG, "topPackageNameObservableRes: ${topPackageNames.joinToString(", ")}")
         return topPackageNames.map {
             if (it != "android") it else packageName
         }.sorted()
